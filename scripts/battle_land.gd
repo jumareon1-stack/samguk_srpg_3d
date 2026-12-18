@@ -120,6 +120,7 @@ func _flood_phase() -> void:
 
 
 ## Paint the fire / ash state into the global burn map the terrain shader reads.
+## r 그을림, g 불빛, b 물, a 0.5 = 진창 / 1 = 낙석. 불과 재는 a 를 0 으로 둔다.
 func update_map() -> void:
 	Sfx.ambience("fire", not fire.is_empty())
 	if _burn_img == null:
@@ -130,10 +131,10 @@ func update_map() -> void:
 		RenderingServer.global_shader_parameter_set("burn_map", _burn_tex)
 	_burn_img.fill(Color(0, 0, 0, 0))
 	for c in burnt:
-		_burn_img.set_pixel(c.x, c.y, Color(1, 0, 0, 1))
+		_burn_img.set_pixel(c.x, c.y, Color(1, 0, 0, 0))
 	for c in fire:
 		var px := _burn_img.get_pixel(c.x, c.y)
-		_burn_img.set_pixel(c.x, c.y, Color(px.r, 1.0 if is_big(c) else 0.42, 0, 1))
+		_burn_img.set_pixel(c.x, c.y, Color(px.r, 1.0 if is_big(c) else 0.42, 0, 0))
 	for c in scorch:
 		var px := _burn_img.get_pixel(c.x, c.y)
 		_burn_img.set_pixel(c.x, c.y, Color(maxf(px.r, 0.6), px.g, px.b, px.a))
