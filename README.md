@@ -4,7 +4,7 @@
 
 **수묵화풍 3D 삼국지 턴제 전략 RPG**
 
-![버전](https://img.shields.io/badge/버전-0.2.5_시제품-b3261e)
+![버전](https://img.shields.io/badge/버전-0.2.6_시제품-b3261e)
 ![Godot](https://img.shields.io/badge/Godot-4.7.2-478cbf?logo=godotengine&logoColor=white)
 ![플랫폼](https://img.shields.io/badge/Windows-10%2F11_64bit-0078d4)
 ![코드 라이선스](https://img.shields.io/badge/코드-MIT-3c7a4b)
@@ -24,7 +24,7 @@
 | **연의: 난세의 영웅들** | 12장 | 영천에서 번성까지, 연의의 이름난 싸움 |
 
 > [!NOTE]
-> 아직 시제품입니다. 소스(0.2.5)에는 유비전 13장의 만화가 모두 있지만, 내려받는 v0.2.4 에는 1~5장만 있고 6~13장은 "준비중"으로 나옵니다. 전투는 모두 할 수 있습니다.
+> 아직 시제품입니다. 유비전 13장의 이야기와 만화, 전투를 모두 할 수 있습니다.
 
 ## 화면
 
@@ -48,7 +48,7 @@
 
 ## 내려받기
 
-1. [Releases](../../releases)에서 `samguk_srpg_3d_v0.2.4_win64.zip` 을 받습니다.
+1. [Releases](../../releases)에서 `samguk_srpg_3d_v0.2.6_win64.zip` 을 받습니다.
 2. 압축을 풀고 `samguk_srpg_3d.exe` 를 실행합니다. `samguk_srpg_3d.pck` 는 같은 폴더에 있어야 합니다.
 
 서명하지 않은 프로그램이라 윈도우가 경고 창을 띄울 수 있습니다.
@@ -58,7 +58,7 @@
 릴리즈 설명에 zip 의 SHA-256 값이 있습니다. PowerShell 에서 아래 명령을 실행해 나온 값이 같으면 올린 파일 그대로입니다.
 
 ```powershell
-Get-FileHash .\samguk_srpg_3d_v0.2.4_win64.zip -Algorithm SHA256
+Get-FileHash .\samguk_srpg_3d_v0.2.6_win64.zip -Algorithm SHA256
 ```
 
 ### 실행 환경 (추정)
