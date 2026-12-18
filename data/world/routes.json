@@ -1,0 +1,2076 @@
+[
+ {
+  "a": "luoyang",
+  "b": "hulao",
+  "kind": "road"
+ },
+ {
+  "a": "luoyang",
+  "b": "henei",
+  "kind": "road"
+ },
+ {
+  "a": "luoyang",
+  "b": "hongnong",
+  "kind": "road",
+  "via": [
+   [
+    111.7,
+    34.6
+   ]
+  ]
+ },
+ {
+  "a": "luoyang",
+  "b": "yingchuan",
+  "kind": "road",
+  "via": [
+   [
+    113.0,
+    34.5
+   ]
+  ]
+ },
+ {
+  "a": "luoyang",
+  "b": "wancheng",
+  "kind": "road",
+  "via": [
+   [
+    112.85,
+    34.2
+   ],
+   [
+    112.95,
+    33.55
+   ]
+  ]
+ },
+ {
+  "a": "hulao",
+  "b": "guandu",
+  "kind": "road"
+ },
+ {
+  "a": "guandu",
+  "b": "chenliu",
+  "kind": "road"
+ },
+ {
+  "a": "guandu",
+  "b": "xuchang",
+  "kind": "road"
+ },
+ {
+  "a": "guandu",
+  "b": "wuchao",
+  "kind": "road"
+ },
+ {
+  "a": "wuchao",
+  "b": "baima",
+  "kind": "road"
+ },
+ {
+  "a": "henei",
+  "b": "liyang",
+  "kind": "road",
+  "via": [
+   [
+    114.0,
+    35.5
+   ]
+  ]
+ },
+ {
+  "a": "henei",
+  "b": "ye",
+  "kind": "road",
+  "via": [
+   [
+    113.95,
+    35.6
+   ]
+  ]
+ },
+ {
+  "a": "henei",
+  "b": "shangdang",
+  "kind": "mountain",
+  "via": [
+   [
+    113.0,
+    35.55
+   ]
+  ]
+ },
+ {
+  "a": "hedong",
+  "b": "hongnong",
+  "kind": "road",
+  "via": [
+   [
+    111.0,
+    34.85
+   ]
+  ]
+ },
+ {
+  "a": "hedong",
+  "b": "tongguan",
+  "kind": "road",
+  "via": [
+   [
+    110.45,
+    34.85
+   ]
+  ]
+ },
+ {
+  "a": "hedong",
+  "b": "shangdang",
+  "kind": "mountain",
+  "via": [
+   [
+    112.0,
+    35.6
+   ]
+  ]
+ },
+ {
+  "a": "hongnong",
+  "b": "tongguan",
+  "kind": "road"
+ },
+ {
+  "a": "tongguan",
+  "b": "changan",
+  "kind": "road",
+  "via": [
+   [
+    109.8,
+    34.5
+   ],
+   [
+    109.3,
+    34.45
+   ]
+  ]
+ },
+ {
+  "a": "changan",
+  "b": "wuzhangyuan",
+  "kind": "road",
+  "via": [
+   [
+    108.2,
+    34.15
+   ]
+  ]
+ },
+ {
+  "a": "wuzhangyuan",
+  "b": "chencang",
+  "kind": "road"
+ },
+ {
+  "a": "changan",
+  "b": "anding",
+  "kind": "road",
+  "via": [
+   [
+    108.2,
+    34.9
+   ],
+   [
+    107.7,
+    35.3
+   ]
+  ]
+ },
+ {
+  "a": "changan",
+  "b": "ziwugu",
+  "kind": "mountain"
+ },
+ {
+  "a": "ziwugu",
+  "b": "hanzhong",
+  "kind": "mountain",
+  "via": [
+   [
+    108.5,
+    33.3
+   ],
+   [
+    107.6,
+    33.15
+   ]
+  ]
+ },
+ {
+  "a": "wuzhangyuan",
+  "b": "hanzhong",
+  "kind": "mountain",
+  "via": [
+   [
+    107.5,
+    33.7
+   ],
+   [
+    107.15,
+    33.4
+   ]
+  ]
+ },
+ {
+  "a": "chencang",
+  "b": "yangping",
+  "kind": "mountain",
+  "via": [
+   [
+    106.85,
+    34.0
+   ],
+   [
+    106.5,
+    33.6
+   ]
+  ]
+ },
+ {
+  "a": "chencang",
+  "b": "jieting",
+  "kind": "road",
+  "via": [
+   [
+    106.6,
+    34.7
+   ]
+  ]
+ },
+ {
+  "a": "jieting",
+  "b": "tianshui",
+  "kind": "road"
+ },
+ {
+  "a": "jieting",
+  "b": "anding",
+  "kind": "road",
+  "via": [
+   [
+    106.5,
+    35.4
+   ]
+  ]
+ },
+ {
+  "a": "tianshui",
+  "b": "qishan",
+  "kind": "road"
+ },
+ {
+  "a": "tianshui",
+  "b": "longxi",
+  "kind": "road",
+  "via": [
+   [
+    104.5,
+    35.1
+   ]
+  ]
+ },
+ {
+  "a": "longxi",
+  "b": "jincheng",
+  "kind": "road"
+ },
+ {
+  "a": "jincheng",
+  "b": "wuwei",
+  "kind": "road",
+  "via": [
+   [
+    103.3,
+    36.7
+   ]
+  ]
+ },
+ {
+  "a": "wuwei",
+  "b": "zhangye",
+  "kind": "road",
+  "via": [
+   [
+    101.6,
+    38.5
+   ]
+  ]
+ },
+ {
+  "a": "zhangye",
+  "b": "jiuquan",
+  "kind": "road"
+ },
+ {
+  "a": "anding",
+  "b": "jincheng",
+  "kind": "road",
+  "via": [
+   [
+    105.5,
+    36.1
+   ],
+   [
+    104.6,
+    36.2
+   ]
+  ]
+ },
+ {
+  "a": "qishan",
+  "b": "wudu",
+  "kind": "mountain"
+ },
+ {
+  "a": "wudu",
+  "b": "yangping",
+  "kind": "mountain",
+  "via": [
+   [
+    106.0,
+    33.45
+   ]
+  ]
+ },
+ {
+  "a": "wudu",
+  "b": "yinping",
+  "kind": "mountain",
+  "via": [
+   [
+    105.1,
+    33.2
+   ]
+  ]
+ },
+ {
+  "a": "yinping",
+  "b": "mianzhu",
+  "kind": "mountain",
+  "via": [
+   [
+    104.5,
+    32.3
+   ],
+   [
+    104.4,
+    31.7
+   ]
+  ]
+ },
+ {
+  "a": "yangping",
+  "b": "hanzhong",
+  "kind": "road"
+ },
+ {
+  "a": "yangping",
+  "b": "dingjunshan",
+  "kind": "road"
+ },
+ {
+  "a": "dingjunshan",
+  "b": "hanzhong",
+  "kind": "road"
+ },
+ {
+  "a": "yangping",
+  "b": "jiameng",
+  "kind": "mountain",
+  "via": [
+   [
+    106.0,
+    32.8
+   ],
+   [
+    105.85,
+    32.55
+   ]
+  ]
+ },
+ {
+  "a": "hanzhong",
+  "b": "langzhong",
+  "kind": "mountain",
+  "via": [
+   [
+    106.9,
+    32.6
+   ],
+   [
+    106.4,
+    32.0
+   ]
+  ]
+ },
+ {
+  "a": "hanzhong",
+  "b": "shangyong",
+  "kind": "river",
+  "via": [
+   [
+    107.55,
+    33.18
+   ],
+   [
+    108.25,
+    33.05
+   ],
+   [
+    109.0,
+    32.68
+   ],
+   [
+    109.4,
+    32.82
+   ],
+   [
+    110.1,
+    32.8
+   ],
+   [
+    110.3,
+    32.6
+   ]
+  ]
+ },
+ {
+  "a": "jiameng",
+  "b": "jiange",
+  "kind": "mountain"
+ },
+ {
+  "a": "jiange",
+  "b": "zitong",
+  "kind": "mountain",
+  "via": [
+   [
+    105.4,
+    31.9
+   ]
+  ]
+ },
+ {
+  "a": "zitong",
+  "b": "fu",
+  "kind": "road"
+ },
+ {
+  "a": "fu",
+  "b": "mianzhu",
+  "kind": "road"
+ },
+ {
+  "a": "mianzhu",
+  "b": "luo",
+  "kind": "road"
+ },
+ {
+  "a": "luo",
+  "b": "chengdu",
+  "kind": "road"
+ },
+ {
+  "a": "chengdu",
+  "b": "jiangzhou",
+  "kind": "road",
+  "via": [
+   [
+    104.9,
+    30.1
+   ],
+   [
+    105.8,
+    29.8
+   ]
+  ]
+ },
+ {
+  "a": "jiameng",
+  "b": "langzhong",
+  "kind": "river",
+  "via": [
+   [
+    105.9,
+    31.9
+   ],
+   [
+    105.95,
+    31.72
+   ]
+  ]
+ },
+ {
+  "a": "langzhong",
+  "b": "jiangzhou",
+  "kind": "river",
+  "via": [
+   [
+    106.05,
+    31.35
+   ],
+   [
+    106.08,
+    30.8
+   ],
+   [
+    106.3,
+    30.35
+   ],
+   [
+    106.27,
+    30.0
+   ],
+   [
+    106.4,
+    29.75
+   ]
+  ]
+ },
+ {
+  "a": "langzhong",
+  "b": "fu",
+  "kind": "road",
+  "via": [
+   [
+    105.3,
+    31.5
+   ]
+  ]
+ },
+ {
+  "a": "jiangzhou",
+  "b": "baidi",
+  "kind": "river",
+  "via": [
+   [
+    107.0,
+    29.85
+   ],
+   [
+    107.4,
+    29.72
+   ],
+   [
+    107.7,
+    29.88
+   ],
+   [
+    108.0,
+    30.3
+   ],
+   [
+    108.4,
+    30.78
+   ],
+   [
+    108.9,
+    30.95
+   ]
+  ]
+ },
+ {
+  "a": "baidi",
+  "b": "yiling",
+  "kind": "river",
+  "via": [
+   [
+    109.88,
+    31.07
+   ],
+   [
+    110.35,
+    31.03
+   ],
+   [
+    110.7,
+    30.83
+   ],
+   [
+    111.0,
+    30.85
+   ]
+  ]
+ },
+ {
+  "a": "chengdu",
+  "b": "yuexi",
+  "kind": "mountain",
+  "via": [
+   [
+    103.6,
+    29.6
+   ],
+   [
+    102.7,
+    28.8
+   ]
+  ]
+ },
+ {
+  "a": "yuexi",
+  "b": "yongchang",
+  "kind": "mountain",
+  "via": [
+   [
+    101.0,
+    26.2
+   ],
+   [
+    100.2,
+    25.6
+   ]
+  ]
+ },
+ {
+  "a": "yuexi",
+  "b": "jianning",
+  "kind": "mountain",
+  "via": [
+   [
+    103.0,
+    26.5
+   ]
+  ]
+ },
+ {
+  "a": "jianning",
+  "b": "zangke",
+  "kind": "mountain",
+  "via": [
+   [
+    105.5,
+    26.0
+   ]
+  ]
+ },
+ {
+  "a": "jiangzhou",
+  "b": "jianning",
+  "kind": "mountain",
+  "via": [
+   [
+    105.3,
+    28.6
+   ],
+   [
+    104.4,
+    27.3
+   ]
+  ]
+ },
+ {
+  "a": "jiangzhou",
+  "b": "zangke",
+  "kind": "mountain",
+  "via": [
+   [
+    106.8,
+    28.4
+   ]
+  ]
+ },
+ {
+  "a": "jianning",
+  "b": "jiaozhi",
+  "kind": "mountain",
+  "via": [
+   [
+    103.6,
+    23.6
+   ],
+   [
+    104.5,
+    22.1
+   ]
+  ]
+ },
+ {
+  "a": "zangke",
+  "b": "wuling",
+  "kind": "mountain",
+  "via": [
+   [
+    109.0,
+    27.2
+   ],
+   [
+    110.4,
+    28.45
+   ]
+  ]
+ },
+ {
+  "a": "shangyong",
+  "b": "xiangyang",
+  "kind": "river",
+  "via": [
+   [
+    110.8,
+    32.82
+   ],
+   [
+    111.2,
+    32.68
+   ],
+   [
+    111.5,
+    32.55
+   ],
+   [
+    111.68,
+    32.38
+   ],
+   [
+    111.9,
+    32.15
+   ]
+  ]
+ },
+ {
+  "a": "wancheng",
+  "b": "bowang",
+  "kind": "road"
+ },
+ {
+  "a": "bowang",
+  "b": "xinye",
+  "kind": "road"
+ },
+ {
+  "a": "wancheng",
+  "b": "xinye",
+  "kind": "road"
+ },
+ {
+  "a": "xuchang",
+  "b": "bowang",
+  "kind": "road",
+  "via": [
+   [
+    113.4,
+    33.6
+   ]
+  ]
+ },
+ {
+  "a": "xinye",
+  "b": "fancheng",
+  "kind": "road"
+ },
+ {
+  "a": "fancheng",
+  "b": "xiangyang",
+  "kind": "river"
+ },
+ {
+  "a": "xiangyang",
+  "b": "changban",
+  "kind": "road",
+  "via": [
+   [
+    112.0,
+    31.4
+   ]
+  ]
+ },
+ {
+  "a": "changban",
+  "b": "jiangling",
+  "kind": "road"
+ },
+ {
+  "a": "changban",
+  "b": "maicheng",
+  "kind": "road"
+ },
+ {
+  "a": "maicheng",
+  "b": "jiangling",
+  "kind": "road"
+ },
+ {
+  "a": "yiling",
+  "b": "changban",
+  "kind": "road"
+ },
+ {
+  "a": "yiling",
+  "b": "jiangling",
+  "kind": "river",
+  "via": [
+   [
+    111.45,
+    30.42
+   ],
+   [
+    111.75,
+    30.42
+   ],
+   [
+    112.0,
+    30.32
+   ]
+  ]
+ },
+ {
+  "a": "xiangyang",
+  "b": "xiakou",
+  "kind": "river",
+  "via": [
+   [
+    112.27,
+    31.72
+   ],
+   [
+    112.55,
+    31.17
+   ],
+   [
+    112.6,
+    30.7
+   ],
+   [
+    112.9,
+    30.42
+   ],
+   [
+    113.45,
+    30.37
+   ],
+   [
+    113.8,
+    30.6
+   ]
+  ]
+ },
+ {
+  "a": "jiangling",
+  "b": "gongan",
+  "kind": "river"
+ },
+ {
+  "a": "gongan",
+  "b": "wuling",
+  "kind": "road",
+  "via": [
+   [
+    111.9,
+    29.6
+   ]
+  ]
+ },
+ {
+  "a": "jiangling",
+  "b": "baqiu",
+  "kind": "river",
+  "via": [
+   [
+    112.4,
+    29.73
+   ],
+   [
+    112.88,
+    29.8
+   ],
+   [
+    113.1,
+    29.55
+   ]
+  ]
+ },
+ {
+  "a": "baqiu",
+  "b": "wulin",
+  "kind": "river",
+  "via": [
+   [
+    113.35,
+    29.65
+   ]
+  ]
+ },
+ {
+  "a": "wulin",
+  "b": "chibi",
+  "kind": "river"
+ },
+ {
+  "a": "baqiu",
+  "b": "chibi",
+  "kind": "river",
+  "via": [
+   [
+    113.35,
+    29.65
+   ]
+  ]
+ },
+ {
+  "a": "chibi",
+  "b": "lukou",
+  "kind": "river"
+ },
+ {
+  "a": "lukou",
+  "b": "xiakou",
+  "kind": "river",
+  "via": [
+   [
+    114.1,
+    30.3
+   ]
+  ]
+ },
+ {
+  "a": "xiakou",
+  "b": "jiangxia",
+  "kind": "river",
+  "via": [
+   [
+    114.5,
+    30.65
+   ]
+  ]
+ },
+ {
+  "a": "jiangxia",
+  "b": "chaisang",
+  "kind": "river",
+  "via": [
+   [
+    115.1,
+    30.25
+   ],
+   [
+    115.45,
+    30.05
+   ],
+   [
+    115.75,
+    29.85
+   ]
+  ]
+ },
+ {
+  "a": "baqiu",
+  "b": "changsha",
+  "kind": "river",
+  "via": [
+   [
+    112.95,
+    28.95
+   ],
+   [
+    112.88,
+    28.7
+   ]
+  ]
+ },
+ {
+  "a": "baqiu",
+  "b": "wuling",
+  "kind": "river",
+  "via": [
+   [
+    112.5,
+    29.1
+   ]
+  ]
+ },
+ {
+  "a": "changsha",
+  "b": "yiyang",
+  "kind": "road"
+ },
+ {
+  "a": "yiyang",
+  "b": "wuling",
+  "kind": "road"
+ },
+ {
+  "a": "changsha",
+  "b": "lingling",
+  "kind": "river",
+  "via": [
+   [
+    112.9,
+    27.85
+   ],
+   [
+    112.85,
+    27.4
+   ],
+   [
+    112.6,
+    26.9
+   ],
+   [
+    112.0,
+    26.6
+   ]
+  ]
+ },
+ {
+  "a": "changsha",
+  "b": "guiyang",
+  "kind": "road",
+  "via": [
+   [
+    113.0,
+    27.0
+   ]
+  ]
+ },
+ {
+  "a": "lingling",
+  "b": "guiyang",
+  "kind": "road"
+ },
+ {
+  "a": "lingling",
+  "b": "cangwu",
+  "kind": "mountain",
+  "via": [
+   [
+    110.65,
+    25.6
+   ],
+   [
+    110.6,
+    24.6
+   ]
+  ]
+ },
+ {
+  "a": "guiyang",
+  "b": "panyu",
+  "kind": "mountain",
+  "via": [
+   [
+    113.6,
+    24.8
+   ],
+   [
+    113.4,
+    23.9
+   ]
+  ]
+ },
+ {
+  "a": "runan",
+  "b": "jiangxia",
+  "kind": "mountain",
+  "via": [
+   [
+    114.1,
+    32.0
+   ],
+   [
+    114.4,
+    31.3
+   ]
+  ]
+ },
+ {
+  "a": "lukou",
+  "b": "changsha",
+  "kind": "road",
+  "via": [
+   [
+    113.5,
+    29.0
+   ]
+  ]
+ },
+ {
+  "a": "xuchang",
+  "b": "yingchuan",
+  "kind": "road"
+ },
+ {
+  "a": "xuchang",
+  "b": "chen",
+  "kind": "road"
+ },
+ {
+  "a": "chen",
+  "b": "runan",
+  "kind": "road"
+ },
+ {
+  "a": "chen",
+  "b": "qiao",
+  "kind": "road"
+ },
+ {
+  "a": "qiao",
+  "b": "suiyang",
+  "kind": "road"
+ },
+ {
+  "a": "chenliu",
+  "b": "suiyang",
+  "kind": "road"
+ },
+ {
+  "a": "chenliu",
+  "b": "puyang",
+  "kind": "road"
+ },
+ {
+  "a": "chenliu",
+  "b": "xuchang",
+  "kind": "road"
+ },
+ {
+  "a": "puyang",
+  "b": "baima",
+  "kind": "road"
+ },
+ {
+  "a": "baima",
+  "b": "liyang",
+  "kind": "river"
+ },
+ {
+  "a": "puyang",
+  "b": "juancheng",
+  "kind": "road"
+ },
+ {
+  "a": "juancheng",
+  "b": "changyi",
+  "kind": "road"
+ },
+ {
+  "a": "changyi",
+  "b": "xiaopei",
+  "kind": "road"
+ },
+ {
+  "a": "changyi",
+  "b": "lu",
+  "kind": "road"
+ },
+ {
+  "a": "lu",
+  "b": "xiaopei",
+  "kind": "road"
+ },
+ {
+  "a": "suiyang",
+  "b": "pengcheng",
+  "kind": "river",
+  "via": [
+   [
+    116.35,
+    34.42
+   ],
+   [
+    116.8,
+    34.3
+   ]
+  ]
+ },
+ {
+  "a": "qiao",
+  "b": "pengcheng",
+  "kind": "road",
+  "via": [
+   [
+    116.4,
+    34.0
+   ]
+  ]
+ },
+ {
+  "a": "xiaopei",
+  "b": "pengcheng",
+  "kind": "road"
+ },
+ {
+  "a": "pengcheng",
+  "b": "xiapi",
+  "kind": "river",
+  "via": [
+   [
+    117.5,
+    34.15
+   ]
+  ]
+ },
+ {
+  "a": "pengcheng",
+  "b": "tan",
+  "kind": "road",
+  "via": [
+   [
+    117.8,
+    34.5
+   ]
+  ]
+ },
+ {
+  "a": "xiapi",
+  "b": "tan",
+  "kind": "road"
+ },
+ {
+  "a": "xiapi",
+  "b": "guangling",
+  "kind": "road",
+  "via": [
+   [
+    118.9,
+    33.55
+   ],
+   [
+    119.15,
+    32.9
+   ]
+  ]
+ },
+ {
+  "a": "shouchun",
+  "b": "xiapi",
+  "kind": "road",
+  "via": [
+   [
+    117.5,
+    33.4
+   ]
+  ]
+ },
+ {
+  "a": "shouchun",
+  "b": "runan",
+  "kind": "road",
+  "via": [
+   [
+    115.6,
+    32.7
+   ]
+  ]
+ },
+ {
+  "a": "shouchun",
+  "b": "qiao",
+  "kind": "road",
+  "via": [
+   [
+    116.3,
+    33.2
+   ]
+  ]
+ },
+ {
+  "a": "shouchun",
+  "b": "hefei",
+  "kind": "road"
+ },
+ {
+  "a": "puyang",
+  "b": "pingyuan",
+  "kind": "road",
+  "via": [
+   [
+    115.8,
+    36.5
+   ]
+  ]
+ },
+ {
+  "a": "pingyuan",
+  "b": "linzi",
+  "kind": "road",
+  "via": [
+   [
+    117.4,
+    36.95
+   ]
+  ]
+ },
+ {
+  "a": "linzi",
+  "b": "beihai",
+  "kind": "road"
+ },
+ {
+  "a": "beihai",
+  "b": "donglai",
+  "kind": "road",
+  "via": [
+   [
+    119.7,
+    37.0
+   ]
+  ]
+ },
+ {
+  "a": "beihai",
+  "b": "tan",
+  "kind": "road",
+  "via": [
+   [
+    118.6,
+    35.9
+   ]
+  ]
+ },
+ {
+  "a": "lu",
+  "b": "linzi",
+  "kind": "mountain",
+  "via": [
+   [
+    117.6,
+    35.95
+   ],
+   [
+    117.9,
+    36.5
+   ]
+  ]
+ },
+ {
+  "a": "pingyuan",
+  "b": "nanpi",
+  "kind": "road"
+ },
+ {
+  "a": "pingyuan",
+  "b": "guangzong",
+  "kind": "road",
+  "via": [
+   [
+    115.8,
+    37.1
+   ]
+  ]
+ },
+ {
+  "a": "donglai",
+  "b": "xiangping",
+  "kind": "sea",
+  "via": [
+   [
+    120.9,
+    38.3
+   ],
+   [
+    121.0,
+    39.0
+   ],
+   [
+    121.3,
+    39.6
+   ],
+   [
+    121.9,
+    40.3
+   ]
+  ]
+ },
+ {
+  "a": "liyang",
+  "b": "ye",
+  "kind": "road"
+ },
+ {
+  "a": "ye",
+  "b": "handan",
+  "kind": "road"
+ },
+ {
+  "a": "handan",
+  "b": "guangzong",
+  "kind": "road"
+ },
+ {
+  "a": "guangzong",
+  "b": "julu",
+  "kind": "road"
+ },
+ {
+  "a": "handan",
+  "b": "julu",
+  "kind": "road"
+ },
+ {
+  "a": "julu",
+  "b": "changshan",
+  "kind": "road"
+ },
+ {
+  "a": "changshan",
+  "b": "zhongshan",
+  "kind": "road"
+ },
+ {
+  "a": "zhongshan",
+  "b": "yijing",
+  "kind": "road"
+ },
+ {
+  "a": "yijing",
+  "b": "zhuo",
+  "kind": "road"
+ },
+ {
+  "a": "zhuo",
+  "b": "ji",
+  "kind": "road"
+ },
+ {
+  "a": "yijing",
+  "b": "nanpi",
+  "kind": "road",
+  "via": [
+   [
+    116.5,
+    38.5
+   ]
+  ]
+ },
+ {
+  "a": "ye",
+  "b": "puyang",
+  "kind": "road",
+  "via": [
+   [
+    114.8,
+    35.9
+   ]
+  ]
+ },
+ {
+  "a": "ye",
+  "b": "shangdang",
+  "kind": "mountain",
+  "via": [
+   [
+    113.7,
+    36.4
+   ]
+  ]
+ },
+ {
+  "a": "changshan",
+  "b": "jinyang",
+  "kind": "mountain",
+  "via": [
+   [
+    113.8,
+    38.0
+   ],
+   [
+    113.2,
+    37.9
+   ]
+  ]
+ },
+ {
+  "a": "shangdang",
+  "b": "jinyang",
+  "kind": "road",
+  "via": [
+   [
+    112.7,
+    37.0
+   ]
+  ]
+ },
+ {
+  "a": "jinyang",
+  "b": "yanmen",
+  "kind": "road",
+  "via": [
+   [
+    112.5,
+    38.4
+   ]
+  ]
+ },
+ {
+  "a": "yanmen",
+  "b": "dai",
+  "kind": "road",
+  "via": [
+   [
+    113.8,
+    39.5
+   ]
+  ]
+ },
+ {
+  "a": "dai",
+  "b": "juyong",
+  "kind": "mountain",
+  "via": [
+   [
+    115.3,
+    40.3
+   ]
+  ]
+ },
+ {
+  "a": "juyong",
+  "b": "ji",
+  "kind": "road"
+ },
+ {
+  "a": "jinyang",
+  "b": "hedong",
+  "kind": "road",
+  "via": [
+   [
+    111.95,
+    37.05
+   ],
+   [
+    111.75,
+    36.6
+   ],
+   [
+    111.5,
+    36.1
+   ],
+   [
+    111.3,
+    35.6
+   ]
+  ]
+ },
+ {
+  "a": "jinyang",
+  "b": "jiuyuan",
+  "kind": "road",
+  "via": [
+   [
+    112.0,
+    38.95
+   ],
+   [
+    111.5,
+    39.9
+   ]
+  ]
+ },
+ {
+  "a": "yanmen",
+  "b": "jiuyuan",
+  "kind": "road",
+  "via": [
+   [
+    111.6,
+    40.25
+   ]
+  ]
+ },
+ {
+  "a": "jiuyuan",
+  "b": "anding",
+  "kind": "road",
+  "via": [
+   [
+    109.6,
+    39.3
+   ],
+   [
+    108.4,
+    37.5
+   ]
+  ]
+ },
+ {
+  "a": "ji",
+  "b": "beiping",
+  "kind": "road"
+ },
+ {
+  "a": "beiping",
+  "b": "lulong",
+  "kind": "road"
+ },
+ {
+  "a": "lulong",
+  "b": "bailangshan",
+  "kind": "mountain",
+  "via": [
+   [
+    119.2,
+    40.8
+   ]
+  ]
+ },
+ {
+  "a": "bailangshan",
+  "b": "liucheng",
+  "kind": "road"
+ },
+ {
+  "a": "liucheng",
+  "b": "xiangping",
+  "kind": "road",
+  "via": [
+   [
+    121.8,
+    41.4
+   ]
+  ]
+ },
+ {
+  "a": "chaisang",
+  "b": "yuzhang",
+  "kind": "river",
+  "via": [
+   [
+    116.1,
+    29.3
+   ],
+   [
+    115.98,
+    28.95
+   ]
+  ]
+ },
+ {
+  "a": "chaisang",
+  "b": "wan",
+  "kind": "river",
+  "via": [
+   [
+    116.2,
+    29.76
+   ],
+   [
+    116.55,
+    30.0
+   ]
+  ]
+ },
+ {
+  "a": "chaisang",
+  "b": "ruxu",
+  "kind": "river",
+  "via": [
+   [
+    116.2,
+    29.76
+   ],
+   [
+    116.55,
+    29.9
+   ],
+   [
+    116.8,
+    30.2
+   ],
+   [
+    117.05,
+    30.5
+   ],
+   [
+    117.4,
+    30.75
+   ],
+   [
+    117.8,
+    30.95
+   ]
+  ]
+ },
+ {
+  "a": "wan",
+  "b": "hefei",
+  "kind": "road",
+  "via": [
+   [
+    117.0,
+    31.2
+   ]
+  ]
+ },
+ {
+  "a": "jiangxia",
+  "b": "wan",
+  "kind": "road",
+  "via": [
+   [
+    115.5,
+    30.4
+   ]
+  ]
+ },
+ {
+  "a": "hefei",
+  "b": "ruxu",
+  "kind": "road",
+  "via": [
+   [
+    117.85,
+    31.65
+   ]
+  ]
+ },
+ {
+  "a": "hefei",
+  "b": "dongkou",
+  "kind": "road",
+  "via": [
+   [
+    117.9,
+    31.85
+   ]
+  ]
+ },
+ {
+  "a": "ruxu",
+  "b": "niuzhu",
+  "kind": "river",
+  "via": [
+   [
+    118.1,
+    31.15
+   ],
+   [
+    118.35,
+    31.35
+   ]
+  ]
+ },
+ {
+  "a": "ruxu",
+  "b": "dongkou",
+  "kind": "road",
+  "via": [
+   [
+    118.2,
+    31.45
+   ]
+  ]
+ },
+ {
+  "a": "dongkou",
+  "b": "niuzhu",
+  "kind": "river"
+ },
+ {
+  "a": "niuzhu",
+  "b": "jianye",
+  "kind": "river",
+  "via": [
+   [
+    118.6,
+    31.85
+   ]
+  ]
+ },
+ {
+  "a": "jianye",
+  "b": "jingkou",
+  "kind": "river",
+  "via": [
+   [
+    119.0,
+    32.2
+   ]
+  ]
+ },
+ {
+  "a": "jingkou",
+  "b": "guangling",
+  "kind": "river"
+ },
+ {
+  "a": "dongkou",
+  "b": "guangling",
+  "kind": "road",
+  "via": [
+   [
+    118.6,
+    32.2
+   ],
+   [
+    119.1,
+    32.4
+   ]
+  ]
+ },
+ {
+  "a": "jingkou",
+  "b": "wu",
+  "kind": "road",
+  "via": [
+   [
+    119.95,
+    31.75
+   ]
+  ]
+ },
+ {
+  "a": "jianye",
+  "b": "wu",
+  "kind": "road",
+  "via": [
+   [
+    119.5,
+    31.7
+   ],
+   [
+    119.9,
+    31.6
+   ]
+  ]
+ },
+ {
+  "a": "wu",
+  "b": "kuaiji",
+  "kind": "road",
+  "via": [
+   [
+    120.3,
+    30.6
+   ]
+  ]
+ },
+ {
+  "a": "kuaiji",
+  "b": "houguan",
+  "kind": "sea",
+  "via": [
+   [
+    121.6,
+    29.8
+   ],
+   [
+    122.2,
+    29.4
+   ],
+   [
+    121.5,
+    27.6
+   ],
+   [
+    120.3,
+    26.3
+   ]
+  ]
+ },
+ {
+  "a": "yuzhang",
+  "b": "houguan",
+  "kind": "mountain",
+  "via": [
+   [
+    117.3,
+    27.4
+   ],
+   [
+    118.6,
+    26.5
+   ]
+  ]
+ },
+ {
+  "a": "yuzhang",
+  "b": "changsha",
+  "kind": "road",
+  "via": [
+   [
+    114.3,
+    28.3
+   ]
+  ]
+ },
+ {
+  "a": "yuzhang",
+  "b": "guiyang",
+  "kind": "mountain",
+  "via": [
+   [
+    114.95,
+    27.1
+   ],
+   [
+    114.0,
+    26.0
+   ]
+  ]
+ },
+ {
+  "a": "yuzhang",
+  "b": "kuaiji",
+  "kind": "mountain",
+  "via": [
+   [
+    117.5,
+    29.0
+   ],
+   [
+    119.3,
+    29.5
+   ]
+  ]
+ },
+ {
+  "a": "houguan",
+  "b": "panyu",
+  "kind": "sea",
+  "via": [
+   [
+    119.1,
+    24.4
+   ],
+   [
+    117.4,
+    23.2
+   ],
+   [
+    115.0,
+    22.35
+   ],
+   [
+    113.85,
+    22.25
+   ]
+  ]
+ },
+ {
+  "a": "panyu",
+  "b": "cangwu",
+  "kind": "river",
+  "via": [
+   [
+    112.85,
+    23.15
+   ],
+   [
+    112.45,
+    23.05
+   ],
+   [
+    111.78,
+    23.15
+   ]
+  ]
+ },
+ {
+  "a": "cangwu",
+  "b": "hepu",
+  "kind": "road",
+  "via": [
+   [
+    110.4,
+    22.6
+   ]
+  ]
+ },
+ {
+  "a": "hepu",
+  "b": "jiaozhi",
+  "kind": "sea",
+  "via": [
+   [
+    108.8,
+    21.2
+   ],
+   [
+    107.6,
+    20.75
+   ],
+   [
+    106.9,
+    20.5
+   ]
+  ]
+ },
+ {
+  "a": "cangwu",
+  "b": "jiaozhi",
+  "kind": "road",
+  "via": [
+   [
+    108.3,
+    22.8
+   ],
+   [
+    106.8,
+    21.9
+   ]
+  ]
+ },
+ {
+  "a": "xiangping",
+  "b": "lelang",
+  "kind": "road"
+ },
+ {
+  "a": "lelang",
+  "b": "daifang",
+  "kind": "road"
+ },
+ {
+  "a": "lelang",
+  "b": "guonei",
+  "kind": "mountain"
+ },
+ {
+  "a": "guonei",
+  "b": "buyeo",
+  "kind": "road"
+ },
+ {
+  "a": "daifang",
+  "b": "mokji",
+  "kind": "road"
+ },
+ {
+  "a": "mokji",
+  "b": "guya",
+  "kind": "road"
+ },
+ {
+  "a": "guya",
+  "b": "saro",
+  "kind": "road"
+ },
+ {
+  "a": "guya",
+  "b": "nuguo",
+  "kind": "sea"
+ },
+ {
+  "a": "daifang",
+  "b": "guya",
+  "kind": "sea"
+ },
+ {
+  "a": "houguan",
+  "b": "yizhou",
+  "kind": "sea"
+ },
+ {
+  "a": "fu",
+  "b": "luofeng",
+  "kind": "mountain"
+ },
+ {
+  "a": "luofeng",
+  "b": "luo",
+  "kind": "road"
+ }
+]

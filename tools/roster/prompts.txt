@@ -1,0 +1,1000 @@
+caocao	조조	
+guanyu	관우	
+xiahoudun	하후돈	
+xiahouyuan	하후연	
+caoren	조인	
+xuchu	허저	
+dianwei	전위	
+zhangliao	장료	
+guojia	곽가	
+zhangjiao	장각	
+zhangbao	장보	
+zhangliang	장량	
+huaxiong	화웅	
+lijue	이각	
+guosi	곽사	
+zhouyu	주유	
+zhugeliang	제갈량	
+huanggai	황개	
+taishici	태사자	
+ganning	감녕	
+lusu	노숙	
+lingtong	능통	
+caimao	채모	
+zhangyun	장윤	
+liubei	유비	
+zhangfei	장비	
+zhaoyun	조운	
+machao	마초	
+huangzhong	황충	
+weiyan	위연	
+pangtong	방통	
+jiangwei	강유	
+sunjian	손견	
+sunce	손책	
+sunquan	손권	
+lvmeng	여몽	
+luxun	육손	
+zhoutai	주태	
+simayi	사마의	
+xuhuang	서황	
+zhanghe	장합	
+xunyu	순욱	
+lvbu	여포	
+dongzhuo	동탁	
+yuanshao	원소	
+yuanshu	원술	
+gongsunzan	공손찬	
+yanliang	안량	
+wenchou	문추	
+menghuo	맹획	
+diaochan	초선	
+sunshangxiang	손상향	
+r001	조비	cold ambitious prince, thin mustache, black imperial robe with blue trim, warlord ruler, young man in his twenties, light stubble, sharp jawline, crown cap, ornate dark blue and black armor under a royal robe, sword
+r002	조식	romantic poet prince, holding a brush and wine cup, dreamy eyes, civil official, young man in his twenties, light stubble, scar across the cheek, hair in a bun with jade pin, dark blue and black scholar robe, holding a bamboo scroll
+r003	조창	yellow-bearded fierce young warrior, muscular, broad-shouldered warrior general, young man in his twenties, clean shaven, faint smile, headscarf, dark blue and black lamellar armor, holding a spear
+r004	조웅	frail sickly prince, pale, civil official, young man in his twenties, light stubble, faint smile, black scholar hat, dark blue and black scholar robe, holding a book
+r005	조예	young emperor, long hair, imperial crown, haughty, warlord ruler, young man in his twenties, clean shaven, scar across the cheek, crown cap, ornate dark blue and black armor under a royal robe, sword
+r006	조방	weak young emperor, timid, warlord ruler, young man in his twenties, short goatee, calm expression, crown cap, ornate dark blue and black armor under a royal robe, sword
+r007	조모	brave young emperor with sword, defiant, warlord ruler, young man in his twenties, light stubble, scar across the cheek, crown cap, ornate dark blue and black armor under a royal robe, sword
+r008	조환	last puppet emperor of wei, meek, warlord ruler, young man in his twenties, clean shaven, fierce glare, crown cap, ornate dark blue and black armor under a royal robe, sword
+r009	조진	grand general, stout, heavy armor, tall warrior general, middle-aged man, full black beard, cunning eyes, cloth headband, dark blue and black lamellar armor, holding a trident
+r010	조휴	cavalry general, tall cavalry general, middle-aged man, short beard, cunning eyes, leather cap, dark blue and black lamellar armor, holding a iron mace, riding cape
+r011	조순	commander of the tiger and leopard cavalry, black armor, tall cavalry general, middle-aged man, full black beard, calm expression, topknot with hairpin, dark blue and black lamellar armor, holding a halberd, riding cape
+r012	조홍	loyal general, broad face, short beard, muscular warrior general, middle-aged man, short beard, weathered face, winged helmet, dark blue and black lamellar armor, holding a long saber
+r013	조상	arrogant regent, fat, luxurious robe, warlord ruler, middle-aged man, neat mustache and goatee, weathered face, crown cap, ornate dark blue and black armor under a royal robe, sword
+r014	조희	tall warrior general, middle-aged man, neat mustache and goatee, fierce glare, leather cap, dark blue and black lamellar armor, holding a glaive
+r015	조훈	stout warrior general, young man in his twenties, clean shaven, bushy eyebrows, iron helmet with red tassel, dark blue and black lamellar armor, holding a halberd
+r016	조우	civil official, middle-aged man, braided beard, stern expression, hair in a bun with jade pin, dark blue and black scholar robe, holding a feather fan
+r017	조앙	cao cao's eldest son, noble young warrior, stout warrior general, young man in his twenties, clean shaven, faint smile, leather cap, dark blue and black lamellar armor, holding a broadsword
+r018	조충	young prodigy, gentle clever face, civil official, young man in his twenties, short goatee, calm expression, official guan hat, dark blue and black scholar robe, holding a brush
+r019	조숭	wealthy old man, cao cao's father, civil official, old man with wrinkles, long white beard, proud look, black scholar hat, dark blue and black scholar robe, holding a folding fan
+r020	하후패	tough general, spear, stout warrior general, middle-aged man, thick sideburns and beard, thoughtful gaze, topknot with hairpin, dark blue and black lamellar armor, holding a broadsword
+r021	하후위	broad-shouldered warrior general, young man in his twenties, clean shaven, bushy eyebrows, bronze helmet, dark blue and black lamellar armor, holding a iron mace
+r022	하후혜	civil official, young man in his twenties, clean shaven, stern expression, loose hair with ribbon, dark blue and black scholar robe, holding a book
+r023	하후화	civil official, young man in his twenties, short goatee, stern expression, loose hair with ribbon, dark blue and black scholar robe, holding a folding fan
+r024	하후무	pampered son-in-law general, soft face, muscular warrior general, young man in his twenties, thin mustache, sharp jawline, loose hair tied back, dark blue and black lamellar armor, holding a war hammer
+r025	하후상	broad-shouldered warrior general, middle-aged man, short beard, cunning eyes, cloth headband, dark blue and black lamellar armor, holding a spear
+r026	하후덕	tall warrior general, middle-aged man, long thin mustache, weathered face, winged helmet, dark blue and black lamellar armor, holding a twin swords
+r027	하후은	sword bearer, holding a famous long sword, broad-shouldered warrior general, young man in his twenties, short goatee, proud look, loose hair tied back, dark blue and black lamellar armor, holding a twin swords
+r028	순유	quiet strategist, neat beard, black hat, strategist, middle-aged man, goatee, thoughtful gaze, loose hair with ribbon, dark blue and black scholar robe, holding a feather fan
+r029	가후	sly old strategist, thin face, wispy beard, strategist, old man with wrinkles, white goatee and mustache, stern expression, official guan hat, dark blue and black scholar robe, holding a brush
+r030	정욱	tall stern old strategist, strategist, old man with wrinkles, long white beard, proud look, loose hair with ribbon, dark blue and black scholar robe, holding a book
+r031	유엽	strategist, middle-aged man, long thin mustache, scar across the cheek, black scholar hat, dark blue and black scholar robe, holding a brush
+r032	만총	strict magistrate, square face, civil official, middle-aged man, neat mustache and goatee, faint smile, lunjin silk cap, dark blue and black scholar robe, holding a brush
+r033	진군	civil official, middle-aged man, braided beard, calm expression, official guan hat, dark blue and black scholar robe, holding a brush
+r034	화흠	civil official, middle-aged man, thick sideburns and beard, bushy eyebrows, hair in a bun with jade pin, dark blue and black scholar robe, holding a folding fan
+r035	왕랑	old minister, white beard, civil official, old man with wrinkles, sparse grey beard, calm expression, hair in a bun with jade pin, dark blue and black scholar robe, holding a book
+r036	종요	old calligrapher, holding a brush, civil official, old man with wrinkles, grey beard, faint smile, official guan hat, dark blue and black scholar robe, holding a map scroll
+r037	사마사	stern general with scar near left eye, wiry warrior general, middle-aged man, goatee, faint smile, winged helmet, dark blue and black lamellar armor, holding a iron mace
+r038	사마소	ambitious regent, sharp eyes, warlord ruler, middle-aged man, braided beard, fierce glare, crown cap, ornate dark blue and black armor under a royal robe, sword
+r039	사마염	founder of jin, young emperor in purple, warlord ruler, young man in his twenties, thin mustache, bushy eyebrows, crown cap, ornate dark blue and black armor under a royal robe, sword
+r040	사마부	civil official, old man with wrinkles, sparse grey beard, scar across the cheek, hair in a bun with jade pin, dark blue and black scholar robe, holding a map scroll
+r041	사마망	muscular warrior general, middle-aged man, full black beard, proud look, loose hair tied back, dark blue and black lamellar armor, holding a long saber
+r042	사마주	wiry warrior general, middle-aged man, thick sideburns and beard, fierce glare, headscarf, dark blue and black lamellar armor, holding a war hammer
+r043	사마유	warlord ruler, young man in his twenties, thin mustache, round face, crown cap, ornate dark blue and black armor under a royal robe, sword
+r044	사마량	warlord ruler, middle-aged man, goatee, round face, crown cap, ornate dark blue and black armor under a royal robe, sword
+r045	가충	scheming minister, thin mustache, strategist, middle-aged man, long thin mustache, weathered face, lunjin silk cap, dark blue and black scholar robe, holding a brush
+r046	종회	brilliant ambitious young strategist, strategist, young man in his twenties, thin mustache, thoughtful gaze, black scholar hat, dark blue and black scholar robe, holding a map scroll
+r047	등애	rugged general, mountain map in hand, lean warrior general, middle-aged man, braided beard, weathered face, winged helmet, dark blue and black lamellar armor, holding a straight sword
+r048	등충	lean warrior general, young man in his twenties, light stubble, fierce glare, plumed helmet, dark blue and black lamellar armor, holding a halberd
+r049	왕기	muscular warrior general, middle-aged man, neat mustache and goatee, fierce glare, cloth headband, dark blue and black lamellar armor, holding a glaive
+r050	제갈탄	muscular warrior general, middle-aged man, long thin mustache, weathered face, winged helmet, dark blue and black lamellar armor, holding a spear
+r051	문흠	tall warrior general, middle-aged man, long thin mustache, thoughtful gaze, cloth headband, dark blue and black lamellar armor, holding a glaive
+r052	문앙	lone young cavalry hero, steel whip, lean cavalry general, young man in his twenties, thin mustache, sharp jawline, headscarf, dark blue and black lamellar armor, holding a straight sword, riding cape
+r053	관구검	muscular warrior general, middle-aged man, goatee, stern expression, cloth headband, dark blue and black lamellar armor, holding a long saber
+r054	진태	tall warrior general, middle-aged man, goatee, cunning eyes, winged helmet, dark blue and black lamellar armor, holding a war hammer
+r055	곽회	archer general, lean warrior general, middle-aged man, long thin mustache, bushy eyebrows, loose hair tied back, dark blue and black lamellar armor, holding a iron mace
+r056	악진	short fearless general, lean warrior general, middle-aged man, full black beard, scar across the cheek, iron helmet with red tassel, dark blue and black lamellar armor, holding a battle axe
+r057	우금	strict disciplined general, lean warrior general, middle-aged man, thick sideburns and beard, bushy eyebrows, bronze helmet, dark blue and black lamellar armor, holding a twin swords
+r058	이전	scholarly general, muscular warrior general, middle-aged man, neat mustache and goatee, sharp jawline, loose hair tied back, dark blue and black lamellar armor, holding a ji dagger-axe
+r059	방덕	grim loyal general, coffin bearer, big axe, tall warrior general, middle-aged man, thick sideburns and beard, fierce glare, bronze helmet, dark blue and black lamellar armor, holding a twin swords
+r060	방회	lean warrior general, young man in his twenties, light stubble, calm expression, leather cap, dark blue and black lamellar armor, holding a trident
+r061	문빙	tall warrior general, middle-aged man, short beard, faint smile, cloth headband, dark blue and black lamellar armor, holding a twin swords
+r062	장패	tall warrior general, middle-aged man, short beard, faint smile, winged helmet, dark blue and black lamellar armor, holding a broadsword
+r063	손례	broad-shouldered warrior general, middle-aged man, thick sideburns and beard, fierce glare, cloth headband, dark blue and black lamellar armor, holding a spear
+r064	전만	son of dian wei, halberd, wiry warrior general, young man in his twenties, thin mustache, faint smile, iron helmet with red tassel, dark blue and black lamellar armor, holding a halberd
+r065	허의	tall warrior general, young man in his twenties, thin mustache, weathered face, loose hair tied back, dark blue and black lamellar armor, holding a twin swords
+r066	이통	wiry warrior general, middle-aged man, full black beard, sharp jawline, leather cap, dark blue and black lamellar armor, holding a trident
+r067	여건	tall warrior general, middle-aged man, short beard, scar across the cheek, plumed helmet, dark blue and black lamellar armor, holding a battle axe
+r068	학소	defender of chencang, steadfast, broad-shouldered warrior general, middle-aged man, short beard, thoughtful gaze, cloth headband, dark blue and black lamellar armor, holding a long saber
+r069	왕쌍	giant warrior with meteor hammer, stout warrior general, middle-aged man, full black beard, proud look, leather cap, dark blue and black lamellar armor, holding a spear
+r070	장호	broad-shouldered warrior general, young man in his twenties, light stubble, scar across the cheek, loose hair tied back, dark blue and black lamellar armor, holding a long saber
+r071	악침	broad-shouldered warrior general, young man in his twenties, thin mustache, bushy eyebrows, topknot with hairpin, dark blue and black lamellar armor, holding a iron mace
+r072	주령	broad-shouldered warrior general, middle-aged man, goatee, calm expression, cloth headband, dark blue and black lamellar armor, holding a trident
+r073	사환	muscular warrior general, middle-aged man, full black beard, thoughtful gaze, iron helmet with red tassel, dark blue and black lamellar armor, holding a spear
+r074	한호	stout warrior general, middle-aged man, short beard, faint smile, headscarf, dark blue and black lamellar armor, holding a war hammer
+r075	신비	strategist, middle-aged man, short beard, faint smile, loose hair with ribbon, dark blue and black scholar robe, holding a brush
+r076	진림	writer, holding a scroll, civil official, middle-aged man, braided beard, round face, loose hair with ribbon, dark blue and black scholar robe, holding a folding fan
+r077	최염	tall dignified minister, long beard, civil official, middle-aged man, braided beard, weathered face, black scholar hat, dark blue and black scholar robe, holding a folding fan
+r078	모개	civil official, middle-aged man, full black beard, weathered face, lunjin silk cap, dark blue and black scholar robe, holding a brush
+r079	사마랑	civil official, middle-aged man, goatee, stern expression, hair in a bun with jade pin, dark blue and black scholar robe, holding a feather fan
+r080	왕찬	short ugly poet, civil official, young man in his twenties, thin mustache, proud look, loose hair with ribbon, dark blue and black scholar robe, holding a book
+r081	양수	witty clever young advisor, strategist, young man in his twenties, light stubble, scar across the cheek, official guan hat, dark blue and black scholar robe, holding a feather fan
+r082	정의	civil official, young man in his twenties, thin mustache, bushy eyebrows, lunjin silk cap, dark blue and black scholar robe, holding a folding fan
+r083	위풍	civil official, young man in his twenties, light stubble, proud look, black scholar hat, dark blue and black scholar robe, holding a feather fan
+r084	전예	tall warrior general, middle-aged man, long thin mustache, weathered face, plumed helmet, dark blue and black lamellar armor, holding a war hammer
+r085	대릉	tall warrior general, middle-aged man, long thin mustache, sharp jawline, plumed helmet, dark blue and black lamellar armor, holding a straight sword
+r086	왕릉	broad-shouldered warrior general, old man with wrinkles, long white beard, fierce glare, winged helmet, dark blue and black lamellar armor, holding a trident
+r087	유복	civil official, middle-aged man, goatee, bushy eyebrows, hair in a bun with jade pin, dark blue and black scholar robe, holding a brush
+r088	장기	civil official, middle-aged man, braided beard, bushy eyebrows, lunjin silk cap, dark blue and black scholar robe, holding a feather fan
+r089	두기	civil official, middle-aged man, goatee, bushy eyebrows, official guan hat, dark blue and black scholar robe, holding a map scroll
+r090	고유	civil official, middle-aged man, long thin mustache, sharp jawline, official guan hat, dark blue and black scholar robe, holding a brush
+r091	국연	civil official, middle-aged man, thick sideburns and beard, fierce glare, loose hair with ribbon, dark blue and black scholar robe, holding a folding fan
+r092	왕창	stout warrior general, middle-aged man, braided beard, faint smile, iron helmet with red tassel, dark blue and black lamellar armor, holding a twin swords
+r093	진교	civil official, middle-aged man, full black beard, sharp jawline, black scholar hat, dark blue and black scholar robe, holding a bamboo scroll
+r094	왕숙	civil official, middle-aged man, long thin mustache, bushy eyebrows, black scholar hat, dark blue and black scholar robe, holding a map scroll
+r095	환범	strategist, middle-aged man, thick sideburns and beard, bushy eyebrows, official guan hat, dark blue and black scholar robe, holding a book
+r096	하안	pale handsome dandy, powdered face, civil official, young man in his twenties, short goatee, faint smile, official guan hat, dark blue and black scholar robe, holding a book
+r097	등양	civil official, middle-aged man, full black beard, calm expression, hair in a bun with jade pin, dark blue and black scholar robe, holding a bamboo scroll
+r098	정밀	civil official, middle-aged man, thick sideburns and beard, faint smile, official guan hat, dark blue and black scholar robe, holding a map scroll
+r099	이풍	civil official, middle-aged man, braided beard, stern expression, official guan hat, dark blue and black scholar robe, holding a folding fan
+r100	허윤	civil official, middle-aged man, thick sideburns and beard, cunning eyes, official guan hat, dark blue and black scholar robe, holding a bamboo scroll
+r101	하후현	civil official, middle-aged man, short beard, scar across the cheek, loose hair with ribbon, dark blue and black scholar robe, holding a book
+r102	전속	stout warrior general, middle-aged man, thick sideburns and beard, stern expression, cloth headband, dark blue and black lamellar armor, holding a war hammer
+r103	사찬	tall warrior general, middle-aged man, short beard, thoughtful gaze, headscarf, dark blue and black lamellar armor, holding a battle axe
+r104	견홍	stout warrior general, middle-aged man, braided beard, calm expression, bronze helmet, dark blue and black lamellar armor, holding a twin swords
+r105	위관	civil official, middle-aged man, full black beard, bushy eyebrows, loose hair with ribbon, dark blue and black scholar robe, holding a bamboo scroll
+r106	비요	lean warrior general, middle-aged man, neat mustache and goatee, sharp jawline, topknot with hairpin, dark blue and black lamellar armor, holding a iron mace
+r107	곽혁	lean warrior general, young man in his twenties, short goatee, calm expression, topknot with hairpin, dark blue and black lamellar armor, holding a halberd
+r108	왕경	lean warrior general, middle-aged man, full black beard, bushy eyebrows, headscarf, dark blue and black lamellar armor, holding a war hammer
+r109	진건	muscular warrior general, middle-aged man, full black beard, weathered face, topknot with hairpin, dark blue and black lamellar armor, holding a glaive
+r110	구본	broad-shouldered warrior general, middle-aged man, thick sideburns and beard, sharp jawline, topknot with hairpin, dark blue and black lamellar armor, holding a war hammer
+r111	소칙	broad-shouldered warrior general, middle-aged man, long thin mustache, sharp jawline, leather cap, dark blue and black lamellar armor, holding a war hammer
+r112	마준	stout warrior general, middle-aged man, thick sideburns and beard, sharp jawline, bronze helmet, dark blue and black lamellar armor, holding a battle axe
+r113	양부	strategist, middle-aged man, neat mustache and goatee, stern expression, black scholar hat, dark blue and black scholar robe, holding a brush
+r114	강서	stout warrior general, middle-aged man, goatee, faint smile, headscarf, dark blue and black lamellar armor, holding a long saber
+r115	윤봉	tall warrior general, middle-aged man, goatee, faint smile, plumed helmet, dark blue and black lamellar armor, holding a iron mace
+r116	조앙(조씨)	stout warrior general, middle-aged man, thick sideburns and beard, stern expression, loose hair tied back, dark blue and black lamellar armor, holding a straight sword
+r117	장특	wiry warrior general, middle-aged man, goatee, thoughtful gaze, headscarf, dark blue and black lamellar armor, holding a halberd
+r118	견황후	beautiful empress, melancholy, elegant silk, young woman, elegant lady, hair ornaments and flowers, flowing dark blue and black silk dress, melancholy gaze
+r119	변부인	dignified lady, cao cao's wife, mature woman, elegant lady, high hair bun with golden pins, flowing dark blue and black silk dress, resolute look
+r120	왕원희	scholarly young lady, young woman, elegant lady, long flowing hair, flowing dark blue and black silk dress, confident smile
+r121	채문희	poetess holding a guqin zither, sorrowful, young woman, elegant lady, braided hair with ribbons, flowing dark blue and black silk dress, gentle eyes
+r122	장춘화	stern noblewoman, sima yi's wife, mature woman, elegant lady, braided hair with ribbons, flowing dark blue and black silk dress, gentle eyes
+r123	법정	sharp vengeful strategist, strategist, middle-aged man, full black beard, sharp jawline, loose hair with ribbon, green and white scholar robe, holding a folding fan
+r124	서서	wandering swordsman strategist, sword and scroll, strategist, middle-aged man, neat mustache and goatee, calm expression, hair in a bun with jade pin, green and white scholar robe, holding a map scroll
+r125	마량	scholar with white eyebrows, civil official, middle-aged man, goatee, calm expression, loose hair with ribbon, green and white scholar robe, holding a brush
+r126	마속	overconfident young strategist, strategist, young man in his twenties, light stubble, stern expression, lunjin silk cap, green and white scholar robe, holding a book
+r127	장완	civil official, middle-aged man, short beard, faint smile, loose hair with ribbon, green and white scholar robe, holding a bamboo scroll
+r128	비의	civil official, middle-aged man, neat mustache and goatee, weathered face, lunjin silk cap, green and white scholar robe, holding a feather fan
+r129	동윤	civil official, middle-aged man, thick sideburns and beard, sharp jawline, hair in a bun with jade pin, green and white scholar robe, holding a feather fan
+r130	관평	guan yu's son, green armor, blade, lean warrior general, young man in his twenties, light stubble, weathered face, headscarf, green and white lamellar armor, holding a spear
+r131	관흥	guan yu's son, dragon blade, green headscarf, tall warrior general, young man in his twenties, light stubble, stern expression, loose hair tied back, green and white lamellar armor, holding a ji dagger-axe
+r132	관색	broad-shouldered warrior general, young man in his twenties, thin mustache, bushy eyebrows, headscarf, green and white lamellar armor, holding a spear
+r133	장포	zhang fei's son, serpent spear, fierce, wiry warrior general, young man in his twenties, thin mustache, thoughtful gaze, bronze helmet, green and white lamellar armor, holding a trident
+r134	조통	lean warrior general, young man in his twenties, short goatee, fierce glare, cloth headband, green and white lamellar armor, holding a long saber
+r135	조광	stout warrior general, young man in his twenties, clean shaven, round face, iron helmet with red tassel, green and white lamellar armor, holding a battle axe
+r136	마대	stout warrior general, middle-aged man, braided beard, proud look, headscarf, green and white lamellar armor, holding a war hammer
+r137	왕평	illiterate but wise general, muscular warrior general, middle-aged man, braided beard, sharp jawline, cloth headband, green and white lamellar armor, holding a trident
+r138	요화	former yellow turban, loyal, stout warrior general, middle-aged man, long thin mustache, sharp jawline, topknot with hairpin, green and white lamellar armor, holding a war hammer
+r139	마충(촉)	muscular archer general, middle-aged man, goatee, round face, topknot with hairpin, green and white lamellar armor, holding a longbow and quiver
+r140	장익	muscular warrior general, middle-aged man, braided beard, weathered face, leather cap, green and white lamellar armor, holding a ji dagger-axe
+r141	장의	broad-shouldered warrior general, middle-aged man, braided beard, calm expression, bronze helmet, green and white lamellar armor, holding a ji dagger-axe
+r142	오의	tall warrior general, middle-aged man, short beard, calm expression, topknot with hairpin, green and white lamellar armor, holding a halberd
+r143	오반	wiry warrior general, middle-aged man, goatee, proud look, iron helmet with red tassel, green and white lamellar armor, holding a ji dagger-axe
+r144	엄안	proud old general, white beard, big blade, muscular warrior general, old man with wrinkles, grey beard, stern expression, plumed helmet, green and white lamellar armor, holding a war hammer
+r145	이엄	broad-shouldered warrior general, middle-aged man, long thin mustache, scar across the cheek, plumed helmet, green and white lamellar armor, holding a battle axe
+r146	유봉	adopted son, strong, lean warrior general, young man in his twenties, clean shaven, calm expression, bronze helmet, green and white lamellar armor, holding a long saber
+r147	맹달	treacherous general, broad-shouldered warrior general, middle-aged man, thick sideburns and beard, stern expression, plumed helmet, green and white lamellar armor, holding a halberd
+r148	미축	wealthy merchant official, kind, civil official, middle-aged man, full black beard, weathered face, black scholar hat, green and white scholar robe, holding a folding fan
+r149	미방	wiry warrior general, middle-aged man, thick sideburns and beard, fierce glare, plumed helmet, green and white lamellar armor, holding a twin swords
+r150	손건	civil official, middle-aged man, braided beard, proud look, black scholar hat, green and white scholar robe, holding a book
+r151	간옹	laid back joking official, civil official, middle-aged man, thick sideburns and beard, fierce glare, hair in a bun with jade pin, green and white scholar robe, holding a brush
+r152	이적	civil official, middle-aged man, thick sideburns and beard, calm expression, official guan hat, green and white scholar robe, holding a feather fan
+r153	진도	broad-shouldered warrior general, middle-aged man, neat mustache and goatee, fierce glare, winged helmet, green and white lamellar armor, holding a ji dagger-axe
+r154	장송	ugly short man with big forehead, sharp eyes, strategist, middle-aged man, full black beard, round face, black scholar hat, green and white scholar robe, holding a book
+r155	황권	strategist, middle-aged man, full black beard, proud look, official guan hat, green and white scholar robe, holding a book
+r156	이회	civil official, middle-aged man, thick sideburns and beard, proud look, official guan hat, green and white scholar robe, holding a map scroll
+r157	유파	civil official, middle-aged man, braided beard, proud look, loose hair with ribbon, green and white scholar robe, holding a map scroll
+r158	허정	civil official, old man with wrinkles, white goatee and mustache, fierce glare, loose hair with ribbon, green and white scholar robe, holding a feather fan
+r159	진밀	civil official, middle-aged man, short beard, sharp jawline, hair in a bun with jade pin, green and white scholar robe, holding a feather fan
+r160	초주	civil official, middle-aged man, long thin mustache, proud look, hair in a bun with jade pin, green and white scholar robe, holding a bamboo scroll
+r161	극정	civil official, middle-aged man, thick sideburns and beard, cunning eyes, official guan hat, green and white scholar robe, holding a feather fan
+r162	부첨	muscular warrior general, middle-aged man, neat mustache and goatee, weathered face, winged helmet, green and white lamellar armor, holding a twin swords
+r163	부동	wiry warrior general, middle-aged man, full black beard, faint smile, plumed helmet, green and white lamellar armor, holding a twin swords
+r164	상총	muscular warrior general, middle-aged man, long thin mustache, scar across the cheek, bronze helmet, green and white lamellar armor, holding a halberd
+r165	상랑	civil official, middle-aged man, neat mustache and goatee, thoughtful gaze, lunjin silk cap, green and white scholar robe, holding a bamboo scroll
+r166	등지	civil official, middle-aged man, neat mustache and goatee, stern expression, black scholar hat, green and white scholar robe, holding a brush
+r167	양의	civil official, middle-aged man, braided beard, cunning eyes, hair in a bun with jade pin, green and white scholar robe, holding a book
+r168	장예	civil official, middle-aged man, short beard, bushy eyebrows, black scholar hat, green and white scholar robe, holding a brush
+r169	호제	wiry warrior general, middle-aged man, full black beard, round face, bronze helmet, green and white lamellar armor, holding a halberd
+r170	마막	muscular warrior general, middle-aged man, braided beard, stern expression, bronze helmet, green and white lamellar armor, holding a spear
+r171	제갈첨	zhuge liang's son, muscular warrior general, young man in his twenties, short goatee, weathered face, leather cap, green and white lamellar armor, holding a spear
+r172	제갈상	wiry warrior general, young man in his twenties, clean shaven, cunning eyes, topknot with hairpin, green and white lamellar armor, holding a straight sword
+r173	유선	plump easygoing young emperor, warlord ruler, young man in his twenties, short goatee, fierce glare, crown cap, ornate green and white armor under a royal robe, sword
+r174	유심	tragic loyal prince, warlord ruler, young man in his twenties, light stubble, thoughtful gaze, crown cap, ornate green and white armor under a royal robe, sword
+r175	황호	scheming court eunuch, court eunuch, middle-aged man, beardless pale face, faint smile, black eunuch hat, green and white court robe
+r176	염우	muscular warrior general, middle-aged man, short beard, cunning eyes, headscarf, green and white lamellar armor, holding a war hammer
+r177	장남	broad-shouldered warrior general, middle-aged man, neat mustache and goatee, thoughtful gaze, loose hair tied back, green and white lamellar armor, holding a battle axe
+r178	풍습	muscular warrior general, middle-aged man, braided beard, round face, leather cap, green and white lamellar armor, holding a broadsword
+r179	진식	broad-shouldered warrior general, middle-aged man, long thin mustache, cunning eyes, iron helmet with red tassel, green and white lamellar armor, holding a ji dagger-axe
+r180	뇌동	tall warrior general, middle-aged man, short beard, faint smile, headscarf, green and white lamellar armor, holding a ji dagger-axe
+r181	오란	broad-shouldered warrior general, middle-aged man, full black beard, calm expression, topknot with hairpin, green and white lamellar armor, holding a battle axe
+r182	고상	stout warrior general, middle-aged man, neat mustache and goatee, sharp jawline, cloth headband, green and white lamellar armor, holding a straight sword
+r183	왕함	wiry warrior general, middle-aged man, full black beard, faint smile, cloth headband, green and white lamellar armor, holding a halberd
+r184	장서	muscular warrior general, middle-aged man, short beard, round face, leather cap, green and white lamellar armor, holding a broadsword
+r185	이흠	stout warrior general, middle-aged man, short beard, round face, bronze helmet, green and white lamellar armor, holding a battle axe
+r186	관통	tall warrior general, young man in his twenties, thin mustache, thoughtful gaze, winged helmet, green and white lamellar armor, holding a broadsword
+r187	장준	lean warrior general, young man in his twenties, short goatee, bushy eyebrows, topknot with hairpin, green and white lamellar armor, holding a iron mace
+r188	여의	civil official, middle-aged man, neat mustache and goatee, thoughtful gaze, official guan hat, green and white scholar robe, holding a feather fan
+r189	비시	civil official, middle-aged man, full black beard, weathered face, black scholar hat, green and white scholar robe, holding a book
+r190	여개	civil official, middle-aged man, long thin mustache, cunning eyes, loose hair with ribbon, green and white scholar robe, holding a folding fan
+r191	왕항	civil official, middle-aged man, braided beard, proud look, loose hair with ribbon, green and white scholar robe, holding a book
+r192	곽준	broad-shouldered warrior general, middle-aged man, thick sideburns and beard, sharp jawline, iron helmet with red tassel, green and white lamellar armor, holding a halberd
+r193	곽유지	civil official, middle-aged man, long thin mustache, scar across the cheek, official guan hat, green and white scholar robe, holding a folding fan
+r194	황월영	clever inventor lady, holding a wooden mechanical device, young woman, elegant lady, high hair bun with golden pins, flowing green and white silk dress, confident smile
+r195	마운록	ma chao's sister, young woman warrior, spear, young woman, woman warrior, hair ornaments and flowers, light green and white armor, melancholy gaze
+r196	관은병	guan yu's daughter, young woman warrior, green, young woman, woman warrior, long flowing hair, light green and white armor, confident smile
+r197	포삼낭	young woman warrior, sword, young woman, woman warrior, high hair bun with golden pins, light green and white armor, confident smile
+r198	감부인	gentle lady, jade-like skin, young woman, elegant lady, hair ornaments and flowers, flowing green and white silk dress, melancholy gaze
+r199	미부인	graceful noble lady, young woman, elegant lady, hair ornaments and flowers, flowing green and white silk dress, melancholy gaze
+r200	정보	veteran general, iron spear, grey beard, muscular warrior general, old man with wrinkles, long white beard, weathered face, iron helmet with red tassel, crimson red lamellar armor, holding a twin swords
+r201	한당	veteran general, broad blade, stout warrior general, old man with wrinkles, sparse grey beard, sharp jawline, plumed helmet, crimson red lamellar armor, holding a glaive
+r202	조무	red helmet, stout warrior general, middle-aged man, neat mustache and goatee, cunning eyes, loose hair tied back, crimson red lamellar armor, holding a iron mace
+r203	장소	stern old chief minister, long white beard, civil official, old man with wrinkles, long white beard, round face, official guan hat, crimson red scholar robe, holding a map scroll
+r204	장굉	civil official, old man with wrinkles, white goatee and mustache, thoughtful gaze, hair in a bun with jade pin, crimson red scholar robe, holding a folding fan
+r205	우번	blunt outspoken scholar, civil official, middle-aged man, thick sideburns and beard, weathered face, official guan hat, crimson red scholar robe, holding a book
+r206	고옹	calm prime minister, civil official, middle-aged man, thick sideburns and beard, scar across the cheek, loose hair with ribbon, crimson red scholar robe, holding a bamboo scroll
+r207	보즐	civil official, middle-aged man, full black beard, bushy eyebrows, black scholar hat, crimson red scholar robe, holding a feather fan
+r208	제갈근	long face, gentle, civil official, middle-aged man, neat mustache and goatee, faint smile, hair in a bun with jade pin, crimson red scholar robe, holding a feather fan
+r209	제갈각	arrogant brilliant young strategist, strategist, young man in his twenties, short goatee, fierce glare, loose hair with ribbon, crimson red scholar robe, holding a bamboo scroll
+r210	감택	strategist, middle-aged man, braided beard, proud look, black scholar hat, crimson red scholar robe, holding a brush
+r211	엄준	civil official, middle-aged man, short beard, proud look, hair in a bun with jade pin, crimson red scholar robe, holding a folding fan
+r212	정병	civil official, middle-aged man, full black beard, fierce glare, loose hair with ribbon, crimson red scholar robe, holding a feather fan
+r213	육적	civil official, young man in his twenties, light stubble, weathered face, official guan hat, crimson red scholar robe, holding a map scroll
+r214	여범	civil official, middle-aged man, long thin mustache, proud look, hair in a bun with jade pin, crimson red scholar robe, holding a feather fan
+r215	주치	stout warrior general, middle-aged man, neat mustache and goatee, fierce glare, leather cap, crimson red lamellar armor, holding a straight sword
+r216	주연	wiry warrior general, middle-aged man, full black beard, calm expression, leather cap, crimson red lamellar armor, holding a spear
+r217	주환	wiry warrior general, middle-aged man, braided beard, weathered face, winged helmet, crimson red lamellar armor, holding a long saber
+r218	서성	defensive general, lean warrior general, middle-aged man, long thin mustache, bushy eyebrows, iron helmet with red tassel, crimson red lamellar armor, holding a war hammer
+r219	정봉	veteran with short blade, muscular warrior general, middle-aged man, short beard, faint smile, winged helmet, crimson red lamellar armor, holding a twin swords
+r220	반장	greedy brave general, stout warrior general, middle-aged man, goatee, cunning eyes, leather cap, crimson red lamellar armor, holding a halberd
+r221	장흠	broad-shouldered warrior general, middle-aged man, braided beard, thoughtful gaze, winged helmet, crimson red lamellar armor, holding a battle axe
+r222	진무	tall warrior general, middle-aged man, short beard, bushy eyebrows, cloth headband, crimson red lamellar armor, holding a trident
+r223	동습	stout warrior general, middle-aged man, thick sideburns and beard, calm expression, cloth headband, crimson red lamellar armor, holding a spear
+r224	능조	tall warrior general, middle-aged man, goatee, stern expression, leather cap, crimson red lamellar armor, holding a broadsword
+r225	하제	flamboyant general with gaudy armor, tall warrior general, middle-aged man, braided beard, fierce glare, topknot with hairpin, crimson red lamellar armor, holding a iron mace
+r226	전종	lean warrior general, middle-aged man, thick sideburns and beard, proud look, cloth headband, crimson red lamellar armor, holding a ji dagger-axe
+r227	주방	strategist, middle-aged man, braided beard, weathered face, lunjin silk cap, crimson red scholar robe, holding a book
+r228	손화	warlord ruler, young man in his twenties, short goatee, thoughtful gaze, crown cap, ornate crimson red armor under a royal robe, sword
+r229	손량	warlord ruler, young man in his twenties, thin mustache, round face, crown cap, ornate crimson red armor under a royal robe, sword
+r230	손휴	warlord ruler, young man in his twenties, light stubble, calm expression, crown cap, ornate crimson red armor under a royal robe, sword
+r231	손호	cruel tyrant emperor, warlord ruler, young man in his twenties, short goatee, round face, crown cap, ornate crimson red armor under a royal robe, sword
+r232	손등	kind crown prince, warlord ruler, young man in his twenties, short goatee, weathered face, crown cap, ornate crimson red armor under a royal robe, sword
+r233	손소	tall warrior general, middle-aged man, braided beard, sharp jawline, iron helmet with red tassel, crimson red lamellar armor, holding a iron mace
+r234	손익	hot tempered young warrior, tall warrior general, young man in his twenties, short goatee, bushy eyebrows, loose hair tied back, crimson red lamellar armor, holding a halberd
+r235	손정	muscular warrior general, middle-aged man, full black beard, fierce glare, cloth headband, crimson red lamellar armor, holding a ji dagger-axe
+r236	손유	muscular warrior general, middle-aged man, full black beard, sharp jawline, iron helmet with red tassel, crimson red lamellar armor, holding a ji dagger-axe
+r237	손환	stout warrior general, young man in his twenties, clean shaven, calm expression, headscarf, crimson red lamellar armor, holding a trident
+r238	손교	wiry warrior general, middle-aged man, goatee, thoughtful gaze, headscarf, crimson red lamellar armor, holding a twin swords
+r239	손준	tall warrior general, middle-aged man, full black beard, calm expression, cloth headband, crimson red lamellar armor, holding a long saber
+r240	손침	stout warrior general, middle-aged man, goatee, sharp jawline, winged helmet, crimson red lamellar armor, holding a twin swords
+r241	등윤	stout warrior general, middle-aged man, short beard, sharp jawline, plumed helmet, crimson red lamellar armor, holding a straight sword
+r242	여거	stout warrior general, middle-aged man, thick sideburns and beard, bushy eyebrows, headscarf, crimson red lamellar armor, holding a broadsword
+r243	육항	stout warrior general, middle-aged man, thick sideburns and beard, faint smile, headscarf, crimson red lamellar armor, holding a long saber
+r244	육개	civil official, middle-aged man, long thin mustache, cunning eyes, black scholar hat, crimson red scholar robe, holding a feather fan
+r245	보천	tall warrior general, middle-aged man, thick sideburns and beard, stern expression, cloth headband, crimson red lamellar armor, holding a battle axe
+r246	장승	wiry warrior general, middle-aged man, goatee, round face, iron helmet with red tassel, crimson red lamellar armor, holding a glaive
+r247	반준	civil official, middle-aged man, short beard, fierce glare, lunjin silk cap, crimson red scholar robe, holding a feather fan
+r248	위소	civil official, middle-aged man, thick sideburns and beard, weathered face, official guan hat, crimson red scholar robe, holding a feather fan
+r249	설종	civil official, middle-aged man, neat mustache and goatee, weathered face, lunjin silk cap, crimson red scholar robe, holding a brush
+r250	낙통	civil official, middle-aged man, goatee, fierce glare, official guan hat, crimson red scholar robe, holding a folding fan
+r251	오찬	wiry warrior general, middle-aged man, long thin mustache, fierce glare, cloth headband, crimson red lamellar armor, holding a long saber
+r252	주거	broad-shouldered warrior general, middle-aged man, short beard, cunning eyes, leather cap, crimson red lamellar armor, holding a war hammer
+r253	장온	civil official, middle-aged man, short beard, calm expression, loose hair with ribbon, crimson red scholar robe, holding a folding fan
+r254	마충(오)	lean archer general, middle-aged man, neat mustache and goatee, proud look, cloth headband, crimson red lamellar armor, holding a longbow and quiver
+r255	송겸	tall warrior general, middle-aged man, neat mustache and goatee, fierce glare, cloth headband, crimson red lamellar armor, holding a iron mace
+r256	가화	tall warrior general, middle-aged man, thick sideburns and beard, fierce glare, plumed helmet, crimson red lamellar armor, holding a war hammer
+r257	진표	stout warrior general, middle-aged man, thick sideburns and beard, round face, headscarf, crimson red lamellar armor, holding a battle axe
+r258	고담	civil official, middle-aged man, neat mustache and goatee, sharp jawline, loose hair with ribbon, crimson red scholar robe, holding a folding fan
+r259	고승	wiry warrior general, middle-aged man, short beard, stern expression, iron helmet with red tassel, crimson red lamellar armor, holding a ji dagger-axe
+r260	제갈정	lean warrior general, middle-aged man, goatee, cunning eyes, loose hair tied back, crimson red lamellar armor, holding a twin swords
+r261	오경	stout warrior general, middle-aged man, full black beard, calm expression, headscarf, crimson red lamellar armor, holding a broadsword
+r262	대교	elegant beauty, fan, red silk, young woman, elegant lady, long flowing hair, flowing crimson red silk dress, gentle eyes
+r263	소교	lively beauty, red and gold silk, young woman, elegant lady, high hair bun with golden pins, flowing crimson red silk dress, confident smile
+r264	오국태	dignified old dowager, elderly woman, elegant lady, braided hair with ribbons, flowing crimson red silk dress, confident smile
+r265	손노반	scheming princess, young woman, elegant lady, hair ornaments and flowers, flowing crimson red silk dress, melancholy gaze
+r266	서씨	resolute young widow, young woman, elegant lady, high hair bun with golden pins, flowing crimson red silk dress, gentle eyes
+r267	헌제	young powerless emperor, yellow imperial robe, warlord ruler, young man in his twenties, thin mustache, cunning eyes, crown cap, ornate purple and gold armor under a royal robe, sword
+r268	영제	decadent emperor, warlord ruler, middle-aged man, neat mustache and goatee, round face, crown cap, ornate purple and gold armor under a royal robe, sword
+r269	유변	frightened young emperor, warlord ruler, young man in his twenties, light stubble, stern expression, crown cap, ornate purple and gold armor under a royal robe, sword
+r270	하진	former butcher turned grand general, burly, warlord ruler, middle-aged man, neat mustache and goatee, weathered face, crown cap, ornate purple and gold armor under a royal robe, sword
+r271	하태후	empress dowager, cold, mature woman, elegant lady, long flowing hair, flowing purple and gold silk dress, confident smile
+r272	장양	powerful eunuch, court eunuch, old man with wrinkles, beardless pale face, stern expression, black eunuch hat, purple and gold court robe
+r273	조충(환관)	court eunuch, old man with wrinkles, beardless pale face, proud look, black eunuch hat, purple and gold court robe
+r274	건석	court eunuch, middle-aged man, beardless pale face, round face, black eunuch hat, purple and gold court robe
+r275	단규	court eunuch, middle-aged man, beardless pale face, proud look, black eunuch hat, purple and gold court robe
+r276	노식	scholar general, muscular warrior general, old man with wrinkles, white goatee and mustache, sharp jawline, plumed helmet, purple and gold lamellar armor, holding a halberd
+r277	황보숭	loyal imperial general, muscular warrior general, old man with wrinkles, white goatee and mustache, scar across the cheek, loose hair tied back, purple and gold lamellar armor, holding a spear
+r278	주준	broad-shouldered warrior general, old man with wrinkles, white goatee and mustache, weathered face, cloth headband, purple and gold lamellar armor, holding a broadsword
+r279	왕윤	loyal old minister, white beard, civil official, old man with wrinkles, grey beard, calm expression, loose hair with ribbon, purple and gold scholar robe, holding a map scroll
+r280	양표	civil official, old man with wrinkles, long white beard, scar across the cheek, official guan hat, purple and gold scholar robe, holding a brush
+r281	동승	imperial in-law general, tall warrior general, middle-aged man, thick sideburns and beard, sharp jawline, winged helmet, purple and gold lamellar armor, holding a trident
+r282	마일제	civil official, old man with wrinkles, sparse grey beard, faint smile, official guan hat, purple and gold scholar robe, holding a map scroll
+r283	복완	civil official, old man with wrinkles, long white beard, weathered face, hair in a bun with jade pin, purple and gold scholar robe, holding a feather fan
+r284	정원	wiry warrior general, middle-aged man, braided beard, round face, loose hair tied back, purple and gold lamellar armor, holding a battle axe
+r285	공융	witty scholar, civil official, middle-aged man, neat mustache and goatee, proud look, lunjin silk cap, purple and gold scholar robe, holding a bamboo scroll
+r286	교현	civil official, old man with wrinkles, sparse grey beard, stern expression, official guan hat, purple and gold scholar robe, holding a book
+r287	예형	arrogant scholar beating a drum, civil official, young man in his twenties, short goatee, stern expression, official guan hat, purple and gold scholar robe, holding a folding fan
+r288	이유	cunning advisor, strategist, middle-aged man, thick sideburns and beard, fierce glare, official guan hat, dark crimson and black with fur trim scholar robe, holding a bamboo scroll
+r289	장제	lean warrior general, middle-aged man, goatee, thoughtful gaze, headscarf, dark crimson and black with fur trim lamellar armor, holding a war hammer
+r290	번조	stout warrior general, middle-aged man, full black beard, proud look, cloth headband, dark crimson and black with fur trim lamellar armor, holding a spear
+r291	우보	broad-shouldered warrior general, middle-aged man, goatee, fierce glare, topknot with hairpin, dark crimson and black with fur trim lamellar armor, holding a straight sword
+r292	동민	stout warrior general, middle-aged man, short beard, cunning eyes, leather cap, dark crimson and black with fur trim lamellar armor, holding a straight sword
+r293	서영	wiry warrior general, middle-aged man, short beard, cunning eyes, iron helmet with red tassel, dark crimson and black with fur trim lamellar armor, holding a iron mace
+r294	호진	broad-shouldered warrior general, middle-aged man, full black beard, fierce glare, iron helmet with red tassel, dark crimson and black with fur trim lamellar armor, holding a long saber
+r295	이숙	civil official, middle-aged man, full black beard, fierce glare, black scholar hat, dark crimson and black with fur trim scholar robe, holding a book
+r296	진궁	upright strategist, strategist, middle-aged man, short beard, weathered face, loose hair with ribbon, black and gold scholar robe, holding a bamboo scroll
+r297	고순	stoic commander of the trap-breaking unit, broad-shouldered warrior general, middle-aged man, full black beard, faint smile, bronze helmet, black and gold lamellar armor, holding a twin swords
+r298	위속	lean warrior general, middle-aged man, thick sideburns and beard, weathered face, bronze helmet, black and gold lamellar armor, holding a straight sword
+r299	후성	broad-shouldered warrior general, middle-aged man, full black beard, scar across the cheek, headscarf, black and gold lamellar armor, holding a war hammer
+r300	송헌	broad-shouldered warrior general, middle-aged man, neat mustache and goatee, calm expression, headscarf, black and gold lamellar armor, holding a war hammer
+r301	조성	lean warrior general, middle-aged man, short beard, weathered face, iron helmet with red tassel, black and gold lamellar armor, holding a long saber
+r302	학맹	stout warrior general, middle-aged man, neat mustache and goatee, round face, bronze helmet, black and gold lamellar armor, holding a halberd
+r303	진등	strategist, middle-aged man, goatee, cunning eyes, lunjin silk cap, black and gold scholar robe, holding a book
+r304	진규	civil official, old man with wrinkles, grey beard, sharp jawline, black scholar hat, black and gold scholar robe, holding a brush
+r305	엄씨	lu bu's wife, mature woman, elegant lady, long flowing hair, flowing black and gold silk dress, resolute look
+r306	여령기	lu bu's daughter, young woman warrior, halberd, feathered crown, young woman, woman warrior, high hair bun with golden pins, light black and gold armor, confident smile
+r307	원담	warlord ruler, young man in his twenties, clean shaven, scar across the cheek, crown cap, ornate gold and brown armor under a royal robe, sword
+r308	원희	warlord ruler, young man in his twenties, short goatee, fierce glare, crown cap, ornate gold and brown armor under a royal robe, sword
+r309	원상	handsome young lord, warlord ruler, young man in his twenties, light stubble, scar across the cheek, crown cap, ornate gold and brown armor under a royal robe, sword
+r310	전풍	stern loyal old strategist, strategist, old man with wrinkles, sparse grey beard, bushy eyebrows, black scholar hat, gold and brown scholar robe, holding a book
+r311	저수	strategist, middle-aged man, neat mustache and goatee, fierce glare, loose hair with ribbon, gold and brown scholar robe, holding a map scroll
+r312	심배	strategist, middle-aged man, full black beard, scar across the cheek, lunjin silk cap, gold and brown scholar robe, holding a feather fan
+r313	봉기	strategist, middle-aged man, goatee, faint smile, black scholar hat, gold and brown scholar robe, holding a bamboo scroll
+r314	곽도	strategist, middle-aged man, long thin mustache, thoughtful gaze, lunjin silk cap, gold and brown scholar robe, holding a map scroll
+r315	허유	greedy defector, sly grin, strategist, middle-aged man, long thin mustache, stern expression, hair in a bun with jade pin, gold and brown scholar robe, holding a bamboo scroll
+r316	신평	civil official, middle-aged man, neat mustache and goatee, fierce glare, lunjin silk cap, gold and brown scholar robe, holding a bamboo scroll
+r317	고람	stout warrior general, middle-aged man, full black beard, scar across the cheek, iron helmet with red tassel, gold and brown lamellar armor, holding a battle axe
+r318	순우경	drunken general holding a wine jar, wiry warrior general, middle-aged man, goatee, faint smile, leather cap, gold and brown lamellar armor, holding a trident
+r319	국의	crossbow commander, muscular archer general, middle-aged man, goatee, calm expression, plumed helmet, gold and brown lamellar armor, holding a longbow and quiver
+r320	고간	tall warrior general, middle-aged man, short beard, faint smile, bronze helmet, gold and brown lamellar armor, holding a long saber
+r321	여광	lean warrior general, middle-aged man, neat mustache and goatee, faint smile, iron helmet with red tassel, gold and brown lamellar armor, holding a iron mace
+r322	여상	lean warrior general, middle-aged man, full black beard, round face, bronze helmet, gold and brown lamellar armor, holding a straight sword
+r323	기령	giant general with a three-pointed blade, tall warrior general, middle-aged man, braided beard, cunning eyes, headscarf, yellow and gold lamellar armor, holding a straight sword
+r324	장훈	wiry warrior general, middle-aged man, short beard, bushy eyebrows, topknot with hairpin, yellow and gold lamellar armor, holding a glaive
+r325	교유	broad-shouldered warrior general, middle-aged man, full black beard, calm expression, winged helmet, yellow and gold lamellar armor, holding a spear
+r326	양홍	strategist, middle-aged man, full black beard, round face, loose hair with ribbon, yellow and gold scholar robe, holding a map scroll
+r327	염상	civil official, middle-aged man, braided beard, weathered face, hair in a bun with jade pin, yellow and gold scholar robe, holding a feather fan
+r328	진기	wiry warrior general, middle-aged man, long thin mustache, proud look, topknot with hairpin, yellow and gold lamellar armor, holding a glaive
+r329	뇌박	tall warrior general, middle-aged man, neat mustache and goatee, weathered face, winged helmet, yellow and gold lamellar armor, holding a glaive
+r330	진란	stout warrior general, middle-aged man, neat mustache and goatee, round face, leather cap, yellow and gold lamellar armor, holding a trident
+r331	금상	tall warrior general, middle-aged man, neat mustache and goatee, scar across the cheek, winged helmet, yellow and gold lamellar armor, holding a straight sword
+r332	원윤	warlord ruler, young man in his twenties, light stubble, proud look, crown cap, ornate yellow and gold armor under a royal robe, sword
+r333	유표	elegant old scholar lord, warlord ruler, old man with wrinkles, sparse grey beard, thoughtful gaze, crown cap, ornate teal and grey armor under a royal robe, sword
+r334	유기	sickly gentle prince, warlord ruler, young man in his twenties, short goatee, thoughtful gaze, crown cap, ornate teal and grey armor under a royal robe, sword
+r335	유종	timid young lord, warlord ruler, young man in his twenties, light stubble, bushy eyebrows, crown cap, ornate teal and grey armor under a royal robe, sword
+r336	괴량	strategist, middle-aged man, thick sideburns and beard, stern expression, loose hair with ribbon, teal and grey scholar robe, holding a bamboo scroll
+r337	괴월	strategist, middle-aged man, full black beard, cunning eyes, loose hair with ribbon, teal and grey scholar robe, holding a book
+r338	황조	broad-shouldered warrior general, middle-aged man, neat mustache and goatee, bushy eyebrows, bronze helmet, teal and grey lamellar armor, holding a iron mace
+r339	한숭	civil official, middle-aged man, short beard, weathered face, official guan hat, teal and grey scholar robe, holding a folding fan
+r340	왕위	strategist, middle-aged man, neat mustache and goatee, cunning eyes, hair in a bun with jade pin, teal and grey scholar robe, holding a book
+r341	채부인	scheming noblewoman, mature woman, elegant lady, hair ornaments and flowers, flowing teal and grey silk dress, resolute look
+r342	진생	tall warrior general, middle-aged man, thick sideburns and beard, scar across the cheek, leather cap, teal and grey lamellar armor, holding a war hammer
+r343	소비	broad-shouldered warrior general, middle-aged man, full black beard, faint smile, plumed helmet, teal and grey lamellar armor, holding a twin swords
+r344	이규	civil official, middle-aged man, thick sideburns and beard, fierce glare, official guan hat, teal and grey scholar robe, holding a book
+r345	유언	warlord ruler, old man with wrinkles, sparse grey beard, thoughtful gaze, crown cap, ornate ochre and brown armor under a royal robe, sword
+r346	유장	soft weak lord, warlord ruler, middle-aged man, goatee, stern expression, crown cap, ornate ochre and brown armor under a royal robe, sword
+r347	장임	loyal archer general, broad-shouldered archer general, middle-aged man, long thin mustache, faint smile, iron helmet with red tassel, ochre and brown lamellar armor, holding a longbow and quiver
+r348	왕루	civil official, middle-aged man, long thin mustache, sharp jawline, black scholar hat, ochre and brown scholar robe, holding a book
+r349	냉포	tall warrior general, middle-aged man, braided beard, fierce glare, leather cap, ochre and brown lamellar armor, holding a long saber
+r350	유괴	broad-shouldered warrior general, middle-aged man, braided beard, proud look, topknot with hairpin, ochre and brown lamellar armor, holding a ji dagger-axe
+r351	등현	broad-shouldered warrior general, middle-aged man, goatee, cunning eyes, cloth headband, ochre and brown lamellar armor, holding a war hammer
+r352	양회	broad-shouldered warrior general, middle-aged man, short beard, scar across the cheek, loose hair tied back, ochre and brown lamellar armor, holding a trident
+r353	고패	tall warrior general, middle-aged man, braided beard, thoughtful gaze, iron helmet with red tassel, ochre and brown lamellar armor, holding a trident
+r354	비관	wiry warrior general, middle-aged man, short beard, sharp jawline, cloth headband, ochre and brown lamellar armor, holding a twin swords
+r355	유순	lean warrior general, young man in his twenties, clean shaven, cunning eyes, bronze helmet, ochre and brown lamellar armor, holding a glaive
+r356	장숙	civil official, middle-aged man, thick sideburns and beard, bushy eyebrows, lunjin silk cap, ochre and brown scholar robe, holding a map scroll
+r357	마등	western warlord, fur trimmed armor, grey beard, warlord ruler, old man with wrinkles, white goatee and mustache, thoughtful gaze, crown cap, ornate white and silver with fur trim armor under a royal robe, sword
+r358	마휴	stout cavalry general, young man in his twenties, clean shaven, weathered face, leather cap, white and silver with fur trim lamellar armor, holding a twin swords, riding cape
+r359	마철	broad-shouldered cavalry general, young man in his twenties, thin mustache, proud look, cloth headband, white and silver with fur trim lamellar armor, holding a twin swords, riding cape
+r360	한수	cunning old western warlord, warlord ruler, old man with wrinkles, grey beard, faint smile, crown cap, ornate white and silver with fur trim armor under a royal robe, sword
+r361	성의	lean cavalry general, middle-aged man, braided beard, thoughtful gaze, loose hair tied back, white and silver with fur trim lamellar armor, holding a ji dagger-axe, riding cape
+r362	염행	tall cavalry general, middle-aged man, full black beard, fierce glare, topknot with hairpin, white and silver with fur trim lamellar armor, holding a ji dagger-axe, riding cape
+r363	양추	muscular cavalry general, middle-aged man, thick sideburns and beard, calm expression, cloth headband, white and silver with fur trim lamellar armor, holding a broadsword, riding cape
+r364	후선	tall cavalry general, middle-aged man, long thin mustache, round face, cloth headband, white and silver with fur trim lamellar armor, holding a ji dagger-axe, riding cape
+r365	정은	muscular cavalry general, middle-aged man, neat mustache and goatee, scar across the cheek, winged helmet, white and silver with fur trim lamellar armor, holding a battle axe, riding cape
+r366	마완	muscular cavalry general, middle-aged man, goatee, stern expression, plumed helmet, white and silver with fur trim lamellar armor, holding a long saber, riding cape
+r367	장횡	wiry cavalry general, middle-aged man, full black beard, fierce glare, iron helmet with red tassel, white and silver with fur trim lamellar armor, holding a trident, riding cape
+r368	왕이	resolute woman, defender of the walls, bow, mature woman, elegant lady, hair ornaments and flowers, flowing white and silver with fur trim silk dress, confident smile
+r369	장로	taoist ruler, five pecks of rice, white taoist robes, taoist sage, middle-aged man, neat mustache and goatee, round face, topknot, flowing robe, holding a paper talismans
+r370	장위	broad-shouldered warrior general, middle-aged man, neat mustache and goatee, weathered face, iron helmet with red tassel, white lamellar armor, holding a glaive
+r371	양송	corrupt greedy official, civil official, middle-aged man, thick sideburns and beard, cunning eyes, black scholar hat, white scholar robe, holding a brush
+r372	양앙	muscular warrior general, middle-aged man, goatee, proud look, leather cap, white lamellar armor, holding a broadsword
+r373	양임	stout warrior general, middle-aged man, long thin mustache, faint smile, cloth headband, white lamellar armor, holding a broadsword
+r374	염포	strategist, middle-aged man, goatee, sharp jawline, lunjin silk cap, white scholar robe, holding a brush
+r375	공손속	broad-shouldered warrior general, young man in his twenties, clean shaven, sharp jawline, cloth headband, white and grey lamellar armor, holding a straight sword
+r376	공손월	lean warrior general, middle-aged man, neat mustache and goatee, bushy eyebrows, leather cap, white and grey lamellar armor, holding a twin swords
+r377	엄강	muscular cavalry general, middle-aged man, neat mustache and goatee, scar across the cheek, leather cap, white and grey lamellar armor, holding a broadsword, riding cape
+r378	전해	wiry warrior general, middle-aged man, full black beard, weathered face, loose hair tied back, white and grey lamellar armor, holding a broadsword
+r379	단경	lean warrior general, middle-aged man, neat mustache and goatee, faint smile, cloth headband, white and grey lamellar armor, holding a trident
+r380	관정	civil official, middle-aged man, full black beard, round face, loose hair with ribbon, white and grey scholar robe, holding a brush
+r381	추단	muscular warrior general, middle-aged man, long thin mustache, faint smile, topknot with hairpin, white and grey lamellar armor, holding a halberd
+r382	유우	benevolent old governor, warlord ruler, old man with wrinkles, sparse grey beard, round face, crown cap, ornate white and grey armor under a royal robe, sword
+r383	선우보	lean warrior general, middle-aged man, goatee, proud look, topknot with hairpin, white and grey lamellar armor, holding a ji dagger-axe
+r384	공손도	warlord ruler, old man with wrinkles, grey beard, faint smile, crown cap, ornate dark grey and fur armor under a royal robe, sword
+r385	공손강	warlord ruler, middle-aged man, goatee, weathered face, crown cap, ornate dark grey and fur armor under a royal robe, sword
+r386	공손연	warlord ruler, middle-aged man, short beard, bushy eyebrows, crown cap, ornate dark grey and fur armor under a royal robe, sword
+r387	공손공	warlord ruler, middle-aged man, short beard, fierce glare, crown cap, ornate dark grey and fur armor under a royal robe, sword
+r388	비연	muscular warrior general, middle-aged man, goatee, stern expression, leather cap, dark grey and fur lamellar armor, holding a twin swords
+r389	도겸	kind old governor, warlord ruler, old man with wrinkles, sparse grey beard, sharp jawline, crown cap, ornate earth brown and dark red armor under a royal robe, sword
+r390	조표	wiry warrior general, middle-aged man, short beard, cunning eyes, bronze helmet, earth brown and dark red lamellar armor, holding a long saber
+r391	장개	broad-shouldered warrior general, middle-aged man, full black beard, cunning eyes, headscarf, earth brown and dark red lamellar armor, holding a iron mace
+r392	무안국	warrior with a huge iron hammer, stout warrior general, middle-aged man, goatee, cunning eyes, plumed helmet, earth brown and dark red lamellar armor, holding a war hammer
+r393	유요	warlord ruler, middle-aged man, neat mustache and goatee, calm expression, crown cap, ornate earth brown and dark red armor under a royal robe, sword
+r394	착융	buddhist warlord monk, taoist sage, middle-aged man, long thin mustache, stern expression, topknot, flowing robe, holding a wooden staff
+r395	설례	muscular warrior general, middle-aged man, full black beard, faint smile, loose hair tied back, earth brown and dark red lamellar armor, holding a glaive
+r396	장영	muscular warrior general, middle-aged man, goatee, calm expression, loose hair tied back, earth brown and dark red lamellar armor, holding a glaive
+r397	번능	wiry warrior general, middle-aged man, long thin mustache, faint smile, winged helmet, earth brown and dark red lamellar armor, holding a ji dagger-axe
+r398	엄백호	bandit king of wu territory, tiger skin, wiry warrior general, middle-aged man, short beard, calm expression, loose hair tied back, earth brown and dark red lamellar armor, holding a twin swords
+r399	엄여	tall warrior general, middle-aged man, braided beard, stern expression, bronze helmet, earth brown and dark red lamellar armor, holding a trident
+r400	장수	spear general of wancheng, wiry warrior general, middle-aged man, braided beard, thoughtful gaze, bronze helmet, earth brown and dark red lamellar armor, holding a long saber
+r401	호거아	giant strongman, muscular warrior general, middle-aged man, full black beard, fierce glare, topknot with hairpin, earth brown and dark red lamellar armor, holding a iron mace
+r402	사섭	governor of the far south, scholarly, warlord ruler, old man with wrinkles, grey beard, sharp jawline, crown cap, ornate earth brown and dark red armor under a royal robe, sword
+r403	사휘	broad-shouldered warrior general, middle-aged man, long thin mustache, cunning eyes, winged helmet, earth brown and dark red lamellar armor, holding a ji dagger-axe
+r404	사일	civil official, middle-aged man, neat mustache and goatee, faint smile, loose hair with ribbon, earth brown and dark red scholar robe, holding a book
+r405	한복	timid governor, warlord ruler, middle-aged man, neat mustache and goatee, bushy eyebrows, crown cap, ornate earth brown and dark red armor under a royal robe, sword
+r406	경무	civil official, middle-aged man, full black beard, thoughtful gaze, hair in a bun with jade pin, earth brown and dark red scholar robe, holding a feather fan
+r407	관순	lean warrior general, middle-aged man, full black beard, sharp jawline, bronze helmet, earth brown and dark red lamellar armor, holding a trident
+r408	반봉	muscular warrior general, middle-aged man, full black beard, stern expression, topknot with hairpin, earth brown and dark red lamellar armor, holding a twin swords
+r409	교모	warlord ruler, middle-aged man, goatee, round face, crown cap, ornate earth brown and dark red armor under a royal robe, sword
+r410	유대	warlord ruler, middle-aged man, neat mustache and goatee, cunning eyes, crown cap, ornate earth brown and dark red armor under a royal robe, sword
+r411	포신	warlord ruler, middle-aged man, long thin mustache, faint smile, crown cap, ornate earth brown and dark red armor under a royal robe, sword
+r412	장막	warlord ruler, middle-aged man, short beard, fierce glare, crown cap, ornate earth brown and dark red armor under a royal robe, sword
+r413	장초	warlord ruler, middle-aged man, long thin mustache, thoughtful gaze, crown cap, ornate earth brown and dark red armor under a royal robe, sword
+r414	왕광	warlord ruler, middle-aged man, long thin mustache, bushy eyebrows, crown cap, ornate earth brown and dark red armor under a royal robe, sword
+r415	장양(하내)	warlord ruler, middle-aged man, short beard, faint smile, crown cap, ornate earth brown and dark red armor under a royal robe, sword
+r416	목순	lean warrior general, middle-aged man, short beard, weathered face, winged helmet, earth brown and dark red lamellar armor, holding a trident
+r417	유훈	warlord ruler, middle-aged man, neat mustache and goatee, cunning eyes, crown cap, ornate earth brown and dark red armor under a royal robe, sword
+r418	한현	cruel governor, warlord ruler, middle-aged man, goatee, thoughtful gaze, crown cap, ornate earth brown and dark red armor under a royal robe, sword
+r419	김선	warlord ruler, middle-aged man, neat mustache and goatee, fierce glare, crown cap, ornate earth brown and dark red armor under a royal robe, sword
+r420	조범	warlord ruler, middle-aged man, neat mustache and goatee, proud look, crown cap, ornate earth brown and dark red armor under a royal robe, sword
+r421	유도	warlord ruler, middle-aged man, goatee, scar across the cheek, crown cap, ornate earth brown and dark red armor under a royal robe, sword
+r422	형도영	giant axe, lean warrior general, middle-aged man, full black beard, thoughtful gaze, cloth headband, earth brown and dark red lamellar armor, holding a iron mace
+r423	진응	tall warrior general, middle-aged man, full black beard, faint smile, loose hair tied back, earth brown and dark red lamellar armor, holding a iron mace
+r424	포륭	stout warrior general, middle-aged man, braided beard, cunning eyes, leather cap, earth brown and dark red lamellar armor, holding a straight sword
+r425	양령	stout warrior general, middle-aged man, braided beard, fierce glare, iron helmet with red tassel, earth brown and dark red lamellar armor, holding a broadsword
+r426	공지	civil official, middle-aged man, thick sideburns and beard, faint smile, loose hair with ribbon, earth brown and dark red scholar robe, holding a bamboo scroll
+r427	장연	leader of the black mountain bandits, tall warrior general, middle-aged man, long thin mustache, stern expression, leather cap, earth brown and dark red lamellar armor, holding a straight sword
+r428	우독	wiry warrior general, middle-aged man, thick sideburns and beard, round face, winged helmet, earth brown and dark red lamellar armor, holding a twin swords
+r429	축융	fierce fire goddess queen, flying knives, red tribal garb, mature woman, elegant lady, hair ornaments and flowers, flowing colorful tribal silk dress, melancholy gaze
+r430	맹우	tribal barbarian warrior of the southern jungle, middle-aged man, cunning eyes, wild hair, feathers, tribal tattoos, animal skins, holding a club
+r431	맹절	reclusive hermit brother, peaceful, taoist sage, middle-aged man, neat mustache and goatee, bushy eyebrows, topknot, flowing robe, holding a wooden staff
+r432	대래동주	tribal barbarian warrior of the southern jungle, middle-aged man, sharp jawline, wild hair, feathers, tribal tattoos, animal skins, holding a curved blade
+r433	올돌골	giant in rattan armor, tribal barbarian warrior of the southern jungle, middle-aged man, cunning eyes, wild hair, feathers, tribal tattoos, animal skins, holding a spear
+r434	목록대왕	beast tamer king riding a white elephant, bells, tribal barbarian warrior of the southern jungle, middle-aged man, thoughtful gaze, wild hair, feathers, tribal tattoos, animal skins, holding a shield
+r435	타사대왕	poison spring king, tribal barbarian warrior of the southern jungle, middle-aged man, bushy eyebrows, wild hair, feathers, tribal tattoos, animal skins, holding a shield
+r436	금환삼결	tribal barbarian warrior of the southern jungle, middle-aged man, fierce glare, wild hair, feathers, tribal tattoos, animal skins, holding a shield
+r437	동도나	tribal barbarian warrior of the southern jungle, middle-aged man, stern expression, wild hair, feathers, tribal tattoos, animal skins, holding a shield
+r438	아회남	tribal barbarian warrior of the southern jungle, middle-aged man, calm expression, wild hair, feathers, tribal tattoos, animal skins, holding a spear
+r439	망아장	tribal barbarian warrior of the southern jungle, middle-aged man, proud look, wild hair, feathers, tribal tattoos, animal skins, holding a shield
+r440	화만	young tribal princess warrior, young woman, woman warrior, long flowing hair, light tribal armor, confident smile
+r441	양봉(남만)	tribal barbarian warrior of the southern jungle, middle-aged man, cunning eyes, wild hair, feathers, tribal tattoos, animal skins, holding a shield
+r442	마원의	broad-shouldered warrior general, middle-aged man, long thin mustache, scar across the cheek, leather cap, yellow lamellar armor, holding a long saber
+r443	정원지	wiry warrior general, middle-aged man, neat mustache and goatee, thoughtful gaze, headscarf, yellow lamellar armor, holding a iron mace
+r444	등무	broad-shouldered warrior general, middle-aged man, short beard, fierce glare, cloth headband, yellow lamellar armor, holding a broadsword
+r445	한충	tall warrior general, middle-aged man, goatee, proud look, iron helmet with red tassel, yellow lamellar armor, holding a long saber
+r446	손중	broad-shouldered warrior general, middle-aged man, neat mustache and goatee, cunning eyes, topknot with hairpin, yellow lamellar armor, holding a halberd
+r447	하의	muscular warrior general, middle-aged man, braided beard, calm expression, winged helmet, yellow lamellar armor, holding a glaive
+r448	황소	tall warrior general, middle-aged man, full black beard, faint smile, headscarf, yellow lamellar armor, holding a long saber
+r449	유벽	stout warrior general, middle-aged man, braided beard, proud look, cloth headband, yellow lamellar armor, holding a twin swords
+r450	공도	wiry warrior general, middle-aged man, braided beard, thoughtful gaze, loose hair tied back, yellow lamellar armor, holding a iron mace
+r451	배원소	stout warrior general, middle-aged man, short beard, calm expression, cloth headband, yellow lamellar armor, holding a long saber
+r452	주창	loyal bearded blade bearer of guan yu, dark skin, wiry warrior general, middle-aged man, goatee, round face, winged helmet, yellow lamellar armor, holding a trident
+r453	관해	broad-shouldered warrior general, middle-aged man, neat mustache and goatee, fierce glare, leather cap, yellow lamellar armor, holding a war hammer
+r454	하만	tall warrior general, middle-aged man, short beard, weathered face, cloth headband, yellow lamellar armor, holding a war hammer
+r455	양호	gentle general, light fur coat, tall warrior general, middle-aged man, long thin mustache, proud look, plumed helmet, dark purple lamellar armor, holding a spear
+r456	두예	scholar general with book, strategist, middle-aged man, long thin mustache, sharp jawline, loose hair with ribbon, dark purple scholar robe, holding a map scroll
+r457	왕준	admiral of the river fleet, muscular naval commander, middle-aged man, long thin mustache, thoughtful gaze, topknot with hairpin, dark purple lamellar armor, holding a straight sword
+r458	석포	muscular warrior general, middle-aged man, neat mustache and goatee, weathered face, topknot with hairpin, dark purple lamellar armor, holding a glaive
+r459	왕혼	broad-shouldered warrior general, middle-aged man, braided beard, thoughtful gaze, topknot with hairpin, dark purple lamellar armor, holding a war hammer
+r460	호분	lean warrior general, middle-aged man, goatee, bushy eyebrows, headscarf, dark purple lamellar armor, holding a glaive
+r461	사마휘	water mirror hermit, kind old sage, taoist sage, old man with wrinkles, long white beard, stern expression, topknot, flowing robe, holding a horsetail whisk
+r462	황승언	civil official, old man with wrinkles, sparse grey beard, weathered face, black scholar hat, plain hemp scholar robe, holding a book
+r463	최주평	civil official, middle-aged man, goatee, sharp jawline, official guan hat, plain hemp scholar robe, holding a map scroll
+r464	방덕공	civil official, old man with wrinkles, white goatee and mustache, weathered face, official guan hat, plain hemp scholar robe, holding a feather fan
+r465	제갈현	civil official, old man with wrinkles, white goatee and mustache, scar across the cheek, official guan hat, plain hemp scholar robe, holding a map scroll
+r466	화타	legendary physician, herb basket, taoist sage, old man with wrinkles, white goatee and mustache, weathered face, topknot, flowing robe, holding a horsetail whisk
+r467	좌자	mysterious sorcerer, one eye blind, lame, taoist sage, old man with wrinkles, white goatee and mustache, round face, topknot, flowing robe, holding a horsetail whisk
+r468	관로	diviner with bamboo slips, taoist sage, middle-aged man, short beard, sharp jawline, topknot, flowing robe, holding a horsetail whisk
+r469	우길	taoist immortal, taoist sage, old man with wrinkles, long white beard, calm expression, topknot, flowing robe, holding a horsetail whisk
+r470	남화노선	ancient immortal with heavenly book, taoist sage, old man with wrinkles, sparse grey beard, round face, topknot, flowing robe, holding a paper talismans
+r471	허소	famous critic of men, civil official, old man with wrinkles, sparse grey beard, round face, hair in a bun with jade pin, plain hemp scholar robe, holding a feather fan
+r472	길평	court physician, taoist sage, old man with wrinkles, long white beard, proud look, topknot, flowing robe, holding a paper talismans
+f001	마현	wiry archer general, middle-aged man, full black beard, proud look, iron helmet with red tassel, white and silver with fur trim lamellar armor, holding a longbow and quiver
+f002	나준	stout warrior general, middle-aged man, thick sideburns and beard, round face, headscarf, earth brown and dark red lamellar armor, holding a trident
+f003	구양해	muscular cavalry general, middle-aged man, goatee, calm expression, headscarf, white and silver with fur trim lamellar armor, holding a iron mace, riding cape
+f004	풍표	muscular warrior general, middle-aged man, braided beard, faint smile, cloth headband, gold and brown lamellar armor, holding a glaive
+f005	요해흥	stout warrior general, middle-aged man, short beard, calm expression, winged helmet, gold and brown lamellar armor, holding a trident
+f006	호겸문	strategist, young man in his twenties, thin mustache, thoughtful gaze, lunjin silk cap, green and white scholar robe, holding a bamboo scroll
+f007	전연	lean cavalry general, old man with wrinkles, sparse grey beard, thoughtful gaze, iron helmet with red tassel, dark blue and black lamellar armor, holding a iron mace, riding cape
+f008	방기	tall warrior general, middle-aged man, long thin mustache, fierce glare, plumed helmet, green and white lamellar armor, holding a battle axe
+f009	구양수	broad-shouldered warrior general, middle-aged man, goatee, stern expression, loose hair tied back, crimson red lamellar armor, holding a twin swords
+f010	위석	muscular cavalry general, young man in his twenties, light stubble, sharp jawline, leather cap, dark crimson and black with fur trim lamellar armor, holding a long saber, riding cape
+f011	채신	lean warrior general, young man in his twenties, short goatee, bushy eyebrows, topknot with hairpin, dark blue and black lamellar armor, holding a trident
+f012	소광	stout cavalry general, old man with wrinkles, grey beard, calm expression, iron helmet with red tassel, dark blue and black lamellar armor, holding a ji dagger-axe, riding cape
+f013	문연	stout cavalry general, middle-aged man, goatee, weathered face, leather cap, crimson red lamellar armor, holding a long saber, riding cape
+f014	탁혜란	young woman, elegant lady, long flowing hair, flowing green and white silk dress, gentle eyes
+f015	요립평	muscular warrior general, young man in his twenties, clean shaven, cunning eyes, topknot with hairpin, crimson red lamellar armor, holding a spear
+f016	사마기	strategist, young man in his twenties, light stubble, fierce glare, lunjin silk cap, crimson red scholar robe, holding a bamboo scroll
+f017	양해	wiry warrior general, middle-aged man, braided beard, scar across the cheek, topknot with hairpin, dark blue and black lamellar armor, holding a twin swords
+f018	마신언	lean warrior general, middle-aged man, neat mustache and goatee, thoughtful gaze, winged helmet, dark blue and black lamellar armor, holding a battle axe
+f019	호운	strategist, middle-aged man, goatee, sharp jawline, lunjin silk cap, crimson red scholar robe, holding a book
+f020	강평백	broad-shouldered warrior general, middle-aged man, short beard, thoughtful gaze, bronze helmet, plain hemp lamellar armor, holding a iron mace
+f021	장무	wiry warrior general, middle-aged man, braided beard, sharp jawline, plumed helmet, green and white lamellar armor, holding a halberd
+f022	심태	civil official, middle-aged man, neat mustache and goatee, cunning eyes, lunjin silk cap, earth brown and dark red scholar robe, holding a brush
+f023	왕호	strategist, middle-aged man, neat mustache and goatee, thoughtful gaze, lunjin silk cap, crimson red scholar robe, holding a bamboo scroll
+f024	황정담	taoist sage, middle-aged man, braided beard, weathered face, topknot, flowing robe, holding a wooden staff
+f025	원화	young woman, elegant lady, hair ornaments and flowers, flowing ochre and brown silk dress, confident smile
+f026	두은	broad-shouldered warrior general, middle-aged man, braided beard, scar across the cheek, leather cap, crimson red lamellar armor, holding a twin swords
+f027	임호	civil official, middle-aged man, short beard, bushy eyebrows, hair in a bun with jade pin, yellow scholar robe, holding a map scroll
+f028	송기	wiry warrior general, middle-aged man, neat mustache and goatee, proud look, bronze helmet, ochre and brown lamellar armor, holding a war hammer
+f029	대은협	civil official, middle-aged man, full black beard, fierce glare, lunjin silk cap, teal and grey scholar robe, holding a bamboo scroll
+f030	구양익	stout cavalry general, middle-aged man, goatee, proud look, iron helmet with red tassel, plain hemp lamellar armor, holding a glaive, riding cape
+f031	허숭창	stout warrior general, middle-aged man, goatee, scar across the cheek, bronze helmet, green and white lamellar armor, holding a iron mace
+f032	탁평	broad-shouldered archer general, middle-aged man, long thin mustache, proud look, headscarf, teal and grey lamellar armor, holding a longbow and quiver
+f033	오보	muscular warrior general, old man with wrinkles, long white beard, scar across the cheek, headscarf, earth brown and dark red lamellar armor, holding a broadsword
+f034	당휘	tribal barbarian warrior of the southern jungle, middle-aged man, weathered face, wild hair, feathers, tribal tattoos, animal skins, holding a spear
+f035	송소	young woman, elegant lady, braided hair with ribbons, flowing dark crimson and black with fur trim silk dress, melancholy gaze
+f036	허관환	wiry warrior general, young man in his twenties, short goatee, bushy eyebrows, leather cap, plain hemp lamellar armor, holding a spear
+f037	원익	stout warrior general, old man with wrinkles, sparse grey beard, weathered face, winged helmet, crimson red lamellar armor, holding a broadsword
+f038	부흥	wiry naval commander, middle-aged man, long thin mustache, weathered face, leather cap, dark crimson and black with fur trim lamellar armor, holding a spear
+f039	범순	tall warrior general, young man in his twenties, thin mustache, bushy eyebrows, cloth headband, gold and brown lamellar armor, holding a spear
+f040	진화	young woman, elegant lady, hair ornaments and flowers, flowing earth brown and dark red silk dress, resolute look
+f041	두익	stout warrior general, old man with wrinkles, grey beard, weathered face, winged helmet, dark blue and black lamellar armor, holding a battle axe
+f042	방환	wiry warrior general, middle-aged man, thick sideburns and beard, scar across the cheek, topknot with hairpin, dark crimson and black with fur trim lamellar armor, holding a ji dagger-axe
+f043	강원강	civil official, middle-aged man, short beard, bushy eyebrows, loose hair with ribbon, crimson red scholar robe, holding a folding fan
+f044	제갈헌	tall warrior general, middle-aged man, neat mustache and goatee, fierce glare, plumed helmet, crimson red lamellar armor, holding a iron mace
+f045	반순	broad-shouldered naval commander, old man with wrinkles, white goatee and mustache, calm expression, cloth headband, green and white lamellar armor, holding a hook blade
+f046	왕륭	lean warrior general, middle-aged man, neat mustache and goatee, stern expression, topknot with hairpin, crimson red lamellar armor, holding a iron mace
+f047	곽규	stout cavalry general, middle-aged man, full black beard, sharp jawline, loose hair tied back, ochre and brown lamellar armor, holding a ji dagger-axe, riding cape
+f048	유철	strategist, middle-aged man, long thin mustache, thoughtful gaze, hair in a bun with jade pin, yellow scholar robe, holding a brush
+f049	요경	broad-shouldered naval commander, old man with wrinkles, grey beard, calm expression, loose hair tied back, crimson red lamellar armor, holding a straight sword
+f050	고련	mature woman, elegant lady, high hair bun with golden pins, flowing white and silver with fur trim silk dress, confident smile
+f051	마빈	lean cavalry general, young man in his twenties, short goatee, round face, bronze helmet, crimson red lamellar armor, holding a twin swords, riding cape
+f052	제갈흥	strategist, old man with wrinkles, white goatee and mustache, thoughtful gaze, lunjin silk cap, crimson red scholar robe, holding a brush
+f053	진기강	lean cavalry general, old man with wrinkles, grey beard, sharp jawline, leather cap, earth brown and dark red lamellar armor, holding a trident, riding cape
+f054	송호	tall warrior general, middle-aged man, full black beard, cunning eyes, bronze helmet, crimson red lamellar armor, holding a straight sword
+f055	종보	stout cavalry general, middle-aged man, neat mustache and goatee, stern expression, headscarf, green and white lamellar armor, holding a long saber, riding cape
+f056	문영연	strategist, middle-aged man, thick sideburns and beard, sharp jawline, lunjin silk cap, dark blue and black scholar robe, holding a feather fan
+f057	위철	lean warrior general, old man with wrinkles, sparse grey beard, bushy eyebrows, loose hair tied back, teal and grey lamellar armor, holding a spear
+f058	엽효	tall warrior general, middle-aged man, full black beard, weathered face, plumed helmet, teal and grey lamellar armor, holding a halberd
+f059	설빈	wiry warrior general, middle-aged man, neat mustache and goatee, scar across the cheek, headscarf, yellow lamellar armor, holding a iron mace
+f060	공안	civil official, old man with wrinkles, long white beard, proud look, loose hair with ribbon, earth brown and dark red scholar robe, holding a brush
+f061	부환	civil official, old man with wrinkles, long white beard, weathered face, hair in a bun with jade pin, crimson red scholar robe, holding a book
+f062	마은	tribal barbarian warrior of the southern jungle, old man with wrinkles, fierce glare, wild hair, feathers, tribal tattoos, animal skins, holding a club
+f063	황보안	muscular cavalry general, old man with wrinkles, white goatee and mustache, stern expression, leather cap, green and white lamellar armor, holding a ji dagger-axe, riding cape
+f064	방열	lean cavalry general, old man with wrinkles, long white beard, weathered face, loose hair tied back, green and white lamellar armor, holding a glaive, riding cape
+f065	동덕	muscular warrior general, middle-aged man, short beard, stern expression, plumed helmet, crimson red lamellar armor, holding a broadsword
+f066	호규	muscular warrior general, young man in his twenties, light stubble, faint smile, loose hair tied back, white and silver with fur trim lamellar armor, holding a glaive
+f067	제갈문홍	tall warrior general, young man in his twenties, clean shaven, thoughtful gaze, loose hair tied back, crimson red lamellar armor, holding a twin swords
+f068	한문	civil official, young man in his twenties, light stubble, bushy eyebrows, black scholar hat, crimson red scholar robe, holding a bamboo scroll
+f069	허칙	wiry archer general, middle-aged man, long thin mustache, scar across the cheek, winged helmet, green and white lamellar armor, holding a longbow and quiver
+f070	문표열	lean cavalry general, young man in his twenties, thin mustache, calm expression, topknot with hairpin, earth brown and dark red lamellar armor, holding a halberd, riding cape
+f071	구양연	broad-shouldered cavalry general, middle-aged man, neat mustache and goatee, round face, cloth headband, crimson red lamellar armor, holding a spear, riding cape
+f072	풍강홍	broad-shouldered archer general, young man in his twenties, thin mustache, fierce glare, loose hair tied back, green and white lamellar armor, holding a longbow and quiver
+f073	구양옥혜	young woman, elegant lady, long flowing hair, flowing ochre and brown silk dress, confident smile
+f074	탁숭	tall archer general, middle-aged man, short beard, round face, winged helmet, green and white lamellar armor, holding a longbow and quiver
+f075	소신	wiry warrior general, middle-aged man, full black beard, proud look, headscarf, earth brown and dark red lamellar armor, holding a ji dagger-axe
+f076	공준	strategist, middle-aged man, full black beard, faint smile, lunjin silk cap, green and white scholar robe, holding a book
+f077	제갈화	mature woman, elegant lady, braided hair with ribbons, flowing dark blue and black silk dress, resolute look
+f078	심승	taoist sage, middle-aged man, full black beard, round face, topknot, flowing robe, holding a horsetail whisk
+f079	하후표강	tall archer general, old man with wrinkles, long white beard, proud look, winged helmet, dark blue and black lamellar armor, holding a longbow and quiver
+f080	곽환	tall warrior general, young man in his twenties, clean shaven, cunning eyes, headscarf, dark blue and black lamellar armor, holding a straight sword
+f081	하위	stout archer general, middle-aged man, thick sideburns and beard, thoughtful gaze, plumed helmet, white and silver with fur trim lamellar armor, holding a longbow and quiver
+f082	허숭	broad-shouldered warrior general, young man in his twenties, thin mustache, faint smile, plumed helmet, dark crimson and black with fur trim lamellar armor, holding a iron mace
+f083	강은	stout warrior general, young man in his twenties, light stubble, sharp jawline, iron helmet with red tassel, dark blue and black lamellar armor, holding a battle axe
+f084	위강	civil official, middle-aged man, thick sideburns and beard, bushy eyebrows, official guan hat, green and white scholar robe, holding a book
+f085	종현량	tribal barbarian warrior of the southern jungle, middle-aged man, scar across the cheek, wild hair, feathers, tribal tattoos, animal skins, holding a shield
+f086	염연량	wiry warrior general, middle-aged man, full black beard, stern expression, winged helmet, crimson red lamellar armor, holding a trident
+f087	문위	muscular warrior general, young man in his twenties, short goatee, faint smile, topknot with hairpin, crimson red lamellar armor, holding a halberd
+f088	공손빈	stout archer general, middle-aged man, long thin mustache, scar across the cheek, headscarf, dark crimson and black with fur trim lamellar armor, holding a longbow and quiver
+f089	진경	broad-shouldered cavalry general, middle-aged man, long thin mustache, weathered face, cloth headband, dark blue and black lamellar armor, holding a straight sword, riding cape
+f090	경협	muscular naval commander, young man in his twenties, light stubble, cunning eyes, cloth headband, gold and brown lamellar armor, holding a straight sword
+f091	뇌충	lean warrior general, old man with wrinkles, grey beard, faint smile, plumed helmet, dark blue and black lamellar armor, holding a broadsword
+f092	진용	tall cavalry general, old man with wrinkles, white goatee and mustache, round face, plumed helmet, green and white lamellar armor, holding a straight sword, riding cape
+f093	반겸담	strategist, young man in his twenties, thin mustache, proud look, black scholar hat, earth brown and dark red scholar robe, holding a brush
+f094	양석	stout warrior general, young man in his twenties, light stubble, proud look, bronze helmet, dark crimson and black with fur trim lamellar armor, holding a long saber
+f095	상안	civil official, middle-aged man, thick sideburns and beard, stern expression, black scholar hat, green and white scholar robe, holding a feather fan
+f096	뇌백	broad-shouldered archer general, old man with wrinkles, sparse grey beard, scar across the cheek, topknot with hairpin, crimson red lamellar armor, holding a longbow and quiver
+f097	왕보	stout cavalry general, old man with wrinkles, long white beard, stern expression, winged helmet, dark blue and black lamellar armor, holding a broadsword, riding cape
+f098	설소	young woman, elegant lady, long flowing hair, flowing crimson red silk dress, gentle eyes
+f099	허연	mature woman, elegant lady, high hair bun with golden pins, flowing dark crimson and black with fur trim silk dress, melancholy gaze
+f100	하후호	lean warrior general, old man with wrinkles, grey beard, thoughtful gaze, leather cap, crimson red lamellar armor, holding a spear
+f101	풍무	civil official, middle-aged man, full black beard, round face, official guan hat, dark blue and black scholar robe, holding a map scroll
+f102	범월연	young woman, elegant lady, high hair bun with golden pins, flowing green and white silk dress, melancholy gaze
+f103	고수	muscular warrior general, middle-aged man, full black beard, scar across the cheek, topknot with hairpin, green and white lamellar armor, holding a battle axe
+f104	문성	tall warrior general, young man in his twenties, light stubble, bushy eyebrows, iron helmet with red tassel, yellow lamellar armor, holding a ji dagger-axe
+f105	요관	stout archer general, young man in his twenties, short goatee, scar across the cheek, cloth headband, green and white lamellar armor, holding a longbow and quiver
+f106	단백	lean warrior general, middle-aged man, goatee, stern expression, leather cap, earth brown and dark red lamellar armor, holding a iron mace
+f107	원개	tall warrior general, middle-aged man, goatee, sharp jawline, headscarf, crimson red lamellar armor, holding a battle axe
+f108	허담	stout warrior general, middle-aged man, full black beard, faint smile, loose hair tied back, ochre and brown lamellar armor, holding a iron mace
+f109	채익	stout cavalry general, middle-aged man, full black beard, stern expression, plumed helmet, yellow lamellar armor, holding a glaive, riding cape
+f110	원해	lean naval commander, young man in his twenties, clean shaven, weathered face, leather cap, plain hemp lamellar armor, holding a straight sword
+f111	엽설	mature woman, elegant lady, hair ornaments and flowers, flowing green and white silk dress, resolute look
+f112	부정	strategist, young man in his twenties, light stubble, sharp jawline, official guan hat, green and white scholar robe, holding a map scroll
+f113	동태	civil official, old man with wrinkles, long white beard, cunning eyes, black scholar hat, dark blue and black scholar robe, holding a brush
+f114	풍충	strategist, middle-aged man, thick sideburns and beard, proud look, hair in a bun with jade pin, earth brown and dark red scholar robe, holding a feather fan
+f115	심흥	broad-shouldered cavalry general, old man with wrinkles, white goatee and mustache, bushy eyebrows, plumed helmet, teal and grey lamellar armor, holding a spear, riding cape
+f116	탁원	muscular warrior general, middle-aged man, short beard, thoughtful gaze, iron helmet with red tassel, crimson red lamellar armor, holding a battle axe
+f117	강연무	broad-shouldered archer general, middle-aged man, braided beard, proud look, headscarf, dark blue and black lamellar armor, holding a longbow and quiver
+f118	소개	broad-shouldered warrior general, young man in his twenties, clean shaven, bushy eyebrows, plumed helmet, teal and grey lamellar armor, holding a straight sword
+f119	황훈언	strategist, old man with wrinkles, long white beard, cunning eyes, hair in a bun with jade pin, yellow scholar robe, holding a feather fan
+f120	두열	muscular archer general, young man in his twenties, light stubble, fierce glare, iron helmet with red tassel, dark blue and black lamellar armor, holding a longbow and quiver
+f121	반협	civil official, middle-aged man, full black beard, fierce glare, loose hair with ribbon, dark blue and black scholar robe, holding a bamboo scroll
+f122	염위	strategist, middle-aged man, braided beard, cunning eyes, official guan hat, green and white scholar robe, holding a feather fan
+f123	공손성	broad-shouldered archer general, old man with wrinkles, sparse grey beard, stern expression, plumed helmet, dark blue and black lamellar armor, holding a longbow and quiver
+f124	하철	broad-shouldered warrior general, middle-aged man, neat mustache and goatee, stern expression, topknot with hairpin, dark blue and black lamellar armor, holding a halberd
+f125	구양신	broad-shouldered warrior general, middle-aged man, braided beard, weathered face, cloth headband, yellow lamellar armor, holding a battle axe
+f126	사마광	tall warrior general, young man in his twenties, light stubble, scar across the cheek, cloth headband, green and white lamellar armor, holding a twin swords
+f127	나개	stout warrior general, old man with wrinkles, sparse grey beard, faint smile, winged helmet, earth brown and dark red lamellar armor, holding a ji dagger-axe
+f128	상무	strategist, young man in his twenties, clean shaven, bushy eyebrows, hair in a bun with jade pin, crimson red scholar robe, holding a map scroll
+f129	하후준	strategist, middle-aged man, neat mustache and goatee, faint smile, official guan hat, ochre and brown scholar robe, holding a brush
+f130	부표	strategist, young man in his twenties, short goatee, calm expression, lunjin silk cap, yellow scholar robe, holding a folding fan
+f131	사마익은	tall warrior general, young man in his twenties, clean shaven, round face, winged helmet, green and white lamellar armor, holding a war hammer
+f132	제갈아설	young woman, elegant lady, high hair bun with golden pins, flowing crimson red silk dress, melancholy gaze
+f133	고표	lean warrior general, middle-aged man, full black beard, proud look, bronze helmet, green and white lamellar armor, holding a war hammer
+f134	여정창	wiry warrior general, old man with wrinkles, long white beard, weathered face, headscarf, white and silver with fur trim lamellar armor, holding a straight sword
+f135	요영	young woman, elegant lady, braided hair with ribbons, flowing dark blue and black silk dress, melancholy gaze
+f136	동립문	muscular cavalry general, old man with wrinkles, long white beard, fierce glare, topknot with hairpin, teal and grey lamellar armor, holding a broadsword, riding cape
+f137	풍정	mature woman, elegant lady, high hair bun with golden pins, flowing earth brown and dark red silk dress, gentle eyes
+f138	풍빈	lean warrior general, young man in his twenties, short goatee, faint smile, leather cap, crimson red lamellar armor, holding a iron mace
+f139	뇌아	young woman, elegant lady, hair ornaments and flowers, flowing crimson red silk dress, resolute look
+f140	공기	taoist sage, young man in his twenties, clean shaven, proud look, topknot, flowing robe, holding a horsetail whisk
+f141	서기	civil official, middle-aged man, neat mustache and goatee, sharp jawline, loose hair with ribbon, green and white scholar robe, holding a brush
+f142	엽현	lean archer general, old man with wrinkles, white goatee and mustache, round face, topknot with hairpin, green and white lamellar armor, holding a longbow and quiver
+f143	동영	broad-shouldered cavalry general, middle-aged man, thick sideburns and beard, faint smile, bronze helmet, crimson red lamellar armor, holding a glaive, riding cape
+f144	공손효	stout warrior general, middle-aged man, braided beard, round face, topknot with hairpin, earth brown and dark red lamellar armor, holding a broadsword
+f145	양충	strategist, young man in his twenties, clean shaven, proud look, hair in a bun with jade pin, yellow scholar robe, holding a map scroll
+f146	염규	broad-shouldered warrior general, middle-aged man, neat mustache and goatee, bushy eyebrows, iron helmet with red tassel, gold and brown lamellar armor, holding a broadsword
+f147	마언	stout naval commander, middle-aged man, short beard, sharp jawline, topknot with hairpin, dark crimson and black with fur trim lamellar armor, holding a straight sword
+f148	심빈	civil official, middle-aged man, short beard, stern expression, hair in a bun with jade pin, crimson red scholar robe, holding a bamboo scroll
+f149	주무	lean naval commander, young man in his twenties, clean shaven, calm expression, headscarf, dark blue and black lamellar armor, holding a spear
+f150	염철	stout cavalry general, middle-aged man, neat mustache and goatee, fierce glare, winged helmet, yellow lamellar armor, holding a twin swords, riding cape
+f151	양창	strategist, old man with wrinkles, grey beard, stern expression, black scholar hat, dark blue and black scholar robe, holding a bamboo scroll
+f152	범강영	muscular warrior general, old man with wrinkles, white goatee and mustache, faint smile, plumed helmet, green and white lamellar armor, holding a halberd
+f153	손상	wiry cavalry general, young man in his twenties, clean shaven, stern expression, leather cap, crimson red lamellar armor, holding a broadsword, riding cape
+f154	부상광	broad-shouldered warrior general, middle-aged man, full black beard, stern expression, cloth headband, dark blue and black lamellar armor, holding a trident
+f155	고경	stout warrior general, middle-aged man, thick sideburns and beard, scar across the cheek, bronze helmet, dark blue and black lamellar armor, holding a halberd
+f156	대덕	tall warrior general, middle-aged man, braided beard, sharp jawline, headscarf, green and white lamellar armor, holding a spear
+f157	방협	wiry warrior general, young man in his twenties, thin mustache, calm expression, topknot with hairpin, dark blue and black lamellar armor, holding a iron mace
+f158	대명	taoist sage, middle-aged man, thick sideburns and beard, calm expression, topknot, flowing robe, holding a horsetail whisk
+f159	전표	broad-shouldered warrior general, middle-aged man, long thin mustache, faint smile, leather cap, teal and grey lamellar armor, holding a spear
+f160	석협광	broad-shouldered cavalry general, young man in his twenties, short goatee, fierce glare, winged helmet, crimson red lamellar armor, holding a trident, riding cape
+f161	뇌안	wiry archer general, middle-aged man, thick sideburns and beard, scar across the cheek, leather cap, green and white lamellar armor, holding a longbow and quiver
+f162	채은	strategist, middle-aged man, thick sideburns and beard, fierce glare, black scholar hat, yellow scholar robe, holding a bamboo scroll
+f163	소보	civil official, young man in his twenties, short goatee, cunning eyes, black scholar hat, green and white scholar robe, holding a bamboo scroll
+f164	제갈규	lean archer general, old man with wrinkles, long white beard, sharp jawline, plumed helmet, crimson red lamellar armor, holding a longbow and quiver
+f165	석정	stout archer general, young man in his twenties, light stubble, scar across the cheek, winged helmet, gold and brown lamellar armor, holding a longbow and quiver
+f166	소효	civil official, middle-aged man, long thin mustache, faint smile, black scholar hat, gold and brown scholar robe, holding a map scroll
+f167	육철	tall cavalry general, old man with wrinkles, white goatee and mustache, weathered face, topknot with hairpin, crimson red lamellar armor, holding a trident, riding cape
+f168	풍립	wiry archer general, young man in his twenties, short goatee, stern expression, loose hair tied back, crimson red lamellar armor, holding a longbow and quiver
+f169	추태숭	muscular cavalry general, middle-aged man, full black beard, faint smile, plumed helmet, dark blue and black lamellar armor, holding a iron mace, riding cape
+f170	탁덕	civil official, old man with wrinkles, white goatee and mustache, round face, loose hair with ribbon, plain hemp scholar robe, holding a book
+f171	동명	wiry cavalry general, young man in his twenties, clean shaven, fierce glare, bronze helmet, crimson red lamellar armor, holding a halberd, riding cape
+f172	모정	lean warrior general, young man in his twenties, light stubble, fierce glare, cloth headband, earth brown and dark red lamellar armor, holding a twin swords
+f173	나창	tribal barbarian warrior of the southern jungle, middle-aged man, fierce glare, wild hair, feathers, tribal tattoos, animal skins, holding a shield
+f174	허준	tall warrior general, middle-aged man, full black beard, round face, topknot with hairpin, earth brown and dark red lamellar armor, holding a war hammer
+f175	설휘	broad-shouldered cavalry general, middle-aged man, short beard, fierce glare, cloth headband, green and white lamellar armor, holding a broadsword, riding cape
+f176	송열	tribal barbarian warrior of the southern jungle, middle-aged man, faint smile, wild hair, feathers, tribal tattoos, animal skins, holding a spear
+f177	위빈	strategist, young man in his twenties, light stubble, calm expression, hair in a bun with jade pin, dark blue and black scholar robe, holding a folding fan
+f178	우화란	young woman, elegant lady, hair ornaments and flowers, flowing green and white silk dress, gentle eyes
+f179	사마문	wiry warrior general, middle-aged man, braided beard, faint smile, headscarf, teal and grey lamellar armor, holding a glaive
+f180	하평	wiry cavalry general, middle-aged man, neat mustache and goatee, thoughtful gaze, winged helmet, earth brown and dark red lamellar armor, holding a glaive, riding cape
+f181	모관	tall cavalry general, old man with wrinkles, grey beard, weathered face, bronze helmet, plain hemp lamellar armor, holding a halberd, riding cape
+f182	나완	young woman, elegant lady, hair ornaments and flowers, flowing green and white silk dress, melancholy gaze
+f183	석관	broad-shouldered warrior general, old man with wrinkles, white goatee and mustache, sharp jawline, bronze helmet, crimson red lamellar armor, holding a straight sword
+f184	구양백휘	strategist, young man in his twenties, light stubble, calm expression, lunjin silk cap, crimson red scholar robe, holding a brush
+f185	단은	tall archer general, old man with wrinkles, sparse grey beard, round face, loose hair tied back, dark blue and black lamellar armor, holding a longbow and quiver
+f186	황보열웅	civil official, old man with wrinkles, white goatee and mustache, scar across the cheek, official guan hat, crimson red scholar robe, holding a map scroll
+f187	주헌	wiry cavalry general, middle-aged man, full black beard, weathered face, plumed helmet, green and white lamellar armor, holding a spear, riding cape
+f188	하준	stout warrior general, middle-aged man, long thin mustache, scar across the cheek, winged helmet, teal and grey lamellar armor, holding a trident
+f189	하후찬	stout cavalry general, middle-aged man, goatee, faint smile, cloth headband, dark blue and black lamellar armor, holding a halberd, riding cape
+f190	제갈의	strategist, middle-aged man, goatee, weathered face, black scholar hat, gold and brown scholar robe, holding a feather fan
+f191	오덕	civil official, young man in his twenties, short goatee, round face, black scholar hat, earth brown and dark red scholar robe, holding a brush
+f192	마건	civil official, middle-aged man, full black beard, stern expression, lunjin silk cap, dark blue and black scholar robe, holding a feather fan
+f193	석태범	wiry warrior general, young man in his twenties, short goatee, calm expression, iron helmet with red tassel, earth brown and dark red lamellar armor, holding a war hammer
+f194	상언	stout warrior general, middle-aged man, long thin mustache, sharp jawline, winged helmet, green and white lamellar armor, holding a war hammer
+f195	하협	stout warrior general, old man with wrinkles, white goatee and mustache, proud look, headscarf, crimson red lamellar armor, holding a battle axe
+f196	추칙효	strategist, middle-aged man, neat mustache and goatee, weathered face, lunjin silk cap, dark blue and black scholar robe, holding a brush
+f197	우숭	tall naval commander, middle-aged man, long thin mustache, stern expression, leather cap, gold and brown lamellar armor, holding a spear
+f198	경철연	muscular warrior general, young man in his twenties, short goatee, sharp jawline, bronze helmet, teal and grey lamellar armor, holding a trident
+f199	엽의개	wiry warrior general, middle-aged man, full black beard, proud look, iron helmet with red tassel, white and silver with fur trim lamellar armor, holding a halberd
+f200	단의흥	muscular warrior general, middle-aged man, full black beard, scar across the cheek, plumed helmet, crimson red lamellar armor, holding a halberd
+f201	호휘	tall warrior general, middle-aged man, thick sideburns and beard, calm expression, bronze helmet, yellow lamellar armor, holding a long saber
+f202	소익량	muscular archer general, young man in his twenties, thin mustache, stern expression, loose hair tied back, dark crimson and black with fur trim lamellar armor, holding a longbow and quiver
+f203	호의	tall warrior general, middle-aged man, short beard, stern expression, iron helmet with red tassel, ochre and brown lamellar armor, holding a spear
+f204	탁석익	tall warrior general, young man in his twenties, clean shaven, calm expression, cloth headband, dark crimson and black with fur trim lamellar armor, holding a war hammer
+f205	심충	wiry cavalry general, old man with wrinkles, white goatee and mustache, calm expression, bronze helmet, crimson red lamellar armor, holding a iron mace, riding cape
+f206	전설	young woman, elegant lady, hair ornaments and flowers, flowing white and silver with fur trim silk dress, resolute look
+f207	사마용	muscular cavalry general, young man in his twenties, light stubble, bushy eyebrows, headscarf, yellow lamellar armor, holding a twin swords, riding cape
+f208	위열	lean cavalry general, middle-aged man, long thin mustache, sharp jawline, bronze helmet, ochre and brown lamellar armor, holding a ji dagger-axe, riding cape
+f209	풍상	lean cavalry general, old man with wrinkles, sparse grey beard, proud look, headscarf, green and white lamellar armor, holding a long saber, riding cape
+f210	정익	lean warrior general, middle-aged man, long thin mustache, weathered face, winged helmet, dark blue and black lamellar armor, holding a iron mace
+f211	정량	strategist, old man with wrinkles, white goatee and mustache, sharp jawline, hair in a bun with jade pin, earth brown and dark red scholar robe, holding a brush
+f212	풍영	young woman, elegant lady, long flowing hair, flowing crimson red silk dress, confident smile
+f213	전열	lean warrior general, old man with wrinkles, grey beard, fierce glare, topknot with hairpin, dark blue and black lamellar armor, holding a broadsword
+f214	고운	broad-shouldered archer general, young man in his twenties, light stubble, round face, plumed helmet, yellow lamellar armor, holding a longbow and quiver
+f215	오언	tall cavalry general, young man in his twenties, thin mustache, thoughtful gaze, cloth headband, gold and brown lamellar armor, holding a broadsword, riding cape
+f216	엽헌	tall warrior general, middle-aged man, neat mustache and goatee, scar across the cheek, winged helmet, dark blue and black lamellar armor, holding a spear
+f217	대익	wiry warrior general, middle-aged man, long thin mustache, faint smile, winged helmet, crimson red lamellar armor, holding a trident
+f218	공규	wiry warrior general, young man in his twenties, clean shaven, round face, leather cap, crimson red lamellar armor, holding a twin swords
+f219	여량	strategist, middle-aged man, thick sideburns and beard, weathered face, hair in a bun with jade pin, dark blue and black scholar robe, holding a bamboo scroll
+f220	오숭	broad-shouldered naval commander, young man in his twenties, light stubble, cunning eyes, bronze helmet, green and white lamellar armor, holding a straight sword
+f221	주립성	lean cavalry general, middle-aged man, short beard, scar across the cheek, bronze helmet, gold and brown lamellar armor, holding a long saber, riding cape
+f222	사협	tall archer general, middle-aged man, goatee, stern expression, plumed helmet, gold and brown lamellar armor, holding a longbow and quiver
+f223	오준	tall warrior general, middle-aged man, long thin mustache, cunning eyes, cloth headband, ochre and brown lamellar armor, holding a iron mace
+f224	육관	broad-shouldered warrior general, old man with wrinkles, sparse grey beard, scar across the cheek, bronze helmet, ochre and brown lamellar armor, holding a ji dagger-axe
+f225	하후석	stout warrior general, middle-aged man, goatee, round face, winged helmet, crimson red lamellar armor, holding a iron mace
+f226	당화	mature woman, elegant lady, long flowing hair, flowing dark blue and black silk dress, resolute look
+f227	곽호	wiry warrior general, middle-aged man, neat mustache and goatee, bushy eyebrows, plumed helmet, teal and grey lamellar armor, holding a war hammer
+f228	허희	young woman, elegant lady, braided hair with ribbons, flowing dark blue and black silk dress, confident smile
+f229	범평	wiry warrior general, middle-aged man, braided beard, round face, winged helmet, crimson red lamellar armor, holding a war hammer
+f230	사마표	tall warrior general, middle-aged man, thick sideburns and beard, stern expression, headscarf, teal and grey lamellar armor, holding a war hammer
+f231	손원	lean warrior general, middle-aged man, long thin mustache, fierce glare, iron helmet with red tassel, green and white lamellar armor, holding a trident
+f232	종충	strategist, old man with wrinkles, sparse grey beard, sharp jawline, black scholar hat, crimson red scholar robe, holding a brush
+f233	여협	broad-shouldered warrior general, middle-aged man, thick sideburns and beard, round face, topknot with hairpin, crimson red lamellar armor, holding a halberd
+f234	오철	lean warrior general, middle-aged man, braided beard, thoughtful gaze, loose hair tied back, crimson red lamellar armor, holding a straight sword
+f235	동백	lean warrior general, young man in his twenties, thin mustache, bushy eyebrows, cloth headband, earth brown and dark red lamellar armor, holding a straight sword
+f236	상효	muscular warrior general, middle-aged man, neat mustache and goatee, weathered face, winged helmet, dark crimson and black with fur trim lamellar armor, holding a straight sword
+f237	고규	wiry cavalry general, middle-aged man, goatee, cunning eyes, loose hair tied back, teal and grey lamellar armor, holding a ji dagger-axe, riding cape
+f238	황보창명	broad-shouldered warrior general, middle-aged man, short beard, weathered face, leather cap, ochre and brown lamellar armor, holding a trident
+f239	채협	broad-shouldered warrior general, middle-aged man, goatee, proud look, plumed helmet, earth brown and dark red lamellar armor, holding a long saber
+f240	장홍익	lean warrior general, old man with wrinkles, grey beard, scar across the cheek, cloth headband, yellow lamellar armor, holding a spear
+f241	엽옥	young woman, elegant lady, hair ornaments and flowers, flowing crimson red silk dress, resolute look
+f242	여순	lean warrior general, middle-aged man, full black beard, weathered face, headscarf, dark blue and black lamellar armor, holding a spear
+f243	강석	tall warrior general, young man in his twenties, light stubble, weathered face, plumed helmet, dark blue and black lamellar armor, holding a straight sword
+f244	사마강	strategist, middle-aged man, goatee, calm expression, lunjin silk cap, dark blue and black scholar robe, holding a book
+f245	채정	strategist, old man with wrinkles, sparse grey beard, fierce glare, hair in a bun with jade pin, dark blue and black scholar robe, holding a brush
+f246	하후강무	stout warrior general, middle-aged man, long thin mustache, bushy eyebrows, loose hair tied back, green and white lamellar armor, holding a broadsword
+f247	장개정	stout cavalry general, middle-aged man, goatee, scar across the cheek, winged helmet, earth brown and dark red lamellar armor, holding a iron mace, riding cape
+f248	오홍	muscular warrior general, middle-aged man, goatee, cunning eyes, iron helmet with red tassel, yellow lamellar armor, holding a iron mace
+f249	오성백	lean warrior general, middle-aged man, neat mustache and goatee, stern expression, topknot with hairpin, white and silver with fur trim lamellar armor, holding a war hammer
+f250	원칙강	broad-shouldered warrior general, middle-aged man, thick sideburns and beard, fierce glare, headscarf, ochre and brown lamellar armor, holding a spear
+f251	공겸	tall archer general, middle-aged man, braided beard, faint smile, iron helmet with red tassel, crimson red lamellar armor, holding a longbow and quiver
+f252	채호	wiry warrior general, young man in his twenties, short goatee, round face, bronze helmet, dark blue and black lamellar armor, holding a trident
+f253	육강	lean cavalry general, young man in his twenties, clean shaven, cunning eyes, bronze helmet, dark blue and black lamellar armor, holding a trident, riding cape
+f254	제갈훈	wiry archer general, middle-aged man, goatee, fierce glare, headscarf, crimson red lamellar armor, holding a longbow and quiver
+f255	주현	taoist sage, middle-aged man, full black beard, proud look, topknot, flowing robe, holding a horsetail whisk
+f256	유명	taoist sage, old man with wrinkles, grey beard, fierce glare, topknot, flowing robe, holding a paper talismans
+f257	임성	strategist, middle-aged man, thick sideburns and beard, scar across the cheek, official guan hat, dark blue and black scholar robe, holding a map scroll
+f258	나백	lean warrior general, middle-aged man, long thin mustache, proud look, bronze helmet, earth brown and dark red lamellar armor, holding a battle axe
+f259	서순	muscular warrior general, old man with wrinkles, long white beard, proud look, headscarf, dark blue and black lamellar armor, holding a halberd
+f260	풍원	stout warrior general, old man with wrinkles, white goatee and mustache, proud look, winged helmet, teal and grey lamellar armor, holding a iron mace
+f261	추휘환	strategist, old man with wrinkles, grey beard, round face, black scholar hat, ochre and brown scholar robe, holding a brush
+f262	탁광	wiry warrior general, middle-aged man, braided beard, fierce glare, bronze helmet, yellow lamellar armor, holding a halberd
+f263	주완	young woman, elegant lady, high hair bun with golden pins, flowing green and white silk dress, resolute look
+f264	정문	tall warrior general, old man with wrinkles, long white beard, cunning eyes, bronze helmet, crimson red lamellar armor, holding a glaive
+f265	사마설	young woman, elegant lady, hair ornaments and flowers, flowing dark crimson and black with fur trim silk dress, gentle eyes
+f266	종관	stout warrior general, old man with wrinkles, sparse grey beard, thoughtful gaze, iron helmet with red tassel, green and white lamellar armor, holding a twin swords
+f267	방문	muscular warrior general, middle-aged man, neat mustache and goatee, bushy eyebrows, loose hair tied back, dark blue and black lamellar armor, holding a war hammer
+f268	마성	lean warrior general, middle-aged man, thick sideburns and beard, scar across the cheek, topknot with hairpin, green and white lamellar armor, holding a long saber
+f269	경헌	lean warrior general, middle-aged man, full black beard, fierce glare, iron helmet with red tassel, dark blue and black lamellar armor, holding a ji dagger-axe
+f270	원립	tall naval commander, old man with wrinkles, white goatee and mustache, faint smile, topknot with hairpin, gold and brown lamellar armor, holding a hook blade
+f271	당열	tribal barbarian warrior of the southern jungle, young man in his twenties, fierce glare, wild hair, feathers, tribal tattoos, animal skins, holding a curved blade
+f272	원열홍	lean warrior general, middle-aged man, short beard, fierce glare, leather cap, gold and brown lamellar armor, holding a glaive
+f273	주평	stout warrior general, middle-aged man, long thin mustache, scar across the cheek, winged helmet, crimson red lamellar armor, holding a twin swords
+f274	정연	tribal barbarian warrior of the southern jungle, young man in his twenties, weathered face, wild hair, feathers, tribal tattoos, animal skins, holding a curved blade
+f275	서규	civil official, young man in his twenties, light stubble, faint smile, official guan hat, green and white scholar robe, holding a book
+f276	하후정	young woman, elegant lady, long flowing hair, flowing crimson red silk dress, melancholy gaze
+f277	설신	wiry warrior general, old man with wrinkles, sparse grey beard, proud look, leather cap, crimson red lamellar armor, holding a glaive
+f278	당언	wiry warrior general, old man with wrinkles, sparse grey beard, thoughtful gaze, leather cap, earth brown and dark red lamellar armor, holding a spear
+f279	고열	muscular warrior general, middle-aged man, goatee, calm expression, iron helmet with red tassel, gold and brown lamellar armor, holding a long saber
+f280	육언	tall archer general, middle-aged man, long thin mustache, weathered face, cloth headband, green and white lamellar armor, holding a longbow and quiver
+f281	장원	lean warrior general, old man with wrinkles, sparse grey beard, sharp jawline, winged helmet, crimson red lamellar armor, holding a spear
+f282	당문	muscular archer general, young man in his twenties, short goatee, round face, bronze helmet, dark blue and black lamellar armor, holding a longbow and quiver
+f283	탁량	strategist, young man in his twenties, light stubble, bushy eyebrows, loose hair with ribbon, dark blue and black scholar robe, holding a brush
+f284	강협	strategist, middle-aged man, neat mustache and goatee, calm expression, lunjin silk cap, green and white scholar robe, holding a folding fan
+f285	황연	civil official, middle-aged man, thick sideburns and beard, weathered face, lunjin silk cap, ochre and brown scholar robe, holding a book
+f286	마무	strategist, middle-aged man, short beard, cunning eyes, hair in a bun with jade pin, crimson red scholar robe, holding a bamboo scroll
+f287	방광	stout archer general, middle-aged man, thick sideburns and beard, fierce glare, plumed helmet, crimson red lamellar armor, holding a longbow and quiver
+f288	대연	broad-shouldered warrior general, young man in his twenties, clean shaven, bushy eyebrows, bronze helmet, green and white lamellar armor, holding a trident
+f289	강규	stout warrior general, young man in his twenties, thin mustache, cunning eyes, loose hair tied back, green and white lamellar armor, holding a war hammer
+f290	엽숭의	tall cavalry general, middle-aged man, neat mustache and goatee, proud look, cloth headband, green and white lamellar armor, holding a battle axe, riding cape
+f291	범진	stout warrior general, middle-aged man, neat mustache and goatee, thoughtful gaze, headscarf, green and white lamellar armor, holding a ji dagger-axe
+f292	전무	stout naval commander, middle-aged man, long thin mustache, bushy eyebrows, cloth headband, crimson red lamellar armor, holding a straight sword
+f293	하홍	wiry warrior general, young man in his twenties, thin mustache, stern expression, cloth headband, yellow lamellar armor, holding a ji dagger-axe
+f294	채휘	muscular cavalry general, middle-aged man, goatee, cunning eyes, bronze helmet, gold and brown lamellar armor, holding a war hammer, riding cape
+f295	임준	tribal barbarian warrior of the southern jungle, young man in his twenties, thoughtful gaze, wild hair, feathers, tribal tattoos, animal skins, holding a club
+f296	당연	wiry archer general, middle-aged man, goatee, scar across the cheek, headscarf, dark blue and black lamellar armor, holding a longbow and quiver
+f297	호홍	stout cavalry general, middle-aged man, braided beard, sharp jawline, cloth headband, dark blue and black lamellar armor, holding a glaive, riding cape
+f298	염담	broad-shouldered warrior general, young man in his twenties, short goatee, stern expression, winged helmet, dark blue and black lamellar armor, holding a trident
+f299	두진	wiry archer general, middle-aged man, full black beard, faint smile, cloth headband, crimson red lamellar armor, holding a longbow and quiver
+f300	호상량	tribal barbarian warrior of the southern jungle, middle-aged man, proud look, wild hair, feathers, tribal tattoos, animal skins, holding a spear
+f301	강순성	lean cavalry general, young man in his twenties, thin mustache, fierce glare, plumed helmet, crimson red lamellar armor, holding a glaive, riding cape
+f302	범무순	lean warrior general, old man with wrinkles, sparse grey beard, weathered face, cloth headband, crimson red lamellar armor, holding a straight sword
+f303	사마윤	tall warrior general, middle-aged man, thick sideburns and beard, round face, loose hair tied back, crimson red lamellar armor, holding a broadsword
+f304	황보수훈	taoist sage, young man in his twenties, clean shaven, calm expression, topknot, flowing robe, holding a gourd
+f305	양정	young woman, elegant lady, braided hair with ribbons, flowing green and white silk dress, gentle eyes
+f306	고해	strategist, middle-aged man, thick sideburns and beard, bushy eyebrows, lunjin silk cap, crimson red scholar robe, holding a map scroll
+f307	왕백	tall warrior general, middle-aged man, goatee, fierce glare, iron helmet with red tassel, earth brown and dark red lamellar armor, holding a battle axe
+f308	정윤	wiry warrior general, middle-aged man, long thin mustache, proud look, iron helmet with red tassel, crimson red lamellar armor, holding a spear
+f309	추충충	strategist, middle-aged man, short beard, scar across the cheek, black scholar hat, green and white scholar robe, holding a brush
+f310	황보광	tall warrior general, young man in his twenties, short goatee, thoughtful gaze, leather cap, crimson red lamellar armor, holding a broadsword
+f311	한원	tall archer general, middle-aged man, braided beard, stern expression, iron helmet with red tassel, dark blue and black lamellar armor, holding a longbow and quiver
+f312	육충	civil official, middle-aged man, braided beard, round face, official guan hat, earth brown and dark red scholar robe, holding a brush
+f313	채환	muscular warrior general, young man in his twenties, short goatee, stern expression, bronze helmet, earth brown and dark red lamellar armor, holding a glaive
+f314	탁순신	lean cavalry general, middle-aged man, full black beard, faint smile, cloth headband, crimson red lamellar armor, holding a glaive, riding cape
+f315	두현	wiry cavalry general, middle-aged man, neat mustache and goatee, weathered face, plumed helmet, green and white lamellar armor, holding a trident, riding cape
+f316	손칙	stout warrior general, old man with wrinkles, long white beard, round face, headscarf, earth brown and dark red lamellar armor, holding a iron mace
+f317	왕휘	tall cavalry general, old man with wrinkles, long white beard, weathered face, loose hair tied back, earth brown and dark red lamellar armor, holding a straight sword, riding cape
+f318	탁의	lean warrior general, middle-aged man, full black beard, fierce glare, cloth headband, crimson red lamellar armor, holding a spear
+f319	위건	stout cavalry general, middle-aged man, short beard, fierce glare, headscarf, gold and brown lamellar armor, holding a long saber, riding cape
+f320	모표	broad-shouldered naval commander, middle-aged man, thick sideburns and beard, round face, leather cap, dark blue and black lamellar armor, holding a hook blade
+f321	황보익	broad-shouldered warrior general, middle-aged man, short beard, fierce glare, loose hair tied back, gold and brown lamellar armor, holding a broadsword
+f322	상성	broad-shouldered warrior general, old man with wrinkles, sparse grey beard, fierce glare, loose hair tied back, dark blue and black lamellar armor, holding a spear
+f323	하륭	wiry warrior general, middle-aged man, long thin mustache, fierce glare, loose hair tied back, gold and brown lamellar armor, holding a halberd
+f324	송신	wiry archer general, middle-aged man, full black beard, weathered face, iron helmet with red tassel, dark blue and black lamellar armor, holding a longbow and quiver
+f325	이철	broad-shouldered cavalry general, young man in his twenties, thin mustache, calm expression, leather cap, teal and grey lamellar armor, holding a long saber, riding cape
+f326	단의상	tall warrior general, middle-aged man, goatee, fierce glare, plumed helmet, dark blue and black lamellar armor, holding a trident
+f327	하헌익	tribal barbarian warrior of the southern jungle, middle-aged man, weathered face, wild hair, feathers, tribal tattoos, animal skins, holding a spear
+f328	하훈	stout naval commander, young man in his twenties, short goatee, fierce glare, loose hair tied back, dark crimson and black with fur trim lamellar armor, holding a hook blade
+f329	전강	stout warrior general, young man in his twenties, clean shaven, bushy eyebrows, leather cap, crimson red lamellar armor, holding a halberd
+f330	서문협	stout cavalry general, middle-aged man, braided beard, proud look, headscarf, dark blue and black lamellar armor, holding a iron mace, riding cape
+f331	엽문	broad-shouldered warrior general, old man with wrinkles, grey beard, stern expression, bronze helmet, earth brown and dark red lamellar armor, holding a war hammer
+f332	우철	wiry cavalry general, middle-aged man, full black beard, proud look, headscarf, plain hemp lamellar armor, holding a iron mace, riding cape
+f333	이순립	stout archer general, middle-aged man, neat mustache and goatee, cunning eyes, iron helmet with red tassel, green and white lamellar armor, holding a longbow and quiver
+f334	방웅	tall warrior general, middle-aged man, long thin mustache, stern expression, bronze helmet, dark blue and black lamellar armor, holding a ji dagger-axe
+f335	황숭	broad-shouldered cavalry general, middle-aged man, full black beard, calm expression, cloth headband, dark blue and black lamellar armor, holding a halberd, riding cape
+f336	방건	lean warrior general, middle-aged man, braided beard, stern expression, bronze helmet, crimson red lamellar armor, holding a war hammer
+f337	심신호	strategist, middle-aged man, braided beard, calm expression, loose hair with ribbon, yellow scholar robe, holding a folding fan
+f338	소태	strategist, middle-aged man, braided beard, weathered face, black scholar hat, dark blue and black scholar robe, holding a folding fan
+f339	범표	lean warrior general, middle-aged man, neat mustache and goatee, fierce glare, topknot with hairpin, earth brown and dark red lamellar armor, holding a twin swords
+f340	종승홍	tall warrior general, middle-aged man, neat mustache and goatee, thoughtful gaze, plumed helmet, crimson red lamellar armor, holding a twin swords
+f341	모휘	lean warrior general, young man in his twenties, short goatee, proud look, bronze helmet, crimson red lamellar armor, holding a halberd
+f342	경태	strategist, middle-aged man, braided beard, proud look, black scholar hat, yellow scholar robe, holding a feather fan
+f343	위홍	taoist sage, old man with wrinkles, long white beard, proud look, topknot, flowing robe, holding a paper talismans
+f344	원진	tall warrior general, young man in his twenties, light stubble, fierce glare, topknot with hairpin, plain hemp lamellar armor, holding a halberd
+f345	정열	wiry cavalry general, middle-aged man, goatee, faint smile, plumed helmet, crimson red lamellar armor, holding a war hammer, riding cape
+f346	부덕태	stout naval commander, middle-aged man, braided beard, weathered face, leather cap, yellow lamellar armor, holding a hook blade
+f347	경효	tall warrior general, middle-aged man, long thin mustache, weathered face, topknot with hairpin, ochre and brown lamellar armor, holding a battle axe
+f348	황보화	young woman, elegant lady, braided hair with ribbons, flowing crimson red silk dress, confident smile
+f349	우승	broad-shouldered archer general, middle-aged man, neat mustache and goatee, weathered face, bronze helmet, yellow lamellar armor, holding a longbow and quiver
+f350	요보	strategist, middle-aged man, thick sideburns and beard, faint smile, black scholar hat, dark blue and black scholar robe, holding a bamboo scroll
+f351	두홍순	muscular cavalry general, middle-aged man, thick sideburns and beard, round face, winged helmet, dark blue and black lamellar armor, holding a long saber, riding cape
+f352	양겸	wiry naval commander, middle-aged man, braided beard, thoughtful gaze, bronze helmet, teal and grey lamellar armor, holding a hook blade
+f353	하후기	wiry warrior general, middle-aged man, goatee, stern expression, winged helmet, dark blue and black lamellar armor, holding a spear
+f354	임협	strategist, middle-aged man, short beard, faint smile, hair in a bun with jade pin, dark blue and black scholar robe, holding a feather fan
+f355	모기	broad-shouldered naval commander, young man in his twenties, light stubble, scar across the cheek, topknot with hairpin, dark blue and black lamellar armor, holding a straight sword
+f356	공손영	wiry warrior general, middle-aged man, braided beard, sharp jawline, leather cap, gold and brown lamellar armor, holding a halberd
+f357	채옥옥	young woman, elegant lady, high hair bun with golden pins, flowing dark blue and black silk dress, melancholy gaze
+f358	고익	wiry cavalry general, middle-aged man, short beard, fierce glare, leather cap, crimson red lamellar armor, holding a straight sword, riding cape
+f359	원진빈	muscular archer general, middle-aged man, full black beard, sharp jawline, plumed helmet, white and silver with fur trim lamellar armor, holding a longbow and quiver
+f360	동혜완	young woman, elegant lady, hair ornaments and flowers, flowing dark blue and black silk dress, confident smile
+f361	사마운	lean warrior general, middle-aged man, long thin mustache, bushy eyebrows, winged helmet, ochre and brown lamellar armor, holding a long saber
+f362	황휘	broad-shouldered warrior general, middle-aged man, long thin mustache, weathered face, bronze helmet, green and white lamellar armor, holding a broadsword
+f363	추해	civil official, young man in his twenties, short goatee, scar across the cheek, lunjin silk cap, dark blue and black scholar robe, holding a map scroll
+f364	당희	mature woman, elegant lady, hair ornaments and flowers, flowing dark blue and black silk dress, gentle eyes
+f365	오관	broad-shouldered warrior general, middle-aged man, goatee, weathered face, winged helmet, green and white lamellar armor, holding a ji dagger-axe
+f366	허효	wiry archer general, middle-aged man, full black beard, round face, headscarf, green and white lamellar armor, holding a longbow and quiver
+f367	설준	lean archer general, young man in his twenties, thin mustache, proud look, iron helmet with red tassel, dark blue and black lamellar armor, holding a longbow and quiver
+f368	요보효	muscular archer general, middle-aged man, short beard, stern expression, winged helmet, green and white lamellar armor, holding a longbow and quiver
+f369	상호	broad-shouldered warrior general, young man in his twenties, clean shaven, calm expression, headscarf, green and white lamellar armor, holding a broadsword
+f370	호량	strategist, middle-aged man, goatee, round face, hair in a bun with jade pin, earth brown and dark red scholar robe, holding a feather fan
+f371	한향	young woman, elegant lady, braided hair with ribbons, flowing yellow silk dress, gentle eyes
+f372	사마준	strategist, middle-aged man, neat mustache and goatee, bushy eyebrows, black scholar hat, green and white scholar robe, holding a feather fan
+f373	단용	strategist, middle-aged man, short beard, calm expression, loose hair with ribbon, green and white scholar robe, holding a bamboo scroll
+f374	요호	civil official, young man in his twenties, thin mustache, proud look, black scholar hat, ochre and brown scholar robe, holding a feather fan
+f375	공호	lean warrior general, young man in his twenties, light stubble, weathered face, bronze helmet, yellow lamellar armor, holding a straight sword
+f376	임언	stout warrior general, middle-aged man, goatee, calm expression, topknot with hairpin, green and white lamellar armor, holding a long saber
+f377	정상	wiry cavalry general, middle-aged man, full black beard, scar across the cheek, cloth headband, dark blue and black lamellar armor, holding a trident, riding cape
+f378	왕웅범	stout archer general, young man in his twenties, light stubble, calm expression, bronze helmet, crimson red lamellar armor, holding a longbow and quiver
+f379	우평	tall naval commander, middle-aged man, short beard, thoughtful gaze, loose hair tied back, green and white lamellar armor, holding a hook blade
+f380	두표	wiry warrior general, old man with wrinkles, white goatee and mustache, cunning eyes, leather cap, gold and brown lamellar armor, holding a battle axe
+f381	사개	lean warrior general, old man with wrinkles, white goatee and mustache, calm expression, headscarf, crimson red lamellar armor, holding a twin swords
+f382	황보문	tribal barbarian warrior of the southern jungle, middle-aged man, bushy eyebrows, wild hair, feathers, tribal tattoos, animal skins, holding a curved blade
+f383	황덕운	strategist, middle-aged man, neat mustache and goatee, stern expression, black scholar hat, white and silver with fur trim scholar robe, holding a bamboo scroll
+f384	문석운	broad-shouldered cavalry general, young man in his twenties, short goatee, calm expression, bronze helmet, crimson red lamellar armor, holding a straight sword, riding cape
+f385	심협	broad-shouldered warrior general, middle-aged man, goatee, calm expression, iron helmet with red tassel, green and white lamellar armor, holding a spear
+f386	채아	young woman, elegant lady, long flowing hair, flowing white and silver with fur trim silk dress, confident smile
+f387	우건	muscular warrior general, middle-aged man, thick sideburns and beard, bushy eyebrows, iron helmet with red tassel, green and white lamellar armor, holding a glaive
+f388	황보겸	tall archer general, old man with wrinkles, sparse grey beard, calm expression, plumed helmet, crimson red lamellar armor, holding a longbow and quiver
+f389	요석	strategist, middle-aged man, braided beard, weathered face, black scholar hat, white and silver with fur trim scholar robe, holding a bamboo scroll
+f390	종진	broad-shouldered warrior general, middle-aged man, braided beard, cunning eyes, loose hair tied back, teal and grey lamellar armor, holding a glaive
+f391	전개	tall warrior general, middle-aged man, thick sideburns and beard, bushy eyebrows, leather cap, dark blue and black lamellar armor, holding a halberd
+f392	하후환	lean archer general, middle-aged man, short beard, cunning eyes, iron helmet with red tassel, crimson red lamellar armor, holding a longbow and quiver
+f393	추찬	tall warrior general, young man in his twenties, thin mustache, stern expression, loose hair tied back, green and white lamellar armor, holding a straight sword
+f394	위륭	tall warrior general, young man in his twenties, thin mustache, cunning eyes, loose hair tied back, teal and grey lamellar armor, holding a halberd
+f395	위겸	lean warrior general, middle-aged man, long thin mustache, proud look, winged helmet, dark blue and black lamellar armor, holding a halberd
+f396	제갈숭	broad-shouldered warrior general, young man in his twenties, clean shaven, stern expression, iron helmet with red tassel, green and white lamellar armor, holding a war hammer
+f397	유충	wiry archer general, young man in his twenties, short goatee, round face, iron helmet with red tassel, earth brown and dark red lamellar armor, holding a longbow and quiver
+f398	채진	tribal barbarian warrior of the southern jungle, young man in his twenties, round face, wild hair, feathers, tribal tattoos, animal skins, holding a club
+f399	황운	strategist, middle-aged man, short beard, calm expression, lunjin silk cap, gold and brown scholar robe, holding a folding fan
+f400	양영	lean warrior general, middle-aged man, long thin mustache, bushy eyebrows, cloth headband, gold and brown lamellar armor, holding a battle axe
+f401	모향	young woman, elegant lady, braided hair with ribbons, flowing earth brown and dark red silk dress, melancholy gaze
+f402	황훈	tall warrior general, middle-aged man, thick sideburns and beard, thoughtful gaze, leather cap, plain hemp lamellar armor, holding a long saber
+f403	방정영	young woman, elegant lady, long flowing hair, flowing dark blue and black silk dress, confident smile
+f404	추운	stout warrior general, middle-aged man, long thin mustache, proud look, bronze helmet, green and white lamellar armor, holding a ji dagger-axe
+f405	원진진	tall warrior general, young man in his twenties, short goatee, fierce glare, leather cap, ochre and brown lamellar armor, holding a iron mace
+f406	대성	muscular warrior general, middle-aged man, short beard, bushy eyebrows, topknot with hairpin, dark blue and black lamellar armor, holding a halberd
+f407	공열	tall naval commander, old man with wrinkles, sparse grey beard, weathered face, plumed helmet, earth brown and dark red lamellar armor, holding a spear
+f408	구양은	strategist, middle-aged man, braided beard, calm expression, black scholar hat, gold and brown scholar robe, holding a folding fan
+f409	뇌휘	lean warrior general, middle-aged man, goatee, cunning eyes, cloth headband, crimson red lamellar armor, holding a ji dagger-axe
+f410	염량	wiry warrior general, middle-aged man, goatee, stern expression, leather cap, gold and brown lamellar armor, holding a ji dagger-axe
+f411	허평	muscular warrior general, middle-aged man, neat mustache and goatee, thoughtful gaze, cloth headband, green and white lamellar armor, holding a spear
+f412	제갈창	civil official, middle-aged man, long thin mustache, scar across the cheek, black scholar hat, dark blue and black scholar robe, holding a folding fan
+f413	경보	broad-shouldered archer general, young man in his twenties, light stubble, cunning eyes, winged helmet, yellow lamellar armor, holding a longbow and quiver
+f414	유원량	stout cavalry general, young man in his twenties, thin mustache, scar across the cheek, bronze helmet, green and white lamellar armor, holding a iron mace, riding cape
+f415	뇌철	civil official, middle-aged man, full black beard, thoughtful gaze, hair in a bun with jade pin, teal and grey scholar robe, holding a feather fan
+f416	뇌창	stout warrior general, middle-aged man, goatee, sharp jawline, plumed helmet, dark blue and black lamellar armor, holding a spear
+f417	요익경	lean archer general, middle-aged man, braided beard, sharp jawline, cloth headband, crimson red lamellar armor, holding a longbow and quiver
+f418	석련	mature woman, elegant lady, braided hair with ribbons, flowing dark blue and black silk dress, confident smile
+f419	제갈백	tall warrior general, young man in his twenties, clean shaven, stern expression, iron helmet with red tassel, green and white lamellar armor, holding a glaive
+f420	강빈	tall warrior general, old man with wrinkles, long white beard, scar across the cheek, leather cap, green and white lamellar armor, holding a trident
+f421	서관	tall warrior general, middle-aged man, goatee, round face, iron helmet with red tassel, green and white lamellar armor, holding a trident
+f422	공륭	broad-shouldered warrior general, old man with wrinkles, sparse grey beard, round face, iron helmet with red tassel, dark blue and black lamellar armor, holding a battle axe
+f423	나정	muscular cavalry general, middle-aged man, thick sideburns and beard, bushy eyebrows, loose hair tied back, crimson red lamellar armor, holding a straight sword, riding cape
+f424	반훈홍	lean archer general, middle-aged man, short beard, faint smile, headscarf, dark blue and black lamellar armor, holding a longbow and quiver
+f425	우진	strategist, middle-aged man, short beard, weathered face, official guan hat, plain hemp scholar robe, holding a map scroll
+f426	여위	civil official, young man in his twenties, clean shaven, calm expression, official guan hat, earth brown and dark red scholar robe, holding a map scroll
+f427	설칙	lean cavalry general, middle-aged man, goatee, proud look, topknot with hairpin, dark blue and black lamellar armor, holding a iron mace, riding cape
+f428	경명상	stout archer general, middle-aged man, goatee, scar across the cheek, leather cap, dark crimson and black with fur trim lamellar armor, holding a longbow and quiver
+f429	호관	lean warrior general, young man in his twenties, clean shaven, proud look, iron helmet with red tassel, dark blue and black lamellar armor, holding a straight sword
+f430	서승	tall cavalry general, middle-aged man, long thin mustache, calm expression, leather cap, dark blue and black lamellar armor, holding a iron mace, riding cape
+f431	추아	young woman, elegant lady, braided hair with ribbons, flowing ochre and brown silk dress, resolute look
+f432	사마순	muscular archer general, middle-aged man, thick sideburns and beard, stern expression, iron helmet with red tassel, green and white lamellar armor, holding a longbow and quiver
+f433	염창	broad-shouldered warrior general, young man in his twenties, clean shaven, calm expression, loose hair tied back, dark blue and black lamellar armor, holding a twin swords
+f434	탁륭무	civil official, old man with wrinkles, sparse grey beard, faint smile, hair in a bun with jade pin, white and silver with fur trim scholar robe, holding a folding fan
+f435	고협	taoist sage, old man with wrinkles, grey beard, stern expression, topknot, flowing robe, holding a horsetail whisk
+f436	구양아	young woman, elegant lady, braided hair with ribbons, flowing dark blue and black silk dress, resolute look
+f437	탁무	muscular archer general, middle-aged man, full black beard, weathered face, iron helmet with red tassel, ochre and brown lamellar armor, holding a longbow and quiver
+f438	동빈	wiry warrior general, middle-aged man, thick sideburns and beard, cunning eyes, winged helmet, crimson red lamellar armor, holding a long saber
+f439	동규	lean warrior general, young man in his twenties, short goatee, scar across the cheek, leather cap, yellow lamellar armor, holding a ji dagger-axe
+f440	육석	civil official, middle-aged man, braided beard, stern expression, lunjin silk cap, earth brown and dark red scholar robe, holding a bamboo scroll
+f441	유문	muscular warrior general, middle-aged man, goatee, thoughtful gaze, iron helmet with red tassel, earth brown and dark red lamellar armor, holding a battle axe
+f442	추기	tall warrior general, old man with wrinkles, grey beard, proud look, iron helmet with red tassel, dark blue and black lamellar armor, holding a ji dagger-axe
+f443	사마관립	lean cavalry general, middle-aged man, short beard, cunning eyes, headscarf, crimson red lamellar armor, holding a glaive, riding cape
+f444	주해	wiry warrior general, middle-aged man, short beard, weathered face, iron helmet with red tassel, plain hemp lamellar armor, holding a long saber
+f445	제갈명	wiry warrior general, middle-aged man, braided beard, faint smile, topknot with hairpin, crimson red lamellar armor, holding a halberd
+f446	제갈협	strategist, middle-aged man, goatee, weathered face, hair in a bun with jade pin, green and white scholar robe, holding a feather fan
+f447	황위	broad-shouldered warrior general, middle-aged man, short beard, round face, topknot with hairpin, white and silver with fur trim lamellar armor, holding a trident
+f448	양효	broad-shouldered warrior general, young man in his twenties, clean shaven, thoughtful gaze, topknot with hairpin, crimson red lamellar armor, holding a trident
+f449	손빈	strategist, middle-aged man, long thin mustache, thoughtful gaze, official guan hat, ochre and brown scholar robe, holding a brush
+f450	전신	strategist, middle-aged man, full black beard, scar across the cheek, loose hair with ribbon, yellow scholar robe, holding a map scroll
+f451	전평	lean warrior general, middle-aged man, neat mustache and goatee, stern expression, iron helmet with red tassel, ochre and brown lamellar armor, holding a war hammer
+f452	공은	civil official, young man in his twenties, short goatee, faint smile, loose hair with ribbon, ochre and brown scholar robe, holding a bamboo scroll
+f453	공월	young woman, elegant lady, high hair bun with golden pins, flowing yellow silk dress, confident smile
+f454	두효	broad-shouldered warrior general, middle-aged man, full black beard, scar across the cheek, loose hair tied back, gold and brown lamellar armor, holding a ji dagger-axe
+f455	요무해	lean warrior general, old man with wrinkles, white goatee and mustache, cunning eyes, leather cap, white and silver with fur trim lamellar armor, holding a broadsword
+f456	원평익	civil official, middle-aged man, full black beard, faint smile, hair in a bun with jade pin, dark blue and black scholar robe, holding a bamboo scroll
+f457	하보	lean warrior general, middle-aged man, short beard, faint smile, plumed helmet, crimson red lamellar armor, holding a twin swords
+f458	공손호	stout warrior general, old man with wrinkles, grey beard, sharp jawline, winged helmet, yellow lamellar armor, holding a iron mace
+f459	손훈	civil official, old man with wrinkles, grey beard, stern expression, lunjin silk cap, crimson red scholar robe, holding a bamboo scroll
+f460	풍기	civil official, middle-aged man, goatee, sharp jawline, lunjin silk cap, green and white scholar robe, holding a map scroll
+f461	탁영	young woman, elegant lady, braided hair with ribbons, flowing crimson red silk dress, confident smile
+f462	양휘성	tribal barbarian warrior of the southern jungle, middle-aged man, calm expression, wild hair, feathers, tribal tattoos, animal skins, holding a shield
+f463	사마은	broad-shouldered cavalry general, middle-aged man, goatee, sharp jawline, headscarf, crimson red lamellar armor, holding a halberd, riding cape
+f464	채상	civil official, middle-aged man, braided beard, faint smile, loose hair with ribbon, gold and brown scholar robe, holding a feather fan
+f465	공흥	wiry archer general, middle-aged man, neat mustache and goatee, stern expression, leather cap, yellow lamellar armor, holding a longbow and quiver
+f466	반언	muscular archer general, middle-aged man, short beard, thoughtful gaze, headscarf, crimson red lamellar armor, holding a longbow and quiver
+f467	심연연	mature woman, elegant lady, high hair bun with golden pins, flowing gold and brown silk dress, gentle eyes
+f468	송위	broad-shouldered warrior general, middle-aged man, short beard, scar across the cheek, loose hair tied back, earth brown and dark red lamellar armor, holding a battle axe
+f469	사명	strategist, middle-aged man, thick sideburns and beard, bushy eyebrows, hair in a bun with jade pin, dark blue and black scholar robe, holding a map scroll
+f470	황보정	lean archer general, middle-aged man, full black beard, stern expression, cloth headband, crimson red lamellar armor, holding a longbow and quiver
+f471	호관건	lean warrior general, old man with wrinkles, grey beard, fierce glare, plumed helmet, dark blue and black lamellar armor, holding a long saber
+f472	채혜	young woman, elegant lady, long flowing hair, flowing green and white silk dress, gentle eyes
+f473	사흥	tall cavalry general, middle-aged man, braided beard, fierce glare, loose hair tied back, dark crimson and black with fur trim lamellar armor, holding a battle axe, riding cape
+f474	경운	civil official, middle-aged man, short beard, scar across the cheek, black scholar hat, crimson red scholar robe, holding a bamboo scroll
+f475	장륭	lean warrior general, old man with wrinkles, sparse grey beard, cunning eyes, winged helmet, white and silver with fur trim lamellar armor, holding a battle axe
+f476	원신	tall warrior general, middle-aged man, full black beard, weathered face, iron helmet with red tassel, green and white lamellar armor, holding a straight sword

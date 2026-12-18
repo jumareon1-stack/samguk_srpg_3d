@@ -1,0 +1,1173 @@
+{
+ "_doc": "Generates data/maps/dingjun_mountain.json — 정군산 전투 (219): a mountain battle built from height. — 정군산 본산(완만한 동·남사면, 서쪽 절벽, 잔도), 대치 고지(절벽·북쪽 비탈 한 곳), 하후연 진영(녹각), 장합 진영, 계곡 개울과 남쪽 협곡.",
+ "name": "정군산 전투",
+ "cols": 34,
+ "rows": 44,
+ "tile_size": 1.0,
+ "origin": [
+  0,
+  0,
+  0
+ ],
+ "backdrop": "grand_plains_mountains",
+ "objective": "하후연 격파 / 제한 턴 초과·유비 퇴각 시 패배",
+ "rules": {
+  "time": {
+   "start": "day",
+   "cycle": true,
+   "per_phase": 3
+  },
+  "weather_random": {
+   "chance": 0.15,
+   "pool": [
+    "clear",
+    "fog",
+    "rain"
+   ]
+  },
+  "turn_limit": 18,
+  "smooth_ground": true,
+  "win": [
+   {
+    "type": "defeat",
+    "ids": [
+     "xiahouyuan"
+    ],
+    "text": "승리! 황충이 하후연을 베었다"
+   }
+  ],
+  "lose": [
+   {
+    "type": "dead",
+    "ids": [
+     "liubei"
+    ],
+    "text": "패배 — 유비가 쓰러졌다"
+   }
+  ],
+  "ai": {
+   "army": {
+    "stance": "attack",
+    "when": [
+     {
+      "if": {
+       "army_hp_below": 0.5
+      },
+      "then": {
+       "stance": "defend",
+       "target": "xiahouyuan",
+       "groups": {
+        "center": "army"
+       }
+      }
+     }
+    ]
+   },
+   "groups": [
+    {
+     "id": "hq",
+     "name": "하후연 본진",
+     "units": [
+      "xiahouyuan",
+      "xiahoushang",
+      "hanhao",
+      "e11",
+      "e12"
+     ],
+     "order": "guard",
+     "target": [
+      5,
+      21,
+      13,
+      29
+     ],
+     "radius": 1
+    },
+    {
+     "id": "north",
+     "name": "북쪽 진채",
+     "units": [
+      "e5",
+      "e6",
+      "xiahoude"
+     ],
+     "order": "guard",
+     "radius": 2,
+     "trigger": {
+      "group": "hq",
+      "attacked": true
+     },
+     "then": {
+      "order": "reinforce",
+      "target": "hq"
+     }
+    },
+    {
+     "id": "center",
+     "name": "위군 정병",
+     "units": [
+      "e7",
+      "e8",
+      "e9"
+     ],
+     "order": "advance"
+    },
+    {
+     "id": "zhanghe",
+     "name": "장합 별동대",
+     "units": [
+      "zhanghe",
+      "e10",
+      "e13"
+     ],
+     "order": "hold",
+     "trigger": [
+      {
+       "turn": 3
+      },
+      {
+       "player_near": 5
+      }
+     ],
+     "then": {
+      "order": "flank",
+      "waypoint": [
+       29,
+       22
+      ],
+      "target": "liubei"
+     }
+    }
+   ]
+  }
+ },
+ "camera": {
+  "focus": [
+   19,
+   18
+  ],
+  "zoom": 22
+ },
+ "field": {
+  "legend": {
+   "M": [
+    "mountain",
+    4.0
+   ],
+   "a": [
+    "hill",
+    0.5
+   ],
+   "b": [
+    "forest",
+    0.5
+   ],
+   "c": [
+    "hill",
+    0.75
+   ],
+   "d": [
+    "grass",
+    0.25
+   ],
+   "e": [
+    "forest",
+    0.25
+   ],
+   "w": [
+    "river",
+    -0.3
+   ],
+   "f": [
+    "hill",
+    1.0
+   ],
+   "g": [
+    "hill",
+    1.25
+   ],
+   "h": [
+    "grass",
+    0.0
+   ],
+   "i": [
+    "forest",
+    0.0
+   ],
+   "j": [
+    "hill_high",
+    1.5
+   ],
+   "k": [
+    "hill_high",
+    1.75
+   ],
+   "l": [
+    "hill_high",
+    2.0
+   ],
+   "m": [
+    "forest",
+    1.25
+   ],
+   "n": [
+    "forest",
+    0.75
+   ],
+   "o": [
+    "road",
+    0.0
+   ],
+   "p": [
+    "hill_high",
+    2.25
+   ],
+   "q": [
+    "hill_high",
+    2.5
+   ],
+   "r": [
+    "forest",
+    2.0
+   ],
+   "s": [
+    "forest",
+    1.75
+   ],
+   "t": [
+    "knoll_top",
+    2.75
+   ],
+   "u": [
+    "forest",
+    2.5
+   ],
+   "v": [
+    "forest",
+    1.5
+   ],
+   "x": [
+    "forest",
+    1.0
+   ],
+   "y": [
+    "forest",
+    2.25
+   ],
+   "z": [
+    "ramp",
+    0.5
+   ],
+   "A": [
+    "knoll_top",
+    3.0
+   ],
+   "B": [
+    "ramp",
+    1.0
+   ],
+   "C": [
+    "ramp",
+    2.25
+   ],
+   "D": [
+    "ramp",
+    2.5
+   ],
+   "E": [
+    "ramp",
+    2.75
+   ],
+   "F": [
+    "ramp",
+    3.0
+   ],
+   "G": [
+    "ramp",
+    1.5
+   ],
+   "H": [
+    "ramp",
+    2.0
+   ],
+   "I": [
+    "knoll_top",
+    3.25
+   ],
+   "J": [
+    "plateau",
+    2.0
+   ],
+   "K": [
+    "ramp",
+    1.75
+   ],
+   "L": [
+    "scree",
+    2.0
+   ],
+   "N": [
+    "scree",
+    1.5
+   ],
+   "O": [
+    "ramp",
+    1.25
+   ],
+   "P": [
+    "scree",
+    2.5
+   ],
+   "Q": [
+    "scree",
+    2.25
+   ],
+   "R": [
+    "scree",
+    1.75
+   ],
+   "S": [
+    "ramp",
+    0.75
+   ],
+   "T": [
+    "ramp",
+    0.25
+   ],
+   "U": [
+    "ramp",
+    0.0
+   ],
+   "V": [
+    "camp",
+    1.25
+   ],
+   "X": [
+    "camp",
+    1.0
+   ],
+   "Y": [
+    "camp",
+    0.75
+   ],
+   "Z": [
+    "road",
+    0.25
+   ]
+  },
+  "rows": [
+   "MMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMM",
+   "MMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMM",
+   "MMMMMMaabbbbaaaaMMMaaaMMMcccaaaMMM",
+   "MMMMMaddeeeeddddwdadddaaffgfcaaMMM",
+   "MMMMMadhiihhhhhhwddhhhddgjkjgfaMMM",
+   "MMMMMbehhhhhhhhhwhhhhddjklllkmnbMM",
+   "MMMMbeihhhhhhhhhwhoohdakpqqprsmnMM",
+   "MMMMbeihhhhhhhhhwhoohdbrqttqurvxMM",
+   "MMMMbeihhhhhhhhhwhooddsytttttysmMM",
+   "MMMadhhhhhhzzhhhwhoodbnutAAAtysmcM",
+   "MMMadhhhhhhBBhhhwhoodbCDEFAAAqljfM",
+   "MMbdhhhhhhdGGhhhwhoodaHqAAAIAqljfM",
+   "MMbdhhhhhaJJJdhhwiioGGKctAIIAqLNfM",
+   "MMadhhhhdJJJJJdhwiioOaactAAAAPLNfM",
+   "MMadhhhhaJJJJJahwiioBdacpqqqqQRgcM",
+   "MMadhhhhdJJJJJdwwiioSddalllllRNfaM",
+   "MMMadhhhhdJJcbewhhhoozdfjjNNNgfcaM",
+   "MMMadhhhhhdaeiiwhhhoThhafffffcadaM",
+   "MMMMadhhhhhhiiiwhhhoUhhdaaaaaddaMM",
+   "MMMMadhhhhhhiiiwhhhooohhhddddhdaMM",
+   "MMMMadhhhhhhiiiwhhhoohhhhhhhhhdaMM",
+   "MMMMMaddeeeehhhwhhhoohhhhhhhhhdaMM",
+   "MMMMMadcnnnnadhwhhhoohhhhhhhhdaMMM",
+   "MMMMadcVVVVVfahwwhhoohhhhhhhhdaMMM",
+   "MMMMaafVVVVVXcdhwhhoohhhhhiihdaMMM",
+   "MMMMbaXVVVVVXadhwhooohhhhhiihdaMMM",
+   "MMMbdbfVVVVVfahhwhoohhhhhhhhihdbMM",
+   "MMMbeebfXXccadhhwhoohhhhhhhhiiebMM",
+   "MMadiieaaaddhhhhwhoohhiebaadhiebMM",
+   "MMadhihhhhhhhhhwwhoohibnXXXcdiebMM",
+   "MMadhhhhhhhhhhhwhooohebXXXXcahhdaM",
+   "MMadhhhhhhhhhhhwhoohhibXXXXcdhhdaM",
+   "MMMadhhhhhhhhhhwhooihhdnnYcadhhdaM",
+   "MMMadhhhhhhhhhwwhooihhhdddddhhhdaM",
+   "MMMadhhhhhhhhhwhoooihhhhhhhhhhhdaM",
+   "MMMMaddddddddhwhooieddddddddddddaM",
+   "MMMMaaaaaaaaadwhooebaaaaaaaaaaaaaM",
+   "MMMMMMMMMMMMMewooZaMMMMMMMMMMMMMMM",
+   "MMMMMMMMMMMMMewoodaMMMMMMMMMMMMMMM",
+   "MMMMMMMMMMMMMewoodaMMMMMMMMMMMMMMM",
+   "MMMMMMMMMMMMMewoodaMMMMMMMMMMMMMMM",
+   "MMMMMMMMMMMMMewoodaMMMMMMMMMMMMMMM",
+   "MMMMMMMMMMMMMdwoodaMMMMMMMMMMMMMMM",
+   "MMMMMMMMMMMMMdwoodaMMMMMMMMMMMMMMM"
+  ]
+ },
+ "structures": [
+  {
+   "kind": "barricade",
+   "cell": [
+    14,
+    26
+   ]
+  },
+  {
+   "kind": "barricade",
+   "cell": [
+    13,
+    27
+   ]
+  },
+  {
+   "kind": "barricade",
+   "cell": [
+    7,
+    28
+   ]
+  },
+  {
+   "kind": "barricade",
+   "cell": [
+    5,
+    27
+   ]
+  },
+  {
+   "kind": "barricade",
+   "cell": [
+    4,
+    26
+   ]
+  },
+  {
+   "kind": "barricade",
+   "cell": [
+    4,
+    24
+   ]
+  },
+  {
+   "kind": "barricade",
+   "cell": [
+    4,
+    23
+   ]
+  },
+  {
+   "kind": "barricade",
+   "cell": [
+    5,
+    22
+   ]
+  },
+  {
+   "kind": "barricade",
+   "cell": [
+    7,
+    21
+   ]
+  },
+  {
+   "kind": "barricade",
+   "cell": [
+    8,
+    21
+   ]
+  },
+  {
+   "kind": "barricade",
+   "cell": [
+    10,
+    21
+   ]
+  },
+  {
+   "kind": "barricade",
+   "cell": [
+    11,
+    21
+   ]
+  },
+  {
+   "kind": "barricade",
+   "cell": [
+    13,
+    22
+   ]
+  },
+  {
+   "kind": "tent_cao",
+   "cell": [
+    8,
+    24
+   ]
+  },
+  {
+   "kind": "tent_cao",
+   "cell": [
+    11,
+    23
+   ]
+  },
+  {
+   "kind": "tent_cao",
+   "cell": [
+    7,
+    27
+   ]
+  },
+  {
+   "kind": "tent_cao",
+   "cell": [
+    11,
+    27
+   ]
+  },
+  {
+   "kind": "command_tent",
+   "cell": [
+    9,
+    25
+   ]
+  },
+  {
+   "kind": "banner_cao",
+   "cell": [
+    10,
+    23
+   ]
+  },
+  {
+   "kind": "banner_cao",
+   "cell": [
+    8,
+    26
+   ]
+  },
+  {
+   "kind": "supplies",
+   "cell": [
+    12,
+    26
+   ]
+  },
+  {
+   "kind": "war_drum",
+   "cell": [
+    10,
+    27
+   ]
+  },
+  {
+   "kind": "campfire",
+   "cell": [
+    9,
+    23
+   ]
+  },
+  {
+   "kind": "watchtower",
+   "cell": [
+    6,
+    24
+   ]
+  },
+  {
+   "kind": "tent_cao",
+   "cell": [
+    24,
+    30
+   ]
+  },
+  {
+   "kind": "tent_cao",
+   "cell": [
+    26,
+    31
+   ]
+  },
+  {
+   "kind": "banner_cao",
+   "cell": [
+    25,
+    29
+   ]
+  },
+  {
+   "kind": "campfire",
+   "cell": [
+    25,
+    32
+   ]
+  },
+  {
+   "kind": "palisade",
+   "cell": [
+    22,
+    34
+   ],
+   "edge": "S"
+  },
+  {
+   "kind": "palisade",
+   "cell": [
+    23,
+    34
+   ],
+   "edge": "S"
+  },
+  {
+   "kind": "palisade",
+   "cell": [
+    24,
+    34
+   ],
+   "edge": "S"
+  },
+  {
+   "kind": "palisade",
+   "cell": [
+    25,
+    34
+   ],
+   "edge": "S"
+  },
+  {
+   "kind": "palisade",
+   "cell": [
+    26,
+    34
+   ],
+   "edge": "S"
+  },
+  {
+   "kind": "palisade",
+   "cell": [
+    27,
+    34
+   ],
+   "edge": "S"
+  },
+  {
+   "kind": "palisade",
+   "cell": [
+    28,
+    34
+   ],
+   "edge": "S"
+  },
+  {
+   "kind": "watchtower",
+   "cell": [
+    12,
+    15
+   ]
+  },
+  {
+   "kind": "rock_cluster",
+   "cell": [
+    10,
+    14
+   ]
+  },
+  {
+   "kind": "beacon_tower",
+   "cell": [
+    27,
+    10
+   ]
+  },
+  {
+   "kind": "war_drum",
+   "cell": [
+    26,
+    12
+   ]
+  },
+  {
+   "kind": "bridge",
+   "cell": [
+    14,
+    37
+   ]
+  },
+  {
+   "kind": "bridge",
+   "cell": [
+    14,
+    41
+   ]
+  },
+  {
+   "kind": "bridge",
+   "cell": [
+    16,
+    8
+   ]
+  },
+  {
+   "kind": "bridge",
+   "cell": [
+    15,
+    21
+   ]
+  },
+  {
+   "kind": "bridge",
+   "cell": [
+    15,
+    30
+   ]
+  },
+  {
+   "kind": "dead_tree",
+   "cell": [
+    7,
+    2
+   ]
+  },
+  {
+   "kind": "boulder_big",
+   "cell": [
+    29,
+    11
+   ]
+  },
+  {
+   "kind": "rock_cluster",
+   "cell": [
+    15,
+    2
+   ]
+  },
+  {
+   "kind": "rock_cluster",
+   "cell": [
+    6,
+    26
+   ]
+  },
+  {
+   "kind": "rock_cluster",
+   "cell": [
+    23,
+    5
+   ]
+  },
+  {
+   "kind": "rock_cluster",
+   "cell": [
+    2,
+    14
+   ]
+  }
+ ],
+ "units": [
+  {
+   "id": "liubei",
+   "name": "유비",
+   "side": "player",
+   "glb": "unit_xiahoudun.glb",
+   "tile": [
+    27,
+    12
+   ],
+   "yaw": 3.1416,
+   "move": 5,
+   "hp": 150,
+   "atk": 34,
+   "troop": "spear"
+  },
+  {
+   "id": "huangzhong",
+   "name": "황충",
+   "side": "player",
+   "glb": "unit_guanyu.glb",
+   "tile": [
+    25,
+    11
+   ],
+   "yaw": 3.1416,
+   "move": 5,
+   "hp": 150,
+   "atk": 42,
+   "range": 2,
+   "troop": "bow"
+  },
+  {
+   "id": "fazheng",
+   "name": "법정",
+   "side": "player",
+   "glb": "",
+   "tile": [
+    27,
+    11
+   ],
+   "yaw": 3.1416,
+   "move": 4,
+   "hp": 100,
+   "atk": 30,
+   "range": 2,
+   "troop": "strategist"
+  },
+  {
+   "id": "zhaoyun",
+   "name": "조운",
+   "side": "player",
+   "glb": "unit_xiahoudun.glb",
+   "tile": [
+    28,
+    13
+   ],
+   "yaw": 3.1416,
+   "move": 5,
+   "hp": 160,
+   "atk": 44,
+   "troop": "spear"
+  },
+  {
+   "id": "weiyan",
+   "name": "위연",
+   "side": "player",
+   "glb": "unit_guanyu.glb",
+   "tile": [
+    25,
+    13
+   ],
+   "yaw": 3.1416,
+   "move": 5,
+   "hp": 160,
+   "atk": 42,
+   "troop": "halberd"
+  },
+  {
+   "id": "chenshi",
+   "name": "진식",
+   "side": "player",
+   "glb": "unit_xiahoudun.glb",
+   "tile": [
+    29,
+    15
+   ],
+   "yaw": 3.1416,
+   "move": 5,
+   "hp": 130,
+   "atk": 32,
+   "troop": "spear"
+  },
+  {
+   "id": "shu_bow",
+   "name": "촉군 궁병대",
+   "side": "player",
+   "glb": "unit_guanyu.glb",
+   "tile": [
+    24,
+    14
+   ],
+   "yaw": 3.1416,
+   "move": 5,
+   "hp": 110,
+   "atk": 26,
+   "range": 2,
+   "troop": "bow"
+  },
+  {
+   "id": "shu_inf",
+   "name": "촉군 보병대",
+   "side": "player",
+   "glb": "unit_xiahoudun.glb",
+   "tile": [
+    26,
+    15
+   ],
+   "yaw": 3.1416,
+   "move": 5,
+   "hp": 120,
+   "atk": 26,
+   "troop": "spear"
+  },
+  {
+   "id": "xiahouyuan",
+   "name": "하후연",
+   "side": "enemy",
+   "glb": "unit_guanyu.glb",
+   "tile": [
+    9,
+    24
+   ],
+   "yaw": 0.0,
+   "move": 4,
+   "hp": 190,
+   "atk": 40,
+   "boss": true,
+   "hold": true,
+   "range": 2,
+   "troop": "bow"
+  },
+  {
+   "id": "xiahoushang",
+   "name": "하후상",
+   "side": "enemy",
+   "glb": "unit_caocao.glb",
+   "tile": [
+    10,
+    26
+   ],
+   "yaw": 0.0,
+   "move": 6,
+   "hp": 140,
+   "atk": 32,
+   "hold": true,
+   "troop": "cavalry"
+  },
+  {
+   "id": "zhanghe",
+   "name": "장합",
+   "side": "enemy",
+   "glb": "unit_xiahoudun.glb",
+   "tile": [
+    25,
+    31
+   ],
+   "yaw": 0.0,
+   "move": 4,
+   "hp": 170,
+   "atk": 40,
+   "hold": true,
+   "troop": "spear"
+  },
+  {
+   "id": "hanhao",
+   "name": "한호",
+   "side": "enemy",
+   "glb": "unit_xiahoudun.glb",
+   "tile": [
+    12,
+    27
+   ],
+   "yaw": 0.0,
+   "move": 4,
+   "hp": 130,
+   "atk": 30,
+   "troop": "spear"
+  },
+  {
+   "id": "xiahoude",
+   "name": "하후덕",
+   "side": "enemy",
+   "glb": "unit_guanyu.glb",
+   "tile": [
+    13,
+    19
+   ],
+   "yaw": 0.0,
+   "move": 4,
+   "hp": 130,
+   "atk": 30,
+   "troop": "halberd"
+  },
+  {
+   "id": "e5",
+   "name": "위군 궁수",
+   "side": "enemy",
+   "glb": "unit_guanyu.glb",
+   "tile": [
+    11,
+    14
+   ],
+   "yaw": 0.0,
+   "move": 4,
+   "hp": 70,
+   "atk": 22,
+   "range": 2,
+   "troop": "bow",
+   "hold": true
+  },
+  {
+   "id": "e6",
+   "name": "위군 궁수",
+   "side": "enemy",
+   "glb": "unit_guanyu.glb",
+   "tile": [
+    12,
+    14
+   ],
+   "yaw": 0.0,
+   "move": 4,
+   "hp": 70,
+   "atk": 22,
+   "range": 2,
+   "troop": "bow",
+   "hold": true
+  },
+  {
+   "id": "e7",
+   "name": "위군 정병",
+   "side": "enemy",
+   "glb": "unit_xiahoudun.glb",
+   "tile": [
+    17,
+    21
+   ],
+   "yaw": 0.0,
+   "move": 4,
+   "hp": 90,
+   "atk": 26,
+   "troop": "spear"
+  },
+  {
+   "id": "e8",
+   "name": "위군 정병",
+   "side": "enemy",
+   "glb": "unit_xiahoudun.glb",
+   "tile": [
+    20,
+    25
+   ],
+   "yaw": 0.0,
+   "move": 4,
+   "hp": 90,
+   "atk": 26,
+   "troop": "spear"
+  },
+  {
+   "id": "e9",
+   "name": "위군 정병",
+   "side": "enemy",
+   "glb": "unit_xiahoudun.glb",
+   "tile": [
+    12,
+    31
+   ],
+   "yaw": 0.0,
+   "move": 4,
+   "hp": 90,
+   "atk": 26,
+   "troop": "spear"
+  },
+  {
+   "id": "e10",
+   "name": "위군 정병",
+   "side": "enemy",
+   "glb": "unit_xiahoudun.glb",
+   "tile": [
+    21,
+    29
+   ],
+   "yaw": 0.0,
+   "move": 4,
+   "hp": 90,
+   "atk": 26,
+   "troop": "spear"
+  },
+  {
+   "id": "e11",
+   "name": "녹각 수비",
+   "side": "enemy",
+   "glb": "unit_xiahoudun.glb",
+   "tile": [
+    7,
+    22
+   ],
+   "yaw": 0.0,
+   "move": 4,
+   "hp": 80,
+   "atk": 24,
+   "troop": "heavy",
+   "hold": true
+  },
+  {
+   "id": "e12",
+   "name": "녹각 수비",
+   "side": "enemy",
+   "glb": "unit_xiahoudun.glb",
+   "tile": [
+    6,
+    28
+   ],
+   "yaw": 0.0,
+   "move": 4,
+   "hp": 80,
+   "atk": 24,
+   "troop": "heavy",
+   "hold": true
+  },
+  {
+   "id": "e13",
+   "name": "위군 기병",
+   "side": "enemy",
+   "glb": "unit_caocao.glb",
+   "tile": [
+    18,
+    32
+   ],
+   "yaw": 0.0,
+   "move": 6,
+   "hp": 95,
+   "atk": 28,
+   "troop": "cavalry"
+  }
+ ],
+ "paths": [
+  {
+   "kind": "zhandao",
+   "cells": [
+    [
+     25,
+     10
+    ],
+    [
+     24,
+     10
+    ],
+    [
+     23,
+     10
+    ],
+    [
+     22,
+     10
+    ],
+    [
+     22,
+     11
+    ],
+    [
+     22,
+     12
+    ],
+    [
+     21,
+     12
+    ],
+    [
+     20,
+     12
+    ],
+    [
+     20,
+     13
+    ],
+    [
+     20,
+     14
+    ],
+    [
+     20,
+     15
+    ],
+    [
+     21,
+     16
+    ],
+    [
+     20,
+     17
+    ],
+    [
+     20,
+     18
+    ]
+   ]
+  }
+ ]
+}

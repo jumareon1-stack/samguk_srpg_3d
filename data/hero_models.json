@@ -1,0 +1,108 @@
+{
+ "_doc": "장수 모델 고르기 (scripts/hero_models.gd, battle.gd _unit_model). 이름 있는 장수(TroopBlock.is_general)만 바꾼다. 순서: 1) keep_glb 의 모델(황건 등)을 쓰는 맵 유닛은 그 장수가 황건(세력 yellow)이거나 명단에 없을 때만 그대로, 2) 장수 고유 모델(signature: 조조·관우·하후돈), 3) generals 의 장수별 지정(문자열 = 항상, {foot, mounted} = 부대 병종이 기병이면 mounted), 4) 부대 병종 id(by_troop), 5) 병과 class(by_class), 6) default. 병종은 맵의 troop 또는 TroopBlock.troop_for(d). 모델 id 는 assets/units/heroes/<id>.glb (tools/blender/build_heroes.py), '.glb' 로 끝나면 assets/units/ 아래 파일 그대로.",
+ "models": [
+  "hero_foot_spear",
+  "hero_foot_sword_shield",
+  "hero_foot_bow",
+  "hero_foot_halberd",
+  "hero_foot_twin",
+  "hero_foot_crossbow",
+  "hero_foot_fan",
+  "hero_foot_heavy",
+  "hero_horse_spear",
+  "hero_horse_bow",
+  "hero_horse_halberd",
+  "hero_horse_sword"
+ ],
+ "keep_glb": [
+  "unit_yellowturban.glb"
+ ],
+ "signature": {
+  "caocao": "unit_caocao.glb",
+  "guanyu": "unit_guanyu.glb",
+  "xiahoudun": "unit_xiahoudun.glb"
+ },
+ "default": "hero_foot_spear",
+ "by_class": {
+  "infantry": "hero_foot_spear",
+  "heavy": "hero_foot_heavy",
+  "polearm": "hero_foot_halberd",
+  "archer": "hero_foot_bow",
+  "crossbow": "hero_foot_crossbow",
+  "cavalry": "hero_horse_spear",
+  "horse_archer": "hero_horse_bow",
+  "strategist": "hero_foot_fan",
+  "militia": "hero_foot_spear",
+  "naval": "hero_foot_sword_shield",
+  "beast": "hero_foot_heavy",
+  "support": "hero_foot_sword_shield",
+  "vip": "hero_foot_fan"
+ },
+ "by_troop": {
+  "danyang": "hero_foot_sword_shield",
+  "baier": "hero_foot_sword_shield",
+  "rattan": "hero_foot_sword_shield",
+  "wudang": "hero_foot_crossbow",
+  "tiger_cav": "hero_horse_sword"
+ },
+ "generals": {
+  "liubei": "hero_foot_twin",
+  "zhangfei": {
+   "foot": "hero_foot_spear",
+   "mounted": "hero_horse_spear"
+  },
+  "zhaoyun": "hero_horse_spear",
+  "machao": "hero_horse_spear",
+  "lvbu": "hero_horse_halberd",
+  "huangzhong": {
+   "foot": "hero_foot_bow",
+   "mounted": "hero_horse_bow"
+  },
+  "xiahouyuan": {
+   "foot": "hero_foot_bow",
+   "mounted": "hero_horse_bow"
+  },
+  "taishici": "hero_horse_bow",
+  "sunshangxiang": {
+   "foot": "hero_foot_bow",
+   "mounted": "hero_horse_bow"
+  },
+  "zhugeliang": "hero_foot_fan",
+  "pangtong": "hero_foot_fan",
+  "lusu": "hero_foot_fan",
+  "luxun": "hero_foot_fan",
+  "simayi": "hero_foot_fan",
+  "guojia": "hero_foot_fan",
+  "xunyu": "hero_foot_fan",
+  "r029": "hero_foot_fan",
+  "r123": "hero_foot_fan",
+  "xuchu": "hero_foot_heavy",
+  "dianwei": "hero_foot_halberd",
+  "xuhuang": "hero_foot_halberd",
+  "zhoutai": "hero_foot_sword_shield",
+  "ganning": "hero_foot_sword_shield",
+  "zhouyu": "hero_foot_sword_shield",
+  "huanggai": "hero_foot_sword_shield",
+  "lingtong": "hero_foot_sword_shield",
+  "lvmeng": "hero_foot_sword_shield",
+  "sunquan": "hero_foot_sword_shield",
+  "zhangliao": "hero_horse_sword",
+  "sunce": "hero_horse_spear",
+  "r297": "hero_foot_heavy",
+  "menghuo": "hero_foot_heavy",
+  "jiangwei": {
+   "foot": "hero_foot_spear",
+   "mounted": "hero_horse_spear"
+  },
+  "gongsunzan": "hero_horse_bow",
+  "huaxiong": "hero_foot_heavy",
+  "lijue": {
+   "foot": "hero_foot_bow",
+   "mounted": "hero_horse_bow"
+  },
+  "guosi": {
+   "foot": "hero_foot_spear",
+   "mounted": "hero_horse_spear"
+  }
+ }
+}

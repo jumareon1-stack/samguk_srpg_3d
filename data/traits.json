@@ -1,0 +1,8452 @@
+{
+ "_doc": "장수 특성. effect 는 수정자 목록 {stat, op(mul/add/set/flag/chance), value, when{조건}, params{}}. kind: generic(범용, 장수별 등급 하·중·상·극 = _grades 배율: mul 은 1+(v−1)×배율, add·chance 는 v×배율), unique(고유: 상위 장수 1명, Lv15 에 awaken 효과가 더해진다), item(장비 특성). 공식은 docs/병종_특성.md 4장·docs/성장_특성_스킬_장비.md.",
+ "_schema": {
+  "stats": {
+   "atk": "공격 배율(mul)",
+   "def": "방어 가산(add, 최종 방어에 더함)",
+   "move": "이동 가산",
+   "range": "최대 사거리 가산",
+   "crit": "필살 확률 가산",
+   "counter_mult": "반격 배율 지정(set; 여러 개면 최댓값)",
+   "tactic_power": "전술 위력 배율",
+   "tactic_hit": "전술 명중 가산",
+   "tactic_resist": "받는 전술 명중 감산",
+   "aura_atk": "반경 안 아군 공격 배율(자신 제외, 같은 특성 중첩 안 함)",
+   "aura_def": "반경 안 아군 방어 가산",
+   "aura_heal": "라운드 시작 반경 안 아군 HP 회복 비율",
+   "aura_immune": "반경 안 아군 상태 면역",
+   "enemy_aura_atk": "반경 안 적 공격 배율",
+   "dmg_share": "보호 대상 피해 대신 받기",
+   "heal_round": "라운드 시작 자기 HP 회복 비율",
+   "terrain_cost": "지형 이동 비용(set 또는 add, 최소 1)",
+   "inflict": "상태 부여(value=확률, when.status)",
+   "last_stand": "전투당 value 회 HP 1로 버팀(flag)",
+   "gate_atk": "성문 공격 배율",
+   "pierce": "관통 가산",
+   "burn_spread": "불 번짐 확률 가산",
+   "burn_turns": "불 지속 라운드 가산",
+   "own_fire_dmg": "아군 불 피해 배율",
+   "flood_dmg": "홍수 피해 배율",
+   "weather_fire_penalty": "비·태풍의 화계 감소분 배율(0.5면 감소폭 절반)",
+   "weather_forecast": "날씨 예보 라운드 수",
+   "rally_power": "고무 효과 배율",
+   "rally_range": "고무 사거리 가산",
+   "apt_floor": "모든 적성 최소 등급",
+   "multi_shot_hits": "연사 횟수 가산",
+   "terrify_radius": "공포 반경 가산",
+   "rampage_chance": "폭주 확률 배율",
+   "reveal_hidden": "숨은 적을 보는 거리",
+   "supply_stock": "인접 수송대 stock 가산",
+   "heal_skill": "치료 행동",
+   "persuade": "투항 권유 가산",
+   "campaign_*": "전략(월드맵) 단계 효과 — 전투 엔진은 무시",
+   "kill_heal": "적을 쓰러뜨리면 자기 HP 회복 비율",
+   "stat_mult": "기본 능력치 배율(mul; params.stats 의 능력 — HP·공격을 다시 계산)",
+   "ranged_immune": "원거리 공격 무효(flag)",
+   "skill_immune": "적 스킬·계책 무효(flag)",
+   "skill_resist": "적 스킬·계책 무효 확률(chance)",
+   "dmg_taken": "받는 피해 배율(mul; when.target_class = 공격자 병과)",
+   "fire_taken": "불·화상 피해 배율(mul)",
+   "double_strike": "연격 확률(chance; params.mult 두 번째 타격 배율)",
+   "lifesteal": "준 피해 중 회복 비율(add)",
+   "evade": "회피 확률(chance)",
+   "reflect": "받은 근접 피해 반사 비율(add)",
+   "pierce_through": "뒤의 적까지 꿰뚫을 확률(chance; params.mult)",
+   "kill_status": "적을 쓰러뜨리면 자신에게 상태(set: 상태 id; params.turns)",
+   "kill_fear": "적을 쓰러뜨리면 params.radius 안 적 공포 확률",
+   "kill_morale": "적을 쓰러뜨리면 params.radius 안 적 사기 감소(add)",
+   "status_resist": "상태 이상 저항 확률(add)",
+   "aura_status": "라운드마다 when.radius 안 적에게 상태(chance; params.status·turns)",
+   "aura_pulse": "주기 회복(set; params.radius·heal·morale·period)",
+   "counter_always": "근접 공격을 받으면 사거리·상태와 무관하게 반격(flag)",
+   "skill_power": "스킬 피해 배율(mul)",
+   "heal_power": "치유 배율(mul)",
+   "cooldown": "스킬 재사용 대기 가감(add)",
+   "tactic_sure": "계책 필중(flag)",
+   "morale_guard": "아군 전사에 사기가 떨어지지 않음(flag; params.aura 로 아군에게)",
+   "unmovable": "넉백·유인 면역(flag)",
+   "first_strike": "근접 공격을 먼저 받아침(flag)"
+  },
+  "flags": {
+   "ignore_weather_move": "true면 모든 날씨, 리스트면 그 날씨의 이동 감소 무시",
+   "ignore_weather_atk": "날씨 공격 감소 무시",
+   "ignore_weather_range": "날씨 사거리 감소 무시",
+   "ignore_dark": "밤 이동·사거리 감소 무시",
+   "ignore_close_weak": "근접 취약 무시",
+   "hidden": "value칸 밖에서 안 보임",
+   "tactic_any_weather": "날씨 무관 사용",
+   "plague_immune": "역병 면역",
+   "immune": "상태 면역"
+  },
+  "when": {
+   "attacking": "공격할 때만",
+   "defending": "공격받을 때만",
+   "troop_class": "자기 병과",
+   "troop_id": "자기 병종 id",
+   "target_class": "상대 병과",
+   "terrain": "자기 칸 지형(gate/wall은 성 구조물 칸)",
+   "target_terrain": "상대 칸 지형",
+   "weather": "현재 날씨",
+   "phase": "dawn/day/dusk/night",
+   "hp_below": "자기 HP 비율 미만",
+   "moved_min": "이번 턴 이동 칸 수 이상",
+   "no_adjacent_allies": "인접 아군 없음",
+   "adjacent_lord": "인접 아군 군주(role L) 있음",
+   "ally_adjacent_hp_below": "인접 아군 중 HP 비율 미만 있음",
+   "first_attack": "전투 중 첫 공격",
+   "turn_max": "전투 라운드 ≤ 값",
+   "on_water": "물·배 칸",
+   "not_moved": "이번 턴 이동 안 함",
+   "tactic": "전술 종류",
+   "radius": "오라 반경",
+   "status": "부여할 상태",
+   "protect": "보호 대상",
+   "allies": "아군 전체에 적용",
+   "narrow": "자기 칸 곁에 지날 수 있는 칸이 2개 이하(좁은 길·다리)",
+   "outnumbered": "3칸 안 적이 아군보다 많음",
+   "target_surrounded": "상대 곁에 우리 편이 N 이상",
+   "counter": "반격일 때",
+   "map": "특정 전장(맵 id 또는 목록)에서만"
+  },
+  "statuses": {
+   "confuse": "혼란: 1라운드 행동 불가",
+   "fear": "공포: 공격 −20%, 반격 불가",
+   "no_counter": "이번 공격에 반격 불가",
+   "rout": "궤주",
+   "exhausted": "피로: 이동 −1",
+   "taunt": "도발",
+   "stun": "기절: 행동 불가",
+   "bind": "속박: 이동 불가",
+   "poison": "중독: 라운드마다 HP 8%",
+   "burning": "화상: 라운드마다 HP 10%",
+   "atk_up": "공격 +20%",
+   "atk_down": "공격 −20%",
+   "def_up": "방어 +0.15",
+   "def_down": "방어 −0.15",
+   "haste": "이동 +1",
+   "slow": "이동 −1"
+  },
+  "kind": "generic 범용(등급 하·중·상·극 배율) / unique 고유(owner 장수 1명, awaken = Lv15 추가 효과) / item 장비 특성",
+  "params": "효과별 추가 값: mult(연격·관통 배율) turns(상태 라운드) radius(반경) period(주기) heal/morale(회복·사기) stats(능력 배율 대상) status(상태 id) aura(이 칸 안 아군에게 같은 효과를 준다)"
+ },
+ "traits": [
+  {
+   "id": "musang",
+   "name": "무쌍",
+   "hanja": "無雙",
+   "category": "무용",
+   "basis": "history",
+   "description": "당대에 견줄 자가 없는 무용. 근접 공격 +12%, 필살 확률 +8%p.",
+   "effect": [
+    {
+     "stat": "atk",
+     "op": "mul",
+     "value": 1.12,
+     "when": {
+      "attacking": true,
+      "troop_class": [
+       "infantry",
+       "heavy",
+       "polearm",
+       "cavalry",
+       "naval",
+       "beast",
+       "militia"
+      ]
+     }
+    },
+    {
+     "stat": "crit",
+     "op": "add",
+     "value": 0.08
+    }
+   ],
+   "examples": [
+    "lvbu",
+    "guanyu",
+    "zhangfei",
+    "machao"
+   ],
+   "kind": "generic"
+  },
+  {
+   "id": "maengho",
+   "name": "맹호",
+   "hanja": "猛虎",
+   "category": "무용",
+   "basis": "history",
+   "description": "범처럼 사나운 장수. 근접 공격 +10%, HP 절반 미만이면 다시 +10%.",
+   "effect": [
+    {
+     "stat": "atk",
+     "op": "mul",
+     "value": 1.1,
+     "when": {
+      "troop_class": [
+       "infantry",
+       "heavy",
+       "polearm",
+       "cavalry",
+       "naval",
+       "beast",
+       "militia"
+      ]
+     }
+    },
+    {
+     "stat": "atk",
+     "op": "mul",
+     "value": 1.1,
+     "when": {
+      "hp_below": 0.5
+     }
+    }
+   ],
+   "examples": [
+    "xuchu",
+    "dianwei",
+    "huaxiong",
+    "yanliang",
+    "wenchou"
+   ],
+   "kind": "generic"
+  },
+  {
+   "id": "dangi",
+   "name": "단기",
+   "hanja": "單騎",
+   "category": "무용",
+   "basis": "history",
+   "description": "홀로 적진을 누비는 용기. 인접 아군이 없을 때 공격 +15%, 방어 +0.08.",
+   "effect": [
+    {
+     "stat": "atk",
+     "op": "mul",
+     "value": 1.15,
+     "when": {
+      "no_adjacent_allies": true
+     }
+    },
+    {
+     "stat": "def",
+     "op": "add",
+     "value": 0.08,
+     "when": {
+      "no_adjacent_allies": true
+     }
+    }
+   ],
+   "examples": [
+    "zhaoyun",
+    "taishici",
+    "r052",
+    "guanyu"
+   ],
+   "kind": "generic"
+  },
+  {
+   "id": "dolgyeok",
+   "name": "돌격",
+   "hanja": "突擊",
+   "category": "무용",
+   "basis": "history",
+   "description": "기병 돌격의 달인. 기병·기마궁 부대가 2칸 이상 이동 후 공격하면 +15%(병종 돌격과 중첩).",
+   "effect": [
+    {
+     "stat": "atk",
+     "op": "mul",
+     "value": 1.15,
+     "when": {
+      "troop_class": [
+       "cavalry",
+       "horse_archer"
+      ],
+      "moved_min": 2,
+      "attacking": true
+     }
+    }
+   ],
+   "examples": [
+    "machao",
+    "zhangliao",
+    "sunce",
+    "r052",
+    "r011"
+   ],
+   "kind": "generic"
+  },
+  {
+   "id": "gungsin",
+   "name": "궁신",
+   "hanja": "弓神",
+   "category": "무용",
+   "basis": "history",
+   "description": "백발백중의 궁술. 궁·노·기마궁 공격 +15%, 궁병 사거리 +1.",
+   "effect": [
+    {
+     "stat": "atk",
+     "op": "mul",
+     "value": 1.15,
+     "when": {
+      "troop_class": [
+       "archer",
+       "crossbow",
+       "horse_archer"
+      ]
+     }
+    },
+    {
+     "stat": "range",
+     "op": "add",
+     "value": 1,
+     "when": {
+      "troop_class": [
+       "archer",
+       "horse_archer"
+      ]
+     }
+    }
+   ],
+   "examples": [
+    "huangzhong",
+    "taishici",
+    "xiahouyuan",
+    "lvbu"
+   ],
+   "kind": "generic"
+  },
+  {
+   "id": "gisa",
+   "name": "기사",
+   "hanja": "騎射",
+   "category": "무용",
+   "basis": "history",
+   "description": "달리는 말 위에서 쏘는 솜씨. 기마궁 공격 +12%, 거리 1에서도 감소 없음.",
+   "effect": [
+    {
+     "stat": "atk",
+     "op": "mul",
+     "value": 1.12,
+     "when": {
+      "troop_class": [
+       "horse_archer"
+      ]
+     }
+    },
+    {
+     "stat": "ignore_close_weak",
+     "op": "flag",
+     "value": true,
+     "when": {
+      "troop_class": [
+       "horse_archer"
+      ]
+     }
+    }
+   ],
+   "examples": [
+    "gongsunzan",
+    "lvbu",
+    "dongzhuo",
+    "tadun"
+   ],
+   "kind": "generic"
+  },
+  {
+   "id": "wiap",
+   "name": "위압",
+   "hanja": "威壓",
+   "category": "무용",
+   "basis": "history",
+   "description": "호통 한 번에 적이 얼어붙는다(장판교). 인접 적 공격 −10%, 이 장수가 공격한 적은 25% 확률로 반격하지 못한다.",
+   "effect": [
+    {
+     "stat": "enemy_aura_atk",
+     "op": "mul",
+     "value": 0.9,
+     "when": {
+      "radius": 1
+     }
+    },
+    {
+     "stat": "inflict",
+     "op": "chance",
+     "value": 0.25,
+     "when": {
+      "status": "no_counter",
+      "attacking": true
+     }
+    }
+   ],
+   "examples": [
+    "zhangfei",
+    "xuchu",
+    "guanyu",
+    "dongzhuo"
+   ],
+   "kind": "generic"
+  },
+  {
+   "id": "howi",
+   "name": "호위",
+   "hanja": "護衛",
+   "category": "무용",
+   "basis": "history",
+   "description": "주군 곁을 지키는 방패. 인접 아군 군주가 받는 피해의 30%를 대신 받고, 군주와 붙어 있으면 방어 +0.1.",
+   "effect": [
+    {
+     "stat": "dmg_share",
+     "op": "add",
+     "value": 0.3,
+     "when": {
+      "protect": "lord",
+      "radius": 1
+     }
+    },
+    {
+     "stat": "def",
+     "op": "add",
+     "value": 0.1,
+     "when": {
+      "adjacent_lord": true
+     }
+    }
+   ],
+   "examples": [
+    "xuchu",
+    "dianwei",
+    "zhaoyun",
+    "r153",
+    "zhoutai"
+   ],
+   "kind": "generic"
+  },
+  {
+   "id": "bulgul",
+   "name": "불굴",
+   "hanja": "不屈",
+   "category": "무용",
+   "basis": "history",
+   "description": "몸에 열두 군데 상처를 입고도 물러서지 않는다. HP 30% 미만이면 방어 +0.15, 전투당 한 번 쓰러질 피해를 HP 1로 버틴다.",
+   "effect": [
+    {
+     "stat": "def",
+     "op": "add",
+     "value": 0.15,
+     "when": {
+      "hp_below": 0.3
+     }
+    },
+    {
+     "stat": "last_stand",
+     "op": "flag",
+     "value": 1
+    }
+   ],
+   "examples": [
+    "zhoutai",
+    "xiahoudun",
+    "huanggai",
+    "r144"
+   ],
+   "kind": "generic"
+  },
+  {
+   "id": "seonbong",
+   "name": "선봉",
+   "hanja": "先鋒",
+   "category": "무용",
+   "basis": "history",
+   "description": "언제나 앞장서는 장수. 이 부대의 전투 첫 공격 +25%.",
+   "effect": [
+    {
+     "stat": "atk",
+     "op": "mul",
+     "value": 1.25,
+     "when": {
+      "first_attack": true
+     }
+    }
+   ],
+   "examples": [
+    "weiyan",
+    "ganning",
+    "r056",
+    "r219",
+    "r317"
+   ],
+   "kind": "generic"
+  },
+  {
+   "id": "gyeolsa",
+   "name": "결사",
+   "hanja": "決死",
+   "category": "무용",
+   "basis": "history",
+   "description": "관을 짊어지고 나선 각오(방덕). HP 30% 미만이면 공격 +30%.",
+   "effect": [
+    {
+     "stat": "atk",
+     "op": "mul",
+     "value": 1.3,
+     "when": {
+      "hp_below": 0.3
+     }
+    }
+   ],
+   "examples": [
+    "r059",
+    "dianwei",
+    "lingtong",
+    "r162"
+   ],
+   "kind": "generic"
+  },
+  {
+   "id": "seondeung",
+   "name": "선등",
+   "hanja": "先登",
+   "category": "무용",
+   "basis": "history",
+   "description": "성벽에 가장 먼저 오르는 용사. 성문·성벽 공격 +30%, 성채 칸의 적 공격 +10%.",
+   "effect": [
+    {
+     "stat": "gate_atk",
+     "op": "mul",
+     "value": 1.3
+    },
+    {
+     "stat": "atk",
+     "op": "mul",
+     "value": 1.1,
+     "when": {
+      "target_terrain": [
+       "camp",
+       "village",
+       "plaza",
+       "gate",
+       "wall"
+      ]
+     }
+    }
+   ],
+   "examples": [
+    "r056",
+    "r319",
+    "sunjian",
+    "r278"
+   ],
+   "kind": "generic"
+  },
+  {
+   "id": "uiri",
+   "name": "의리",
+   "hanja": "義理",
+   "category": "무용",
+   "basis": "history",
+   "description": "의형제와 동료를 위해 싸운다. 인접 아군이 HP 50% 미만이면 공격 +15%.",
+   "effect": [
+    {
+     "stat": "atk",
+     "op": "mul",
+     "value": 1.15,
+     "when": {
+      "ally_adjacent_hp_below": 0.5
+     }
+    }
+   ],
+   "examples": [
+    "guanyu",
+    "zhangfei",
+    "r452",
+    "r130"
+   ],
+   "kind": "generic"
+  },
+  {
+   "id": "gangno",
+   "name": "강노",
+   "hanja": "強弩",
+   "category": "무용",
+   "basis": "history",
+   "description": "쇠뇌 부대 운용의 명수. 노병 공격 +12%, 관통 +0.15.",
+   "effect": [
+    {
+     "stat": "atk",
+     "op": "mul",
+     "value": 1.12,
+     "when": {
+      "troop_class": [
+       "crossbow"
+      ]
+     }
+    },
+    {
+     "stat": "pierce",
+     "op": "add",
+     "value": 0.15,
+     "when": {
+      "troop_class": [
+       "crossbow"
+      ]
+     }
+    }
+   ],
+   "examples": [
+    "r319",
+    "r137",
+    "zhugeliang"
+   ],
+   "kind": "generic"
+  },
+  {
+   "id": "manyong",
+   "name": "만용",
+   "hanja": "蠻勇",
+   "category": "무용",
+   "basis": "novel",
+   "description": "(연의) 남만의 거친 용맹. 남만 병종(등갑병·상병·중보병) 공격 +12%, 폭염·늪에서도 지치지 않는다.",
+   "effect": [
+    {
+     "stat": "atk",
+     "op": "mul",
+     "value": 1.12,
+     "when": {
+      "troop_id": [
+       "rattan",
+       "elephant",
+       "heavy",
+       "spear"
+      ]
+     }
+    },
+    {
+     "stat": "ignore_weather_atk",
+     "op": "flag",
+     "value": [
+      "heat"
+     ]
+    }
+   ],
+   "examples": [
+    "menghuo",
+    "r429",
+    "r433",
+    "r430"
+   ],
+   "kind": "generic"
+  },
+  {
+   "id": "gusu",
+   "name": "구수",
+   "hanja": "驅獸",
+   "category": "특수",
+   "basis": "novel",
+   "description": "(연의) 맹수와 코끼리를 부린다. 맹수 병과 공격 +20%, 공포 반경 +1, 폭주 확률 반감.",
+   "effect": [
+    {
+     "stat": "atk",
+     "op": "mul",
+     "value": 1.2,
+     "when": {
+      "troop_class": [
+       "beast"
+      ]
+     }
+    },
+    {
+     "stat": "terrify_radius",
+     "op": "add",
+     "value": 1,
+     "when": {
+      "troop_class": [
+       "beast"
+      ]
+     }
+    },
+    {
+     "stat": "rampage_chance",
+     "op": "mul",
+     "value": 0.5
+    }
+   ],
+   "examples": [
+    "r434",
+    "menghuo",
+    "r432"
+   ],
+   "kind": "generic"
+  },
+  {
+   "id": "tongryeong",
+   "name": "통령",
+   "hanja": "統領",
+   "category": "통솔",
+   "basis": "history",
+   "description": "대군을 한 몸처럼 부린다. 반경 2칸 아군 공격 +5%.",
+   "effect": [
+    {
+     "stat": "aura_atk",
+     "op": "mul",
+     "value": 1.05,
+     "when": {
+      "radius": 2
+     }
+    }
+   ],
+   "examples": [
+    "caocao",
+    "sunjian",
+    "yuanshao",
+    "r357",
+    "r276"
+   ],
+   "kind": "generic"
+  },
+  {
+   "id": "cheolbyeok",
+   "name": "철벽",
+   "hanja": "鐵壁",
+   "category": "통솔",
+   "basis": "history",
+   "description": "무너지지 않는 진. 방어 +0.08, 이동하지 않은 턴에는 추가 +0.05.",
+   "effect": [
+    {
+     "stat": "def",
+     "op": "add",
+     "value": 0.08
+    },
+    {
+     "stat": "def",
+     "op": "add",
+     "value": 0.05,
+     "when": {
+      "not_moved": true
+     }
+    }
+   ],
+   "examples": [
+    "caoren",
+    "r032",
+    "r068",
+    "r057"
+   ],
+   "kind": "generic"
+  },
+  {
+   "id": "suseong",
+   "name": "수성",
+   "hanja": "守城",
+   "category": "통솔",
+   "basis": "history",
+   "description": "성을 지키는 데 능하다. 진영·마을·성채 칸에서 방어 +0.15, 반격 배율 1.0.",
+   "effect": [
+    {
+     "stat": "def",
+     "op": "add",
+     "value": 0.15,
+     "when": {
+      "terrain": [
+       "camp",
+       "village",
+       "plaza",
+       "gate",
+       "wall"
+      ]
+     }
+    },
+    {
+     "stat": "counter_mult",
+     "op": "set",
+     "value": 1.0,
+     "when": {
+      "terrain": [
+       "camp",
+       "village",
+       "plaza",
+       "gate",
+       "wall"
+      ]
+     }
+    }
+   ],
+   "examples": [
+    "caoren",
+    "r068",
+    "r032",
+    "r192",
+    "r243"
+   ],
+   "kind": "generic"
+  },
+  {
+   "id": "sinsok",
+   "name": "신속",
+   "hanja": "神速",
+   "category": "통솔",
+   "basis": "history",
+   "description": "사흘에 오백 리, 엿새에 천 리(하후연). 이동 +1, 날씨 이동 감소를 받지 않는다.",
+   "effect": [
+    {
+     "stat": "move",
+     "op": "add",
+     "value": 1
+    },
+    {
+     "stat": "ignore_weather_move",
+     "op": "flag",
+     "value": true
+    }
+   ],
+   "examples": [
+    "xiahouyuan",
+    "simayi",
+    "r427"
+   ],
+   "kind": "generic"
+  },
+  {
+   "id": "geupseup",
+   "name": "급습",
+   "hanja": "急襲",
+   "category": "통솔",
+   "basis": "history",
+   "description": "적이 대비하기 전에 친다. 전투 1~2라운드 공격 +20%.",
+   "effect": [
+    {
+     "stat": "atk",
+     "op": "mul",
+     "value": 1.2,
+     "when": {
+      "turn_max": 2
+     }
+    }
+   ],
+   "examples": [
+    "xiahouyuan",
+    "lvmeng",
+    "r047",
+    "r400",
+    "simayi"
+   ],
+   "kind": "generic"
+  },
+  {
+   "id": "sanak",
+   "name": "산악",
+   "hanja": "山岳",
+   "category": "통솔",
+   "basis": "history",
+   "description": "험한 산길로 군을 이끈다(음평). 숲·언덕·너덜 등 산지 이동 비용 1, 산지에서 방어 +0.05.",
+   "effect": [
+    {
+     "stat": "terrain_cost",
+     "op": "set",
+     "value": 1,
+     "when": {
+      "terrain": [
+       "forest",
+       "hill",
+       "hill_high",
+       "scree",
+       "knoll",
+       "knoll_top",
+       "ramp",
+       "snow_forest",
+       "rocky_shore"
+      ]
+     }
+    },
+    {
+     "stat": "def",
+     "op": "add",
+     "value": 0.05,
+     "when": {
+      "terrain": [
+       "forest",
+       "hill",
+       "hill_high",
+       "scree",
+       "knoll",
+       "knoll_top",
+       "ramp",
+       "snow_forest",
+       "rocky_shore"
+      ]
+     }
+    }
+   ],
+   "examples": [
+    "r047",
+    "r137",
+    "zhanghe",
+    "r209",
+    "r427"
+   ],
+   "kind": "generic"
+  },
+  {
+   "id": "susen",
+   "name": "수전",
+   "hanja": "水戰",
+   "category": "통솔",
+   "basis": "history",
+   "description": "강과 바다의 싸움에 익숙하다. 물·배 칸에서 공격 +20%, 방어 +0.1, 수군 이동 +1.",
+   "effect": [
+    {
+     "stat": "atk",
+     "op": "mul",
+     "value": 1.2,
+     "when": {
+      "on_water": true
+     }
+    },
+    {
+     "stat": "def",
+     "op": "add",
+     "value": 0.1,
+     "when": {
+      "on_water": true
+     }
+    },
+    {
+     "stat": "move",
+     "op": "add",
+     "value": 1,
+     "when": {
+      "troop_class": [
+       "naval"
+      ]
+     }
+    }
+   ],
+   "examples": [
+    "ganning",
+    "zhouyu",
+    "r221",
+    "caimao",
+    "r457",
+    "lvmeng"
+   ],
+   "kind": "generic"
+  },
+  {
+   "id": "baekma",
+   "name": "백마",
+   "hanja": "白馬",
+   "category": "통솔",
+   "basis": "history",
+   "description": "백마의종을 거느린 북방 기마 지휘. 기병·기마궁 이동 +1, 평지 공격 +10%.",
+   "effect": [
+    {
+     "stat": "move",
+     "op": "add",
+     "value": 1,
+     "when": {
+      "troop_class": [
+       "cavalry",
+       "horse_archer"
+      ]
+     }
+    },
+    {
+     "stat": "atk",
+     "op": "mul",
+     "value": 1.1,
+     "when": {
+      "troop_class": [
+       "cavalry",
+       "horse_archer"
+      ],
+      "terrain": [
+       "grass",
+       "meadow",
+       "field",
+       "road",
+       "plateau",
+       "snow_plateau",
+       "plaza",
+       "ash",
+       "snow_road"
+      ]
+     }
+    }
+   ],
+   "examples": [
+    "gongsunzan",
+    "r377",
+    "r378"
+   ],
+   "kind": "generic"
+  },
+  {
+   "id": "yaseup",
+   "name": "야습",
+   "hanja": "夜襲",
+   "category": "통솔",
+   "basis": "history",
+   "description": "어둠을 틈타 적진을 친다(감녕 백기 습영). 밤·황혼 공격 +20%, 밤 이동·사거리 감소 무시.",
+   "effect": [
+    {
+     "stat": "atk",
+     "op": "mul",
+     "value": 1.2,
+     "when": {
+      "phase": [
+       "night",
+       "dusk"
+      ]
+     }
+    },
+    {
+     "stat": "ignore_dark",
+     "op": "flag",
+     "value": true
+    }
+   ],
+   "examples": [
+    "ganning",
+    "zhangliao",
+    "r052",
+    "r400"
+   ],
+   "kind": "generic"
+  },
+  {
+   "id": "bokbyeong",
+   "name": "매복",
+   "hanja": "埋伏",
+   "category": "통솔",
+   "basis": "history",
+   "description": "숨어 기다렸다가 친다. 숲·갈대·덤불 칸에서 숨은 채 첫 공격 +30%(2칸 밖에서 보이지 않음).",
+   "effect": [
+    {
+     "stat": "hidden",
+     "op": "flag",
+     "value": 2,
+     "when": {
+      "terrain": [
+       "forest",
+       "reed_bank",
+       "snow_forest",
+       "thicket",
+       "knoll"
+      ]
+     }
+    },
+    {
+     "stat": "atk",
+     "op": "mul",
+     "value": 1.3,
+     "when": {
+      "terrain": [
+       "forest",
+       "reed_bank",
+       "snow_forest",
+       "thicket",
+       "knoll"
+      ],
+      "first_attack": true
+     }
+    }
+   ],
+   "examples": [
+    "r347",
+    "r136",
+    "r137",
+    "r220",
+    "r303"
+   ],
+   "kind": "generic"
+  },
+  {
+   "id": "jinbeop",
+   "name": "진법",
+   "hanja": "陣法",
+   "category": "통솔",
+   "basis": "history",
+   "description": "진을 펼치는 법에 밝다. 반경 1칸 아군 방어 +0.05.",
+   "effect": [
+    {
+     "stat": "aura_def",
+     "op": "add",
+     "value": 0.05,
+     "when": {
+      "radius": 1
+     }
+    }
+   ],
+   "examples": [
+    "zhugeliang",
+    "zhanghe",
+    "r124",
+    "r311",
+    "jiangwei"
+   ],
+   "kind": "generic"
+  },
+  {
+   "id": "yongbyeong",
+   "name": "용병",
+   "hanja": "用兵",
+   "category": "통솔",
+   "basis": "history",
+   "description": "어떤 병종이든 부린다. 모든 병과 적성이 최소 B로 올라간다.",
+   "effect": [
+    {
+     "stat": "apt_floor",
+     "op": "set",
+     "value": "B"
+    }
+   ],
+   "examples": [
+    "caocao",
+    "simayi",
+    "luxun",
+    "zhouyu",
+    "r047"
+   ],
+   "kind": "generic"
+  },
+  {
+   "id": "dokjeon",
+   "name": "독전",
+   "hanja": "督戰",
+   "category": "통솔",
+   "basis": "history",
+   "description": "엄한 군율로 대열을 지킨다. 반경 1칸 아군 혼란·공포·궤주 면역, 자신 공격 +5%.",
+   "effect": [
+    {
+     "stat": "aura_immune",
+     "op": "set",
+     "value": [
+      "confuse",
+      "fear",
+      "rout"
+     ],
+     "when": {
+      "radius": 1
+     }
+    },
+    {
+     "stat": "atk",
+     "op": "mul",
+     "value": 1.05
+    }
+   ],
+   "examples": [
+    "r057",
+    "xuhuang",
+    "r297",
+    "r142"
+   ],
+   "kind": "generic"
+  },
+  {
+   "id": "yajeon",
+   "name": "야전",
+   "hanja": "野戰",
+   "category": "통솔",
+   "basis": "history",
+   "description": "들판의 회전(會戰)에 강하다. 평지 칸에서 공격 +10%.",
+   "effect": [
+    {
+     "stat": "atk",
+     "op": "mul",
+     "value": 1.1,
+     "when": {
+      "terrain": [
+       "grass",
+       "meadow",
+       "field",
+       "road",
+       "plateau",
+       "snow_plateau",
+       "plaza",
+       "ash",
+       "snow_road"
+      ]
+     }
+    }
+   ],
+   "examples": [
+    "sunjian",
+    "xuhuang",
+    "r293",
+    "lvbu"
+   ],
+   "kind": "generic"
+  },
+  {
+   "id": "bangyeok",
+   "name": "반격",
+   "hanja": "反擊",
+   "category": "통솔",
+   "basis": "history",
+   "description": "받아치는 데 능하다. 반격 배율 0.5 → 0.8.",
+   "effect": [
+    {
+     "stat": "counter_mult",
+     "op": "set",
+     "value": 0.8
+    }
+   ],
+   "examples": [
+    "xuhuang",
+    "zhanghe",
+    "r055"
+   ],
+   "kind": "generic"
+  },
+  {
+   "id": "naehan",
+   "name": "내한",
+   "hanja": "耐寒",
+   "category": "특수",
+   "basis": "history",
+   "description": "북방 한지에서 단련되었다. 눈 날씨 이동·공격 감소 없음, 설원·눈 숲 이동 비용 −1.",
+   "effect": [
+    {
+     "stat": "ignore_weather_move",
+     "op": "flag",
+     "value": [
+      "snow"
+     ]
+    },
+    {
+     "stat": "ignore_weather_atk",
+     "op": "flag",
+     "value": [
+      "snow"
+     ]
+    },
+    {
+     "stat": "terrain_cost",
+     "op": "add",
+     "value": -1,
+     "when": {
+      "terrain": [
+       "snow",
+       "snow_forest",
+       "snow_plateau"
+      ]
+     }
+    }
+   ],
+   "examples": [
+    "gongsunzan",
+    "r003",
+    "r384",
+    "r219",
+    "tadun"
+   ],
+   "kind": "generic"
+  },
+  {
+   "id": "gangpa",
+   "name": "간파",
+   "hanja": "看破",
+   "category": "지략",
+   "basis": "history",
+   "description": "적의 계략을 꿰뚫어 본다. 이 부대를 노린 전술 명중 −30%p, 매복 숨김 거리를 1로 줄여 본다.",
+   "effect": [
+    {
+     "stat": "tactic_resist",
+     "op": "add",
+     "value": 0.3
+    },
+    {
+     "stat": "reveal_hidden",
+     "op": "set",
+     "value": 1
+    }
+   ],
+   "examples": [
+    "simayi",
+    "r029",
+    "r028",
+    "guojia",
+    "r058"
+   ],
+   "kind": "generic"
+  },
+  {
+   "id": "gwimo",
+   "name": "귀모",
+   "hanja": "鬼謀",
+   "category": "지략",
+   "basis": "history",
+   "description": "귀신같은 꾀. 전술 명중 +15%p, 피해를 준 적을 20% 확률로 1라운드 혼란.",
+   "effect": [
+    {
+     "stat": "tactic_hit",
+     "op": "add",
+     "value": 0.15
+    },
+    {
+     "stat": "inflict",
+     "op": "chance",
+     "value": 0.2,
+     "when": {
+      "status": "confuse",
+      "tactic": [
+       "fire",
+       "water",
+       "rock",
+       "thunder"
+      ]
+     }
+    }
+   ],
+   "examples": [
+    "r029",
+    "r123",
+    "pangtong",
+    "r028"
+   ],
+   "kind": "generic"
+  },
+  {
+   "id": "sinsan",
+   "name": "신산",
+   "hanja": "神算",
+   "category": "지략",
+   "basis": "history",
+   "description": "앞을 내다보는 계산. 전술 위력 +20%.",
+   "effect": [
+    {
+     "stat": "tactic_power",
+     "op": "mul",
+     "value": 1.2
+    }
+   ],
+   "examples": [
+    "guojia",
+    "zhugeliang",
+    "zhouyu",
+    "r456"
+   ],
+   "kind": "generic"
+  },
+  {
+   "id": "hwagong",
+   "name": "화공",
+   "hanja": "火攻",
+   "category": "지략",
+   "basis": "history",
+   "description": "불로 적을 친다(적벽·이릉). 화계·화룡계 위력 +30%, 비에 의한 화계 감소 절반.",
+   "effect": [
+    {
+     "stat": "tactic_power",
+     "op": "mul",
+     "value": 1.3,
+     "when": {
+      "tactic": [
+       "fire",
+       "dragon",
+       "dragon_line"
+      ]
+     }
+    },
+    {
+     "stat": "weather_fire_penalty",
+     "op": "mul",
+     "value": 0.5
+    }
+   ],
+   "examples": [
+    "zhouyu",
+    "luxun",
+    "huanggai",
+    "r277",
+    "r457"
+   ],
+   "kind": "generic"
+  },
+  {
+   "id": "hwasin",
+   "name": "화신",
+   "hanja": "火神",
+   "category": "지략",
+   "basis": "history",
+   "description": "불길을 바람처럼 번지게 한다(연영 칠백 리를 불사름). 불 번짐 확률 +20%p, 불타는 칸 지속 +1라운드, 자기 편은 불 칸 피해 절반.",
+   "effect": [
+    {
+     "stat": "burn_spread",
+     "op": "add",
+     "value": 0.2
+    },
+    {
+     "stat": "burn_turns",
+     "op": "add",
+     "value": 1
+    },
+    {
+     "stat": "own_fire_dmg",
+     "op": "mul",
+     "value": 0.5
+    }
+   ],
+   "examples": [
+    "luxun",
+    "zhouyu",
+    "huanggai"
+   ],
+   "kind": "generic"
+  },
+  {
+   "id": "sugong",
+   "name": "수공",
+   "hanja": "水攻",
+   "category": "지략",
+   "basis": "history",
+   "description": "물을 끌어 적을 잠기게 한다(하비 수공). 수계 위력 +30%, 홍수 재해에서 아군 피해 절반.",
+   "effect": [
+    {
+     "stat": "tactic_power",
+     "op": "mul",
+     "value": 1.3,
+     "when": {
+      "tactic": [
+       "water",
+       "tail"
+      ]
+     }
+    },
+    {
+     "stat": "flood_dmg",
+     "op": "mul",
+     "value": 0.5,
+     "when": {
+      "allies": true
+     }
+    }
+   ],
+   "examples": [
+    "caocao",
+    "r028",
+    "guanyu",
+    "r349"
+   ],
+   "kind": "generic"
+  },
+  {
+   "id": "cheonmun",
+   "name": "천문",
+   "hanja": "天文",
+   "category": "지략",
+   "basis": "novel",
+   "description": "하늘을 읽는다(동남풍). 2라운드 뒤 날씨를 미리 안다, 이 부대는 날씨 감소를 받지 않는다, 바람·비를 쓰는 전술 +15%.",
+   "effect": [
+    {
+     "stat": "weather_forecast",
+     "op": "set",
+     "value": 2
+    },
+    {
+     "stat": "ignore_weather_move",
+     "op": "flag",
+     "value": true
+    },
+    {
+     "stat": "ignore_weather_atk",
+     "op": "flag",
+     "value": true
+    },
+    {
+     "stat": "tactic_power",
+     "op": "mul",
+     "value": 1.15,
+     "when": {
+      "tactic": [
+       "fire",
+       "thunder",
+       "water"
+      ]
+     }
+    }
+   ],
+   "examples": [
+    "zhugeliang",
+    "r468",
+    "zhangjiao",
+    "r205"
+   ],
+   "kind": "generic"
+  },
+  {
+   "id": "gyoran",
+   "name": "교란",
+   "hanja": "攪亂",
+   "category": "지략",
+   "basis": "history",
+   "description": "이간과 유언비어로 적을 흔든다(마초·한수 이간). 공격한 적을 20% 확률로 혼란.",
+   "effect": [
+    {
+     "stat": "inflict",
+     "op": "chance",
+     "value": 0.2,
+     "when": {
+      "status": "confuse",
+      "attacking": true
+     }
+    }
+   ],
+   "examples": [
+    "r029",
+    "diaochan",
+    "r360"
+   ],
+   "kind": "generic"
+  },
+  {
+   "id": "naengjeong",
+   "name": "냉정",
+   "hanja": "冷靜",
+   "category": "지략",
+   "basis": "history",
+   "description": "흔들리지 않는다. 혼란·공포·도발 면역.",
+   "effect": [
+    {
+     "stat": "immune",
+     "op": "set",
+     "value": [
+      "confuse",
+      "fear",
+      "taunt"
+     ]
+    }
+   ],
+   "examples": [
+    "simayi",
+    "luxun",
+    "zhaoyun",
+    "r037"
+   ],
+   "kind": "generic"
+  },
+  {
+   "id": "mujung",
+   "name": "무중",
+   "hanja": "霧中",
+   "category": "지략",
+   "basis": "novel",
+   "description": "안개 속 싸움에 능하다(초선차전). 안개에서 사거리 감소 무시, 공격 +15%.",
+   "effect": [
+    {
+     "stat": "ignore_weather_range",
+     "op": "flag",
+     "value": [
+      "fog"
+     ]
+    },
+    {
+     "stat": "atk",
+     "op": "mul",
+     "value": 1.15,
+     "when": {
+      "weather": [
+       "fog"
+      ]
+     }
+    }
+   ],
+   "examples": [
+    "zhugeliang",
+    "lvmeng",
+    "ganning"
+   ],
+   "kind": "generic"
+  },
+  {
+   "id": "yeonno",
+   "name": "연노",
+   "hanja": "連弩",
+   "category": "지략",
+   "basis": "history",
+   "description": "연노를 고안·개량했다. 노병 공격 +10%, 연노병 연사 +1회.",
+   "effect": [
+    {
+     "stat": "atk",
+     "op": "mul",
+     "value": 1.1,
+     "when": {
+      "troop_class": [
+       "crossbow"
+      ]
+     }
+    },
+    {
+     "stat": "multi_shot_hits",
+     "op": "add",
+     "value": 1,
+     "when": {
+      "troop_id": [
+       "liannu"
+      ]
+     }
+    }
+   ],
+   "examples": [
+    "zhugeliang",
+    "jiangwei",
+    "r194"
+   ],
+   "kind": "generic"
+  },
+  {
+   "id": "yosul",
+   "name": "요술",
+   "hanja": "妖術",
+   "category": "특수",
+   "basis": "novel",
+   "description": "(연의) 부적과 주술로 바람·우레를 부른다. 낙뢰계 위력 +30%, 아무 날씨에서나 낙뢰계 사용.",
+   "effect": [
+    {
+     "stat": "tactic_power",
+     "op": "mul",
+     "value": 1.3,
+     "when": {
+      "tactic": [
+       "thunder"
+      ]
+     }
+    },
+    {
+     "stat": "tactic_any_weather",
+     "op": "flag",
+     "value": [
+      "thunder"
+     ]
+    }
+   ],
+   "examples": [
+    "zhangjiao",
+    "zhangbao",
+    "r467",
+    "r434"
+   ],
+   "kind": "generic"
+  },
+  {
+   "id": "byeongnyeok",
+   "name": "벽력",
+   "hanja": "霹靂",
+   "category": "지략",
+   "basis": "history",
+   "description": "투석기(벽력거)로 성을 친다(관도). 낙석 위력 +30%, 성문 공격 +20%.",
+   "effect": [
+    {
+     "stat": "tactic_power",
+     "op": "mul",
+     "value": 1.3,
+     "when": {
+      "tactic": [
+       "rock"
+      ]
+     }
+    },
+    {
+     "stat": "gate_atk",
+     "op": "mul",
+     "value": 1.2
+    }
+   ],
+   "examples": [
+    "r031",
+    "r068",
+    "zhugeliang"
+   ],
+   "kind": "generic"
+  },
+  {
+   "id": "dunjeon",
+   "name": "둔전",
+   "hanja": "屯田",
+   "category": "정치",
+   "basis": "history",
+   "description": "싸우며 농사짓는다. 밭·논 칸에서 라운드마다 HP 5% 회복, 전략: 식량 생산 +15%.",
+   "effect": [
+    {
+     "stat": "heal_round",
+     "op": "add",
+     "value": 0.05,
+     "when": {
+      "terrain": [
+       "field",
+       "paddy"
+      ]
+     }
+    },
+    {
+     "stat": "campaign_food",
+     "op": "mul",
+     "value": 1.15
+    }
+   ],
+   "examples": [
+    "caocao",
+    "r047",
+    "r074",
+    "zhugeliang",
+    "xiahoudun"
+   ],
+   "kind": "generic"
+  },
+  {
+   "id": "bogeup",
+   "name": "보급",
+   "hanja": "補給",
+   "category": "정치",
+   "basis": "history",
+   "description": "군량을 끊기지 않게 대는 능력. 반경 1칸 아군 라운드마다 HP 3% 회복, 수송대 보급량 +2.",
+   "effect": [
+    {
+     "stat": "aura_heal",
+     "op": "add",
+     "value": 0.03,
+     "when": {
+      "radius": 1
+     }
+    },
+    {
+     "stat": "supply_stock",
+     "op": "add",
+     "value": 2
+    }
+   ],
+   "examples": [
+    "xunyu",
+    "r145",
+    "r148",
+    "r127",
+    "r456"
+   ],
+   "kind": "generic"
+  },
+  {
+   "id": "chise",
+   "name": "치세",
+   "hanja": "治世",
+   "category": "정치",
+   "basis": "history",
+   "description": "나라를 잘 다스린다. 전략: 금·식량 수입 +10%, 치안 +.",
+   "effect": [
+    {
+     "stat": "campaign_income",
+     "op": "mul",
+     "value": 1.1
+    },
+    {
+     "stat": "campaign_order",
+     "op": "add",
+     "value": 5
+    }
+   ],
+   "examples": [
+    "xunyu",
+    "r127",
+    "r032",
+    "r203",
+    "r333"
+   ],
+   "kind": "generic"
+  },
+  {
+   "id": "oegyo",
+   "name": "외교",
+   "hanja": "外交",
+   "category": "정치",
+   "basis": "history",
+   "description": "말로 동맹을 맺는다. 전략: 외교 성공률 +15%p. 전투: 적 장수 등용·투항 권유 +10%p.",
+   "effect": [
+    {
+     "stat": "campaign_diplomacy",
+     "op": "add",
+     "value": 0.15
+    },
+    {
+     "stat": "persuade",
+     "op": "add",
+     "value": 0.1
+    }
+   ],
+   "examples": [
+    "lusu",
+    "r148",
+    "r151",
+    "r208",
+    "r150"
+   ],
+   "kind": "generic"
+  },
+  {
+   "id": "gomu",
+   "name": "고무",
+   "hanja": "鼓舞",
+   "category": "매력",
+   "basis": "history",
+   "description": "병사의 사기를 끌어올린다. 고무 전술 효과 +50%, 고무 사거리 +1.",
+   "effect": [
+    {
+     "stat": "rally_power",
+     "op": "mul",
+     "value": 1.5
+    },
+    {
+     "stat": "rally_range",
+     "op": "add",
+     "value": 1
+    }
+   ],
+   "examples": [
+    "liubei",
+    "sunce",
+    "zhangliao",
+    "sunjian"
+   ],
+   "kind": "generic"
+  },
+  {
+   "id": "indeok",
+   "name": "인덕",
+   "hanja": "仁德",
+   "category": "매력",
+   "basis": "history",
+   "description": "백성과 병사가 따른다. 라운드마다 반경 1칸 아군 HP 4% 회복, 전략: 등용 +.",
+   "effect": [
+    {
+     "stat": "aura_heal",
+     "op": "add",
+     "value": 0.04,
+     "when": {
+      "radius": 1
+     }
+    },
+    {
+     "stat": "campaign_recruit",
+     "op": "add",
+     "value": 0.1
+    }
+   ],
+   "examples": [
+    "liubei",
+    "r455",
+    "sunquan"
+   ],
+   "kind": "generic"
+  },
+  {
+   "id": "myeongseong",
+   "name": "명성",
+   "hanja": "名聲",
+   "category": "매력",
+   "basis": "history",
+   "description": "이름만으로 사람이 모인다. 반경 2칸 아군 궤주·공포 면역, 전략: 징병 +10%.",
+   "effect": [
+    {
+     "stat": "aura_immune",
+     "op": "set",
+     "value": [
+      "rout",
+      "fear"
+     ],
+     "when": {
+      "radius": 2
+     }
+    },
+    {
+     "stat": "campaign_draft",
+     "op": "mul",
+     "value": 1.1
+    }
+   ],
+   "examples": [
+    "yuanshao",
+    "liubei",
+    "r276",
+    "yuanshu",
+    "zhangjiao"
+   ],
+   "kind": "generic"
+  },
+  {
+   "id": "myeongui",
+   "name": "명의",
+   "hanja": "名醫",
+   "category": "특수",
+   "basis": "history",
+   "description": "병을 고치는 의술. 2라운드마다 인접 아군 하나 HP 15% 회복·상태 이상 해제, 역병 재해 피해 무효.",
+   "effect": [
+    {
+     "stat": "heal_skill",
+     "op": "set",
+     "value": {
+      "amount": 0.15,
+      "cooldown": 2,
+      "cure": true
+     }
+    },
+    {
+     "stat": "plague_immune",
+     "op": "flag",
+     "value": true,
+     "when": {
+      "allies": true,
+      "radius": 1
+     }
+    }
+   ],
+   "examples": [
+    "r466",
+    "r472",
+    "r469"
+   ],
+   "kind": "generic"
+  },
+  {
+   "id": "nambang",
+   "name": "남방",
+   "hanja": "南方",
+   "category": "특수",
+   "basis": "history",
+   "description": "덥고 습한 남쪽 풍토에 익숙하다. 폭염 감소 없음, 늪·논·숲 이동 비용 −1.",
+   "effect": [
+    {
+     "stat": "ignore_weather_atk",
+     "op": "flag",
+     "value": [
+      "heat"
+     ]
+    },
+    {
+     "stat": "terrain_cost",
+     "op": "add",
+     "value": -1,
+     "when": {
+      "terrain": [
+       "marsh",
+       "paddy",
+       "forest"
+      ]
+     }
+    }
+   ],
+   "examples": [
+    "menghuo",
+    "r429",
+    "r402",
+    "r139",
+    "r141"
+   ],
+   "kind": "generic"
+  },
+  {
+   "id": "u_caocao",
+   "name": "간웅",
+   "hanja": "奸雄",
+   "kind": "unique",
+   "owner": "caocao",
+   "category": "고유",
+   "basis": "history",
+   "description": "치세의 능신, 난세의 간웅. 3칸 안 아군은 아군 전사에 사기를 잃지 않고, 2칸 아군 공격 +8%. 포획·투항 권유 +30%.",
+   "effect": [
+    {
+     "stat": "morale_guard",
+     "op": "flag",
+     "value": true,
+     "params": {
+      "aura": 3
+     }
+    },
+    {
+     "stat": "aura_atk",
+     "op": "mul",
+     "value": 1.08,
+     "when": {
+      "radius": 2
+     }
+    },
+    {
+     "stat": "persuade",
+     "op": "add",
+     "value": 0.3
+    }
+   ],
+   "awaken": [
+    {
+     "stat": "lifesteal",
+     "op": "add",
+     "value": 0.15
+    },
+    {
+     "stat": "stat_mult",
+     "op": "mul",
+     "value": 1.1,
+     "params": {
+      "stats": [
+       "lead"
+      ]
+     }
+    }
+   ],
+   "awaken_desc": "흡혈 15%, 통솔 ×1.1",
+   "hand": true
+  },
+  {
+   "id": "u_guanyu",
+   "name": "무성",
+   "hanja": "武聖",
+   "kind": "unique",
+   "owner": "guanyu",
+   "category": "고유",
+   "basis": "history",
+   "description": "안량을 벤 무위. 근접 공격 +20%, 필살 +10%p. 적을 쓰러뜨리면 2칸 안의 적이 공포(2라운드)·사기 −20.",
+   "effect": [
+    {
+     "stat": "atk",
+     "op": "mul",
+     "value": 1.2,
+     "when": {
+      "attacking": true,
+      "troop_class": [
+       "infantry",
+       "heavy",
+       "polearm",
+       "cavalry",
+       "naval",
+       "beast",
+       "militia"
+      ]
+     }
+    },
+    {
+     "stat": "crit",
+     "op": "add",
+     "value": 0.1
+    },
+    {
+     "stat": "kill_fear",
+     "op": "chance",
+     "value": 1.0,
+     "params": {
+      "radius": 2,
+      "turns": 2
+     }
+    },
+    {
+     "stat": "kill_morale",
+     "op": "add",
+     "value": 20,
+     "params": {
+      "radius": 2
+     }
+    }
+   ],
+   "awaken": [
+    {
+     "stat": "stat_mult",
+     "op": "mul",
+     "value": 1.1,
+     "params": {
+      "stats": [
+       "war"
+      ]
+     }
+    },
+    {
+     "stat": "enemy_aura_atk",
+     "op": "mul",
+     "value": 0.9,
+     "when": {
+      "radius": 1
+     }
+    }
+   ],
+   "awaken_desc": "무력 ×1.1, 곁의 적 공격 −10%",
+   "hand": true
+  },
+  {
+   "id": "u_xiahoudun",
+   "name": "발시담정",
+   "hanja": "拔矢啖睛",
+   "kind": "unique",
+   "owner": "xiahoudun",
+   "category": "고유",
+   "basis": "history",
+   "description": "화살 박힌 눈알을 삼킨 투혼. 전투당 한 번 HP 1로 버팀, HP 30% 미만이면 공격 +30%, 상태 이상 저항 50%.",
+   "effect": [
+    {
+     "stat": "last_stand",
+     "op": "flag",
+     "value": 1
+    },
+    {
+     "stat": "atk",
+     "op": "mul",
+     "value": 1.3,
+     "when": {
+      "hp_below": 0.3
+     }
+    },
+    {
+     "stat": "status_resist",
+     "op": "add",
+     "value": 0.5
+    }
+   ],
+   "awaken": [
+    {
+     "stat": "heal_round",
+     "op": "add",
+     "value": 0.05
+    }
+   ],
+   "awaken_desc": "라운드마다 HP 5%",
+   "hand": true
+  },
+  {
+   "id": "u_xiahouyuan",
+   "name": "신속",
+   "hanja": "神速",
+   "kind": "unique",
+   "owner": "xiahouyuan",
+   "category": "고유",
+   "basis": "history",
+   "description": "사흘에 5백 리, 엿새에 천 리. 이동 +1, 3칸 이상 달려 치면 +20%, 회피 10%.",
+   "effect": [
+    {
+     "stat": "move",
+     "op": "add",
+     "value": 1
+    },
+    {
+     "stat": "atk",
+     "op": "mul",
+     "value": 1.2,
+     "when": {
+      "moved_min": 3
+     }
+    },
+    {
+     "stat": "evade",
+     "op": "chance",
+     "value": 0.1
+    }
+   ],
+   "awaken": [
+    {
+     "stat": "double_strike",
+     "op": "chance",
+     "value": 0.15,
+     "params": {
+      "mult": 0.6
+     }
+    }
+   ],
+   "awaken_desc": "연격 15%",
+   "hand": true
+  },
+  {
+   "id": "u_caoren",
+   "name": "철벽수성",
+   "hanja": "鐵壁守城",
+   "kind": "unique",
+   "owner": "caoren",
+   "category": "고유",
+   "basis": "history",
+   "description": "강릉·번성을 지킨 수장. 진지·성에서 방어 +0.2·받는 피해 −20%·반격 1.0, 곁 아군 방어 +0.05.",
+   "effect": [
+    {
+     "stat": "def",
+     "op": "add",
+     "value": 0.2,
+     "when": {
+      "terrain": [
+       "camp",
+       "village",
+       "plaza",
+       "gate",
+       "wall"
+      ]
+     }
+    },
+    {
+     "stat": "dmg_taken",
+     "op": "mul",
+     "value": 0.8,
+     "when": {
+      "terrain": [
+       "camp",
+       "village",
+       "plaza",
+       "gate",
+       "wall"
+      ]
+     }
+    },
+    {
+     "stat": "counter_mult",
+     "op": "set",
+     "value": 1.0,
+     "when": {
+      "terrain": [
+       "camp",
+       "village",
+       "plaza",
+       "gate",
+       "wall"
+      ]
+     }
+    },
+    {
+     "stat": "aura_def",
+     "op": "add",
+     "value": 0.05,
+     "when": {
+      "radius": 1
+     }
+    }
+   ],
+   "awaken": [
+    {
+     "stat": "last_stand",
+     "op": "flag",
+     "value": 1
+    }
+   ],
+   "awaken_desc": "한 번 버팀",
+   "hand": true
+  },
+  {
+   "id": "u_xuchu",
+   "name": "호치",
+   "hanja": "虎痴",
+   "kind": "unique",
+   "owner": "xuchu",
+   "category": "고유",
+   "basis": "history",
+   "description": "알몸으로 마초와 겨룬 호걸. 근접 공격을 받으면 반드시 반격(배율 1.0), 근접 피해 −20%.",
+   "effect": [
+    {
+     "stat": "counter_always",
+     "op": "flag",
+     "value": true
+    },
+    {
+     "stat": "counter_mult",
+     "op": "set",
+     "value": 1.0
+    },
+    {
+     "stat": "dmg_taken",
+     "op": "mul",
+     "value": 0.8,
+     "when": {
+      "target_class": [
+       "infantry",
+       "heavy",
+       "polearm",
+       "cavalry",
+       "naval",
+       "beast",
+       "militia"
+      ]
+     }
+    }
+   ],
+   "awaken": [
+    {
+     "stat": "reflect",
+     "op": "add",
+     "value": 0.2
+    }
+   ],
+   "awaken_desc": "근접 피해 20% 반사",
+   "hand": true
+  },
+  {
+   "id": "u_dianwei",
+   "name": "악래",
+   "hanja": "惡來",
+   "kind": "unique",
+   "owner": "dianwei",
+   "category": "고유",
+   "basis": "history",
+   "description": "완성의 문을 홀로 막은 장사. 받은 근접 피해 25% 반사, 전투당 한 번 HP 1로 버팀, 방어 +0.1.",
+   "effect": [
+    {
+     "stat": "reflect",
+     "op": "add",
+     "value": 0.25
+    },
+    {
+     "stat": "last_stand",
+     "op": "flag",
+     "value": 1
+    },
+    {
+     "stat": "def",
+     "op": "add",
+     "value": 0.1
+    }
+   ],
+   "awaken": [
+    {
+     "stat": "counter_mult",
+     "op": "set",
+     "value": 1.0
+    },
+    {
+     "stat": "dmg_taken",
+     "op": "mul",
+     "value": 0.85
+    }
+   ],
+   "awaken_desc": "반격 1.0, 피해 −15%",
+   "hand": true
+  },
+  {
+   "id": "u_zhangliao",
+   "name": "위진소요진",
+   "hanja": "威震逍遙津",
+   "kind": "unique",
+   "owner": "zhangliao",
+   "category": "고유",
+   "basis": "history",
+   "description": "8백으로 10만을 친 기습. 3칸 안 적이 아군보다 많으면 공격 +35%, 첫 공격 +30%, 공격 시 공포 30%.",
+   "effect": [
+    {
+     "stat": "atk",
+     "op": "mul",
+     "value": 1.35,
+     "when": {
+      "outnumbered": true
+     }
+    },
+    {
+     "stat": "atk",
+     "op": "mul",
+     "value": 1.3,
+     "when": {
+      "first_attack": true
+     }
+    },
+    {
+     "stat": "inflict",
+     "op": "chance",
+     "value": 0.3,
+     "when": {
+      "status": "fear",
+      "attacking": true
+     },
+     "params": {
+      "turns": 2
+     }
+    }
+   ],
+   "awaken": [
+    {
+     "stat": "double_strike",
+     "op": "chance",
+     "value": 0.2,
+     "params": {
+      "mult": 0.6
+     }
+    }
+   ],
+   "awaken_desc": "연격 20%",
+   "hand": true
+  },
+  {
+   "id": "u_guojia",
+   "name": "귀재",
+   "hanja": "鬼才",
+   "kind": "unique",
+   "owner": "guojia",
+   "category": "고유",
+   "basis": "history",
+   "description": "십승십패의 책사. 계책 필중, 계책에 맞은 적 40% 혼란, 스킬 재사용 −1.",
+   "effect": [
+    {
+     "stat": "tactic_sure",
+     "op": "flag",
+     "value": true
+    },
+    {
+     "stat": "inflict",
+     "op": "chance",
+     "value": 0.4,
+     "when": {
+      "status": "confuse",
+      "tactic": [
+       "fire",
+       "water",
+       "rock",
+       "thunder",
+       "dragon",
+       "dragon_line",
+       "tail"
+      ]
+     },
+     "params": {
+      "turns": 1
+     }
+    },
+    {
+     "stat": "cooldown",
+     "op": "add",
+     "value": -1
+    }
+   ],
+   "awaken": [
+    {
+     "stat": "tactic_power",
+     "op": "mul",
+     "value": 1.2
+    }
+   ],
+   "awaken_desc": "계책 +20%",
+   "hand": true
+  },
+  {
+   "id": "u_zhangjiao",
+   "name": "천공장군",
+   "hanja": "天公將軍",
+   "kind": "unique",
+   "owner": "zhangjiao",
+   "category": "고유",
+   "basis": "history",
+   "description": "태평도의 교주. 낙뢰 위력 +50%·날씨 무관, 2칸 안 적 라운드마다 20% 혼란.",
+   "effect": [
+    {
+     "stat": "tactic_power",
+     "op": "mul",
+     "value": 1.5,
+     "when": {
+      "tactic": [
+       "thunder"
+      ]
+     }
+    },
+    {
+     "stat": "tactic_any_weather",
+     "op": "flag",
+     "value": [
+      "thunder"
+     ]
+    },
+    {
+     "stat": "aura_status",
+     "op": "chance",
+     "value": 0.2,
+     "when": {
+      "radius": 2
+     },
+     "params": {
+      "status": "confuse",
+      "turns": 1
+     }
+    }
+   ],
+   "awaken": [
+    {
+     "stat": "aura_pulse",
+     "op": "set",
+     "value": 1,
+     "params": {
+      "radius": 2,
+      "heal": 0.06,
+      "morale": 5,
+      "period": 1
+     }
+    }
+   ],
+   "awaken_desc": "2칸 아군 회복 6%·사기 +5",
+   "hand": true
+  },
+  {
+   "id": "u_zhangbao",
+   "name": "통어",
+   "hanja": "統御",
+   "kind": "unique",
+   "owner": "zhangbao",
+   "category": "고유",
+   "basis": "fiction",
+   "description": "장보의 지휘. 2칸 아군 공격 +6%·방어 +0.05. 지공장군으로 황건군을 이끔 통솔 ×1.08.",
+   "effect": [
+    {
+     "stat": "aura_atk",
+     "op": "mul",
+     "value": 1.06,
+     "when": {
+      "radius": 2
+     }
+    },
+    {
+     "stat": "aura_def",
+     "op": "add",
+     "value": 0.05,
+     "when": {
+      "radius": 2
+     }
+    },
+    {
+     "stat": "stat_mult",
+     "op": "mul",
+     "value": 1.08,
+     "params": {
+      "stats": [
+       "lead"
+      ]
+     }
+    }
+   ],
+   "awaken": [
+    {
+     "stat": "aura_pulse",
+     "op": "set",
+     "value": 1,
+     "params": {
+      "radius": 2,
+      "heal": 0.0,
+      "morale": 6,
+      "period": 1
+     }
+    }
+   ],
+   "awaken_desc": "2칸 아군 사기 +6/라운드",
+   "template": "lead"
+  },
+  {
+   "id": "u_huaxiong",
+   "name": "효웅",
+   "hanja": "驍雄",
+   "kind": "unique",
+   "owner": "huaxiong",
+   "category": "고유",
+   "basis": "history",
+   "description": "사수관의 맹장. 근접 공격을 받으면 반드시 반격(1.0), 첫 공격 +25%.",
+   "effect": [
+    {
+     "stat": "counter_always",
+     "op": "flag",
+     "value": true
+    },
+    {
+     "stat": "counter_mult",
+     "op": "set",
+     "value": 1.0
+    },
+    {
+     "stat": "atk",
+     "op": "mul",
+     "value": 1.25,
+     "when": {
+      "first_attack": true
+     }
+    }
+   ],
+   "awaken": [
+    {
+     "stat": "reflect",
+     "op": "add",
+     "value": 0.1
+    }
+   ],
+   "awaken_desc": "반사 10%",
+   "hand": true
+  },
+  {
+   "id": "u_lijue",
+   "name": "무위",
+   "hanja": "武威",
+   "kind": "unique",
+   "owner": "lijue",
+   "category": "고유",
+   "basis": "fiction",
+   "description": "이각의 무위. 근접 공격 +18%, 공격 시 20% 공포(1라운드). 장안을 장악한 서량 군벌 무력 ×1.08.",
+   "effect": [
+    {
+     "stat": "atk",
+     "op": "mul",
+     "value": 1.18,
+     "when": {
+      "attacking": true,
+      "troop_class": [
+       "infantry",
+       "heavy",
+       "polearm",
+       "cavalry",
+       "naval",
+       "beast",
+       "militia"
+      ]
+     }
+    },
+    {
+     "stat": "inflict",
+     "op": "chance",
+     "value": 0.2,
+     "when": {
+      "status": "fear",
+      "attacking": true
+     },
+     "params": {
+      "turns": 1
+     }
+    },
+    {
+     "stat": "stat_mult",
+     "op": "mul",
+     "value": 1.08,
+     "params": {
+      "stats": [
+       "war"
+      ]
+     }
+    }
+   ],
+   "awaken": [
+    {
+     "stat": "double_strike",
+     "op": "chance",
+     "value": 0.15,
+     "params": {
+      "mult": 0.6
+     }
+    }
+   ],
+   "awaken_desc": "연격 15%",
+   "template": "war"
+  },
+  {
+   "id": "u_guosi",
+   "name": "무위",
+   "hanja": "武威",
+   "kind": "unique",
+   "owner": "guosi",
+   "category": "고유",
+   "basis": "fiction",
+   "description": "곽사의 무위. 근접 공격 +18%, 공격 시 20% 공포(1라운드). 이각과 장안을 장악한 서량 장수 무력 ×1.08.",
+   "effect": [
+    {
+     "stat": "atk",
+     "op": "mul",
+     "value": 1.18,
+     "when": {
+      "attacking": true,
+      "troop_class": [
+       "infantry",
+       "heavy",
+       "polearm",
+       "cavalry",
+       "naval",
+       "beast",
+       "militia"
+      ]
+     }
+    },
+    {
+     "stat": "inflict",
+     "op": "chance",
+     "value": 0.2,
+     "when": {
+      "status": "fear",
+      "attacking": true
+     },
+     "params": {
+      "turns": 1
+     }
+    },
+    {
+     "stat": "stat_mult",
+     "op": "mul",
+     "value": 1.08,
+     "params": {
+      "stats": [
+       "war"
+      ]
+     }
+    }
+   ],
+   "awaken": [
+    {
+     "stat": "double_strike",
+     "op": "chance",
+     "value": 0.15,
+     "params": {
+      "mult": 0.6
+     }
+    }
+   ],
+   "awaken_desc": "연격 15%",
+   "template": "war"
+  },
+  {
+   "id": "u_zhouyu",
+   "name": "적벽화공",
+   "hanja": "赤壁火攻",
+   "kind": "unique",
+   "owner": "zhouyu",
+   "category": "고유",
+   "basis": "history",
+   "description": "적벽의 불. 화계류 위력 +60%·불 번짐 +35%·불 1라운드 더, 비의 화계 감소 80% 무시, 아군 불 피해 −70%.",
+   "effect": [
+    {
+     "stat": "tactic_power",
+     "op": "mul",
+     "value": 1.6,
+     "when": {
+      "tactic": [
+       "fire",
+       "dragon",
+       "dragon_line"
+      ]
+     }
+    },
+    {
+     "stat": "burn_spread",
+     "op": "add",
+     "value": 0.35
+    },
+    {
+     "stat": "burn_turns",
+     "op": "add",
+     "value": 1
+    },
+    {
+     "stat": "weather_fire_penalty",
+     "op": "mul",
+     "value": 0.2
+    },
+    {
+     "stat": "own_fire_dmg",
+     "op": "mul",
+     "value": 0.3
+    }
+   ],
+   "awaken": [
+    {
+     "stat": "tactic_sure",
+     "op": "flag",
+     "value": true,
+     "when": {
+      "tactic": [
+       "fire",
+       "dragon",
+       "dragon_line"
+      ]
+     }
+    },
+    {
+     "stat": "skill_power",
+     "op": "mul",
+     "value": 1.2
+    }
+   ],
+   "awaken_desc": "화계 필중, 스킬 +20%",
+   "hand": true
+  },
+  {
+   "id": "u_zhugeliang",
+   "name": "와룡",
+   "hanja": "臥龍",
+   "kind": "unique",
+   "owner": "zhugeliang",
+   "category": "고유",
+   "basis": "history",
+   "description": "천하삼분의 계. 계책·스킬이 반드시 맞고 위력 +30%, 스킬 재사용 −1라운드, 3라운드 날씨 예지, 날씨를 가리지 않는다.",
+   "effect": [
+    {
+     "stat": "tactic_sure",
+     "op": "flag",
+     "value": true
+    },
+    {
+     "stat": "tactic_power",
+     "op": "mul",
+     "value": 1.3
+    },
+    {
+     "stat": "skill_power",
+     "op": "mul",
+     "value": 1.15
+    },
+    {
+     "stat": "cooldown",
+     "op": "add",
+     "value": -1
+    },
+    {
+     "stat": "weather_forecast",
+     "op": "set",
+     "value": 3
+    },
+    {
+     "stat": "tactic_any_weather",
+     "op": "flag",
+     "value": true
+    }
+   ],
+   "awaken": [
+    {
+     "stat": "skill_resist",
+     "op": "chance",
+     "value": 0.3,
+     "params": {
+      "aura": 3
+     }
+    },
+    {
+     "stat": "skill_power",
+     "op": "mul",
+     "value": 1.15
+    }
+   ],
+   "awaken_desc": "3칸 아군 적 스킬 30% 무효, 스킬 위력 +15%",
+   "hand": true
+  },
+  {
+   "id": "u_huanggai",
+   "name": "고육지계",
+   "hanja": "苦肉之計",
+   "kind": "unique",
+   "owner": "huanggai",
+   "category": "고유",
+   "basis": "history",
+   "description": "몸을 상해 적을 속인 노장. HP 절반 미만 공격 +30%, 화계 +30%, 한 번 버팀.",
+   "effect": [
+    {
+     "stat": "atk",
+     "op": "mul",
+     "value": 1.3,
+     "when": {
+      "hp_below": 0.5
+     }
+    },
+    {
+     "stat": "tactic_power",
+     "op": "mul",
+     "value": 1.3,
+     "when": {
+      "tactic": [
+       "fire",
+       "dragon",
+       "dragon_line"
+      ]
+     }
+    },
+    {
+     "stat": "last_stand",
+     "op": "flag",
+     "value": 1
+    }
+   ],
+   "awaken": [
+    {
+     "stat": "burn_spread",
+     "op": "add",
+     "value": 0.2
+    }
+   ],
+   "awaken_desc": "불 번짐 +20%",
+   "hand": true
+  },
+  {
+   "id": "u_taishici",
+   "name": "신정일기",
+   "hanja": "神亭一騎",
+   "kind": "unique",
+   "owner": "taishici",
+   "category": "고유",
+   "basis": "history",
+   "description": "신정에서 손책과 맞붙은 용사. 홀로 있을 때 공격 +25%, 활 사거리 +1.",
+   "effect": [
+    {
+     "stat": "atk",
+     "op": "mul",
+     "value": 1.25,
+     "when": {
+      "no_adjacent_allies": true
+     }
+    },
+    {
+     "stat": "range",
+     "op": "add",
+     "value": 1,
+     "when": {
+      "troop_class": [
+       "archer",
+       "horse_archer"
+      ]
+     }
+    }
+   ],
+   "awaken": [
+    {
+     "stat": "crit",
+     "op": "add",
+     "value": 0.12
+    }
+   ],
+   "awaken_desc": "필살 +12%p",
+   "hand": true
+  },
+  {
+   "id": "u_ganning",
+   "name": "백기겁영",
+   "hanja": "百騎劫營",
+   "kind": "unique",
+   "owner": "ganning",
+   "category": "고유",
+   "basis": "history",
+   "description": "1백 기로 조조 진영을 친 밤. 밤·황혼 공격 +30%·연격 20%, 물 위 이동 +1.",
+   "effect": [
+    {
+     "stat": "atk",
+     "op": "mul",
+     "value": 1.3,
+     "when": {
+      "phase": [
+       "night",
+       "dusk"
+      ]
+     }
+    },
+    {
+     "stat": "double_strike",
+     "op": "chance",
+     "value": 0.2,
+     "when": {
+      "phase": [
+       "night",
+       "dusk"
+      ]
+     },
+     "params": {
+      "mult": 0.6
+     }
+    },
+    {
+     "stat": "move",
+     "op": "add",
+     "value": 1,
+     "when": {
+      "on_water": true
+     }
+    },
+    {
+     "stat": "ignore_dark",
+     "op": "flag",
+     "value": true
+    }
+   ],
+   "awaken": [
+    {
+     "stat": "kill_status",
+     "op": "set",
+     "value": "atk_up",
+     "params": {
+      "turns": 2
+     }
+    }
+   ],
+   "awaken_desc": "격파 시 공격 상승",
+   "hand": true
+  },
+  {
+   "id": "u_lusu",
+   "name": "합종연횡",
+   "hanja": "合從連橫",
+   "kind": "unique",
+   "owner": "lusu",
+   "category": "고유",
+   "basis": "history",
+   "description": "손유 동맹의 설계자. 2라운드마다 2칸 아군 회복 6%·사기 +5, 투항 권유 +20%.",
+   "effect": [
+    {
+     "stat": "aura_pulse",
+     "op": "set",
+     "value": 1,
+     "params": {
+      "radius": 2,
+      "heal": 0.06,
+      "morale": 5,
+      "period": 2
+     }
+    },
+    {
+     "stat": "persuade",
+     "op": "add",
+     "value": 0.2
+    }
+   ],
+   "awaken": [
+    {
+     "stat": "skill_resist",
+     "op": "chance",
+     "value": 0.25,
+     "params": {
+      "aura": 2
+     }
+    }
+   ],
+   "awaken_desc": "2칸 아군 적 스킬 25% 무효",
+   "hand": true
+  },
+  {
+   "id": "u_lingtong",
+   "name": "무위",
+   "hanja": "武威",
+   "kind": "unique",
+   "owner": "lingtong",
+   "category": "고유",
+   "basis": "fiction",
+   "description": "능통의 무위. 근접 공격 +18%, 공격 시 20% 공포(1라운드). 합비에서 손권을 구한 결사전 무력 ×1.08.",
+   "effect": [
+    {
+     "stat": "atk",
+     "op": "mul",
+     "value": 1.18,
+     "when": {
+      "attacking": true,
+      "troop_class": [
+       "infantry",
+       "heavy",
+       "polearm",
+       "cavalry",
+       "naval",
+       "beast",
+       "militia"
+      ]
+     }
+    },
+    {
+     "stat": "inflict",
+     "op": "chance",
+     "value": 0.2,
+     "when": {
+      "status": "fear",
+      "attacking": true
+     },
+     "params": {
+      "turns": 1
+     }
+    },
+    {
+     "stat": "stat_mult",
+     "op": "mul",
+     "value": 1.08,
+     "params": {
+      "stats": [
+       "war"
+      ]
+     }
+    }
+   ],
+   "awaken": [
+    {
+     "stat": "double_strike",
+     "op": "chance",
+     "value": 0.15,
+     "params": {
+      "mult": 0.6
+     }
+    }
+   ],
+   "awaken_desc": "연격 15%",
+   "template": "war"
+  },
+  {
+   "id": "u_liubei",
+   "name": "인덕",
+   "hanja": "仁德",
+   "kind": "unique",
+   "owner": "liubei",
+   "category": "고유",
+   "basis": "history",
+   "description": "백성이 따르는 덕. 아군 차례마다 3칸 안의 아군 HP 8% 회복·사기 +5, 3칸 안 아군은 공포·와해에 들지 않는다.",
+   "effect": [
+    {
+     "stat": "aura_pulse",
+     "op": "set",
+     "value": 1,
+     "params": {
+      "radius": 3,
+      "heal": 0.08,
+      "morale": 5,
+      "period": 1
+     }
+    },
+    {
+     "stat": "aura_immune",
+     "op": "set",
+     "value": [
+      "rout",
+      "fear"
+     ],
+     "when": {
+      "radius": 3
+     }
+    }
+   ],
+   "awaken": [
+    {
+     "stat": "aura_pulse",
+     "op": "set",
+     "value": 1,
+     "params": {
+      "radius": 3,
+      "heal": 0.04,
+      "morale": 5,
+      "period": 1
+     }
+    },
+    {
+     "stat": "aura_def",
+     "op": "add",
+     "value": 0.05,
+     "when": {
+      "radius": 3
+     }
+    }
+   ],
+   "awaken_desc": "회복 +4%·사기 +5, 3칸 방어 +0.05",
+   "hand": true
+  },
+  {
+   "id": "u_zhangfei",
+   "name": "장판호통",
+   "hanja": "長坂咆哮",
+   "kind": "unique",
+   "owner": "zhangfei",
+   "category": "고유",
+   "basis": "history",
+   "description": "장판교의 일갈. 2칸 안의 적이 라운드마다 35% 공포. 좁은 길(곁에 지날 칸 2개 이하)에 서면 받는 피해 −50%·방어 +0.15.",
+   "effect": [
+    {
+     "stat": "aura_status",
+     "op": "chance",
+     "value": 0.35,
+     "when": {
+      "radius": 2
+     },
+     "params": {
+      "status": "fear",
+      "turns": 1
+     }
+    },
+    {
+     "stat": "dmg_taken",
+     "op": "mul",
+     "value": 0.5,
+     "when": {
+      "narrow": true
+     }
+    },
+    {
+     "stat": "def",
+     "op": "add",
+     "value": 0.15,
+     "when": {
+      "narrow": true
+     }
+    },
+    {
+     "stat": "atk",
+     "op": "mul",
+     "value": 1.1,
+     "when": {
+      "troop_class": [
+       "infantry",
+       "heavy",
+       "polearm",
+       "cavalry",
+       "naval",
+       "beast",
+       "militia"
+      ]
+     }
+    }
+   ],
+   "awaken": [
+    {
+     "stat": "aura_status",
+     "op": "chance",
+     "value": 0.25,
+     "when": {
+      "radius": 2
+     },
+     "params": {
+      "status": "stun",
+      "turns": 1
+     }
+    }
+   ],
+   "awaken_desc": "2칸 적 기절 25%",
+   "hand": true
+  },
+  {
+   "id": "ilsin",
+   "name": "일신시담",
+   "hanja": "一身是膽",
+   "kind": "unique",
+   "owner": "zhaoyun",
+   "category": "고유",
+   "basis": "history",
+   "description": "장판의 단기. 원거리 피해 50% 감소, 적의 스킬·계책 25% 확률로 무효. 곁에 아군이 없으면 공격 +10%·방어 +0.1, 적을 쓰러뜨리면 HP 15% 회복. 장판파에서 홀로 서면 모든 원거리 공격과 적의 스킬·계책을 무효로 한다.",
+   "effect": [
+    {
+     "stat": "ranged_immune",
+     "op": "flag",
+     "value": true,
+     "when": {
+      "no_adjacent_allies": true,
+      "map": [
+       "changban"
+      ]
+     }
+    },
+    {
+     "stat": "skill_immune",
+     "op": "flag",
+     "value": true,
+     "when": {
+      "no_adjacent_allies": true,
+      "map": [
+       "changban"
+      ]
+     }
+    },
+    {
+     "stat": "atk",
+     "op": "mul",
+     "value": 1.1,
+     "when": {
+      "no_adjacent_allies": true
+     }
+    },
+    {
+     "stat": "def",
+     "op": "add",
+     "value": 0.1,
+     "when": {
+      "no_adjacent_allies": true
+     }
+    },
+    {
+     "stat": "kill_heal",
+     "op": "add",
+     "value": 0.15
+    },
+    {
+     "stat": "dmg_taken",
+     "op": "mul",
+     "value": 0.5,
+     "when": {
+      "target_class": [
+       "archer",
+       "crossbow",
+       "horse_archer"
+      ]
+     }
+    },
+    {
+     "stat": "skill_resist",
+     "op": "chance",
+     "value": 0.25
+    }
+   ],
+   "awaken": [
+    {
+     "stat": "evade",
+     "op": "chance",
+     "value": 0.2
+    },
+    {
+     "stat": "double_strike",
+     "op": "chance",
+     "value": 0.25,
+     "params": {
+      "mult": 0.6
+     }
+    }
+   ],
+   "awaken_desc": "회피 20%, 연격 25%",
+   "hand": true,
+   "examples": [
+    "zhaoyun"
+   ]
+  },
+  {
+   "id": "u_machao",
+   "name": "금마초",
+   "hanja": "錦馬超",
+   "kind": "unique",
+   "owner": "machao",
+   "category": "고유",
+   "basis": "history",
+   "description": "서량의 금빛 기병. 2칸 이상 달려 들이치면 공격 +20%, 뒤의 적까지 꿰뚫는다(60%). 기병 이동 +1.",
+   "effect": [
+    {
+     "stat": "atk",
+     "op": "mul",
+     "value": 1.2,
+     "when": {
+      "troop_class": [
+       "cavalry",
+       "horse_archer"
+      ],
+      "moved_min": 2
+     }
+    },
+    {
+     "stat": "pierce_through",
+     "op": "chance",
+     "value": 1.0,
+     "when": {
+      "moved_min": 2
+     },
+     "params": {
+      "mult": 0.6
+     }
+    },
+    {
+     "stat": "move",
+     "op": "add",
+     "value": 1,
+     "when": {
+      "troop_class": [
+       "cavalry",
+       "horse_archer"
+      ]
+     }
+    }
+   ],
+   "awaken": [
+    {
+     "stat": "stat_mult",
+     "op": "mul",
+     "value": 1.1,
+     "params": {
+      "stats": [
+       "war"
+      ]
+     }
+    },
+    {
+     "stat": "inflict",
+     "op": "chance",
+     "value": 0.3,
+     "when": {
+      "status": "fear",
+      "attacking": true
+     },
+     "params": {
+      "turns": 1
+     }
+    }
+   ],
+   "awaken_desc": "무력 ×1.1, 공포 30%",
+   "hand": true
+  },
+  {
+   "id": "u_huangzhong",
+   "name": "노익장",
+   "hanja": "老益壯",
+   "kind": "unique",
+   "owner": "huangzhong",
+   "category": "고유",
+   "basis": "history",
+   "description": "정군산의 노장. 원거리 공격 +15%, HP 절반 미만이면 +35% 더, 활 사거리 +1, 필살 +10%p.",
+   "effect": [
+    {
+     "stat": "atk",
+     "op": "mul",
+     "value": 1.15,
+     "when": {
+      "troop_class": [
+       "archer",
+       "crossbow",
+       "horse_archer"
+      ]
+     }
+    },
+    {
+     "stat": "atk",
+     "op": "mul",
+     "value": 1.35,
+     "when": {
+      "hp_below": 0.5
+     }
+    },
+    {
+     "stat": "range",
+     "op": "add",
+     "value": 1,
+     "when": {
+      "troop_class": [
+       "archer",
+       "horse_archer"
+      ]
+     }
+    },
+    {
+     "stat": "crit",
+     "op": "add",
+     "value": 0.1
+    }
+   ],
+   "awaken": [
+    {
+     "stat": "pierce",
+     "op": "add",
+     "value": 0.3
+    }
+   ],
+   "awaken_desc": "관통 +0.3",
+   "hand": true
+  },
+  {
+   "id": "u_weiyan",
+   "name": "자오곡계",
+   "hanja": "子午谷計",
+   "kind": "unique",
+   "owner": "weiyan",
+   "category": "고유",
+   "basis": "history",
+   "description": "자오곡으로 장안을 치자던 맹장. 3라운드까지 공격 +30%, 이동 +1.",
+   "effect": [
+    {
+     "stat": "atk",
+     "op": "mul",
+     "value": 1.3,
+     "when": {
+      "turn_max": 3
+     }
+    },
+    {
+     "stat": "move",
+     "op": "add",
+     "value": 1
+    }
+   ],
+   "awaken": [
+    {
+     "stat": "crit",
+     "op": "add",
+     "value": 0.1
+    }
+   ],
+   "awaken_desc": "필살 +10%p",
+   "hand": true
+  },
+  {
+   "id": "u_pangtong",
+   "name": "봉추",
+   "hanja": "鳳雛",
+   "kind": "unique",
+   "owner": "pangtong",
+   "category": "고유",
+   "basis": "history",
+   "description": "연환계의 설계자. 계책 위력 +35%, 계책에 맞은 적 30% 속박.",
+   "effect": [
+    {
+     "stat": "tactic_power",
+     "op": "mul",
+     "value": 1.35
+    },
+    {
+     "stat": "inflict",
+     "op": "chance",
+     "value": 0.3,
+     "when": {
+      "status": "bind",
+      "tactic": [
+       "fire",
+       "water",
+       "rock",
+       "thunder",
+       "dragon",
+       "dragon_line",
+       "tail"
+      ]
+     },
+     "params": {
+      "turns": 1
+     }
+    }
+   ],
+   "awaken": [
+    {
+     "stat": "burn_spread",
+     "op": "add",
+     "value": 0.2
+    },
+    {
+     "stat": "cooldown",
+     "op": "add",
+     "value": -1
+    }
+   ],
+   "awaken_desc": "번짐 +20%, 재사용 −1",
+   "hand": true
+  },
+  {
+   "id": "u_jiangwei",
+   "name": "담대여란",
+   "hanja": "膽大如卵",
+   "kind": "unique",
+   "owner": "jiangwei",
+   "category": "고유",
+   "basis": "history",
+   "description": "쓸개가 달걀만 했다는 후계자. 공격 +12%, 계책 +20%, 연격 15%.",
+   "effect": [
+    {
+     "stat": "atk",
+     "op": "mul",
+     "value": 1.12
+    },
+    {
+     "stat": "tactic_power",
+     "op": "mul",
+     "value": 1.2
+    },
+    {
+     "stat": "double_strike",
+     "op": "chance",
+     "value": 0.15,
+     "params": {
+      "mult": 0.6
+     }
+    }
+   ],
+   "awaken": [
+    {
+     "stat": "tactic_hit",
+     "op": "add",
+     "value": 0.15
+    }
+   ],
+   "awaken_desc": "계책 명중 +15%p",
+   "hand": true
+  },
+  {
+   "id": "u_sunjian",
+   "name": "강동맹호",
+   "hanja": "江東猛虎",
+   "kind": "unique",
+   "owner": "sunjian",
+   "category": "고유",
+   "basis": "history",
+   "description": "동탁군을 먼저 깬 범. 첫 공격 +25%, 2칸 아군 공격 +6%, 상태 이상 저항 30%.",
+   "effect": [
+    {
+     "stat": "atk",
+     "op": "mul",
+     "value": 1.25,
+     "when": {
+      "first_attack": true
+     }
+    },
+    {
+     "stat": "aura_atk",
+     "op": "mul",
+     "value": 1.06,
+     "when": {
+      "radius": 2
+     }
+    },
+    {
+     "stat": "status_resist",
+     "op": "add",
+     "value": 0.3
+    }
+   ],
+   "awaken": [
+    {
+     "stat": "double_strike",
+     "op": "chance",
+     "value": 0.15,
+     "params": {
+      "mult": 0.6
+     }
+    }
+   ],
+   "awaken_desc": "연격 15%",
+   "hand": true
+  },
+  {
+   "id": "u_sunce",
+   "name": "소패왕",
+   "hanja": "小霸王",
+   "kind": "unique",
+   "owner": "sunce",
+   "category": "고유",
+   "basis": "history",
+   "description": "강동을 휩쓴 패왕. 2칸 이상 달려 치면 +20%, 연격 20%, 적을 쓰러뜨리면 공격 상승(2라운드).",
+   "effect": [
+    {
+     "stat": "atk",
+     "op": "mul",
+     "value": 1.2,
+     "when": {
+      "moved_min": 2
+     }
+    },
+    {
+     "stat": "double_strike",
+     "op": "chance",
+     "value": 0.2,
+     "params": {
+      "mult": 0.6
+     }
+    },
+    {
+     "stat": "kill_status",
+     "op": "set",
+     "value": "atk_up",
+     "params": {
+      "turns": 2
+     }
+    }
+   ],
+   "awaken": [
+    {
+     "stat": "stat_mult",
+     "op": "mul",
+     "value": 1.1,
+     "params": {
+      "stats": [
+       "war"
+      ]
+     }
+    }
+   ],
+   "awaken_desc": "무력 ×1.1",
+   "hand": true
+  },
+  {
+   "id": "u_sunquan",
+   "name": "수성지주",
+   "hanja": "守成之主",
+   "kind": "unique",
+   "owner": "sunquan",
+   "category": "고유",
+   "basis": "history",
+   "description": "강동을 지킨 군주. 2라운드마다 2칸 아군 HP 8% 회복·사기 +6, 2칸 아군 방어 +0.08.",
+   "effect": [
+    {
+     "stat": "aura_pulse",
+     "op": "set",
+     "value": 1,
+     "params": {
+      "radius": 2,
+      "heal": 0.08,
+      "morale": 6,
+      "period": 2
+     }
+    },
+    {
+     "stat": "aura_def",
+     "op": "add",
+     "value": 0.08,
+     "when": {
+      "radius": 2
+     }
+    }
+   ],
+   "awaken": [
+    {
+     "stat": "aura_atk",
+     "op": "mul",
+     "value": 1.06,
+     "when": {
+      "radius": 2
+     }
+    }
+   ],
+   "awaken_desc": "2칸 아군 공격 +6%",
+   "hand": true
+  },
+  {
+   "id": "u_lvmeng",
+   "name": "백의도강",
+   "hanja": "白衣渡江",
+   "kind": "unique",
+   "owner": "lvmeng",
+   "category": "고유",
+   "basis": "history",
+   "description": "흰 옷으로 강을 건넌 기습. 첫 공격 +40%, 물 위 방어 +0.15.",
+   "effect": [
+    {
+     "stat": "atk",
+     "op": "mul",
+     "value": 1.4,
+     "when": {
+      "first_attack": true
+     }
+    },
+    {
+     "stat": "def",
+     "op": "add",
+     "value": 0.15,
+     "when": {
+      "on_water": true
+     }
+    }
+   ],
+   "awaken": [
+    {
+     "stat": "tactic_power",
+     "op": "mul",
+     "value": 1.2
+    }
+   ],
+   "awaken_desc": "계책 +20%",
+   "hand": true
+  },
+  {
+   "id": "u_luxun",
+   "name": "연영화공",
+   "hanja": "火燒連營",
+   "kind": "unique",
+   "owner": "luxun",
+   "category": "고유",
+   "basis": "history",
+   "description": "이릉의 불. 화계류 위력 +50%·번짐 +30%, 계책 명중 +20%p.",
+   "effect": [
+    {
+     "stat": "tactic_power",
+     "op": "mul",
+     "value": 1.5,
+     "when": {
+      "tactic": [
+       "fire",
+       "dragon",
+       "dragon_line"
+      ]
+     }
+    },
+    {
+     "stat": "burn_spread",
+     "op": "add",
+     "value": 0.3
+    },
+    {
+     "stat": "tactic_hit",
+     "op": "add",
+     "value": 0.2
+    }
+   ],
+   "awaken": [
+    {
+     "stat": "cooldown",
+     "op": "add",
+     "value": -1
+    },
+    {
+     "stat": "tactic_power",
+     "op": "mul",
+     "value": 1.15
+    }
+   ],
+   "awaken_desc": "재사용 −1, 계책 +15%",
+   "hand": true
+  },
+  {
+   "id": "u_zhoutai",
+   "name": "불사신",
+   "hanja": "不死身",
+   "kind": "unique",
+   "owner": "zhoutai",
+   "category": "고유",
+   "basis": "history",
+   "description": "손권을 지키다 열두 군데 상처. 두 번 HP 1로 버팀, 라운드마다 HP 6%, HP 절반 미만 피해 −15%.",
+   "effect": [
+    {
+     "stat": "last_stand",
+     "op": "flag",
+     "value": 2
+    },
+    {
+     "stat": "heal_round",
+     "op": "add",
+     "value": 0.06
+    },
+    {
+     "stat": "dmg_taken",
+     "op": "mul",
+     "value": 0.85,
+     "when": {
+      "hp_below": 0.5
+     }
+    }
+   ],
+   "awaken": [
+    {
+     "stat": "reflect",
+     "op": "add",
+     "value": 0.15
+    }
+   ],
+   "awaken_desc": "반사 15%",
+   "hand": true
+  },
+  {
+   "id": "u_simayi",
+   "name": "응시낭고",
+   "hanja": "鷹視狼顧",
+   "kind": "unique",
+   "owner": "simayi",
+   "category": "고유",
+   "basis": "history",
+   "description": "매처럼 보고 이리처럼 돌아본다. 숨은 적을 4칸에서 간파, 2칸 안 아군이 받는 적 스킬 50% 반계(무효), 계책 저항 +0.5.",
+   "effect": [
+    {
+     "stat": "reveal_hidden",
+     "op": "set",
+     "value": 4
+    },
+    {
+     "stat": "skill_resist",
+     "op": "chance",
+     "value": 0.5,
+     "params": {
+      "aura": 2
+     }
+    },
+    {
+     "stat": "tactic_resist",
+     "op": "add",
+     "value": 0.5
+    },
+    {
+     "stat": "def",
+     "op": "add",
+     "value": 0.1,
+     "when": {
+      "not_moved": true
+     }
+    }
+   ],
+   "awaken": [
+    {
+     "stat": "tactic_power",
+     "op": "mul",
+     "value": 1.25
+    },
+    {
+     "stat": "cooldown",
+     "op": "add",
+     "value": -1
+    }
+   ],
+   "awaken_desc": "계책 +25%, 재사용 −1",
+   "hand": true
+  },
+  {
+   "id": "u_xuhuang",
+   "name": "주아부풍",
+   "hanja": "周亞夫之風",
+   "kind": "unique",
+   "owner": "xuhuang",
+   "category": "고유",
+   "basis": "history",
+   "description": "번성 포위를 푼 장수. 움직이지 않으면 방어 +0.12, 반격 1.0, 공격 시 30% 방어 하락.",
+   "effect": [
+    {
+     "stat": "def",
+     "op": "add",
+     "value": 0.12,
+     "when": {
+      "not_moved": true
+     }
+    },
+    {
+     "stat": "counter_mult",
+     "op": "set",
+     "value": 1.0
+    },
+    {
+     "stat": "inflict",
+     "op": "chance",
+     "value": 0.3,
+     "when": {
+      "status": "def_down",
+      "attacking": true
+     },
+     "params": {
+      "turns": 2
+     }
+    }
+   ],
+   "awaken": [
+    {
+     "stat": "pierce",
+     "op": "add",
+     "value": 0.2
+    }
+   ],
+   "awaken_desc": "관통 +0.2",
+   "hand": true
+  },
+  {
+   "id": "u_zhanghe",
+   "name": "교변",
+   "hanja": "巧變",
+   "kind": "unique",
+   "owner": "zhanghe",
+   "category": "고유",
+   "basis": "history",
+   "description": "제갈량도 꺼린 임기응변. 험지 이동 1, 험지 공격 +15%, 회피 15%.",
+   "effect": [
+    {
+     "stat": "terrain_cost",
+     "op": "set",
+     "value": 1,
+     "when": {
+      "terrain": [
+       "forest",
+       "hill",
+       "hill_high",
+       "scree",
+       "knoll",
+       "knoll_top",
+       "ramp",
+       "snow_forest",
+       "rocky_shore",
+       "mountain",
+       "thicket"
+      ]
+     }
+    },
+    {
+     "stat": "atk",
+     "op": "mul",
+     "value": 1.15,
+     "when": {
+      "terrain": [
+       "forest",
+       "hill",
+       "hill_high",
+       "scree",
+       "knoll",
+       "knoll_top",
+       "ramp",
+       "snow_forest",
+       "rocky_shore",
+       "mountain",
+       "thicket"
+      ]
+     }
+    },
+    {
+     "stat": "evade",
+     "op": "chance",
+     "value": 0.15
+    }
+   ],
+   "awaken": [
+    {
+     "stat": "double_strike",
+     "op": "chance",
+     "value": 0.15,
+     "params": {
+      "mult": 0.6
+     }
+    }
+   ],
+   "awaken_desc": "연격 15%",
+   "hand": true
+  },
+  {
+   "id": "u_xunyu",
+   "name": "왕좌지재",
+   "hanja": "王佐之才",
+   "kind": "unique",
+   "owner": "xunyu",
+   "category": "고유",
+   "basis": "history",
+   "description": "왕을 보좌할 재목. 3칸 아군 사기 라운드마다 +10, 2칸 아군 적 스킬 20% 무효.",
+   "effect": [
+    {
+     "stat": "aura_pulse",
+     "op": "set",
+     "value": 1,
+     "params": {
+      "radius": 3,
+      "heal": 0.0,
+      "morale": 10,
+      "period": 1
+     }
+    },
+    {
+     "stat": "skill_resist",
+     "op": "chance",
+     "value": 0.2,
+     "params": {
+      "aura": 2
+     }
+    }
+   ],
+   "awaken": [
+    {
+     "stat": "aura_pulse",
+     "op": "set",
+     "value": 1,
+     "params": {
+      "radius": 3,
+      "heal": 0.05,
+      "morale": 0,
+      "period": 1
+     }
+    }
+   ],
+   "awaken_desc": "3칸 아군 회복 5%",
+   "hand": true
+  },
+  {
+   "id": "u_lvbu",
+   "name": "천하무쌍",
+   "hanja": "天下無雙",
+   "kind": "unique",
+   "owner": "lvbu",
+   "category": "고유",
+   "basis": "history",
+   "description": "사람 가운데 여포. 무력·통솔 ×1.4(HP·공격 다시 계산), 필살 +15%p. 2칸 안의 적은 라운드마다 50% 확률로 공포에 질리고, 곁의 적은 공격 −15%.",
+   "effect": [
+    {
+     "stat": "stat_mult",
+     "op": "mul",
+     "value": 1.4,
+     "params": {
+      "stats": [
+       "war",
+       "lead"
+      ]
+     }
+    },
+    {
+     "stat": "crit",
+     "op": "add",
+     "value": 0.15
+    },
+    {
+     "stat": "aura_status",
+     "op": "chance",
+     "value": 0.5,
+     "when": {
+      "radius": 2
+     },
+     "params": {
+      "status": "fear",
+      "turns": 1
+     }
+    },
+    {
+     "stat": "enemy_aura_atk",
+     "op": "mul",
+     "value": 0.85,
+     "when": {
+      "radius": 1
+     }
+    }
+   ],
+   "awaken": [
+    {
+     "stat": "double_strike",
+     "op": "chance",
+     "value": 0.3,
+     "params": {
+      "mult": 0.7
+     }
+    },
+    {
+     "stat": "kill_fear",
+     "op": "chance",
+     "value": 1.0,
+     "params": {
+      "radius": 2,
+      "turns": 2
+     }
+    }
+   ],
+   "awaken_desc": "연격 30%, 격파 시 2칸 공포",
+   "hand": true
+  },
+  {
+   "id": "u_dongzhuo",
+   "name": "폭정",
+   "hanja": "暴政",
+   "kind": "unique",
+   "owner": "dongzhuo",
+   "category": "고유",
+   "basis": "history",
+   "description": "낙양을 불태운 권신. 통솔 ×1.15, 2칸 적 공격 −10%, 받는 피해 −10%.",
+   "effect": [
+    {
+     "stat": "stat_mult",
+     "op": "mul",
+     "value": 1.15,
+     "params": {
+      "stats": [
+       "lead"
+      ]
+     }
+    },
+    {
+     "stat": "enemy_aura_atk",
+     "op": "mul",
+     "value": 0.9,
+     "when": {
+      "radius": 2
+     }
+    },
+    {
+     "stat": "dmg_taken",
+     "op": "mul",
+     "value": 0.9
+    }
+   ],
+   "awaken": [
+    {
+     "stat": "lifesteal",
+     "op": "add",
+     "value": 0.1
+    }
+   ],
+   "awaken_desc": "흡혈 10%",
+   "hand": true
+  },
+  {
+   "id": "u_yuanshao",
+   "name": "사세삼공",
+   "hanja": "四世三公",
+   "kind": "unique",
+   "owner": "yuanshao",
+   "category": "고유",
+   "basis": "history",
+   "description": "4대에 걸쳐 삼공을 낸 명문. 3칸 아군 사기 라운드마다 +8, 방어 +0.06.",
+   "effect": [
+    {
+     "stat": "aura_pulse",
+     "op": "set",
+     "value": 1,
+     "params": {
+      "radius": 3,
+      "heal": 0.0,
+      "morale": 8,
+      "period": 1
+     }
+    },
+    {
+     "stat": "aura_def",
+     "op": "add",
+     "value": 0.06,
+     "when": {
+      "radius": 3
+     }
+    }
+   ],
+   "awaken": [
+    {
+     "stat": "stat_mult",
+     "op": "mul",
+     "value": 1.1,
+     "params": {
+      "stats": [
+       "lead"
+      ]
+     }
+    }
+   ],
+   "awaken_desc": "통솔 ×1.1",
+   "hand": true
+  },
+  {
+   "id": "u_gongsunzan",
+   "name": "백마장군",
+   "hanja": "白馬將軍",
+   "kind": "unique",
+   "owner": "gongsunzan",
+   "category": "고유",
+   "basis": "history",
+   "description": "백마의종을 거느린 북방의 장수. 기병 이동 +1·공격 +15%, 2칸 아군 공격 +5%.",
+   "effect": [
+    {
+     "stat": "move",
+     "op": "add",
+     "value": 1,
+     "when": {
+      "troop_class": [
+       "cavalry",
+       "horse_archer"
+      ]
+     }
+    },
+    {
+     "stat": "atk",
+     "op": "mul",
+     "value": 1.15,
+     "when": {
+      "troop_class": [
+       "cavalry",
+       "horse_archer"
+      ]
+     }
+    },
+    {
+     "stat": "aura_atk",
+     "op": "mul",
+     "value": 1.05,
+     "when": {
+      "radius": 2
+     }
+    }
+   ],
+   "awaken": [
+    {
+     "stat": "evade",
+     "op": "chance",
+     "value": 0.1
+    }
+   ],
+   "awaken_desc": "회피 10%",
+   "hand": true
+  },
+  {
+   "id": "u_yanliang",
+   "name": "하북상장",
+   "hanja": "河北上將",
+   "kind": "unique",
+   "owner": "yanliang",
+   "category": "고유",
+   "basis": "history",
+   "description": "원소의 으뜸 장수. 첫 공격 +45%, 필살 +8%p.",
+   "effect": [
+    {
+     "stat": "atk",
+     "op": "mul",
+     "value": 1.45,
+     "when": {
+      "first_attack": true
+     }
+    },
+    {
+     "stat": "crit",
+     "op": "add",
+     "value": 0.08
+    }
+   ],
+   "awaken": [
+    {
+     "stat": "double_strike",
+     "op": "chance",
+     "value": 0.15,
+     "params": {
+      "mult": 0.6
+     }
+    }
+   ],
+   "awaken_desc": "연격 15%",
+   "hand": true
+  },
+  {
+   "id": "u_wenchou",
+   "name": "하북쌍웅",
+   "hanja": "河北雙雄",
+   "kind": "unique",
+   "owner": "wenchou",
+   "category": "고유",
+   "basis": "history",
+   "description": "안량과 짝을 이룬 맹장. 연격 25%, 공격 +10%.",
+   "effect": [
+    {
+     "stat": "double_strike",
+     "op": "chance",
+     "value": 0.25,
+     "params": {
+      "mult": 0.6
+     }
+    },
+    {
+     "stat": "atk",
+     "op": "mul",
+     "value": 1.1
+    }
+   ],
+   "awaken": [
+    {
+     "stat": "crit",
+     "op": "add",
+     "value": 0.08
+    }
+   ],
+   "awaken_desc": "필살 +8%p",
+   "hand": true
+  },
+  {
+   "id": "u_diaochan",
+   "name": "경국지색",
+   "hanja": "傾國之色",
+   "kind": "unique",
+   "owner": "diaochan",
+   "category": "고유",
+   "basis": "history",
+   "description": "연환계의 미인. 곁의 적 라운드마다 30% 혼란, 회피 15%.",
+   "effect": [
+    {
+     "stat": "aura_status",
+     "op": "chance",
+     "value": 0.3,
+     "when": {
+      "radius": 1
+     },
+     "params": {
+      "status": "confuse",
+      "turns": 1
+     }
+    },
+    {
+     "stat": "evade",
+     "op": "chance",
+     "value": 0.15
+    }
+   ],
+   "awaken": [
+    {
+     "stat": "aura_status",
+     "op": "chance",
+     "value": 0.2,
+     "when": {
+      "radius": 2
+     },
+     "params": {
+      "status": "atk_down",
+      "turns": 2
+     }
+    }
+   ],
+   "awaken_desc": "2칸 적 공격 하락 20%",
+   "hand": true
+  },
+  {
+   "id": "u_r001",
+   "name": "경륜",
+   "hanja": "經綸",
+   "kind": "unique",
+   "owner": "r001",
+   "category": "고유",
+   "basis": "fiction",
+   "description": "조비의 경륜. 2라운드마다 2칸 아군 HP 6% 회복·사기 +4. 후계 경쟁을 이기고 위를 세운 황제 정치 ×1.08.",
+   "effect": [
+    {
+     "stat": "aura_pulse",
+     "op": "set",
+     "value": 1,
+     "params": {
+      "radius": 2,
+      "heal": 0.06,
+      "morale": 4,
+      "period": 2
+     }
+    },
+    {
+     "stat": "stat_mult",
+     "op": "mul",
+     "value": 1.08,
+     "params": {
+      "stats": [
+       "pol"
+      ]
+     }
+    }
+   ],
+   "awaken": [
+    {
+     "stat": "aura_def",
+     "op": "add",
+     "value": 0.05,
+     "when": {
+      "radius": 2
+     }
+    }
+   ],
+   "awaken_desc": "2칸 아군 방어 +0.05",
+   "template": "pol"
+  },
+  {
+   "id": "u_r009",
+   "name": "통어",
+   "hanja": "統御",
+   "kind": "unique",
+   "owner": "r009",
+   "category": "고유",
+   "basis": "fiction",
+   "description": "조진의 지휘. 2칸 아군 공격 +6%·방어 +0.05. 1차 북벌을 막아낸 대장군 통솔 ×1.08.",
+   "effect": [
+    {
+     "stat": "aura_atk",
+     "op": "mul",
+     "value": 1.06,
+     "when": {
+      "radius": 2
+     }
+    },
+    {
+     "stat": "aura_def",
+     "op": "add",
+     "value": 0.05,
+     "when": {
+      "radius": 2
+     }
+    },
+    {
+     "stat": "stat_mult",
+     "op": "mul",
+     "value": 1.08,
+     "params": {
+      "stats": [
+       "lead"
+      ]
+     }
+    }
+   ],
+   "awaken": [
+    {
+     "stat": "aura_pulse",
+     "op": "set",
+     "value": 1,
+     "params": {
+      "radius": 2,
+      "heal": 0.0,
+      "morale": 6,
+      "period": 1
+     }
+    }
+   ],
+   "awaken_desc": "2칸 아군 사기 +6/라운드",
+   "template": "lead"
+  },
+  {
+   "id": "u_r010",
+   "name": "통어",
+   "hanja": "統御",
+   "kind": "unique",
+   "owner": "r010",
+   "category": "고유",
+   "basis": "fiction",
+   "description": "조휴의 지휘. 2칸 아군 공격 +6%·방어 +0.05. 우리 집 천리마라 불린 동방 사령관 통솔 ×1.08.",
+   "effect": [
+    {
+     "stat": "aura_atk",
+     "op": "mul",
+     "value": 1.06,
+     "when": {
+      "radius": 2
+     }
+    },
+    {
+     "stat": "aura_def",
+     "op": "add",
+     "value": 0.05,
+     "when": {
+      "radius": 2
+     }
+    },
+    {
+     "stat": "stat_mult",
+     "op": "mul",
+     "value": 1.08,
+     "params": {
+      "stats": [
+       "lead"
+      ]
+     }
+    }
+   ],
+   "awaken": [
+    {
+     "stat": "aura_pulse",
+     "op": "set",
+     "value": 1,
+     "params": {
+      "radius": 2,
+      "heal": 0.0,
+      "morale": 6,
+      "period": 1
+     }
+    }
+   ],
+   "awaken_desc": "2칸 아군 사기 +6/라운드",
+   "template": "lead"
+  },
+  {
+   "id": "u_r011",
+   "name": "무위",
+   "hanja": "武威",
+   "kind": "unique",
+   "owner": "r011",
+   "category": "고유",
+   "basis": "fiction",
+   "description": "조순의 무위. 근접 공격 +18%, 공격 시 20% 공포(1라운드). 호표기를 이끈 정예 기병장 무력 ×1.08.",
+   "effect": [
+    {
+     "stat": "atk",
+     "op": "mul",
+     "value": 1.18,
+     "when": {
+      "attacking": true,
+      "troop_class": [
+       "infantry",
+       "heavy",
+       "polearm",
+       "cavalry",
+       "naval",
+       "beast",
+       "militia"
+      ]
+     }
+    },
+    {
+     "stat": "inflict",
+     "op": "chance",
+     "value": 0.2,
+     "when": {
+      "status": "fear",
+      "attacking": true
+     },
+     "params": {
+      "turns": 1
+     }
+    },
+    {
+     "stat": "stat_mult",
+     "op": "mul",
+     "value": 1.08,
+     "params": {
+      "stats": [
+       "war"
+      ]
+     }
+    }
+   ],
+   "awaken": [
+    {
+     "stat": "double_strike",
+     "op": "chance",
+     "value": 0.15,
+     "params": {
+      "mult": 0.6
+     }
+    }
+   ],
+   "awaken_desc": "연격 15%",
+   "template": "war"
+  },
+  {
+   "id": "u_r020",
+   "name": "무위",
+   "hanja": "武威",
+   "kind": "unique",
+   "owner": "r020",
+   "category": "고유",
+   "basis": "fiction",
+   "description": "하후패의 무위. 근접 공격 +18%, 공격 시 20% 공포(1라운드). 촉으로 망명한 서방 방면 장수 무력 ×1.08.",
+   "effect": [
+    {
+     "stat": "atk",
+     "op": "mul",
+     "value": 1.18,
+     "when": {
+      "attacking": true,
+      "troop_class": [
+       "infantry",
+       "heavy",
+       "polearm",
+       "cavalry",
+       "naval",
+       "beast",
+       "militia"
+      ]
+     }
+    },
+    {
+     "stat": "inflict",
+     "op": "chance",
+     "value": 0.2,
+     "when": {
+      "status": "fear",
+      "attacking": true
+     },
+     "params": {
+      "turns": 1
+     }
+    },
+    {
+     "stat": "stat_mult",
+     "op": "mul",
+     "value": 1.08,
+     "params": {
+      "stats": [
+       "war"
+      ]
+     }
+    }
+   ],
+   "awaken": [
+    {
+     "stat": "double_strike",
+     "op": "chance",
+     "value": 0.15,
+     "params": {
+      "mult": 0.6
+     }
+    }
+   ],
+   "awaken_desc": "연격 15%",
+   "template": "war"
+  },
+  {
+   "id": "u_r025",
+   "name": "통어",
+   "hanja": "統御",
+   "kind": "unique",
+   "owner": "r025",
+   "category": "고유",
+   "basis": "fiction",
+   "description": "하후상의 지휘. 2칸 아군 공격 +6%·방어 +0.05. 상용을 공략한 정남장군 통솔 ×1.08.",
+   "effect": [
+    {
+     "stat": "aura_atk",
+     "op": "mul",
+     "value": 1.06,
+     "when": {
+      "radius": 2
+     }
+    },
+    {
+     "stat": "aura_def",
+     "op": "add",
+     "value": 0.05,
+     "when": {
+      "radius": 2
+     }
+    },
+    {
+     "stat": "stat_mult",
+     "op": "mul",
+     "value": 1.08,
+     "params": {
+      "stats": [
+       "lead"
+      ]
+     }
+    }
+   ],
+   "awaken": [
+    {
+     "stat": "aura_pulse",
+     "op": "set",
+     "value": 1,
+     "params": {
+      "radius": 2,
+      "heal": 0.0,
+      "morale": 6,
+      "period": 1
+     }
+    }
+   ],
+   "awaken_desc": "2칸 아군 사기 +6/라운드",
+   "template": "lead"
+  },
+  {
+   "id": "u_r026",
+   "name": "무위",
+   "hanja": "武威",
+   "kind": "unique",
+   "owner": "r026",
+   "category": "고유",
+   "basis": "fiction",
+   "description": "하후덕의 무위. 근접 공격 +18%, 공격 시 20% 공포(1라운드). 연의에서 천탕산을 지킨 장수 무력 ×1.08.",
+   "effect": [
+    {
+     "stat": "atk",
+     "op": "mul",
+     "value": 1.18,
+     "when": {
+      "attacking": true,
+      "troop_class": [
+       "infantry",
+       "heavy",
+       "polearm",
+       "cavalry",
+       "naval",
+       "beast",
+       "militia"
+      ]
+     }
+    },
+    {
+     "stat": "inflict",
+     "op": "chance",
+     "value": 0.2,
+     "when": {
+      "status": "fear",
+      "attacking": true
+     },
+     "params": {
+      "turns": 1
+     }
+    },
+    {
+     "stat": "stat_mult",
+     "op": "mul",
+     "value": 1.08,
+     "params": {
+      "stats": [
+       "war"
+      ]
+     }
+    }
+   ],
+   "awaken": [
+    {
+     "stat": "double_strike",
+     "op": "chance",
+     "value": 0.15,
+     "params": {
+      "mult": 0.6
+     }
+    }
+   ],
+   "awaken_desc": "연격 15%",
+   "template": "war"
+  },
+  {
+   "id": "u_r027",
+   "name": "무위",
+   "hanja": "武威",
+   "kind": "unique",
+   "owner": "r027",
+   "category": "고유",
+   "basis": "fiction",
+   "description": "하후은의 무위. 근접 공격 +18%, 공격 시 20% 공포(1라운드). 청강검을 지닌 조조의 배검장 무력 ×1.08.",
+   "effect": [
+    {
+     "stat": "atk",
+     "op": "mul",
+     "value": 1.18,
+     "when": {
+      "attacking": true,
+      "troop_class": [
+       "infantry",
+       "heavy",
+       "polearm",
+       "cavalry",
+       "naval",
+       "beast",
+       "militia"
+      ]
+     }
+    },
+    {
+     "stat": "inflict",
+     "op": "chance",
+     "value": 0.2,
+     "when": {
+      "status": "fear",
+      "attacking": true
+     },
+     "params": {
+      "turns": 1
+     }
+    },
+    {
+     "stat": "stat_mult",
+     "op": "mul",
+     "value": 1.08,
+     "params": {
+      "stats": [
+       "war"
+      ]
+     }
+    }
+   ],
+   "awaken": [
+    {
+     "stat": "double_strike",
+     "op": "chance",
+     "value": 0.15,
+     "params": {
+      "mult": 0.6
+     }
+    }
+   ],
+   "awaken_desc": "연격 15%",
+   "template": "war"
+  },
+  {
+   "id": "u_r028",
+   "name": "책략",
+   "hanja": "策略",
+   "kind": "unique",
+   "owner": "r028",
+   "category": "고유",
+   "basis": "fiction",
+   "description": "순유의 책략. 계책 위력 +25%, 명중 +15%p. 여포 수공과 백마·연진 계책 지력 ×1.08.",
+   "effect": [
+    {
+     "stat": "tactic_power",
+     "op": "mul",
+     "value": 1.25
+    },
+    {
+     "stat": "tactic_hit",
+     "op": "add",
+     "value": 0.15
+    },
+    {
+     "stat": "stat_mult",
+     "op": "mul",
+     "value": 1.08,
+     "params": {
+      "stats": [
+       "int"
+      ]
+     }
+    }
+   ],
+   "awaken": [
+    {
+     "stat": "cooldown",
+     "op": "add",
+     "value": -1
+    }
+   ],
+   "awaken_desc": "재사용 −1",
+   "template": "int"
+  },
+  {
+   "id": "u_r029",
+   "name": "독사",
+   "hanja": "毒士",
+   "kind": "unique",
+   "owner": "r029",
+   "category": "고유",
+   "basis": "history",
+   "description": "독한 계책의 가후. 공격·계책에 맞은 적 40% 중독(3라운드), 계책 명중 +15%p, 적 스킬 30% 무효.",
+   "effect": [
+    {
+     "stat": "inflict",
+     "op": "chance",
+     "value": 0.4,
+     "when": {
+      "status": "poison"
+     },
+     "params": {
+      "turns": 3
+     }
+    },
+    {
+     "stat": "tactic_hit",
+     "op": "add",
+     "value": 0.15
+    },
+    {
+     "stat": "skill_resist",
+     "op": "chance",
+     "value": 0.3
+    }
+   ],
+   "awaken": [
+    {
+     "stat": "cooldown",
+     "op": "add",
+     "value": -1
+    }
+   ],
+   "awaken_desc": "재사용 −1",
+   "hand": true
+  },
+  {
+   "id": "u_r030",
+   "name": "책략",
+   "hanja": "策略",
+   "kind": "unique",
+   "owner": "r030",
+   "category": "고유",
+   "basis": "fiction",
+   "description": "정욱의 책략. 계책 위력 +25%, 명중 +15%p. 연주 세 성을 지킨 강단 지력 ×1.08.",
+   "effect": [
+    {
+     "stat": "tactic_power",
+     "op": "mul",
+     "value": 1.25
+    },
+    {
+     "stat": "tactic_hit",
+     "op": "add",
+     "value": 0.15
+    },
+    {
+     "stat": "stat_mult",
+     "op": "mul",
+     "value": 1.08,
+     "params": {
+      "stats": [
+       "int"
+      ]
+     }
+    }
+   ],
+   "awaken": [
+    {
+     "stat": "cooldown",
+     "op": "add",
+     "value": -1
+    }
+   ],
+   "awaken_desc": "재사용 −1",
+   "template": "int"
+  },
+  {
+   "id": "u_r032",
+   "name": "경륜",
+   "hanja": "經綸",
+   "kind": "unique",
+   "owner": "r032",
+   "category": "고유",
+   "basis": "fiction",
+   "description": "만총의 경륜. 2라운드마다 2칸 아군 HP 6% 회복·사기 +4. 합비를 지킨 엄정한 관리 정치 ×1.08.",
+   "effect": [
+    {
+     "stat": "aura_pulse",
+     "op": "set",
+     "value": 1,
+     "params": {
+      "radius": 2,
+      "heal": 0.06,
+      "morale": 4,
+      "period": 2
+     }
+    },
+    {
+     "stat": "stat_mult",
+     "op": "mul",
+     "value": 1.08,
+     "params": {
+      "stats": [
+       "pol"
+      ]
+     }
+    }
+   ],
+   "awaken": [
+    {
+     "stat": "aura_def",
+     "op": "add",
+     "value": 0.05,
+     "when": {
+      "radius": 2
+     }
+    }
+   ],
+   "awaken_desc": "2칸 아군 방어 +0.05",
+   "template": "pol"
+  },
+  {
+   "id": "u_r033",
+   "name": "경륜",
+   "hanja": "經綸",
+   "kind": "unique",
+   "owner": "r033",
+   "category": "고유",
+   "basis": "fiction",
+   "description": "진군의 경륜. 2라운드마다 2칸 아군 HP 6% 회복·사기 +4. 구품관인법을 제정한 행정가 정치 ×1.08.",
+   "effect": [
+    {
+     "stat": "aura_pulse",
+     "op": "set",
+     "value": 1,
+     "params": {
+      "radius": 2,
+      "heal": 0.06,
+      "morale": 4,
+      "period": 2
+     }
+    },
+    {
+     "stat": "stat_mult",
+     "op": "mul",
+     "value": 1.08,
+     "params": {
+      "stats": [
+       "pol"
+      ]
+     }
+    }
+   ],
+   "awaken": [
+    {
+     "stat": "aura_def",
+     "op": "add",
+     "value": 0.05,
+     "when": {
+      "radius": 2
+     }
+    }
+   ],
+   "awaken_desc": "2칸 아군 방어 +0.05",
+   "template": "pol"
+  },
+  {
+   "id": "u_r036",
+   "name": "경륜",
+   "hanja": "經綸",
+   "kind": "unique",
+   "owner": "r036",
+   "category": "고유",
+   "basis": "fiction",
+   "description": "종요의 경륜. 2라운드마다 2칸 아군 HP 6% 회복·사기 +4. 관중을 다스린 사례교위, 명필 정치 ×1.08.",
+   "effect": [
+    {
+     "stat": "aura_pulse",
+     "op": "set",
+     "value": 1,
+     "params": {
+      "radius": 2,
+      "heal": 0.06,
+      "morale": 4,
+      "period": 2
+     }
+    },
+    {
+     "stat": "stat_mult",
+     "op": "mul",
+     "value": 1.08,
+     "params": {
+      "stats": [
+       "pol"
+      ]
+     }
+    }
+   ],
+   "awaken": [
+    {
+     "stat": "aura_def",
+     "op": "add",
+     "value": 0.05,
+     "when": {
+      "radius": 2
+     }
+    }
+   ],
+   "awaken_desc": "2칸 아군 방어 +0.05",
+   "template": "pol"
+  },
+  {
+   "id": "u_r046",
+   "name": "책략",
+   "hanja": "策略",
+   "kind": "unique",
+   "owner": "r046",
+   "category": "고유",
+   "basis": "fiction",
+   "description": "종회의 책략. 계책 위력 +25%, 명중 +15%p. 촉 정벌 총수의 재능과 야심 지력 ×1.08.",
+   "effect": [
+    {
+     "stat": "tactic_power",
+     "op": "mul",
+     "value": 1.25
+    },
+    {
+     "stat": "tactic_hit",
+     "op": "add",
+     "value": 0.15
+    },
+    {
+     "stat": "stat_mult",
+     "op": "mul",
+     "value": 1.08,
+     "params": {
+      "stats": [
+       "int"
+      ]
+     }
+    }
+   ],
+   "awaken": [
+    {
+     "stat": "cooldown",
+     "op": "add",
+     "value": -1
+    }
+   ],
+   "awaken_desc": "재사용 −1",
+   "template": "int"
+  },
+  {
+   "id": "u_r047",
+   "name": "음평도강",
+   "hanja": "陰平渡江",
+   "kind": "unique",
+   "owner": "r047",
+   "category": "고유",
+   "basis": "history",
+   "description": "음평 7백 리 험로를 넘은 기습. 험지 이동 1, 첫 공격 +40%.",
+   "effect": [
+    {
+     "stat": "terrain_cost",
+     "op": "set",
+     "value": 1,
+     "when": {
+      "terrain": [
+       "forest",
+       "hill",
+       "hill_high",
+       "scree",
+       "knoll",
+       "knoll_top",
+       "ramp",
+       "snow_forest",
+       "rocky_shore",
+       "mountain",
+       "thicket"
+      ]
+     }
+    },
+    {
+     "stat": "atk",
+     "op": "mul",
+     "value": 1.4,
+     "when": {
+      "first_attack": true
+     }
+    }
+   ],
+   "awaken": [
+    {
+     "stat": "move",
+     "op": "add",
+     "value": 1
+    }
+   ],
+   "awaken_desc": "이동 +1",
+   "hand": true
+  },
+  {
+   "id": "u_r052",
+   "name": "무위",
+   "hanja": "武威",
+   "kind": "unique",
+   "owner": "r052",
+   "category": "고유",
+   "basis": "fiction",
+   "description": "문앙의 무위. 근접 공격 +18%, 공격 시 20% 공포(1라운드). 단기로 추격군을 물리친 무용 무력 ×1.08.",
+   "effect": [
+    {
+     "stat": "atk",
+     "op": "mul",
+     "value": 1.18,
+     "when": {
+      "attacking": true,
+      "troop_class": [
+       "infantry",
+       "heavy",
+       "polearm",
+       "cavalry",
+       "naval",
+       "beast",
+       "militia"
+      ]
+     }
+    },
+    {
+     "stat": "inflict",
+     "op": "chance",
+     "value": 0.2,
+     "when": {
+      "status": "fear",
+      "attacking": true
+     },
+     "params": {
+      "turns": 1
+     }
+    },
+    {
+     "stat": "stat_mult",
+     "op": "mul",
+     "value": 1.08,
+     "params": {
+      "stats": [
+       "war"
+      ]
+     }
+    }
+   ],
+   "awaken": [
+    {
+     "stat": "double_strike",
+     "op": "chance",
+     "value": 0.15,
+     "params": {
+      "mult": 0.6
+     }
+    }
+   ],
+   "awaken_desc": "연격 15%",
+   "template": "war"
+  },
+  {
+   "id": "u_r055",
+   "name": "통어",
+   "hanja": "統御",
+   "kind": "unique",
+   "owner": "r055",
+   "category": "고유",
+   "basis": "fiction",
+   "description": "곽회의 지휘. 2칸 아군 공격 +6%·방어 +0.05. 수십 년 서방 방어의 명장 통솔 ×1.08.",
+   "effect": [
+    {
+     "stat": "aura_atk",
+     "op": "mul",
+     "value": 1.06,
+     "when": {
+      "radius": 2
+     }
+    },
+    {
+     "stat": "aura_def",
+     "op": "add",
+     "value": 0.05,
+     "when": {
+      "radius": 2
+     }
+    },
+    {
+     "stat": "stat_mult",
+     "op": "mul",
+     "value": 1.08,
+     "params": {
+      "stats": [
+       "lead"
+      ]
+     }
+    }
+   ],
+   "awaken": [
+    {
+     "stat": "aura_pulse",
+     "op": "set",
+     "value": 1,
+     "params": {
+      "radius": 2,
+      "heal": 0.0,
+      "morale": 6,
+      "period": 1
+     }
+    }
+   ],
+   "awaken_desc": "2칸 아군 사기 +6/라운드",
+   "template": "lead"
+  },
+  {
+   "id": "u_r056",
+   "name": "무위",
+   "hanja": "武威",
+   "kind": "unique",
+   "owner": "r056",
+   "category": "고유",
+   "basis": "fiction",
+   "description": "악진의 무위. 근접 공격 +18%, 공격 시 20% 공포(1라운드). 늘 선봉에 선 담력과 무용 무력 ×1.08.",
+   "effect": [
+    {
+     "stat": "atk",
+     "op": "mul",
+     "value": 1.18,
+     "when": {
+      "attacking": true,
+      "troop_class": [
+       "infantry",
+       "heavy",
+       "polearm",
+       "cavalry",
+       "naval",
+       "beast",
+       "militia"
+      ]
+     }
+    },
+    {
+     "stat": "inflict",
+     "op": "chance",
+     "value": 0.2,
+     "when": {
+      "status": "fear",
+      "attacking": true
+     },
+     "params": {
+      "turns": 1
+     }
+    },
+    {
+     "stat": "stat_mult",
+     "op": "mul",
+     "value": 1.08,
+     "params": {
+      "stats": [
+       "war"
+      ]
+     }
+    }
+   ],
+   "awaken": [
+    {
+     "stat": "double_strike",
+     "op": "chance",
+     "value": 0.15,
+     "params": {
+      "mult": 0.6
+     }
+    }
+   ],
+   "awaken_desc": "연격 15%",
+   "template": "war"
+  },
+  {
+   "id": "u_r057",
+   "name": "통어",
+   "hanja": "統御",
+   "kind": "unique",
+   "owner": "r057",
+   "category": "고유",
+   "basis": "fiction",
+   "description": "우금의 지휘. 2칸 아군 공격 +6%·방어 +0.05. 엄정한 군율의 지휘관 통솔 ×1.08.",
+   "effect": [
+    {
+     "stat": "aura_atk",
+     "op": "mul",
+     "value": 1.06,
+     "when": {
+      "radius": 2
+     }
+    },
+    {
+     "stat": "aura_def",
+     "op": "add",
+     "value": 0.05,
+     "when": {
+      "radius": 2
+     }
+    },
+    {
+     "stat": "stat_mult",
+     "op": "mul",
+     "value": 1.08,
+     "params": {
+      "stats": [
+       "lead"
+      ]
+     }
+    }
+   ],
+   "awaken": [
+    {
+     "stat": "aura_pulse",
+     "op": "set",
+     "value": 1,
+     "params": {
+      "radius": 2,
+      "heal": 0.0,
+      "morale": 6,
+      "period": 1
+     }
+    }
+   ],
+   "awaken_desc": "2칸 아군 사기 +6/라운드",
+   "template": "lead"
+  },
+  {
+   "id": "u_r058",
+   "name": "통어",
+   "hanja": "統御",
+   "kind": "unique",
+   "owner": "r058",
+   "category": "고유",
+   "basis": "fiction",
+   "description": "이전의 지휘. 2칸 아군 공격 +6%·방어 +0.05. 학문 좋아한 겸손한 유장 통솔 ×1.08.",
+   "effect": [
+    {
+     "stat": "aura_atk",
+     "op": "mul",
+     "value": 1.06,
+     "when": {
+      "radius": 2
+     }
+    },
+    {
+     "stat": "aura_def",
+     "op": "add",
+     "value": 0.05,
+     "when": {
+      "radius": 2
+     }
+    },
+    {
+     "stat": "stat_mult",
+     "op": "mul",
+     "value": 1.08,
+     "params": {
+      "stats": [
+       "lead"
+      ]
+     }
+    }
+   ],
+   "awaken": [
+    {
+     "stat": "aura_pulse",
+     "op": "set",
+     "value": 1,
+     "params": {
+      "radius": 2,
+      "heal": 0.0,
+      "morale": 6,
+      "period": 1
+     }
+    }
+   ],
+   "awaken_desc": "2칸 아군 사기 +6/라운드",
+   "template": "lead"
+  },
+  {
+   "id": "u_r059",
+   "name": "대츤결사",
+   "hanja": "擡櫬決死",
+   "kind": "unique",
+   "owner": "r059",
+   "category": "고유",
+   "basis": "history",
+   "description": "관을 메고 나선 방덕. HP 절반 미만 공격 +25%, 상태 이상 저항 50%, 한 번 버팀.",
+   "effect": [
+    {
+     "stat": "atk",
+     "op": "mul",
+     "value": 1.25,
+     "when": {
+      "hp_below": 0.5
+     }
+    },
+    {
+     "stat": "status_resist",
+     "op": "add",
+     "value": 0.5
+    },
+    {
+     "stat": "last_stand",
+     "op": "flag",
+     "value": 1
+    }
+   ],
+   "awaken": [
+    {
+     "stat": "crit",
+     "op": "add",
+     "value": 0.1
+    }
+   ],
+   "awaken_desc": "필살 +10%p",
+   "hand": true
+  },
+  {
+   "id": "u_r061",
+   "name": "통어",
+   "hanja": "統御",
+   "kind": "unique",
+   "owner": "r061",
+   "category": "고유",
+   "basis": "fiction",
+   "description": "문빙의 지휘. 2칸 아군 공격 +6%·방어 +0.05. 강하를 지킨 신중한 수비 통솔 ×1.08.",
+   "effect": [
+    {
+     "stat": "aura_atk",
+     "op": "mul",
+     "value": 1.06,
+     "when": {
+      "radius": 2
+     }
+    },
+    {
+     "stat": "aura_def",
+     "op": "add",
+     "value": 0.05,
+     "when": {
+      "radius": 2
+     }
+    },
+    {
+     "stat": "stat_mult",
+     "op": "mul",
+     "value": 1.08,
+     "params": {
+      "stats": [
+       "lead"
+      ]
+     }
+    }
+   ],
+   "awaken": [
+    {
+     "stat": "aura_pulse",
+     "op": "set",
+     "value": 1,
+     "params": {
+      "radius": 2,
+      "heal": 0.0,
+      "morale": 6,
+      "period": 1
+     }
+    }
+   ],
+   "awaken_desc": "2칸 아군 사기 +6/라운드",
+   "template": "lead"
+  },
+  {
+   "id": "u_r074",
+   "name": "경륜",
+   "hanja": "經綸",
+   "kind": "unique",
+   "owner": "r074",
+   "category": "고유",
+   "basis": "fiction",
+   "description": "한호의 경륜. 2라운드마다 2칸 아군 HP 6% 회복·사기 +4. 둔전 건의와 원칙 정치 ×1.08.",
+   "effect": [
+    {
+     "stat": "aura_pulse",
+     "op": "set",
+     "value": 1,
+     "params": {
+      "radius": 2,
+      "heal": 0.06,
+      "morale": 4,
+      "period": 2
+     }
+    },
+    {
+     "stat": "stat_mult",
+     "op": "mul",
+     "value": 1.08,
+     "params": {
+      "stats": [
+       "pol"
+      ]
+     }
+    }
+   ],
+   "awaken": [
+    {
+     "stat": "aura_def",
+     "op": "add",
+     "value": 0.05,
+     "when": {
+      "radius": 2
+     }
+    }
+   ],
+   "awaken_desc": "2칸 아군 방어 +0.05",
+   "template": "pol"
+  },
+  {
+   "id": "u_r123",
+   "name": "책략",
+   "hanja": "策略",
+   "kind": "unique",
+   "owner": "r123",
+   "category": "고유",
+   "basis": "fiction",
+   "description": "법정의 책략. 계책 위력 +25%, 명중 +15%p. 정군산 하후연 격파의 기책 지력 ×1.08.",
+   "effect": [
+    {
+     "stat": "tactic_power",
+     "op": "mul",
+     "value": 1.25
+    },
+    {
+     "stat": "tactic_hit",
+     "op": "add",
+     "value": 0.15
+    },
+    {
+     "stat": "stat_mult",
+     "op": "mul",
+     "value": 1.08,
+     "params": {
+      "stats": [
+       "int"
+      ]
+     }
+    }
+   ],
+   "awaken": [
+    {
+     "stat": "cooldown",
+     "op": "add",
+     "value": -1
+    }
+   ],
+   "awaken_desc": "재사용 −1",
+   "template": "int"
+  },
+  {
+   "id": "u_r124",
+   "name": "격검군사",
+   "hanja": "擊劍軍師",
+   "kind": "unique",
+   "owner": "r124",
+   "category": "고유",
+   "basis": "history",
+   "description": "검을 쓰던 군사 서서. 공격 +10%, 계책 +20%, 명중 +10%p.",
+   "effect": [
+    {
+     "stat": "atk",
+     "op": "mul",
+     "value": 1.1
+    },
+    {
+     "stat": "tactic_power",
+     "op": "mul",
+     "value": 1.2
+    },
+    {
+     "stat": "tactic_hit",
+     "op": "add",
+     "value": 0.1
+    }
+   ],
+   "awaken": [
+    {
+     "stat": "skill_power",
+     "op": "mul",
+     "value": 1.15
+    }
+   ],
+   "awaken_desc": "스킬 +15%",
+   "hand": true
+  },
+  {
+   "id": "u_r127",
+   "name": "경륜",
+   "hanja": "經綸",
+   "kind": "unique",
+   "owner": "r127",
+   "category": "고유",
+   "basis": "fiction",
+   "description": "장완의 경륜. 2라운드마다 2칸 아군 HP 6% 회복·사기 +4. 제갈량 뒤를 이은 재상 정치 ×1.08.",
+   "effect": [
+    {
+     "stat": "aura_pulse",
+     "op": "set",
+     "value": 1,
+     "params": {
+      "radius": 2,
+      "heal": 0.06,
+      "morale": 4,
+      "period": 2
+     }
+    },
+    {
+     "stat": "stat_mult",
+     "op": "mul",
+     "value": 1.08,
+     "params": {
+      "stats": [
+       "pol"
+      ]
+     }
+    }
+   ],
+   "awaken": [
+    {
+     "stat": "aura_def",
+     "op": "add",
+     "value": 0.05,
+     "when": {
+      "radius": 2
+     }
+    }
+   ],
+   "awaken_desc": "2칸 아군 방어 +0.05",
+   "template": "pol"
+  },
+  {
+   "id": "u_r128",
+   "name": "경륜",
+   "hanja": "經綸",
+   "kind": "unique",
+   "owner": "r128",
+   "category": "고유",
+   "basis": "fiction",
+   "description": "비의의 경륜. 2라운드마다 2칸 아군 HP 6% 회복·사기 +4. 흥세 승리와 탁월한 업무 처리 정치 ×1.08.",
+   "effect": [
+    {
+     "stat": "aura_pulse",
+     "op": "set",
+     "value": 1,
+     "params": {
+      "radius": 2,
+      "heal": 0.06,
+      "morale": 4,
+      "period": 2
+     }
+    },
+    {
+     "stat": "stat_mult",
+     "op": "mul",
+     "value": 1.08,
+     "params": {
+      "stats": [
+       "pol"
+      ]
+     }
+    }
+   ],
+   "awaken": [
+    {
+     "stat": "aura_def",
+     "op": "add",
+     "value": 0.05,
+     "when": {
+      "radius": 2
+     }
+    }
+   ],
+   "awaken_desc": "2칸 아군 방어 +0.05",
+   "template": "pol"
+  },
+  {
+   "id": "u_r130",
+   "name": "무위",
+   "hanja": "武威",
+   "kind": "unique",
+   "owner": "r130",
+   "category": "고유",
+   "basis": "fiction",
+   "description": "관평의 무위. 근접 공격 +18%, 공격 시 20% 공포(1라운드). 관우 곁을 지킨 충직함 무력 ×1.08.",
+   "effect": [
+    {
+     "stat": "atk",
+     "op": "mul",
+     "value": 1.18,
+     "when": {
+      "attacking": true,
+      "troop_class": [
+       "infantry",
+       "heavy",
+       "polearm",
+       "cavalry",
+       "naval",
+       "beast",
+       "militia"
+      ]
+     }
+    },
+    {
+     "stat": "inflict",
+     "op": "chance",
+     "value": 0.2,
+     "when": {
+      "status": "fear",
+      "attacking": true
+     },
+     "params": {
+      "turns": 1
+     }
+    },
+    {
+     "stat": "stat_mult",
+     "op": "mul",
+     "value": 1.08,
+     "params": {
+      "stats": [
+       "war"
+      ]
+     }
+    }
+   ],
+   "awaken": [
+    {
+     "stat": "double_strike",
+     "op": "chance",
+     "value": 0.15,
+     "params": {
+      "mult": 0.6
+     }
+    }
+   ],
+   "awaken_desc": "연격 15%",
+   "template": "war"
+  },
+  {
+   "id": "u_r131",
+   "name": "무위",
+   "hanja": "武威",
+   "kind": "unique",
+   "owner": "r131",
+   "category": "고유",
+   "basis": "fiction",
+   "description": "관흥의 무위. 근접 공격 +18%, 공격 시 20% 공포(1라운드). 연의의 청룡도 젊은 용장 무력 ×1.08.",
+   "effect": [
+    {
+     "stat": "atk",
+     "op": "mul",
+     "value": 1.18,
+     "when": {
+      "attacking": true,
+      "troop_class": [
+       "infantry",
+       "heavy",
+       "polearm",
+       "cavalry",
+       "naval",
+       "beast",
+       "militia"
+      ]
+     }
+    },
+    {
+     "stat": "inflict",
+     "op": "chance",
+     "value": 0.2,
+     "when": {
+      "status": "fear",
+      "attacking": true
+     },
+     "params": {
+      "turns": 1
+     }
+    },
+    {
+     "stat": "stat_mult",
+     "op": "mul",
+     "value": 1.08,
+     "params": {
+      "stats": [
+       "war"
+      ]
+     }
+    }
+   ],
+   "awaken": [
+    {
+     "stat": "double_strike",
+     "op": "chance",
+     "value": 0.15,
+     "params": {
+      "mult": 0.6
+     }
+    }
+   ],
+   "awaken_desc": "연격 15%",
+   "template": "war"
+  },
+  {
+   "id": "u_r136",
+   "name": "무위",
+   "hanja": "武威",
+   "kind": "unique",
+   "owner": "r136",
+   "category": "고유",
+   "basis": "fiction",
+   "description": "마대의 무위. 근접 공격 +18%, 공격 시 20% 공포(1라운드). 위연을 벤 충직한 장수 무력 ×1.08.",
+   "effect": [
+    {
+     "stat": "atk",
+     "op": "mul",
+     "value": 1.18,
+     "when": {
+      "attacking": true,
+      "troop_class": [
+       "infantry",
+       "heavy",
+       "polearm",
+       "cavalry",
+       "naval",
+       "beast",
+       "militia"
+      ]
+     }
+    },
+    {
+     "stat": "inflict",
+     "op": "chance",
+     "value": 0.2,
+     "when": {
+      "status": "fear",
+      "attacking": true
+     },
+     "params": {
+      "turns": 1
+     }
+    },
+    {
+     "stat": "stat_mult",
+     "op": "mul",
+     "value": 1.08,
+     "params": {
+      "stats": [
+       "war"
+      ]
+     }
+    }
+   ],
+   "awaken": [
+    {
+     "stat": "double_strike",
+     "op": "chance",
+     "value": 0.15,
+     "params": {
+      "mult": 0.6
+     }
+    }
+   ],
+   "awaken_desc": "연격 15%",
+   "template": "war"
+  },
+  {
+   "id": "u_r137",
+   "name": "통어",
+   "hanja": "統御",
+   "kind": "unique",
+   "owner": "r137",
+   "category": "고유",
+   "basis": "fiction",
+   "description": "왕평의 지휘. 2칸 아군 공격 +6%·방어 +0.05. 흥세 방어와 엄정한 군율 통솔 ×1.08.",
+   "effect": [
+    {
+     "stat": "aura_atk",
+     "op": "mul",
+     "value": 1.06,
+     "when": {
+      "radius": 2
+     }
+    },
+    {
+     "stat": "aura_def",
+     "op": "add",
+     "value": 0.05,
+     "when": {
+      "radius": 2
+     }
+    },
+    {
+     "stat": "stat_mult",
+     "op": "mul",
+     "value": 1.08,
+     "params": {
+      "stats": [
+       "lead"
+      ]
+     }
+    }
+   ],
+   "awaken": [
+    {
+     "stat": "aura_pulse",
+     "op": "set",
+     "value": 1,
+     "params": {
+      "radius": 2,
+      "heal": 0.0,
+      "morale": 6,
+      "period": 1
+     }
+    }
+   ],
+   "awaken_desc": "2칸 아군 사기 +6/라운드",
+   "template": "lead"
+  },
+  {
+   "id": "u_r138",
+   "name": "무위",
+   "hanja": "武威",
+   "kind": "unique",
+   "owner": "r138",
+   "category": "고유",
+   "basis": "fiction",
+   "description": "요화의 무위. 근접 공격 +18%, 공격 시 20% 공포(1라운드). 끈질긴 노장 무력 ×1.08.",
+   "effect": [
+    {
+     "stat": "atk",
+     "op": "mul",
+     "value": 1.18,
+     "when": {
+      "attacking": true,
+      "troop_class": [
+       "infantry",
+       "heavy",
+       "polearm",
+       "cavalry",
+       "naval",
+       "beast",
+       "militia"
+      ]
+     }
+    },
+    {
+     "stat": "inflict",
+     "op": "chance",
+     "value": 0.2,
+     "when": {
+      "status": "fear",
+      "attacking": true
+     },
+     "params": {
+      "turns": 1
+     }
+    },
+    {
+     "stat": "stat_mult",
+     "op": "mul",
+     "value": 1.08,
+     "params": {
+      "stats": [
+       "war"
+      ]
+     }
+    }
+   ],
+   "awaken": [
+    {
+     "stat": "double_strike",
+     "op": "chance",
+     "value": 0.15,
+     "params": {
+      "mult": 0.6
+     }
+    }
+   ],
+   "awaken_desc": "연격 15%",
+   "template": "war"
+  },
+  {
+   "id": "u_r144",
+   "name": "무위",
+   "hanja": "武威",
+   "kind": "unique",
+   "owner": "r144",
+   "category": "고유",
+   "basis": "fiction",
+   "description": "엄안의 무위. 근접 공격 +18%, 공격 시 20% 공포(1라운드). 꺾이지 않는 노장의 기개 무력 ×1.08.",
+   "effect": [
+    {
+     "stat": "atk",
+     "op": "mul",
+     "value": 1.18,
+     "when": {
+      "attacking": true,
+      "troop_class": [
+       "infantry",
+       "heavy",
+       "polearm",
+       "cavalry",
+       "naval",
+       "beast",
+       "militia"
+      ]
+     }
+    },
+    {
+     "stat": "inflict",
+     "op": "chance",
+     "value": 0.2,
+     "when": {
+      "status": "fear",
+      "attacking": true
+     },
+     "params": {
+      "turns": 1
+     }
+    },
+    {
+     "stat": "stat_mult",
+     "op": "mul",
+     "value": 1.08,
+     "params": {
+      "stats": [
+       "war"
+      ]
+     }
+    }
+   ],
+   "awaken": [
+    {
+     "stat": "double_strike",
+     "op": "chance",
+     "value": 0.15,
+     "params": {
+      "mult": 0.6
+     }
+    }
+   ],
+   "awaken_desc": "연격 15%",
+   "template": "war"
+  },
+  {
+   "id": "u_r146",
+   "name": "무위",
+   "hanja": "武威",
+   "kind": "unique",
+   "owner": "r146",
+   "category": "고유",
+   "basis": "fiction",
+   "description": "유봉의 무위. 근접 공격 +18%, 공격 시 20% 공포(1라운드). 뛰어난 무예와 기력 무력 ×1.08.",
+   "effect": [
+    {
+     "stat": "atk",
+     "op": "mul",
+     "value": 1.18,
+     "when": {
+      "attacking": true,
+      "troop_class": [
+       "infantry",
+       "heavy",
+       "polearm",
+       "cavalry",
+       "naval",
+       "beast",
+       "militia"
+      ]
+     }
+    },
+    {
+     "stat": "inflict",
+     "op": "chance",
+     "value": 0.2,
+     "when": {
+      "status": "fear",
+      "attacking": true
+     },
+     "params": {
+      "turns": 1
+     }
+    },
+    {
+     "stat": "stat_mult",
+     "op": "mul",
+     "value": 1.08,
+     "params": {
+      "stats": [
+       "war"
+      ]
+     }
+    }
+   ],
+   "awaken": [
+    {
+     "stat": "double_strike",
+     "op": "chance",
+     "value": 0.15,
+     "params": {
+      "mult": 0.6
+     }
+    }
+   ],
+   "awaken_desc": "연격 15%",
+   "template": "war"
+  },
+  {
+   "id": "u_r148",
+   "name": "인망",
+   "hanja": "人望",
+   "kind": "unique",
+   "owner": "r148",
+   "category": "고유",
+   "basis": "fiction",
+   "description": "미축의 인망. 2칸 아군 공포·와해 면역, 라운드마다 사기 +6. 가산을 바친 후원자 매력 ×1.08.",
+   "effect": [
+    {
+     "stat": "aura_immune",
+     "op": "set",
+     "value": [
+      "rout",
+      "fear"
+     ],
+     "when": {
+      "radius": 2
+     }
+    },
+    {
+     "stat": "aura_pulse",
+     "op": "set",
+     "value": 1,
+     "params": {
+      "radius": 2,
+      "heal": 0.0,
+      "morale": 6,
+      "period": 1
+     }
+    },
+    {
+     "stat": "stat_mult",
+     "op": "mul",
+     "value": 1.08,
+     "params": {
+      "stats": [
+       "cha"
+      ]
+     }
+    }
+   ],
+   "awaken": [
+    {
+     "stat": "aura_atk",
+     "op": "mul",
+     "value": 1.05,
+     "when": {
+      "radius": 2
+     }
+    }
+   ],
+   "awaken_desc": "2칸 아군 공격 +5%",
+   "template": "cha"
+  },
+  {
+   "id": "u_r149",
+   "name": "무위",
+   "hanja": "武威",
+   "kind": "unique",
+   "owner": "r149",
+   "category": "고유",
+   "basis": "fiction",
+   "description": "미방의 무위. 근접 공격 +18%, 공격 시 20% 공포(1라운드). 강릉을 넘긴 나약함 무력 ×1.08.",
+   "effect": [
+    {
+     "stat": "atk",
+     "op": "mul",
+     "value": 1.18,
+     "when": {
+      "attacking": true,
+      "troop_class": [
+       "infantry",
+       "heavy",
+       "polearm",
+       "cavalry",
+       "naval",
+       "beast",
+       "militia"
+      ]
+     }
+    },
+    {
+     "stat": "inflict",
+     "op": "chance",
+     "value": 0.2,
+     "when": {
+      "status": "fear",
+      "attacking": true
+     },
+     "params": {
+      "turns": 1
+     }
+    },
+    {
+     "stat": "stat_mult",
+     "op": "mul",
+     "value": 1.08,
+     "params": {
+      "stats": [
+       "war"
+      ]
+     }
+    }
+   ],
+   "awaken": [
+    {
+     "stat": "double_strike",
+     "op": "chance",
+     "value": 0.15,
+     "params": {
+      "mult": 0.6
+     }
+    }
+   ],
+   "awaken_desc": "연격 15%",
+   "template": "war"
+  },
+  {
+   "id": "u_r150",
+   "name": "인망",
+   "hanja": "人望",
+   "kind": "unique",
+   "owner": "r150",
+   "category": "고유",
+   "basis": "fiction",
+   "description": "손건의 인망. 2칸 아군 공포·와해 면역, 라운드마다 사기 +6. 온화한 언변의 외교 매력 ×1.08.",
+   "effect": [
+    {
+     "stat": "aura_immune",
+     "op": "set",
+     "value": [
+      "rout",
+      "fear"
+     ],
+     "when": {
+      "radius": 2
+     }
+    },
+    {
+     "stat": "aura_pulse",
+     "op": "set",
+     "value": 1,
+     "params": {
+      "radius": 2,
+      "heal": 0.0,
+      "morale": 6,
+      "period": 1
+     }
+    },
+    {
+     "stat": "stat_mult",
+     "op": "mul",
+     "value": 1.08,
+     "params": {
+      "stats": [
+       "cha"
+      ]
+     }
+    }
+   ],
+   "awaken": [
+    {
+     "stat": "aura_atk",
+     "op": "mul",
+     "value": 1.05,
+     "when": {
+      "radius": 2
+     }
+    }
+   ],
+   "awaken_desc": "2칸 아군 공격 +5%",
+   "template": "cha"
+  },
+  {
+   "id": "u_r151",
+   "name": "인망",
+   "hanja": "人望",
+   "kind": "unique",
+   "owner": "r151",
+   "category": "고유",
+   "basis": "fiction",
+   "description": "간옹의 인망. 2칸 아군 공포·와해 면역, 라운드마다 사기 +6. 유장 설득한 해학가 매력 ×1.08.",
+   "effect": [
+    {
+     "stat": "aura_immune",
+     "op": "set",
+     "value": [
+      "rout",
+      "fear"
+     ],
+     "when": {
+      "radius": 2
+     }
+    },
+    {
+     "stat": "aura_pulse",
+     "op": "set",
+     "value": 1,
+     "params": {
+      "radius": 2,
+      "heal": 0.0,
+      "morale": 6,
+      "period": 1
+     }
+    },
+    {
+     "stat": "stat_mult",
+     "op": "mul",
+     "value": 1.08,
+     "params": {
+      "stats": [
+       "cha"
+      ]
+     }
+    }
+   ],
+   "awaken": [
+    {
+     "stat": "aura_atk",
+     "op": "mul",
+     "value": 1.05,
+     "when": {
+      "radius": 2
+     }
+    }
+   ],
+   "awaken_desc": "2칸 아군 공격 +5%",
+   "template": "cha"
+  },
+  {
+   "id": "u_r153",
+   "name": "무위",
+   "hanja": "武威",
+   "kind": "unique",
+   "owner": "r153",
+   "category": "고유",
+   "basis": "fiction",
+   "description": "진도의 무위. 근접 공격 +18%, 공격 시 20% 공포(1라운드). 백이병 지휘, 조운에 버금 무력 ×1.08.",
+   "effect": [
+    {
+     "stat": "atk",
+     "op": "mul",
+     "value": 1.18,
+     "when": {
+      "attacking": true,
+      "troop_class": [
+       "infantry",
+       "heavy",
+       "polearm",
+       "cavalry",
+       "naval",
+       "beast",
+       "militia"
+      ]
+     }
+    },
+    {
+     "stat": "inflict",
+     "op": "chance",
+     "value": 0.2,
+     "when": {
+      "status": "fear",
+      "attacking": true
+     },
+     "params": {
+      "turns": 1
+     }
+    },
+    {
+     "stat": "stat_mult",
+     "op": "mul",
+     "value": 1.08,
+     "params": {
+      "stats": [
+       "war"
+      ]
+     }
+    }
+   ],
+   "awaken": [
+    {
+     "stat": "double_strike",
+     "op": "chance",
+     "value": 0.15,
+     "params": {
+      "mult": 0.6
+     }
+    }
+   ],
+   "awaken_desc": "연격 15%",
+   "template": "war"
+  },
+  {
+   "id": "u_r179",
+   "name": "통어",
+   "hanja": "統御",
+   "kind": "unique",
+   "owner": "r179",
+   "category": "고유",
+   "basis": "fiction",
+   "description": "진식의 지휘. 2칸 아군 공격 +6%·방어 +0.05. 무도·음평 공략 통솔 ×1.08.",
+   "effect": [
+    {
+     "stat": "aura_atk",
+     "op": "mul",
+     "value": 1.06,
+     "when": {
+      "radius": 2
+     }
+    },
+    {
+     "stat": "aura_def",
+     "op": "add",
+     "value": 0.05,
+     "when": {
+      "radius": 2
+     }
+    },
+    {
+     "stat": "stat_mult",
+     "op": "mul",
+     "value": 1.08,
+     "params": {
+      "stats": [
+       "lead"
+      ]
+     }
+    }
+   ],
+   "awaken": [
+    {
+     "stat": "aura_pulse",
+     "op": "set",
+     "value": 1,
+     "params": {
+      "radius": 2,
+      "heal": 0.0,
+      "morale": 6,
+      "period": 1
+     }
+    }
+   ],
+   "awaken_desc": "2칸 아군 사기 +6/라운드",
+   "template": "lead"
+  },
+  {
+   "id": "u_r201",
+   "name": "무위",
+   "hanja": "武威",
+   "kind": "unique",
+   "owner": "r201",
+   "category": "고유",
+   "basis": "fiction",
+   "description": "한당의 무위. 근접 공격 +18%, 공격 시 20% 공포(1라운드). 손견 이래 용맹 숙장 무력 ×1.08.",
+   "effect": [
+    {
+     "stat": "atk",
+     "op": "mul",
+     "value": 1.18,
+     "when": {
+      "attacking": true,
+      "troop_class": [
+       "infantry",
+       "heavy",
+       "polearm",
+       "cavalry",
+       "naval",
+       "beast",
+       "militia"
+      ]
+     }
+    },
+    {
+     "stat": "inflict",
+     "op": "chance",
+     "value": 0.2,
+     "when": {
+      "status": "fear",
+      "attacking": true
+     },
+     "params": {
+      "turns": 1
+     }
+    },
+    {
+     "stat": "stat_mult",
+     "op": "mul",
+     "value": 1.08,
+     "params": {
+      "stats": [
+       "war"
+      ]
+     }
+    }
+   ],
+   "awaken": [
+    {
+     "stat": "double_strike",
+     "op": "chance",
+     "value": 0.15,
+     "params": {
+      "mult": 0.6
+     }
+    }
+   ],
+   "awaken_desc": "연격 15%",
+   "template": "war"
+  },
+  {
+   "id": "u_r203",
+   "name": "경륜",
+   "hanja": "經綸",
+   "kind": "unique",
+   "owner": "r203",
+   "category": "고유",
+   "basis": "fiction",
+   "description": "장소의 경륜. 2라운드마다 2칸 아군 HP 6% 회복·사기 +4. 손책 유언 받은 강동 정무 중추 정치 ×1.08.",
+   "effect": [
+    {
+     "stat": "aura_pulse",
+     "op": "set",
+     "value": 1,
+     "params": {
+      "radius": 2,
+      "heal": 0.06,
+      "morale": 4,
+      "period": 2
+     }
+    },
+    {
+     "stat": "stat_mult",
+     "op": "mul",
+     "value": 1.08,
+     "params": {
+      "stats": [
+       "pol"
+      ]
+     }
+    }
+   ],
+   "awaken": [
+    {
+     "stat": "aura_def",
+     "op": "add",
+     "value": 0.05,
+     "when": {
+      "radius": 2
+     }
+    }
+   ],
+   "awaken_desc": "2칸 아군 방어 +0.05",
+   "template": "pol"
+  },
+  {
+   "id": "u_r208",
+   "name": "인망",
+   "hanja": "人望",
+   "kind": "unique",
+   "owner": "r208",
+   "category": "고유",
+   "basis": "fiction",
+   "description": "제갈근의 인망. 2칸 아군 공포·와해 면역, 라운드마다 사기 +6. 온후한 외교 담당, 손권의 신임 매력 ×1.08.",
+   "effect": [
+    {
+     "stat": "aura_immune",
+     "op": "set",
+     "value": [
+      "rout",
+      "fear"
+     ],
+     "when": {
+      "radius": 2
+     }
+    },
+    {
+     "stat": "aura_pulse",
+     "op": "set",
+     "value": 1,
+     "params": {
+      "radius": 2,
+      "heal": 0.0,
+      "morale": 6,
+      "period": 1
+     }
+    },
+    {
+     "stat": "stat_mult",
+     "op": "mul",
+     "value": 1.08,
+     "params": {
+      "stats": [
+       "cha"
+      ]
+     }
+    }
+   ],
+   "awaken": [
+    {
+     "stat": "aura_atk",
+     "op": "mul",
+     "value": 1.05,
+     "when": {
+      "radius": 2
+     }
+    }
+   ],
+   "awaken_desc": "2칸 아군 공격 +5%",
+   "template": "cha"
+  },
+  {
+   "id": "u_r216",
+   "name": "통어",
+   "hanja": "統御",
+   "kind": "unique",
+   "owner": "r216",
+   "category": "고유",
+   "basis": "fiction",
+   "description": "주연의 지휘. 2칸 아군 공격 +6%·방어 +0.05. 강릉 방어, 우제 대패 통솔 ×1.08.",
+   "effect": [
+    {
+     "stat": "aura_atk",
+     "op": "mul",
+     "value": 1.06,
+     "when": {
+      "radius": 2
+     }
+    },
+    {
+     "stat": "aura_def",
+     "op": "add",
+     "value": 0.05,
+     "when": {
+      "radius": 2
+     }
+    },
+    {
+     "stat": "stat_mult",
+     "op": "mul",
+     "value": 1.08,
+     "params": {
+      "stats": [
+       "lead"
+      ]
+     }
+    }
+   ],
+   "awaken": [
+    {
+     "stat": "aura_pulse",
+     "op": "set",
+     "value": 1,
+     "params": {
+      "radius": 2,
+      "heal": 0.0,
+      "morale": 6,
+      "period": 1
+     }
+    }
+   ],
+   "awaken_desc": "2칸 아군 사기 +6/라운드",
+   "template": "lead"
+  },
+  {
+   "id": "u_r218",
+   "name": "통어",
+   "hanja": "統御",
+   "kind": "unique",
+   "owner": "r218",
+   "category": "고유",
+   "basis": "fiction",
+   "description": "서성의 지휘. 2칸 아군 공격 +6%·방어 +0.05. 의성 계책으로 조비 퇴각 통솔 ×1.08.",
+   "effect": [
+    {
+     "stat": "aura_atk",
+     "op": "mul",
+     "value": 1.06,
+     "when": {
+      "radius": 2
+     }
+    },
+    {
+     "stat": "aura_def",
+     "op": "add",
+     "value": 0.05,
+     "when": {
+      "radius": 2
+     }
+    },
+    {
+     "stat": "stat_mult",
+     "op": "mul",
+     "value": 1.08,
+     "params": {
+      "stats": [
+       "lead"
+      ]
+     }
+    }
+   ],
+   "awaken": [
+    {
+     "stat": "aura_pulse",
+     "op": "set",
+     "value": 1,
+     "params": {
+      "radius": 2,
+      "heal": 0.0,
+      "morale": 6,
+      "period": 1
+     }
+    }
+   ],
+   "awaken_desc": "2칸 아군 사기 +6/라운드",
+   "template": "lead"
+  },
+  {
+   "id": "u_r219",
+   "name": "무위",
+   "hanja": "武威",
+   "kind": "unique",
+   "owner": "r219",
+   "category": "고유",
+   "basis": "fiction",
+   "description": "정봉의 무위. 근접 공격 +18%, 공격 시 20% 공포(1라운드). 설중단병으로 위군 대파 무력 ×1.08.",
+   "effect": [
+    {
+     "stat": "atk",
+     "op": "mul",
+     "value": 1.18,
+     "when": {
+      "attacking": true,
+      "troop_class": [
+       "infantry",
+       "heavy",
+       "polearm",
+       "cavalry",
+       "naval",
+       "beast",
+       "militia"
+      ]
+     }
+    },
+    {
+     "stat": "inflict",
+     "op": "chance",
+     "value": 0.2,
+     "when": {
+      "status": "fear",
+      "attacking": true
+     },
+     "params": {
+      "turns": 1
+     }
+    },
+    {
+     "stat": "stat_mult",
+     "op": "mul",
+     "value": 1.08,
+     "params": {
+      "stats": [
+       "war"
+      ]
+     }
+    }
+   ],
+   "awaken": [
+    {
+     "stat": "double_strike",
+     "op": "chance",
+     "value": 0.15,
+     "params": {
+      "mult": 0.6
+     }
+    }
+   ],
+   "awaken_desc": "연격 15%",
+   "template": "war"
+  },
+  {
+   "id": "u_r220",
+   "name": "무위",
+   "hanja": "武威",
+   "kind": "unique",
+   "owner": "r220",
+   "category": "고유",
+   "basis": "fiction",
+   "description": "반장의 무위. 근접 공격 +18%, 공격 시 20% 공포(1라운드). 관우 생포 공, 탐욕 무력 ×1.08.",
+   "effect": [
+    {
+     "stat": "atk",
+     "op": "mul",
+     "value": 1.18,
+     "when": {
+      "attacking": true,
+      "troop_class": [
+       "infantry",
+       "heavy",
+       "polearm",
+       "cavalry",
+       "naval",
+       "beast",
+       "militia"
+      ]
+     }
+    },
+    {
+     "stat": "inflict",
+     "op": "chance",
+     "value": 0.2,
+     "when": {
+      "status": "fear",
+      "attacking": true
+     },
+     "params": {
+      "turns": 1
+     }
+    },
+    {
+     "stat": "stat_mult",
+     "op": "mul",
+     "value": 1.08,
+     "params": {
+      "stats": [
+       "war"
+      ]
+     }
+    }
+   ],
+   "awaken": [
+    {
+     "stat": "double_strike",
+     "op": "chance",
+     "value": 0.15,
+     "params": {
+      "mult": 0.6
+     }
+    }
+   ],
+   "awaken_desc": "연격 15%",
+   "template": "war"
+  },
+  {
+   "id": "u_r237",
+   "name": "통어",
+   "hanja": "統御",
+   "kind": "unique",
+   "owner": "r237",
+   "category": "고유",
+   "basis": "fiction",
+   "description": "손환의 지휘. 2칸 아군 공격 +6%·방어 +0.05. 이도 포위 버텨냄 통솔 ×1.08.",
+   "effect": [
+    {
+     "stat": "aura_atk",
+     "op": "mul",
+     "value": 1.06,
+     "when": {
+      "radius": 2
+     }
+    },
+    {
+     "stat": "aura_def",
+     "op": "add",
+     "value": 0.05,
+     "when": {
+      "radius": 2
+     }
+    },
+    {
+     "stat": "stat_mult",
+     "op": "mul",
+     "value": 1.08,
+     "params": {
+      "stats": [
+       "lead"
+      ]
+     }
+    }
+   ],
+   "awaken": [
+    {
+     "stat": "aura_pulse",
+     "op": "set",
+     "value": 1,
+     "params": {
+      "radius": 2,
+      "heal": 0.0,
+      "morale": 6,
+      "period": 1
+     }
+    }
+   ],
+   "awaken_desc": "2칸 아군 사기 +6/라운드",
+   "template": "lead"
+  },
+  {
+   "id": "u_r243",
+   "name": "통어",
+   "hanja": "統御",
+   "kind": "unique",
+   "owner": "r243",
+   "category": "고유",
+   "basis": "fiction",
+   "description": "육항의 지휘. 2칸 아군 공격 +6%·방어 +0.05. 서릉 평정과 양호와의 덕치 대결 통솔 ×1.08.",
+   "effect": [
+    {
+     "stat": "aura_atk",
+     "op": "mul",
+     "value": 1.06,
+     "when": {
+      "radius": 2
+     }
+    },
+    {
+     "stat": "aura_def",
+     "op": "add",
+     "value": 0.05,
+     "when": {
+      "radius": 2
+     }
+    },
+    {
+     "stat": "stat_mult",
+     "op": "mul",
+     "value": 1.08,
+     "params": {
+      "stats": [
+       "lead"
+      ]
+     }
+    }
+   ],
+   "awaken": [
+    {
+     "stat": "aura_pulse",
+     "op": "set",
+     "value": 1,
+     "params": {
+      "radius": 2,
+      "heal": 0.0,
+      "morale": 6,
+      "period": 1
+     }
+    }
+   ],
+   "awaken_desc": "2칸 아군 사기 +6/라운드",
+   "template": "lead"
+  },
+  {
+   "id": "u_r277",
+   "name": "통어",
+   "hanja": "統御",
+   "kind": "unique",
+   "owner": "r277",
+   "category": "고유",
+   "basis": "fiction",
+   "description": "황보숭의 지휘. 2칸 아군 공격 +6%·방어 +0.05. 황건적 평정의 일등공신 통솔 ×1.08.",
+   "effect": [
+    {
+     "stat": "aura_atk",
+     "op": "mul",
+     "value": 1.06,
+     "when": {
+      "radius": 2
+     }
+    },
+    {
+     "stat": "aura_def",
+     "op": "add",
+     "value": 0.05,
+     "when": {
+      "radius": 2
+     }
+    },
+    {
+     "stat": "stat_mult",
+     "op": "mul",
+     "value": 1.08,
+     "params": {
+      "stats": [
+       "lead"
+      ]
+     }
+    }
+   ],
+   "awaken": [
+    {
+     "stat": "aura_pulse",
+     "op": "set",
+     "value": 1,
+     "params": {
+      "radius": 2,
+      "heal": 0.0,
+      "morale": 6,
+      "period": 1
+     }
+    }
+   ],
+   "awaken_desc": "2칸 아군 사기 +6/라운드",
+   "template": "lead"
+  },
+  {
+   "id": "u_r297",
+   "name": "통어",
+   "hanja": "統御",
+   "kind": "unique",
+   "owner": "r297",
+   "category": "고유",
+   "basis": "fiction",
+   "description": "고순의 지휘. 2칸 아군 공격 +6%·방어 +0.05. 함진영을 이끈 청렴 맹장 통솔 ×1.08.",
+   "effect": [
+    {
+     "stat": "aura_atk",
+     "op": "mul",
+     "value": 1.06,
+     "when": {
+      "radius": 2
+     }
+    },
+    {
+     "stat": "aura_def",
+     "op": "add",
+     "value": 0.05,
+     "when": {
+      "radius": 2
+     }
+    },
+    {
+     "stat": "stat_mult",
+     "op": "mul",
+     "value": 1.08,
+     "params": {
+      "stats": [
+       "lead"
+      ]
+     }
+    }
+   ],
+   "awaken": [
+    {
+     "stat": "aura_pulse",
+     "op": "set",
+     "value": 1,
+     "params": {
+      "radius": 2,
+      "heal": 0.0,
+      "morale": 6,
+      "period": 1
+     }
+    }
+   ],
+   "awaken_desc": "2칸 아군 사기 +6/라운드",
+   "template": "lead"
+  },
+  {
+   "id": "u_r303",
+   "name": "책략",
+   "hanja": "策略",
+   "kind": "unique",
+   "owner": "r303",
+   "category": "고유",
+   "basis": "fiction",
+   "description": "진등의 책략. 계책 위력 +25%, 명중 +15%p. 여포 몰락 공작, 광릉에서 손권 격퇴 지력 ×1.08.",
+   "effect": [
+    {
+     "stat": "tactic_power",
+     "op": "mul",
+     "value": 1.25
+    },
+    {
+     "stat": "tactic_hit",
+     "op": "add",
+     "value": 0.15
+    },
+    {
+     "stat": "stat_mult",
+     "op": "mul",
+     "value": 1.08,
+     "params": {
+      "stats": [
+       "int"
+      ]
+     }
+    }
+   ],
+   "awaken": [
+    {
+     "stat": "cooldown",
+     "op": "add",
+     "value": -1
+    }
+   ],
+   "awaken_desc": "재사용 −1",
+   "template": "int"
+  },
+  {
+   "id": "u_r310",
+   "name": "책략",
+   "hanja": "策略",
+   "kind": "unique",
+   "owner": "r310",
+   "category": "고유",
+   "basis": "fiction",
+   "description": "전풍의 책략. 계책 위력 +25%, 명중 +15%p. 관도 지구전을 진언한 모사 지력 ×1.08.",
+   "effect": [
+    {
+     "stat": "tactic_power",
+     "op": "mul",
+     "value": 1.25
+    },
+    {
+     "stat": "tactic_hit",
+     "op": "add",
+     "value": 0.15
+    },
+    {
+     "stat": "stat_mult",
+     "op": "mul",
+     "value": 1.08,
+     "params": {
+      "stats": [
+       "int"
+      ]
+     }
+    }
+   ],
+   "awaken": [
+    {
+     "stat": "cooldown",
+     "op": "add",
+     "value": -1
+    }
+   ],
+   "awaken_desc": "재사용 −1",
+   "template": "int"
+  },
+  {
+   "id": "u_r311",
+   "name": "책략",
+   "hanja": "策略",
+   "kind": "unique",
+   "owner": "r311",
+   "category": "고유",
+   "basis": "fiction",
+   "description": "저수의 책략. 계책 위력 +25%, 명중 +15%p. 원소의 감군, 충절의 책사 지력 ×1.08.",
+   "effect": [
+    {
+     "stat": "tactic_power",
+     "op": "mul",
+     "value": 1.25
+    },
+    {
+     "stat": "tactic_hit",
+     "op": "add",
+     "value": 0.15
+    },
+    {
+     "stat": "stat_mult",
+     "op": "mul",
+     "value": 1.08,
+     "params": {
+      "stats": [
+       "int"
+      ]
+     }
+    }
+   ],
+   "awaken": [
+    {
+     "stat": "cooldown",
+     "op": "add",
+     "value": -1
+    }
+   ],
+   "awaken_desc": "재사용 −1",
+   "template": "int"
+  },
+  {
+   "id": "u_r347",
+   "name": "통어",
+   "hanja": "統御",
+   "kind": "unique",
+   "owner": "r347",
+   "category": "고유",
+   "basis": "fiction",
+   "description": "장임의 지휘. 2칸 아군 공격 +6%·방어 +0.05. 낙성 항전, 방통 전사 통솔 ×1.08.",
+   "effect": [
+    {
+     "stat": "aura_atk",
+     "op": "mul",
+     "value": 1.06,
+     "when": {
+      "radius": 2
+     }
+    },
+    {
+     "stat": "aura_def",
+     "op": "add",
+     "value": 0.05,
+     "when": {
+      "radius": 2
+     }
+    },
+    {
+     "stat": "stat_mult",
+     "op": "mul",
+     "value": 1.08,
+     "params": {
+      "stats": [
+       "lead"
+      ]
+     }
+    }
+   ],
+   "awaken": [
+    {
+     "stat": "aura_pulse",
+     "op": "set",
+     "value": 1,
+     "params": {
+      "radius": 2,
+      "heal": 0.0,
+      "morale": 6,
+      "period": 1
+     }
+    }
+   ],
+   "awaken_desc": "2칸 아군 사기 +6/라운드",
+   "template": "lead"
+  },
+  {
+   "id": "u_r349",
+   "name": "무위",
+   "hanja": "武威",
+   "kind": "unique",
+   "owner": "r349",
+   "category": "고유",
+   "basis": "fiction",
+   "description": "냉포의 무위. 근접 공격 +18%, 공격 시 20% 공포(1라운드). 낙성 제방을 터뜨린 장수 무력 ×1.08.",
+   "effect": [
+    {
+     "stat": "atk",
+     "op": "mul",
+     "value": 1.18,
+     "when": {
+      "attacking": true,
+      "troop_class": [
+       "infantry",
+       "heavy",
+       "polearm",
+       "cavalry",
+       "naval",
+       "beast",
+       "militia"
+      ]
+     }
+    },
+    {
+     "stat": "inflict",
+     "op": "chance",
+     "value": 0.2,
+     "when": {
+      "status": "fear",
+      "attacking": true
+     },
+     "params": {
+      "turns": 1
+     }
+    },
+    {
+     "stat": "stat_mult",
+     "op": "mul",
+     "value": 1.08,
+     "params": {
+      "stats": [
+       "war"
+      ]
+     }
+    }
+   ],
+   "awaken": [
+    {
+     "stat": "double_strike",
+     "op": "chance",
+     "value": 0.15,
+     "params": {
+      "mult": 0.6
+     }
+    }
+   ],
+   "awaken_desc": "연격 15%",
+   "template": "war"
+  },
+  {
+   "id": "u_r350",
+   "name": "무위",
+   "hanja": "武威",
+   "kind": "unique",
+   "owner": "r350",
+   "category": "고유",
+   "basis": "fiction",
+   "description": "유괴의 무위. 근접 공격 +18%, 공격 시 20% 공포(1라운드). 부현·낙성 방어 무력 ×1.08.",
+   "effect": [
+    {
+     "stat": "atk",
+     "op": "mul",
+     "value": 1.18,
+     "when": {
+      "attacking": true,
+      "troop_class": [
+       "infantry",
+       "heavy",
+       "polearm",
+       "cavalry",
+       "naval",
+       "beast",
+       "militia"
+      ]
+     }
+    },
+    {
+     "stat": "inflict",
+     "op": "chance",
+     "value": 0.2,
+     "when": {
+      "status": "fear",
+      "attacking": true
+     },
+     "params": {
+      "turns": 1
+     }
+    },
+    {
+     "stat": "stat_mult",
+     "op": "mul",
+     "value": 1.08,
+     "params": {
+      "stats": [
+       "war"
+      ]
+     }
+    }
+   ],
+   "awaken": [
+    {
+     "stat": "double_strike",
+     "op": "chance",
+     "value": 0.15,
+     "params": {
+      "mult": 0.6
+     }
+    }
+   ],
+   "awaken_desc": "연격 15%",
+   "template": "war"
+  },
+  {
+   "id": "u_r351",
+   "name": "무위",
+   "hanja": "武威",
+   "kind": "unique",
+   "owner": "r351",
+   "category": "고유",
+   "basis": "fiction",
+   "description": "등현의 무위. 근접 공격 +18%, 공격 시 20% 공포(1라운드). 부현에서 유비군을 막음 무력 ×1.08.",
+   "effect": [
+    {
+     "stat": "atk",
+     "op": "mul",
+     "value": 1.18,
+     "when": {
+      "attacking": true,
+      "troop_class": [
+       "infantry",
+       "heavy",
+       "polearm",
+       "cavalry",
+       "naval",
+       "beast",
+       "militia"
+      ]
+     }
+    },
+    {
+     "stat": "inflict",
+     "op": "chance",
+     "value": 0.2,
+     "when": {
+      "status": "fear",
+      "attacking": true
+     },
+     "params": {
+      "turns": 1
+     }
+    },
+    {
+     "stat": "stat_mult",
+     "op": "mul",
+     "value": 1.08,
+     "params": {
+      "stats": [
+       "war"
+      ]
+     }
+    }
+   ],
+   "awaken": [
+    {
+     "stat": "double_strike",
+     "op": "chance",
+     "value": 0.15,
+     "params": {
+      "mult": 0.6
+     }
+    }
+   ],
+   "awaken_desc": "연격 15%",
+   "template": "war"
+  },
+  {
+   "id": "u_r382",
+   "name": "인망",
+   "hanja": "人望",
+   "kind": "unique",
+   "owner": "r382",
+   "category": "고유",
+   "basis": "fiction",
+   "description": "유우의 인망. 2칸 아군 공포·와해 면역, 라운드마다 사기 +6. 은덕으로 이민족 회유, 높은 신망 매력 ×1.08.",
+   "effect": [
+    {
+     "stat": "aura_immune",
+     "op": "set",
+     "value": [
+      "rout",
+      "fear"
+     ],
+     "when": {
+      "radius": 2
+     }
+    },
+    {
+     "stat": "aura_pulse",
+     "op": "set",
+     "value": 1,
+     "params": {
+      "radius": 2,
+      "heal": 0.0,
+      "morale": 6,
+      "period": 1
+     }
+    },
+    {
+     "stat": "stat_mult",
+     "op": "mul",
+     "value": 1.08,
+     "params": {
+      "stats": [
+       "cha"
+      ]
+     }
+    }
+   ],
+   "awaken": [
+    {
+     "stat": "aura_atk",
+     "op": "mul",
+     "value": 1.05,
+     "when": {
+      "radius": 2
+     }
+    }
+   ],
+   "awaken_desc": "2칸 아군 공격 +5%",
+   "template": "cha"
+  },
+  {
+   "id": "u_r418",
+   "name": "경륜",
+   "hanja": "經綸",
+   "kind": "unique",
+   "owner": "r418",
+   "category": "고유",
+   "basis": "fiction",
+   "description": "한현의 경륜. 2라운드마다 2칸 아군 HP 6% 회복·사기 +4. 장사태수 정치 ×1.08.",
+   "effect": [
+    {
+     "stat": "aura_pulse",
+     "op": "set",
+     "value": 1,
+     "params": {
+      "radius": 2,
+      "heal": 0.06,
+      "morale": 4,
+      "period": 2
+     }
+    },
+    {
+     "stat": "stat_mult",
+     "op": "mul",
+     "value": 1.08,
+     "params": {
+      "stats": [
+       "pol"
+      ]
+     }
+    }
+   ],
+   "awaken": [
+    {
+     "stat": "aura_def",
+     "op": "add",
+     "value": 0.05,
+     "when": {
+      "radius": 2
+     }
+    }
+   ],
+   "awaken_desc": "2칸 아군 방어 +0.05",
+   "template": "pol"
+  },
+  {
+   "id": "u_r425",
+   "name": "무위",
+   "hanja": "武威",
+   "kind": "unique",
+   "owner": "r425",
+   "category": "고유",
+   "basis": "fiction",
+   "description": "양령의 무위. 근접 공격 +18%, 공격 시 20% 공포(1라운드). 관우에게 베인 교위 무력 ×1.08.",
+   "effect": [
+    {
+     "stat": "atk",
+     "op": "mul",
+     "value": 1.18,
+     "when": {
+      "attacking": true,
+      "troop_class": [
+       "infantry",
+       "heavy",
+       "polearm",
+       "cavalry",
+       "naval",
+       "beast",
+       "militia"
+      ]
+     }
+    },
+    {
+     "stat": "inflict",
+     "op": "chance",
+     "value": 0.2,
+     "when": {
+      "status": "fear",
+      "attacking": true
+     },
+     "params": {
+      "turns": 1
+     }
+    },
+    {
+     "stat": "stat_mult",
+     "op": "mul",
+     "value": 1.08,
+     "params": {
+      "stats": [
+       "war"
+      ]
+     }
+    }
+   ],
+   "awaken": [
+    {
+     "stat": "double_strike",
+     "op": "chance",
+     "value": 0.15,
+     "params": {
+      "mult": 0.6
+     }
+    }
+   ],
+   "awaken_desc": "연격 15%",
+   "template": "war"
+  },
+  {
+   "id": "u_r443",
+   "name": "무위",
+   "hanja": "武威",
+   "kind": "unique",
+   "owner": "r443",
+   "category": "고유",
+   "basis": "fiction",
+   "description": "정원지의 무위. 근접 공격 +18%, 공격 시 20% 공포(1라운드). 탁군 침공 황건 장수 무력 ×1.08.",
+   "effect": [
+    {
+     "stat": "atk",
+     "op": "mul",
+     "value": 1.18,
+     "when": {
+      "attacking": true,
+      "troop_class": [
+       "infantry",
+       "heavy",
+       "polearm",
+       "cavalry",
+       "naval",
+       "beast",
+       "militia"
+      ]
+     }
+    },
+    {
+     "stat": "inflict",
+     "op": "chance",
+     "value": 0.2,
+     "when": {
+      "status": "fear",
+      "attacking": true
+     },
+     "params": {
+      "turns": 1
+     }
+    },
+    {
+     "stat": "stat_mult",
+     "op": "mul",
+     "value": 1.08,
+     "params": {
+      "stats": [
+       "war"
+      ]
+     }
+    }
+   ],
+   "awaken": [
+    {
+     "stat": "double_strike",
+     "op": "chance",
+     "value": 0.15,
+     "params": {
+      "mult": 0.6
+     }
+    }
+   ],
+   "awaken_desc": "연격 15%",
+   "template": "war"
+  },
+  {
+   "id": "u_r444",
+   "name": "무위",
+   "hanja": "武威",
+   "kind": "unique",
+   "owner": "r444",
+   "category": "고유",
+   "basis": "fiction",
+   "description": "등무의 무위. 근접 공격 +18%, 공격 시 20% 공포(1라운드). 장비에게 찔린 부장 무력 ×1.08.",
+   "effect": [
+    {
+     "stat": "atk",
+     "op": "mul",
+     "value": 1.18,
+     "when": {
+      "attacking": true,
+      "troop_class": [
+       "infantry",
+       "heavy",
+       "polearm",
+       "cavalry",
+       "naval",
+       "beast",
+       "militia"
+      ]
+     }
+    },
+    {
+     "stat": "inflict",
+     "op": "chance",
+     "value": 0.2,
+     "when": {
+      "status": "fear",
+      "attacking": true
+     },
+     "params": {
+      "turns": 1
+     }
+    },
+    {
+     "stat": "stat_mult",
+     "op": "mul",
+     "value": 1.08,
+     "params": {
+      "stats": [
+       "war"
+      ]
+     }
+    }
+   ],
+   "awaken": [
+    {
+     "stat": "double_strike",
+     "op": "chance",
+     "value": 0.15,
+     "params": {
+      "mult": 0.6
+     }
+    }
+   ],
+   "awaken_desc": "연격 15%",
+   "template": "war"
+  },
+  {
+   "id": "u_r452",
+   "name": "무위",
+   "hanja": "武威",
+   "kind": "unique",
+   "owner": "r452",
+   "category": "고유",
+   "basis": "fiction",
+   "description": "주창의 무위. 근접 공격 +18%, 공격 시 20% 공포(1라운드). 관우를 평생 따른 충절과 무용 무력 ×1.08.",
+   "effect": [
+    {
+     "stat": "atk",
+     "op": "mul",
+     "value": 1.18,
+     "when": {
+      "attacking": true,
+      "troop_class": [
+       "infantry",
+       "heavy",
+       "polearm",
+       "cavalry",
+       "naval",
+       "beast",
+       "militia"
+      ]
+     }
+    },
+    {
+     "stat": "inflict",
+     "op": "chance",
+     "value": 0.2,
+     "when": {
+      "status": "fear",
+      "attacking": true
+     },
+     "params": {
+      "turns": 1
+     }
+    },
+    {
+     "stat": "stat_mult",
+     "op": "mul",
+     "value": 1.08,
+     "params": {
+      "stats": [
+       "war"
+      ]
+     }
+    }
+   ],
+   "awaken": [
+    {
+     "stat": "double_strike",
+     "op": "chance",
+     "value": 0.15,
+     "params": {
+      "mult": 0.6
+     }
+    }
+   ],
+   "awaken_desc": "연격 15%",
+   "template": "war"
+  },
+  {
+   "id": "u_r455",
+   "name": "인망",
+   "hanja": "人望",
+   "kind": "unique",
+   "owner": "r455",
+   "category": "고유",
+   "basis": "fiction",
+   "description": "양호의 인망. 2칸 아군 공포·와해 면역, 라운드마다 사기 +6. 신의로 육항과 대치, 오 정벌 설계 매력 ×1.08.",
+   "effect": [
+    {
+     "stat": "aura_immune",
+     "op": "set",
+     "value": [
+      "rout",
+      "fear"
+     ],
+     "when": {
+      "radius": 2
+     }
+    },
+    {
+     "stat": "aura_pulse",
+     "op": "set",
+     "value": 1,
+     "params": {
+      "radius": 2,
+      "heal": 0.0,
+      "morale": 6,
+      "period": 1
+     }
+    },
+    {
+     "stat": "stat_mult",
+     "op": "mul",
+     "value": 1.08,
+     "params": {
+      "stats": [
+       "cha"
+      ]
+     }
+    }
+   ],
+   "awaken": [
+    {
+     "stat": "aura_atk",
+     "op": "mul",
+     "value": 1.05,
+     "when": {
+      "radius": 2
+     }
+    }
+   ],
+   "awaken_desc": "2칸 아군 공격 +5%",
+   "template": "cha"
+  },
+  {
+   "id": "u_r456",
+   "name": "책략",
+   "hanja": "策略",
+   "kind": "unique",
+   "owner": "r456",
+   "category": "고유",
+   "basis": "fiction",
+   "description": "두예의 책략. 계책 위력 +25%, 명중 +15%p. 강릉 함락, 박학한 무고 지력 ×1.08.",
+   "effect": [
+    {
+     "stat": "tactic_power",
+     "op": "mul",
+     "value": 1.25
+    },
+    {
+     "stat": "tactic_hit",
+     "op": "add",
+     "value": 0.15
+    },
+    {
+     "stat": "stat_mult",
+     "op": "mul",
+     "value": 1.08,
+     "params": {
+      "stats": [
+       "int"
+      ]
+     }
+    }
+   ],
+   "awaken": [
+    {
+     "stat": "cooldown",
+     "op": "add",
+     "value": -1
+    }
+   ],
+   "awaken_desc": "재사용 −1",
+   "template": "int"
+  },
+  {
+   "id": "u_r461",
+   "name": "책략",
+   "hanja": "策略",
+   "kind": "unique",
+   "owner": "r461",
+   "category": "고유",
+   "basis": "fiction",
+   "description": "사마휘의 책략. 계책 위력 +25%, 명중 +15%p. 인물을 알아본 수경 선생 지력 ×1.08.",
+   "effect": [
+    {
+     "stat": "tactic_power",
+     "op": "mul",
+     "value": 1.25
+    },
+    {
+     "stat": "tactic_hit",
+     "op": "add",
+     "value": 0.15
+    },
+    {
+     "stat": "stat_mult",
+     "op": "mul",
+     "value": 1.08,
+     "params": {
+      "stats": [
+       "int"
+      ]
+     }
+    }
+   ],
+   "awaken": [
+    {
+     "stat": "cooldown",
+     "op": "add",
+     "value": -1
+    }
+   ],
+   "awaken_desc": "재사용 −1",
+   "template": "int"
+  },
+  {
+   "id": "u_f097",
+   "name": "무위",
+   "hanja": "武威",
+   "kind": "unique",
+   "owner": "f097",
+   "category": "고유",
+   "basis": "fiction",
+   "description": "왕보의 무위. 근접 공격 +18%, 공격 시 20% 공포(1라운드). 무력 ×1.08.",
+   "effect": [
+    {
+     "stat": "atk",
+     "op": "mul",
+     "value": 1.18,
+     "when": {
+      "attacking": true,
+      "troop_class": [
+       "infantry",
+       "heavy",
+       "polearm",
+       "cavalry",
+       "naval",
+       "beast",
+       "militia"
+      ]
+     }
+    },
+    {
+     "stat": "inflict",
+     "op": "chance",
+     "value": 0.2,
+     "when": {
+      "status": "fear",
+      "attacking": true
+     },
+     "params": {
+      "turns": 1
+     }
+    },
+    {
+     "stat": "stat_mult",
+     "op": "mul",
+     "value": 1.08,
+     "params": {
+      "stats": [
+       "war"
+      ]
+     }
+    }
+   ],
+   "awaken": [
+    {
+     "stat": "double_strike",
+     "op": "chance",
+     "value": 0.15,
+     "params": {
+      "mult": 0.6
+     }
+    }
+   ],
+   "awaken_desc": "연격 15%",
+   "template": "war"
+  },
+  {
+   "id": "it_chamjang",
+   "name": "참장",
+   "hanja": "斬將",
+   "kind": "item",
+   "category": "장비",
+   "basis": "fiction",
+   "description": "장수를 베면 2칸 적 공포(2라운드)·사기 −15.",
+   "effect": [
+    {
+     "stat": "kill_fear",
+     "op": "chance",
+     "value": 1.0,
+     "params": {
+      "radius": 2,
+      "turns": 2
+     }
+    },
+    {
+     "stat": "kill_morale",
+     "op": "add",
+     "value": 15,
+     "params": {
+      "radius": 2
+     }
+    }
+   ]
+  },
+  {
+   "id": "it_jangpan",
+   "name": "장판",
+   "hanja": "長坂",
+   "kind": "item",
+   "category": "장비",
+   "basis": "fiction",
+   "description": "공격 시 20% 공포.",
+   "effect": [
+    {
+     "stat": "inflict",
+     "op": "chance",
+     "value": 0.2,
+     "when": {
+      "status": "fear",
+      "attacking": true
+     },
+     "params": {
+      "turns": 1
+     }
+    }
+   ]
+  },
+  {
+   "id": "it_musang",
+   "name": "화극무쌍",
+   "hanja": "畫戟無雙",
+   "kind": "item",
+   "category": "장비",
+   "basis": "fiction",
+   "description": "연격 20%.",
+   "effect": [
+    {
+     "stat": "double_strike",
+     "op": "chance",
+     "value": 0.2,
+     "params": {
+      "mult": 0.6
+     }
+    }
+   ]
+  },
+  {
+   "id": "it_cheonggang",
+   "name": "삭철여니",
+   "hanja": "削鐵如泥",
+   "kind": "item",
+   "category": "장비",
+   "basis": "fiction",
+   "description": "방어 20% 무시.",
+   "effect": [
+    {
+     "stat": "pierce",
+     "op": "add",
+     "value": 0.2
+    }
+   ]
+  },
+  {
+   "id": "it_yicheon",
+   "name": "의천",
+   "hanja": "倚天",
+   "kind": "item",
+   "category": "장비",
+   "basis": "fiction",
+   "description": "필살 +8%p, 2칸 아군 공격 +4%.",
+   "effect": [
+    {
+     "stat": "crit",
+     "op": "add",
+     "value": 0.08
+    },
+    {
+     "stat": "aura_atk",
+     "op": "mul",
+     "value": 1.04,
+     "when": {
+      "radius": 2
+     }
+    }
+   ]
+  },
+  {
+   "id": "it_tengjia",
+   "name": "등갑",
+   "hanja": "藤甲",
+   "kind": "item",
+   "category": "장비",
+   "basis": "fiction",
+   "description": "화살 면역(피해 1), 불 피해 ×2.",
+   "effect": [
+    {
+     "stat": "dmg_taken",
+     "op": "mul",
+     "value": 0.0,
+     "when": {
+      "target_class": [
+       "archer",
+       "crossbow",
+       "horse_archer"
+      ]
+     }
+    },
+    {
+     "stat": "fire_taken",
+     "op": "mul",
+     "value": 2.0
+    }
+   ]
+  },
+  {
+   "id": "it_mingguang",
+   "name": "광명",
+   "hanja": "光明",
+   "kind": "item",
+   "category": "장비",
+   "basis": "fiction",
+   "description": "상태 이상 저항 30%.",
+   "effect": [
+    {
+     "stat": "status_resist",
+     "op": "add",
+     "value": 0.3
+    }
+   ]
+  },
+  {
+   "id": "it_yeonhwan",
+   "name": "연환",
+   "hanja": "連環",
+   "kind": "item",
+   "category": "장비",
+   "basis": "fiction",
+   "description": "밀려나지 않는다(넉백·유인 면역).",
+   "effect": [
+    {
+     "stat": "unmovable",
+     "op": "flag",
+     "value": true
+    }
+   ]
+  },
+  {
+   "id": "it_baekeun",
+   "name": "백은",
+   "hanja": "白銀",
+   "kind": "item",
+   "category": "장비",
+   "basis": "fiction",
+   "description": "회피 10%.",
+   "effect": [
+    {
+     "stat": "evade",
+     "op": "chance",
+     "value": 0.1
+    }
+   ]
+  },
+  {
+   "id": "it_heukgwang",
+   "name": "흑광",
+   "hanja": "黑光",
+   "kind": "item",
+   "category": "장비",
+   "basis": "fiction",
+   "description": "근접 피해 15% 반사.",
+   "effect": [
+    {
+     "stat": "reflect",
+     "op": "add",
+     "value": 0.15
+    }
+   ]
+  },
+  {
+   "id": "it_ssangcheol",
+   "name": "쌍철극",
+   "hanja": "雙鐵戟",
+   "kind": "item",
+   "category": "장비",
+   "basis": "fiction",
+   "description": "연격 25%(60%).",
+   "effect": [
+    {
+     "stat": "double_strike",
+     "op": "chance",
+     "value": 0.25,
+     "params": {
+      "mult": 0.6
+     }
+    }
+   ]
+  },
+  {
+   "id": "it_baekbo",
+   "name": "백보",
+   "hanja": "百步",
+   "kind": "item",
+   "category": "장비",
+   "basis": "fiction",
+   "description": "원거리 필살 +10%p.",
+   "effect": [
+    {
+     "stat": "crit",
+     "op": "add",
+     "value": 0.1,
+     "when": {
+      "troop_class": [
+       "archer",
+       "crossbow",
+       "horse_archer"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "it_yuseong",
+   "name": "유성",
+   "hanja": "流星",
+   "kind": "item",
+   "category": "장비",
+   "basis": "fiction",
+   "description": "공격 시 15% 기절.",
+   "effect": [
+    {
+     "stat": "inflict",
+     "op": "chance",
+     "value": 0.15,
+     "when": {
+      "status": "stun",
+      "attacking": true
+     },
+     "params": {
+      "turns": 1
+     }
+    }
+   ]
+  },
+  {
+   "id": "it_paewang",
+   "name": "패왕",
+   "hanja": "霸王",
+   "kind": "item",
+   "category": "장비",
+   "basis": "fiction",
+   "description": "2칸 이상 달려 치면 +15%.",
+   "effect": [
+    {
+     "stat": "atk",
+     "op": "mul",
+     "value": 1.15,
+     "when": {
+      "moved_min": 2
+     }
+    }
+   ]
+  },
+  {
+   "id": "it_okse",
+   "name": "수명어천",
+   "hanja": "受命於天",
+   "kind": "item",
+   "category": "장비",
+   "basis": "fiction",
+   "description": "3칸 아군 사기 라운드마다 +6, 포획·투항 +15%.",
+   "effect": [
+    {
+     "stat": "aura_pulse",
+     "op": "set",
+     "value": 1,
+     "params": {
+      "radius": 3,
+      "heal": 0.0,
+      "morale": 6,
+      "period": 1
+     }
+    },
+    {
+     "stat": "persuade",
+     "op": "add",
+     "value": 0.15
+    }
+   ]
+  },
+  {
+   "id": "it_yukdo",
+   "name": "육도",
+   "hanja": "六韜",
+   "kind": "item",
+   "category": "장비",
+   "basis": "fiction",
+   "description": "스킬 재사용 −1.",
+   "effect": [
+    {
+     "stat": "cooldown",
+     "op": "add",
+     "value": -1
+    }
+   ]
+  },
+  {
+   "id": "it_okryong",
+   "name": "옥룡",
+   "hanja": "玉龍",
+   "kind": "item",
+   "category": "장비",
+   "basis": "fiction",
+   "description": "적 스킬 25% 무효.",
+   "effect": [
+    {
+     "stat": "skill_resist",
+     "op": "chance",
+     "value": 0.25
+    }
+   ]
+  },
+  {
+   "id": "it_jeokto",
+   "name": "적토",
+   "hanja": "赤兎",
+   "kind": "item",
+   "category": "장비",
+   "basis": "fiction",
+   "description": "험지 이동 비용 −1.",
+   "effect": [
+    {
+     "stat": "terrain_cost",
+     "op": "add",
+     "value": -1,
+     "when": {
+      "terrain": [
+       "forest",
+       "hill",
+       "hill_high",
+       "scree",
+       "knoll",
+       "knoll_top",
+       "ramp",
+       "snow_forest",
+       "rocky_shore",
+       "mountain",
+       "thicket"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "it_dilu",
+   "name": "단계도약",
+   "hanja": "檀溪跳躍",
+   "kind": "item",
+   "category": "장비",
+   "basis": "fiction",
+   "description": "HP 30% 미만이면 회피 30%.",
+   "effect": [
+    {
+     "stat": "evade",
+     "op": "chance",
+     "value": 0.3,
+     "when": {
+      "hp_below": 0.3
+     }
+    }
+   ]
+  },
+  {
+   "id": "it_chongnang",
+   "name": "청낭",
+   "hanja": "靑囊",
+   "kind": "item",
+   "category": "장비",
+   "basis": "fiction",
+   "description": "치유 위력 +30%.",
+   "effect": [
+    {
+     "stat": "heal_power",
+     "op": "mul",
+     "value": 1.3
+    }
+   ]
+  }
+ ],
+ "_grades": {
+  "하": 0.5,
+  "중": 0.75,
+  "상": 1.0,
+  "극": 1.25
+ }
+}

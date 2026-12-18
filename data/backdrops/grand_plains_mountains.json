@@ -1,0 +1,101 @@
+{
+ "_doc": "3단계 배경: 큰 맵용. 원경 산을 높고 짙게, 바깥 숲을 넓게. layers: 노블로 그린 수묵 산수를 먹 농도만 남긴 투명 레이어로 여러 겹(먼 산→가까운 산) 둘러침.",
+ "name": "웅장한 평원과 겹겹 산맥",
+ "margin": 7,
+ "ground_fade": [
+  0.6,
+  4.5
+ ],
+ "mountains": {
+  "radius": "auto",
+  "height": 10.0,
+  "center_y": -6.0,
+  "bases": [
+   0.62,
+   0.55,
+   0.47
+  ],
+  "amps": [
+   0.25,
+   0.2,
+   0.15
+  ],
+  "tones": [
+   0.3,
+   0.45,
+   0.6
+  ]
+ },
+ "scatter": {
+  "band": [
+   0.3,
+   2.6
+  ],
+  "tree": 0.25,
+  "pine": 0.15,
+  "rock_small": 0.05
+ },
+ "peaks": {
+  "from": 2.5,
+  "to": 7.0,
+  "height": 1.2,
+  "sides": {
+   "N": 1.0,
+   "E": 0.6,
+   "W": 0.55,
+   "S": 0.1
+  }
+ },
+ "layers": [
+  {
+   "image": "res://assets/backdrop/ink_far.png",
+   "radius_add": 22,
+   "size": 0.36,
+   "lift": 0.12,
+   "opacity": 0.75,
+   "haze": 0.55,
+   "offset_u": 0.3
+  },
+  {
+   "image": "res://assets/backdrop/ink_mid.png",
+   "radius_add": 10,
+   "size": 0.3,
+   "lift": 0.04,
+   "opacity": 0.9,
+   "haze": 0.3,
+   "offset_u": 0.1
+  },
+  {
+   "image": "res://assets/backdrop/ink_near.png",
+   "radius_add": 2,
+   "size": 0.24,
+   "lift": -0.02,
+   "opacity": 1.0,
+   "haze": 0.0
+  }
+ ],
+ "spires": {
+  "count": 9,
+  "band": [
+   4.0,
+   11.0
+  ],
+  "height": [
+   5.0,
+   10.0
+  ],
+  "radius": [
+   0.5,
+   1.0
+  ],
+  "sides": {
+   "N": 1.0,
+   "E": 0.7,
+   "W": 0.7,
+   "S": 0.05
+  },
+  "cluster": 5,
+  "mist": 0.9,
+  "seed": 11
+ }
+}

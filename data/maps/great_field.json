@@ -1,0 +1,1256 @@
+{
+ "_doc": "필드 블럭(8x8)으로 조립한 거대 필드: 북쪽 산맥과 협곡 관도, 구릉, 남동으로 흐르는 강과 지류, 들판·마을·논, 모래사장·자갈·갯바위·갯벌이 바뀌는 해안. tools/field_blocks.py 의 layout 한 글자 = 블럭 하나.",
+ "name": "대평원 — 산맥에서 바다까지",
+ "cols": 96,
+ "rows": 72,
+ "tile_size": 1.0,
+ "origin": [
+  0,
+  0,
+  0
+ ],
+ "backdrop": "grand_plains_mountains",
+ "objective": "협곡 관도 위의 황건 두목 격파",
+ "camera": {
+  "focus": [
+   44,
+   38
+  ],
+  "zoom": 34
+ },
+ "block_layout": [
+  "MMMKMMMMMHHM",
+  "MHHKHHMMHHHH",
+  "HHPPPHHFFHPP",
+  "FPPVPRRPPPVP",
+  "FPPPRRPPVVPP",
+  "PVPRRPPFFPPC",
+  "PPRRPPVPPPCC",
+  "CCRCPPPPCCCS",
+  "SSSSCCCCSSSS"
+ ],
+ "streaming": {
+  "chunk": 16,
+  "radius": 46
+ },
+ "field": {
+  "legend": {
+   "~": [
+    "sea",
+    -0.3
+   ],
+   "w": [
+    "river",
+    -0.3
+   ],
+   "b": [
+    "sand",
+    0.0
+   ],
+   "p": [
+    "shingle",
+    0.0
+   ],
+   "k": [
+    "rocky_shore",
+    0.05
+   ],
+   "u": [
+    "tidal_flat",
+    0.0
+   ],
+   "m": [
+    "reed_bank",
+    0.0
+   ],
+   "g": [
+    "grass",
+    0.0
+   ],
+   "q": [
+    "meadow",
+    0.0
+   ],
+   "f": [
+    "field",
+    0.0
+   ],
+   "y": [
+    "paddy",
+    0.0
+   ],
+   "F": [
+    "forest",
+    0.0
+   ],
+   "h": [
+    "hill",
+    0.3
+   ],
+   "H": [
+    "hill_high",
+    0.6
+   ],
+   "x": [
+    "scree",
+    0.45
+   ],
+   "M": [
+    "mountain",
+    0.9
+   ],
+   "e": [
+    "road",
+    0.0
+   ],
+   "v": [
+    "village",
+    0.0
+   ],
+   "r": [
+    "road",
+    0.3
+   ],
+   "T": [
+    "thicket",
+    0.0
+   ],
+   "o": [
+    "knoll",
+    0.32
+   ],
+   "O": [
+    "knoll_top",
+    0.78
+   ],
+   "D": [
+    "plateau",
+    1.45
+   ],
+   "d": [
+    "ramp",
+    0.8
+   ],
+   "j": [
+    "ramp",
+    0.3
+   ]
+  },
+  "rows": [
+   "MMMMMMMMMMMMMMMMMMMMMMMMMMHeeHMMMMMMMMMMMMMMMMMMMmmwmmMMMMMMMMMMMMMMMMHHHHhhhhhhhhhhhHHHMMMMMMMM",
+   "MMMMMMMMMMMMMMMMMMMMMMMMMMHeexMMMMMMMMMMMMMMMMMMMmmwmmMMMMMMMMMMMMMMMMHHHHhhhhhhhhhhhHHHMMMMMMMM",
+   "MMMMMMMMMMMMMMMMMMMMMMMMMMxeexMMMMMMMMMMMMMMMMMMMmwwmMMMMMMMMMMMMMMMMMMHHHhhhhhhhhhhhHHHMMMMMMMM",
+   "MMMMMMMMMMMMMMMMMMMMMMMMMMxeexMMMMMMMMMMMMMMMMMMMbwwmMMMMMMMMMMMMMMMMMMHHHhhhhhhhhhhhHHHMMMMMMMM",
+   "MMMMMMMMMMMMMMMMMMMMMMMMMMxeeHMMMMMMMMMMMMMMMMMMMpwwmMMMMMMMMMMMMMMMMMMHHHhhhhhhhhhhhHHHHMMMMMMM",
+   "MMMMMMMMMMMMMMMMMMMMMMMMMMxeeHMMMMMMMMMMMMMMMMMMMpwwmMMMMMMMMMMMMMMMMMHHHhhhhhhhhhhhhhHHHHMMMMMM",
+   "MMMMMMMMMMHHHHHHHHHMMMMMMMxeeHHHMMHHHHHHHHHMHHHMMwwbbMMMMMMMMMMMxxHHHHHHHhhhhhhhhhhhhhhHHHMMMMMM",
+   "MMMMMMMMMHHHHHHHHHHHHHHHHMxeeeHHHHHHHHHHHHHxxxHHHwwpbMMMMMMMMMMHHHHHHHHHHhhhhhhhhhhhhhhhHHxxxHHM",
+   "MMMMMMMMHHHHHHHHHHHHHHHHHHMxeeHHHHHHhhHHHHHHHHHHHwwpMMMMMMMMMMMHHHHHHHHHhhhhhhhhhhhhhhhhhHHHHHHH",
+   "MMMMMMMMHHHHHHhhhHHHHHHHHHHxeeeHHHhhhhhhHHHHHHHHwwwpMMMMMMMMMMHHHHHhhhhhhhhhhhhhhhhhhhhhhhhHHHHH",
+   "MMMMMMMHHHHhhhhhhhhhhhHHHHHHHeeHHhhhhhhhhhhhhHHHwwppMMMMMMMMMMxHHHhhhhhhhhhhhhhhhhhhhhhhhhhhhhhh",
+   "MMMMMMMHHHhhhhhhhhhhhhHHHHHHHeeHhhhhhhhhhhhhhhHpwwpMMMMMMMMMMMxHHhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhh",
+   "MMMMMMMHHHhhhhhhhhhhhhhHHHHHHeeHhhhhhhhhhhhhhhpwwbbMMMMMMMMMMxxHHhhhhhhhhhhhhhhhhhhhhhhhhhhhhhhh",
+   "MMMMMMHHHHhhhhhhhhhhhhhhHHHHeeeHhhggghhhhhhhhhpwwbxMMxxMMMxxxxHHhhhhhhFFhhhhFhhhhhhhhhhhhhhhhhhh",
+   "MMMMMMxHHHhhhhhhhhhhhhhhhHHHeehhhggggghhhhhhhhwwwmHxxxxxxxHHHHHhhhhhFFFFFFFFFhhhgghhhhhhhhgghhhg",
+   "MMMxxxHHHHhhhhhhhhhggggghhheeehggggggggghhhHHhwwbmHHHHHHHHHHHHhhhhFFFFFFFFFFFhhhgggggFFggggggggg",
+   "HHxxHHHHHhhhhhhhgggggggqqqqeegqqqggggggghhhHpwwwmHHHHHHhhhhhhhhhhFFFFFFFFFFFhhhgggqgggqqgggggggg",
+   "HHHHHHHHhhhhhhhggggggqqqqqeeeqqqqqggggggghhpbwwmmHHHHhhhhFFFFFFFFFFFFFFFFFFFhhqqqqqqggqqqegggggg",
+   "HHHHHHHHhhhhhhhggggggqqqqqeeqqqqqqqgggggghhbmwwmhhhhhDDDDDDFFFFFFFFFFFFFFFFhhhqqqqeeeeeeeegqqggg",
+   "HHHhHHHHHHhhhhhgggggqqqqqqqeqqqqqqggggggghhmwwwmhhhhhDDDDDDFFFFFFFFFFFFFFFFhhhqqeeeqgggqqqqqqggg",
+   "HHHhhHHHHHHhhhhgggggqgggqggeqqgqqgggggggghhmwwwmhhhhhDDDDDDFFFFFFFFFFFFFFFFhhheeqqgggggggqqqqggg",
+   "HhhhhhhhhhHhhhhgggggggggqqgefgggggggggggghhmwwwmhhhhDDDDDDDFFFFFFFFFFFFFFFFgheeqqggggggggqqqqggg",
+   "hhhhhhhhhhhhhhqqggggggggqqgefggggggggggqqhbmwwmmhqFDDDDDDDDDFFFFFFFFFFFFFFFgegqgggggqgggggggqqqg",
+   "hhhhhhhhhhhhhqqqggggggggqfffegggggggggqqqqbbwwbbyyyDDDDDDDDDFFFFgFFFFFFFggqeggggggggggggggggqqqq",
+   "FFFFFFFFqqqqgqqqgggggggggfffegggggggggqqqqmwwwyyyyyDDDDDDDDDggggggggggFggqeqqgggggggggggggggqqqq",
+   "FFFFFFFFgqqqgqqggggggggggfffefggggggggqqqmmwwwyyyyyyyDDDDDgggggggggggggggeqqqgggggyyyyggggggfggq",
+   "FFFFFFFFggqqqgggggggggggvvvfeeffgggggggqmmwwwwwwwpppyyyDddggggggggggggggeggggggggyyyyyygggggfggg",
+   "FFFFFFFFqqggggggggggggggvvvyyeffgggggggmmwwwwwwwwwwbbmmyjjgggggggggggggegggggggggyyyyyyggggggggg",
+   "FFFFFFFFFqgggggggggqqqgggvyyyyefgggggmbbwwwwyyywwwwwwwbbppggggggggggggeeqgggggfggyyyyyyfgggggffg",
+   "FFFFFFFFqgggggggggggqggggvvvvveefgggmmwwwwwyyypbmmwwwwwwwqgggpggggggggegggfgggfggvvyyfffgggfffmm",
+   "FFFFFFFFggggfgggggggggggggvvvvgeeggmmwwwwwyyyyyyymmmmwwwwwwwgpbmmmmggegggfffgfffgvvvyfffggggmmmw",
+   "FFFFFFFFggooooggggggggggggggvgggqegmwwwwwyyyyyyyyyyqmbqqwwwwwwwwwmmmbepfffffgffgggggggfggbbbmwww",
+   "FFFFFFFFgooOooogggggggggggggggggqyeewwwwppyyyyyyyqqqggqggpppwwwwwwwwwwpppfffffggggggggbbbbwwwwmm",
+   "FFFFFFFFgoOOOoogggggggggggggggggqmmwwwwmbyyyyyyyqqqgggggggbbbbmmmmwwwwwwppppfffgggpbmmmwwwwbbbbg",
+   "FFFFFFFFFooOOoogggggggggggggggggbmwwwwemyyyyyyyyqqqgggggggggggggmmmmepwwwwwffffgggbmwwwwwbppgggg",
+   "FFFFFFFFFoooooogggggggggggggggggbwwwwmeeyyyyyyyqqqqggggggggggggggyyeepvvvwwwwwwwwwwwwwmmbpgggggg",
+   "FFFFFFFFFgoooogggggggggggggggggpbwwwwmyyeeyyyyyqqqqgggggggggqqgggyyefffvvvvvwwwwwwbmmmmggggggggg",
+   "FFFFFFFFggggggggggggggggggggggpbwwwwmmyyyeeeyyyqqqgggggggggqqqqgyffeffffvvvvvyyfgqpggggggggggggg",
+   "FFFFFFFgggggggDqggggggggqggggmbwwwwmmyyyyqqeeyyqqggggggggggqqqqqyfvevvvfffffffyqqqqggggggggggggg",
+   "FFFFFggggggggDDDDDDggggggqqymmwwwwwmyyyyqqqqqeeqqgggggggggFFFFFFFFeeFFFfffffggfqqqqggggggggggggg",
+   "FFFggggggggggDDDDDDggggggqqmmwwwwwmmyyqqqqqqgggeeegggggggFFFFFFFFFeFFFFFgffgggqqqqqgggggggggqggg",
+   "ggggggggggvvDDDDDDDggqqqgymmwwwwwmmyyyyyqggggggggeeeggggFFFFFFFFFFeFFFFFgggggggggqqgggoggqqqqqgg",
+   "gggggggffvvvDDDDDDDdjqqqgmmwwwwwmbyyyyyggggggggggggeeeeeeeeeeFFFFFeFFFFFggggggggggggooooqqqqqqqq",
+   "ggggggfffvvvDDDDDDDdjqqqmmwwwwwbbyyyoyyggggggggggggegggFFFeeeeeeeeeFFFFFggggggggggggoOOooqqqqqqq",
+   "gggggqfffvvvDDDDDDDqqqqmmwwwwwbbyyooooqqggggggggggeegggFFFFFFFFFFFeeeFFFggggggggggggoOOoqqqqqqqq",
+   "gggggggffvvvyyyDDfqqqqmmwwwwwbbyyyoOOoogggggggggggeggggFFFFFFFFFFFFFeeFFFgggggggggggooooqqqqqqqq",
+   "ggggggggfvvyyyfffgqqmmwwwwwwmbyyyyoOOooggggggggggeeffffFFFFFFFFFFFFFFFeeFgggggggggqqqqggqqqqgqqq",
+   "ggggggggggggfgggggqmmwwwwwwmbyyyyyoooogggggggggggefffffFFFFFFFFFFFFFFFFeegggggqqqqqqqqqqqqqgggqp",
+   "ggggggggggggfggggqmmwwwwwwmmyyyyyygooqggggggggggeeffffffFFFqqqFFFFFFFFFggeeggqqqqqqqqqqqqqqggggb",
+   "gggggggggggggggggymwwwwwwmmyyyyyyggqqgggggggggggeffffffffoooooqggFFFggggggeeggqqqqqqqqqqqggggggb",
+   "ggggggggggggggggqpwwwwwwmmyyyyyyggqqqgggggggfggegffffffffooOOoogggggfgggggqgeeqqqqqqqqqqqgggqggb",
+   "gggggggggggggggqqpwwwwwmmyyyyyyyggqqggggggggggegvvffffffooOOOOogggggggggggqggeeeqqqqqqqggggggggb",
+   "gggqqggggggggggqqwwwwwmmyyyyyyyyqgggggggggggeegggvyyyyfffooOOOooggggggggggqqgggeeqgquuuuugggpppp",
+   "gqqqqqggggggggqqqwwwwwbyyyyyyyyyqqqqgggggggeeggggfyyyfffffooooogggggggggggqqqqggqeeuuukkkkkkkppp",
+   "qqqqgqqgggggggqqqwwwwpbyyyyyyyyyggqqqggggeegggggggfggfffffooooqggggggggggqqqqqggqqeeekkkkkk~~~~~",
+   "gggqqqggggggggqqwwwwwpyyyyyyyqqqqqqgggggeeggggggggggggffffqqqqqgggggggggggqqqqqqgqqueek~~~~~~~~~",
+   "ggggqggggggggggqwwwwwpyyyqqqpqqqqqqgggeegggggggggggggggfffgqqqqgggggggggggggqqqqgguuuk~~~~~~~~~~",
+   "bgggggggggqggggbwwwwppyyqqppkkqqqqgggeegggggqqqqggggggggfggggggggggggggggggggggggguukk~~~~~~~~~~",
+   "bbbbbbbbpbbgggmmwwwwbbyyqqppkkqqqgggeeggggggqqqqqqqqqqggqgggggggggggggggggqggggggguukk~~~~~~~~~~",
+   "bbbbbbbpppbbbgemwwwwbbyyqbppkkqqqgeeggggggggqqqqqqqqqqggqgggggggggggggooooqgggggguuuk~~~~~~~~~~~",
+   "gbbbbbbpppbbbbeewwwwbbyyqpppkkqqqeeggggggggggqqqqqqqqqfgggqggggggggggooOOoqgggguuuuuk~~~~~~~~~~~",
+   "bbbbbbbpppbbbbbmwwwwweeeeeepkeeeegggggggggggggqqqqqqqqgggggggggggggggooOOoogguuuuuu~~~~~~~~~~~~~",
+   "bb~~~~pppppb~~bmwwwwwbbbb~~~~eeugggggggggggggggqqqqqqqgggggggggggpkkuooOOoouuuu~~~~~~~~~~~~~~~~~",
+   "~~~~~~~~~~~~~~~~wwwwww~~~~~~~~~kugggggggggggggggqqqqqqgggggggggppp~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~",
+   "~~~~~~~~~~~~~~~~~wwwww~~~~~~~~~~kuggggggqgggqgggqqqqgqqqqqbbbbbp~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~",
+   "~~~~~~~~~~~~~~~~~wwwww~~~~~~~~~~~uuggggqqqggqgggqqgqqggbbbbbbbb~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~",
+   "~~~~~~~~~~~~~~~~~~wwwww~~~~~~~~~~kuuuqquuuuqqquqqqgqqpbbbbbbbb~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~",
+   "~~~~~~~~~~~~~~~~~~wwwww~~~~~~~~~~~kuuuuuuuuuuuuuugggppbbbbbbbb~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~",
+   "~~~~~~~~~~~~~~~~~~wwwww~~~~~~~~~~~kkuuuuuuuuuuuuugggpppbbbbbbb~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~",
+   "~~~~~~~~~~~~~~~~~~wwwww~~~~~~~~~~~kkuuuuuuuuuuuuqqggpppbbbbbbb~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~",
+   "~~~~~~~~~~~~~~~~~~~wwwww~~~~~~~~~~kkuuuuuuuuuuuuqqqqgppbbbbbbbb~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~",
+   "~~~~~~~~~~~~~~~~~~~wwwww~~~~~~~~~~kkuuuuuuu~uuuuuqqqqppbbbbbbbb~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~"
+  ]
+ },
+ "structures": [
+  {
+   "kind": "reeds",
+   "cell": [
+    49,
+    0
+   ]
+  },
+  {
+   "kind": "reeds",
+   "cell": [
+    49,
+    1
+   ]
+  },
+  {
+   "kind": "reeds",
+   "cell": [
+    52,
+    4
+   ]
+  },
+  {
+   "kind": "boulder_big",
+   "cell": [
+    44,
+    10
+   ]
+  },
+  {
+   "kind": "boulder_big",
+   "cell": [
+    67,
+    11
+   ]
+  },
+  {
+   "kind": "boulder_big",
+   "cell": [
+    68,
+    12
+   ]
+  },
+  {
+   "kind": "reeds",
+   "cell": [
+    49,
+    14
+   ]
+  },
+  {
+   "kind": "reeds",
+   "cell": [
+    48,
+    16
+   ]
+  },
+  {
+   "kind": "boulder_big",
+   "cell": [
+    75,
+    19
+   ]
+  },
+  {
+   "kind": "reeds",
+   "cell": [
+    46,
+    22
+   ]
+  },
+  {
+   "kind": "reeds",
+   "cell": [
+    47,
+    22
+   ]
+  },
+  {
+   "kind": "reeds",
+   "cell": [
+    42,
+    24
+   ]
+  },
+  {
+   "kind": "hay",
+   "cell": [
+    92,
+    25
+   ]
+  },
+  {
+   "kind": "house",
+   "cell": [
+    24,
+    26
+   ]
+  },
+  {
+   "kind": "house",
+   "cell": [
+    25,
+    26
+   ]
+  },
+  {
+   "kind": "house",
+   "cell": [
+    26,
+    26
+   ]
+  },
+  {
+   "kind": "reeds",
+   "cell": [
+    41,
+    26
+   ]
+  },
+  {
+   "kind": "house",
+   "cell": [
+    24,
+    27
+   ]
+  },
+  {
+   "kind": "house",
+   "cell": [
+    26,
+    27
+   ]
+  },
+  {
+   "kind": "reeds",
+   "cell": [
+    39,
+    27
+   ]
+  },
+  {
+   "kind": "house",
+   "cell": [
+    25,
+    28
+   ]
+  },
+  {
+   "kind": "house",
+   "cell": [
+    27,
+    29
+   ]
+  },
+  {
+   "kind": "house",
+   "cell": [
+    28,
+    29
+   ]
+  },
+  {
+   "kind": "house",
+   "cell": [
+    29,
+    29
+   ]
+  },
+  {
+   "kind": "reeds",
+   "cell": [
+    37,
+    29
+   ]
+  },
+  {
+   "kind": "reeds",
+   "cell": [
+    49,
+    29
+   ]
+  },
+  {
+   "kind": "scarecrow",
+   "cell": [
+    83,
+    29
+   ]
+  },
+  {
+   "kind": "house",
+   "cell": [
+    26,
+    30
+   ]
+  },
+  {
+   "kind": "house",
+   "cell": [
+    27,
+    30
+   ]
+  },
+  {
+   "kind": "house",
+   "cell": [
+    29,
+    30
+   ]
+  },
+  {
+   "kind": "reeds",
+   "cell": [
+    35,
+    30
+   ]
+  },
+  {
+   "kind": "reeds",
+   "cell": [
+    65,
+    30
+   ]
+  },
+  {
+   "kind": "house",
+   "cell": [
+    81,
+    30
+   ]
+  },
+  {
+   "kind": "house",
+   "cell": [
+    82,
+    30
+   ]
+  },
+  {
+   "kind": "house",
+   "cell": [
+    83,
+    30
+   ]
+  },
+  {
+   "kind": "reeds",
+   "cell": [
+    94,
+    30
+   ]
+  },
+  {
+   "kind": "house",
+   "cell": [
+    28,
+    31
+   ]
+  },
+  {
+   "kind": "bridge",
+   "cell": [
+    36,
+    32
+   ],
+   "rot": 0
+  },
+  {
+   "kind": "bridge",
+   "cell": [
+    69,
+    32
+   ],
+   "rot": 90
+  },
+  {
+   "kind": "reeds",
+   "cell": [
+    94,
+    32
+   ]
+  },
+  {
+   "kind": "reeds",
+   "cell": [
+    95,
+    32
+   ]
+  },
+  {
+   "kind": "reeds",
+   "cell": [
+    33,
+    33
+   ]
+  },
+  {
+   "kind": "bridge",
+   "cell": [
+    35,
+    33
+   ],
+   "rot": 90
+  },
+  {
+   "kind": "bridge",
+   "cell": [
+    38,
+    33
+   ],
+   "rot": 90
+  },
+  {
+   "kind": "reeds",
+   "cell": [
+    39,
+    33
+   ]
+  },
+  {
+   "kind": "reeds",
+   "cell": [
+    62,
+    33
+   ]
+  },
+  {
+   "kind": "bridge",
+   "cell": [
+    68,
+    33
+   ],
+   "rot": 90
+  },
+  {
+   "kind": "reeds",
+   "cell": [
+    84,
+    33
+   ]
+  },
+  {
+   "kind": "bridge",
+   "cell": [
+    37,
+    34
+   ],
+   "rot": 0
+  },
+  {
+   "kind": "reeds",
+   "cell": [
+    39,
+    34
+   ]
+  },
+  {
+   "kind": "scarecrow",
+   "cell": [
+    42,
+    34
+   ]
+  },
+  {
+   "kind": "reeds",
+   "cell": [
+    64,
+    34
+   ]
+  },
+  {
+   "kind": "reeds",
+   "cell": [
+    83,
+    34
+   ]
+  },
+  {
+   "kind": "house",
+   "cell": [
+    70,
+    35
+   ]
+  },
+  {
+   "kind": "house",
+   "cell": [
+    71,
+    35
+   ]
+  },
+  {
+   "kind": "house",
+   "cell": [
+    72,
+    36
+   ]
+  },
+  {
+   "kind": "reeds",
+   "cell": [
+    86,
+    36
+   ]
+  },
+  {
+   "kind": "reeds",
+   "cell": [
+    36,
+    37
+   ]
+  },
+  {
+   "kind": "house",
+   "cell": [
+    75,
+    37
+   ]
+  },
+  {
+   "kind": "reeds",
+   "cell": [
+    36,
+    38
+   ]
+  },
+  {
+   "kind": "house",
+   "cell": [
+    66,
+    38
+   ]
+  },
+  {
+   "kind": "house",
+   "cell": [
+    68,
+    38
+   ]
+  },
+  {
+   "kind": "house",
+   "cell": [
+    70,
+    38
+   ]
+  },
+  {
+   "kind": "reeds",
+   "cell": [
+    28,
+    39
+   ]
+  },
+  {
+   "kind": "reeds",
+   "cell": [
+    29,
+    39
+   ]
+  },
+  {
+   "kind": "reeds",
+   "cell": [
+    35,
+    39
+   ]
+  },
+  {
+   "kind": "hay",
+   "cell": [
+    73,
+    39
+   ]
+  },
+  {
+   "kind": "reeds",
+   "cell": [
+    27,
+    40
+   ]
+  },
+  {
+   "kind": "reeds",
+   "cell": [
+    34,
+    40
+   ]
+  },
+  {
+   "kind": "house",
+   "cell": [
+    11,
+    41
+   ]
+  },
+  {
+   "kind": "reeds",
+   "cell": [
+    33,
+    41
+   ]
+  },
+  {
+   "kind": "reeds",
+   "cell": [
+    34,
+    41
+   ]
+  },
+  {
+   "kind": "house",
+   "cell": [
+    9,
+    42
+   ]
+  },
+  {
+   "kind": "house",
+   "cell": [
+    10,
+    42
+   ]
+  },
+  {
+   "kind": "house",
+   "cell": [
+    11,
+    42
+   ]
+  },
+  {
+   "kind": "reeds",
+   "cell": [
+    32,
+    42
+   ]
+  },
+  {
+   "kind": "house",
+   "cell": [
+    11,
+    43
+   ]
+  },
+  {
+   "kind": "house",
+   "cell": [
+    9,
+    44
+   ]
+  },
+  {
+   "kind": "house",
+   "cell": [
+    10,
+    44
+   ]
+  },
+  {
+   "kind": "house",
+   "cell": [
+    11,
+    44
+   ]
+  },
+  {
+   "kind": "house",
+   "cell": [
+    9,
+    45
+   ]
+  },
+  {
+   "kind": "scarecrow",
+   "cell": [
+    33,
+    45
+   ]
+  },
+  {
+   "kind": "reeds",
+   "cell": [
+    20,
+    46
+   ]
+  },
+  {
+   "kind": "reeds",
+   "cell": [
+    19,
+    47
+   ]
+  },
+  {
+   "kind": "reeds",
+   "cell": [
+    27,
+    47
+   ]
+  },
+  {
+   "kind": "reeds",
+   "cell": [
+    24,
+    50
+   ]
+  },
+  {
+   "kind": "reeds",
+   "cell": [
+    25,
+    50
+   ]
+  },
+  {
+   "kind": "scarecrow",
+   "cell": [
+    28,
+    51
+   ]
+  },
+  {
+   "kind": "house",
+   "cell": [
+    48,
+    51
+   ]
+  },
+  {
+   "kind": "house",
+   "cell": [
+    49,
+    51
+   ]
+  },
+  {
+   "kind": "reeds",
+   "cell": [
+    23,
+    52
+   ]
+  },
+  {
+   "kind": "scarecrow",
+   "cell": [
+    28,
+    52
+   ]
+  },
+  {
+   "kind": "reeds",
+   "cell": [
+    14,
+    58
+   ]
+  },
+  {
+   "kind": "stone_bridge",
+   "cell": [
+    16,
+    60
+   ],
+   "rot": 90
+  },
+  {
+   "kind": "boat",
+   "cell": [
+    13,
+    61
+   ]
+  },
+  {
+   "kind": "stone_bridge",
+   "cell": [
+    20,
+    61
+   ],
+   "rot": 0
+  }
+ ],
+ "units": [
+  {
+   "id": "p0",
+   "name": "조조",
+   "side": "player",
+   "glb": "unit_caocao.glb",
+   "tile": [
+    78,
+    52
+   ],
+   "yaw": 3.1416,
+   "move": 5,
+   "hp": 150,
+   "atk": 36
+  },
+  {
+   "id": "p1",
+   "name": "하후돈",
+   "side": "player",
+   "glb": "unit_xiahoudun.glb",
+   "tile": [
+    79,
+    52
+   ],
+   "yaw": 3.1416,
+   "move": 5,
+   "hp": 150,
+   "atk": 36
+  },
+  {
+   "id": "p2",
+   "name": "관우",
+   "side": "player",
+   "glb": "unit_guanyu.glb",
+   "tile": [
+    80,
+    52
+   ],
+   "yaw": 3.1416,
+   "move": 5,
+   "hp": 150,
+   "atk": 36
+  },
+  {
+   "id": "p3",
+   "name": "하후연",
+   "side": "player",
+   "glb": "unit_xiahoudun.glb",
+   "tile": [
+    81,
+    52
+   ],
+   "yaw": 3.1416,
+   "move": 5,
+   "hp": 150,
+   "atk": 36,
+   "range": 2
+  },
+  {
+   "id": "e0",
+   "name": "황건적",
+   "side": "enemy",
+   "glb": "unit_yellowturban.glb",
+   "tile": [
+    50,
+    42
+   ],
+   "yaw": 0.0,
+   "move": 4,
+   "hp": 70,
+   "atk": 22
+  },
+  {
+   "id": "e1",
+   "name": "황건적",
+   "side": "enemy",
+   "glb": "unit_yellowturban.glb",
+   "tile": [
+    51,
+    42
+   ],
+   "yaw": 0.0,
+   "move": 4,
+   "hp": 70,
+   "atk": 22
+  },
+  {
+   "id": "e2",
+   "name": "황건적",
+   "side": "enemy",
+   "glb": "unit_yellowturban.glb",
+   "tile": [
+    52,
+    42
+   ],
+   "yaw": 0.0,
+   "move": 4,
+   "hp": 70,
+   "atk": 22
+  },
+  {
+   "id": "e3",
+   "name": "황건적",
+   "side": "enemy",
+   "glb": "unit_yellowturban.glb",
+   "tile": [
+    40,
+    36
+   ],
+   "yaw": 0.0,
+   "move": 4,
+   "hp": 70,
+   "atk": 22
+  },
+  {
+   "id": "e4",
+   "name": "황건적",
+   "side": "enemy",
+   "glb": "unit_yellowturban.glb",
+   "tile": [
+    41,
+    36
+   ],
+   "yaw": 0.0,
+   "move": 4,
+   "hp": 70,
+   "atk": 22
+  },
+  {
+   "id": "e5",
+   "name": "황건적",
+   "side": "enemy",
+   "glb": "unit_yellowturban.glb",
+   "tile": [
+    42,
+    36
+   ],
+   "yaw": 0.0,
+   "move": 4,
+   "hp": 70,
+   "atk": 22
+  },
+  {
+   "id": "e6",
+   "name": "황건적",
+   "side": "enemy",
+   "glb": "unit_yellowturban.glb",
+   "tile": [
+    30,
+    28
+   ],
+   "yaw": 0.0,
+   "move": 4,
+   "hp": 70,
+   "atk": 22
+  },
+  {
+   "id": "e7",
+   "name": "황건적",
+   "side": "enemy",
+   "glb": "unit_yellowturban.glb",
+   "tile": [
+    31,
+    28
+   ],
+   "yaw": 0.0,
+   "move": 4,
+   "hp": 70,
+   "atk": 22
+  },
+  {
+   "id": "e8",
+   "name": "황건적",
+   "side": "enemy",
+   "glb": "unit_yellowturban.glb",
+   "tile": [
+    28,
+    16
+   ],
+   "yaw": 0.0,
+   "move": 4,
+   "hp": 70,
+   "atk": 22
+  },
+  {
+   "id": "e9",
+   "name": "황건적",
+   "side": "enemy",
+   "glb": "unit_yellowturban.glb",
+   "tile": [
+    29,
+    16
+   ],
+   "yaw": 0.0,
+   "move": 4,
+   "hp": 70,
+   "atk": 22
+  },
+  {
+   "id": "e10",
+   "name": "황건적",
+   "side": "enemy",
+   "glb": "unit_yellowturban.glb",
+   "tile": [
+    21,
+    56
+   ],
+   "yaw": 0.0,
+   "move": 4,
+   "hp": 70,
+   "atk": 22
+  },
+  {
+   "id": "e11",
+   "name": "황건적",
+   "side": "enemy",
+   "glb": "unit_yellowturban.glb",
+   "tile": [
+    22,
+    56
+   ],
+   "yaw": 0.0,
+   "move": 4,
+   "hp": 70,
+   "atk": 22
+  },
+  {
+   "id": "e12",
+   "name": "황건 두목",
+   "side": "enemy",
+   "glb": "unit_yellowturban.glb",
+   "tile": [
+    28,
+    10
+   ],
+   "yaw": 0.0,
+   "move": 5,
+   "hp": 160,
+   "atk": 30,
+   "boss": true
+  },
+  {
+   "id": "machao",
+   "name": "마초",
+   "side": "player",
+   "glb": "unit_caocao.glb",
+   "tile": [
+    77,
+    53
+   ],
+   "yaw": 3.1416,
+   "move": 6,
+   "hp": 160,
+   "atk": 46,
+   "troop": "cavalry"
+  },
+  {
+   "id": "huangzhong",
+   "name": "황충",
+   "side": "player",
+   "glb": "unit_guanyu.glb",
+   "tile": [
+    80,
+    53
+   ],
+   "yaw": 3.1416,
+   "move": 5,
+   "hp": 150,
+   "atk": 40,
+   "range": 2,
+   "troop": "bow"
+  },
+  {
+   "id": "weiyan",
+   "name": "위연",
+   "side": "player",
+   "glb": "unit_guanyu.glb",
+   "tile": [
+    82,
+    52
+   ],
+   "yaw": 3.1416,
+   "move": 5,
+   "hp": 160,
+   "atk": 42,
+   "troop": "halberd"
+  },
+  {
+   "id": "jiangwei",
+   "name": "강유",
+   "side": "player",
+   "glb": "unit_xiahoudun.glb",
+   "tile": [
+    78,
+    54
+   ],
+   "yaw": 3.1416,
+   "move": 5,
+   "hp": 155,
+   "atk": 40,
+   "troop": "spear"
+  },
+  {
+   "id": "pangtong",
+   "name": "방통",
+   "side": "player",
+   "glb": "",
+   "tile": [
+    79,
+    54
+   ],
+   "yaw": 3.1416,
+   "move": 4,
+   "hp": 95,
+   "atk": 30,
+   "range": 2,
+   "troop": "strategist"
+  },
+  {
+   "id": "menghuo",
+   "name": "맹획",
+   "side": "enemy",
+   "glb": "unit_xiahoudun.glb",
+   "tile": [
+    28,
+    12
+   ],
+   "yaw": 0.0,
+   "move": 4,
+   "hp": 220,
+   "atk": 40,
+   "troop": "heavy",
+   "boss": true,
+   "hold": true
+  }
+ ],
+ "rules": {
+  "time": {
+   "start": "dawn",
+   "cycle": true,
+   "per_phase": 3
+  },
+  "weather_random": {
+   "chance": 0.2,
+   "pool": [
+    "clear",
+    "rain",
+    "fog",
+    "heat"
+   ]
+  },
+  "disasters": [
+   {
+    "type": "lightning",
+    "chance": 0.15,
+    "from_turn": 3,
+    "strikes": 2
+   }
+  ]
+ }
+}

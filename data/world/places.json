@@ -1,0 +1,1378 @@
+[
+ {
+  "id": "luoyang",
+  "name": "낙양",
+  "hanja": "洛陽",
+  "kind": "capital",
+  "lon": 112.63,
+  "lat": 34.72,
+  "province": "sili",
+  "note": "후한의 도읍. 190년 동탁이 불태우고 장안으로 천도"
+ },
+ {
+  "id": "changan",
+  "name": "장안",
+  "hanja": "長安",
+  "kind": "capital",
+  "lon": 108.88,
+  "lat": 34.3,
+  "province": "sili",
+  "note": "전한의 도읍. 동탁 천도 후 이각·곽사의 난"
+ },
+ {
+  "id": "hulao",
+  "name": "호뢰관",
+  "hanja": "虎牢關",
+  "kind": "pass",
+  "lon": 113.22,
+  "lat": 34.83,
+  "province": "sili",
+  "note": "낙양 동쪽 관문(사수관). 반동탁 연합군과 여포의 싸움",
+  "battle_maps": [
+   "hulao_pass",
+   "hulao_liubei"
+  ]
+ },
+ {
+  "id": "guandu",
+  "name": "관도",
+  "hanja": "官渡",
+  "kind": "battlefield",
+  "lon": 114.05,
+  "lat": 34.72,
+  "province": "sili",
+  "note": "200년 조조가 원소를 꺾은 관도대전"
+ },
+ {
+  "id": "wuchao",
+  "name": "오소",
+  "hanja": "烏巢",
+  "kind": "battlefield",
+  "lon": 114.25,
+  "lat": 35.12,
+  "province": "sili",
+  "note": "원소군 군량 창고. 조조의 야습으로 불탐"
+ },
+ {
+  "id": "henei",
+  "name": "하내",
+  "hanja": "河內",
+  "kind": "city",
+  "lon": 113.4,
+  "lat": 35.12,
+  "province": "sili",
+  "note": "황하 북쪽 하내군. 사마의의 고향 온현 인근"
+ },
+ {
+  "id": "hedong",
+  "name": "하동(안읍)",
+  "hanja": "河東 安邑",
+  "kind": "city",
+  "lon": 111.15,
+  "lat": 35.2,
+  "province": "sili",
+  "note": "하동군 치소. 관우의 고향 해량이 가까움"
+ },
+ {
+  "id": "hongnong",
+  "name": "홍농",
+  "hanja": "弘農",
+  "kind": "city",
+  "lon": 110.88,
+  "lat": 34.62,
+  "province": "sili",
+  "note": "함곡관 길목. 헌제가 장안에서 동쪽으로 도망친 길"
+ },
+ {
+  "id": "tongguan",
+  "name": "동관",
+  "hanja": "潼關",
+  "kind": "pass",
+  "lon": 110.32,
+  "lat": 34.56,
+  "province": "sili",
+  "note": "위수와 황하가 만나는 관문. 211년 조조 대 마초",
+  "battle_maps": [
+   "tongguan"
+  ]
+ },
+ {
+  "id": "chencang",
+  "name": "진창",
+  "hanja": "陳倉",
+  "kind": "town",
+  "lon": 107.15,
+  "lat": 34.4,
+  "province": "sili",
+  "note": "학소가 제갈량의 2차 북벌을 막아낸 성"
+ },
+ {
+  "id": "wuzhangyuan",
+  "name": "오장원",
+  "hanja": "五丈原",
+  "kind": "battlefield",
+  "lon": 107.62,
+  "lat": 34.25,
+  "province": "sili",
+  "note": "234년 제갈량이 진중에서 숨진 곳"
+ },
+ {
+  "id": "ziwugu",
+  "name": "자오곡",
+  "hanja": "子午谷",
+  "kind": "pass",
+  "lon": 108.85,
+  "lat": 33.85,
+  "province": "sili",
+  "note": "장안에서 한중으로 가는 험한 골짜기 길. 위연의 계책"
+ },
+ {
+  "id": "xuchang",
+  "name": "허창",
+  "hanja": "許昌",
+  "kind": "capital",
+  "lon": 113.85,
+  "lat": 34.03,
+  "province": "yuzhou",
+  "note": "196년 조조가 헌제를 맞아 세운 도읍(허)",
+  "battle_maps": [
+   "xuchang_siege"
+  ]
+ },
+ {
+  "id": "yingchuan",
+  "name": "영천(양적)",
+  "hanja": "潁川 陽翟",
+  "kind": "city",
+  "lon": 113.47,
+  "lat": 34.15,
+  "province": "yuzhou",
+  "note": "영천군 치소. 184년 황건적 파재와 황보숭·조조의 싸움",
+  "battle_maps": [
+   "yingchuan",
+   "yingchuan_grand"
+  ]
+ },
+ {
+  "id": "runan",
+  "name": "여남(평여)",
+  "hanja": "汝南 平輿",
+  "kind": "city",
+  "lon": 114.63,
+  "lat": 32.96,
+  "province": "yuzhou",
+  "note": "원씨 가문의 본거지. 유비가 황건 잔당과 의지한 곳"
+ },
+ {
+  "id": "chen",
+  "name": "진",
+  "hanja": "陳",
+  "kind": "city",
+  "lon": 114.88,
+  "lat": 33.73,
+  "province": "yuzhou",
+  "note": "진국. 원술이 침공해 진왕 유총을 죽임"
+ },
+ {
+  "id": "qiao",
+  "name": "초",
+  "hanja": "譙",
+  "kind": "city",
+  "lon": 115.78,
+  "lat": 33.85,
+  "province": "yuzhou",
+  "note": "조조·하후씨의 고향"
+ },
+ {
+  "id": "xiaopei",
+  "name": "소패",
+  "hanja": "小沛",
+  "kind": "town",
+  "lon": 116.93,
+  "lat": 34.73,
+  "province": "yuzhou",
+  "note": "유비가 머문 패현. 여포의 원문사극"
+ },
+ {
+  "id": "suiyang",
+  "name": "수양(양국)",
+  "hanja": "睢陽 梁國",
+  "kind": "city",
+  "lon": 115.65,
+  "lat": 34.42,
+  "province": "yuzhou",
+  "note": "양국 치소. 변수 물길의 요지"
+ },
+ {
+  "id": "lu",
+  "name": "노국(곡부)",
+  "hanja": "魯 曲阜",
+  "kind": "city",
+  "lon": 116.98,
+  "lat": 35.58,
+  "province": "yuzhou",
+  "note": "공자의 고향 노국"
+ },
+ {
+  "id": "puyang",
+  "name": "복양",
+  "hanja": "濮陽",
+  "kind": "city",
+  "lon": 115.03,
+  "lat": 35.7,
+  "province": "yanzhou",
+  "note": "동군 치소. 194년 조조와 여포의 복양 싸움"
+ },
+ {
+  "id": "chenliu",
+  "name": "진류",
+  "hanja": "陳留",
+  "kind": "city",
+  "lon": 114.8,
+  "lat": 34.66,
+  "province": "yanzhou",
+  "note": "조조가 처음 거병한 곳. 장막의 근거지"
+ },
+ {
+  "id": "baima",
+  "name": "백마",
+  "hanja": "白馬",
+  "kind": "town",
+  "lon": 114.62,
+  "lat": 35.55,
+  "province": "yanzhou",
+  "note": "황하 남안 나루. 관우가 안량을 벤 백마 싸움"
+ },
+ {
+  "id": "juancheng",
+  "name": "견성",
+  "hanja": "鄄城",
+  "kind": "town",
+  "lon": 115.5,
+  "lat": 35.57,
+  "province": "yanzhou",
+  "note": "여포의 난 때 순욱·정욱이 지켜낸 조조의 근거지"
+ },
+ {
+  "id": "changyi",
+  "name": "창읍(산양)",
+  "hanja": "昌邑 山陽",
+  "kind": "city",
+  "lon": 116.15,
+  "lat": 35.25,
+  "province": "yanzhou",
+  "note": "산양군 치소. 연주 치소"
+ },
+ {
+  "id": "pengcheng",
+  "name": "팽성",
+  "hanja": "彭城",
+  "kind": "city",
+  "lon": 117.18,
+  "lat": 34.27,
+  "province": "xuzhou",
+  "note": "서주의 중심. 193년 조조의 서주 대학살"
+ },
+ {
+  "id": "xiapi",
+  "name": "하비",
+  "hanja": "下邳",
+  "kind": "city",
+  "lon": 117.95,
+  "lat": 33.95,
+  "province": "xuzhou",
+  "note": "198년 조조가 물을 끌어 여포를 사로잡은 성",
+  "battle_maps": [
+   "xiapi_defense"
+  ]
+ },
+ {
+  "id": "tan",
+  "name": "담(동해)",
+  "hanja": "郯 東海",
+  "kind": "city",
+  "lon": 118.35,
+  "lat": 34.6,
+  "province": "xuzhou",
+  "note": "서주 치소. 도겸의 근거지"
+ },
+ {
+  "id": "guangling",
+  "name": "광릉",
+  "hanja": "廣陵",
+  "kind": "city",
+  "lon": 119.42,
+  "lat": 32.4,
+  "province": "xuzhou",
+  "note": "장강 북안. 진등이 지킨 광릉군"
+ },
+ {
+  "id": "linzi",
+  "name": "임치",
+  "hanja": "臨淄",
+  "kind": "city",
+  "lon": 118.3,
+  "lat": 36.85,
+  "province": "qingzhou",
+  "note": "제국 도성이자 청주 치소"
+ },
+ {
+  "id": "beihai",
+  "name": "북해(극)",
+  "hanja": "北海 劇",
+  "kind": "city",
+  "lon": 118.75,
+  "lat": 36.75,
+  "province": "qingzhou",
+  "note": "공융의 북해국. 태사자가 유비에게 구원을 청함"
+ },
+ {
+  "id": "pingyuan",
+  "name": "평원",
+  "hanja": "平原",
+  "kind": "city",
+  "lon": 116.43,
+  "lat": 37.17,
+  "province": "qingzhou",
+  "note": "유비가 평원상을 지낸 곳"
+ },
+ {
+  "id": "donglai",
+  "name": "동래(황)",
+  "hanja": "東萊 黃",
+  "kind": "city",
+  "lon": 120.55,
+  "lat": 37.62,
+  "province": "qingzhou",
+  "note": "태사자의 고향. 요동으로 건너가는 바닷길"
+ },
+ {
+  "id": "ye",
+  "name": "업",
+  "hanja": "鄴",
+  "kind": "capital",
+  "lon": 114.38,
+  "lat": 36.32,
+  "province": "jizhou",
+  "note": "원소의 근거지, 204년 조조가 함락해 위의 도읍으로 삼음",
+  "battle_maps": [
+   "ye_final"
+  ]
+ },
+ {
+  "id": "nanpi",
+  "name": "남피",
+  "hanja": "南皮",
+  "kind": "city",
+  "lon": 116.7,
+  "lat": 38.03,
+  "province": "jizhou",
+  "note": "발해군 치소. 205년 원담이 전사"
+ },
+ {
+  "id": "julu",
+  "name": "거록",
+  "hanja": "鉅鹿",
+  "kind": "city",
+  "lon": 114.95,
+  "lat": 37.35,
+  "province": "jizhou",
+  "note": "장각 삼형제의 고향, 황건적 발원지",
+  "battle_maps": [
+   "julu_fortress"
+  ]
+ },
+ {
+  "id": "guangzong",
+  "name": "광종",
+  "hanja": "廣宗",
+  "kind": "town",
+  "lon": 115.15,
+  "lat": 37.07,
+  "province": "jizhou",
+  "note": "184년 장각이 농성하다 죽은 성",
+  "battle_maps": [
+   "guangzong_castle"
+  ]
+ },
+ {
+  "id": "handan",
+  "name": "한단",
+  "hanja": "邯鄲",
+  "kind": "city",
+  "lon": 114.47,
+  "lat": 36.6,
+  "province": "jizhou",
+  "note": "조국 도성. 업의 북쪽 관문"
+ },
+ {
+  "id": "changshan",
+  "name": "상산(진정)",
+  "hanja": "常山 真定",
+  "kind": "city",
+  "lon": 114.57,
+  "lat": 38.15,
+  "province": "jizhou",
+  "note": "조운의 고향"
+ },
+ {
+  "id": "zhongshan",
+  "name": "중산(노노)",
+  "hanja": "中山 盧奴",
+  "kind": "city",
+  "lon": 115.0,
+  "lat": 38.52,
+  "province": "jizhou",
+  "note": "중산국. 유비는 중산정왕의 후손을 자처"
+ },
+ {
+  "id": "yijing",
+  "name": "역경",
+  "hanja": "易京",
+  "kind": "town",
+  "lon": 116.05,
+  "lat": 39.03,
+  "province": "jizhou",
+  "note": "공손찬의 요새. 199년 원소에게 함락"
+ },
+ {
+  "id": "liyang",
+  "name": "여양",
+  "hanja": "黎陽",
+  "kind": "ford",
+  "lon": 114.5,
+  "lat": 35.75,
+  "province": "jizhou",
+  "note": "백마 맞은편 황하 북안 나루. 원소군 도하 거점"
+ },
+ {
+  "id": "ji",
+  "name": "계",
+  "hanja": "薊",
+  "kind": "city",
+  "lon": 116.35,
+  "lat": 39.9,
+  "province": "youzhou",
+  "note": "유주 치소. 유우·공손찬의 다툼"
+ },
+ {
+  "id": "zhuo",
+  "name": "탁",
+  "hanja": "涿",
+  "kind": "town",
+  "lon": 115.97,
+  "lat": 39.48,
+  "province": "youzhou",
+  "note": "유비·장비의 고향. 도원결의의 무대",
+  "battle_maps": [
+   "zhuo_yt"
+  ]
+ },
+ {
+  "id": "beiping",
+  "name": "북평(토은)",
+  "hanja": "右北平 土垠",
+  "kind": "city",
+  "lon": 118.1,
+  "lat": 39.88,
+  "province": "youzhou",
+  "note": "우북평군. 공손찬의 백마의종"
+ },
+ {
+  "id": "lulong",
+  "name": "노룡새",
+  "hanja": "盧龍塞",
+  "kind": "pass",
+  "lon": 118.4,
+  "lat": 40.35,
+  "province": "youzhou",
+  "note": "연산을 넘는 옛길. 전주의 안내로 조조가 오환을 기습"
+ },
+ {
+  "id": "bailangshan",
+  "name": "백랑산",
+  "hanja": "白狼山",
+  "kind": "battlefield",
+  "lon": 119.75,
+  "lat": 41.15,
+  "province": "youzhou",
+  "note": "207년 조조가 오환 답돈을 벤 싸움",
+  "battle_maps": [
+   "bailang_snow"
+  ]
+ },
+ {
+  "id": "liucheng",
+  "name": "유성",
+  "hanja": "柳城",
+  "kind": "town",
+  "lon": 120.45,
+  "lat": 41.6,
+  "province": "youzhou",
+  "note": "요서 오환의 근거지"
+ },
+ {
+  "id": "xiangping",
+  "name": "양평(요동)",
+  "hanja": "襄平 遼東",
+  "kind": "city",
+  "lon": 123.17,
+  "lat": 41.27,
+  "province": "youzhou",
+  "note": "공손도·공손강의 요동. 원희·원상이 목이 베임"
+ },
+ {
+  "id": "dai",
+  "name": "대",
+  "hanja": "代",
+  "kind": "city",
+  "lon": 114.6,
+  "lat": 39.83,
+  "province": "youzhou",
+  "note": "대군. 변방 기병의 땅"
+ },
+ {
+  "id": "juyong",
+  "name": "거용관",
+  "hanja": "居庸關",
+  "kind": "pass",
+  "lon": 116.05,
+  "lat": 40.3,
+  "province": "youzhou",
+  "note": "계의 서북 관문"
+ },
+ {
+  "id": "jinyang",
+  "name": "진양",
+  "hanja": "晉陽",
+  "kind": "city",
+  "lon": 112.47,
+  "lat": 37.72,
+  "province": "bingzhou",
+  "note": "병주 치소(태원). 정원·여포의 근거"
+ },
+ {
+  "id": "shangdang",
+  "name": "상당(장자)",
+  "hanja": "上黨 長子",
+  "kind": "city",
+  "lon": 112.88,
+  "lat": 36.12,
+  "province": "bingzhou",
+  "note": "태항산 서쪽 고원의 군. 고간이 지킴"
+ },
+ {
+  "id": "yanmen",
+  "name": "안문관",
+  "hanja": "雁門關",
+  "kind": "pass",
+  "lon": 112.88,
+  "lat": 39.18,
+  "province": "bingzhou",
+  "note": "북방 흉노·선비를 막는 관문. 장료의 고향 마읍 인근"
+ },
+ {
+  "id": "jiuyuan",
+  "name": "구원",
+  "hanja": "九原",
+  "kind": "town",
+  "lon": 109.85,
+  "lat": 40.65,
+  "province": "bingzhou",
+  "note": "오원군. 여포의 고향"
+ },
+ {
+  "id": "tianshui",
+  "name": "천수(기)",
+  "hanja": "天水 冀",
+  "kind": "city",
+  "lon": 105.25,
+  "lat": 34.77,
+  "province": "liangzhou",
+  "note": "천수군. 강유의 고향, 마초가 위강을 공격"
+ },
+ {
+  "id": "qishan",
+  "name": "기산",
+  "hanja": "祁山",
+  "kind": "pass",
+  "lon": 105.18,
+  "lat": 34.1,
+  "province": "liangzhou",
+  "note": "제갈량 북벌의 전진 거점"
+ },
+ {
+  "id": "jieting",
+  "name": "가정",
+  "hanja": "街亭",
+  "kind": "battlefield",
+  "lon": 105.85,
+  "lat": 35.0,
+  "province": "liangzhou",
+  "note": "228년 마속이 장합에게 패한 곳"
+ },
+ {
+  "id": "longxi",
+  "name": "농서(적도)",
+  "hanja": "隴西 狄道",
+  "kind": "city",
+  "lon": 103.86,
+  "lat": 35.38,
+  "province": "liangzhou",
+  "note": "농서군. 강족과 맞닿은 땅"
+ },
+ {
+  "id": "anding",
+  "name": "안정(임경)",
+  "hanja": "安定 臨涇",
+  "kind": "city",
+  "lon": 107.2,
+  "lat": 35.62,
+  "province": "liangzhou",
+  "note": "안정군. 장안 서북의 관문"
+ },
+ {
+  "id": "jincheng",
+  "name": "금성",
+  "hanja": "金城",
+  "kind": "city",
+  "lon": 103.82,
+  "lat": 36.03,
+  "province": "liangzhou",
+  "note": "한수(韓遂)의 근거지. 황하 나루"
+ },
+ {
+  "id": "wuwei",
+  "name": "무위(고장)",
+  "hanja": "武威 姑臧",
+  "kind": "city",
+  "lon": 102.64,
+  "lat": 37.93,
+  "province": "liangzhou",
+  "note": "량주 치소. 가후의 고향, 서량 군벌의 땅"
+ },
+ {
+  "id": "zhangye",
+  "name": "장액",
+  "hanja": "張掖",
+  "kind": "city",
+  "lon": 100.45,
+  "lat": 38.93,
+  "province": "liangzhou",
+  "note": "하서회랑의 중간 군"
+ },
+ {
+  "id": "jiuquan",
+  "name": "주천",
+  "hanja": "酒泉",
+  "kind": "city",
+  "lon": 98.5,
+  "lat": 39.73,
+  "province": "liangzhou",
+  "note": "하서회랑 서쪽 끝 군"
+ },
+ {
+  "id": "wudu",
+  "name": "무도(하변)",
+  "hanja": "武都 下辨",
+  "kind": "city",
+  "lon": 105.72,
+  "lat": 33.75,
+  "province": "liangzhou",
+  "note": "저족의 땅. 한중과 농서를 잇는 길목"
+ },
+ {
+  "id": "chengdu",
+  "name": "성도",
+  "hanja": "成都",
+  "kind": "capital",
+  "lon": 104.07,
+  "lat": 30.66,
+  "province": "yizhou",
+  "note": "익주 치소, 촉한의 도읍"
+ },
+ {
+  "id": "hanzhong",
+  "name": "한중(남정)",
+  "hanja": "漢中 南鄭",
+  "kind": "city",
+  "lon": 107.03,
+  "lat": 33.08,
+  "province": "yizhou",
+  "note": "장로의 오두미도 정권. 219년 유비가 한중왕"
+ },
+ {
+  "id": "yangping",
+  "name": "양평관",
+  "hanja": "陽平關",
+  "kind": "pass",
+  "lon": 106.45,
+  "lat": 33.18,
+  "province": "yizhou",
+  "note": "한중 서쪽 관문. 215년 조조 대 장로"
+ },
+ {
+  "id": "dingjunshan",
+  "name": "정군산",
+  "hanja": "定軍山",
+  "kind": "battlefield",
+  "lon": 106.72,
+  "lat": 33.05,
+  "province": "yizhou",
+  "note": "219년 황충이 하후연을 벤 곳",
+  "battle_maps": [
+   "dingjun_mountain"
+  ]
+ },
+ {
+  "id": "yinping",
+  "name": "음평",
+  "hanja": "陰平",
+  "kind": "pass",
+  "lon": 104.68,
+  "lat": 32.92,
+  "province": "yizhou",
+  "note": "263년 등애가 넘은 샛길"
+ },
+ {
+  "id": "jiameng",
+  "name": "가맹관",
+  "hanja": "葭萌關",
+  "kind": "pass",
+  "lon": 105.78,
+  "lat": 32.32,
+  "province": "yizhou",
+  "note": "유비가 촉에 들어가 머문 관. 장비 대 마초"
+ },
+ {
+  "id": "jiange",
+  "name": "검각",
+  "hanja": "劍閣",
+  "kind": "pass",
+  "lon": 105.52,
+  "lat": 32.2,
+  "province": "yizhou",
+  "note": "검문관. 강유가 종회를 막은 천험"
+ },
+ {
+  "id": "zitong",
+  "name": "자동",
+  "hanja": "梓潼",
+  "kind": "town",
+  "lon": 105.17,
+  "lat": 31.63,
+  "province": "yizhou",
+  "note": "검각에서 성도로 가는 길목"
+ },
+ {
+  "id": "fu",
+  "name": "부성",
+  "hanja": "涪",
+  "kind": "town",
+  "lon": 104.73,
+  "lat": 31.47,
+  "province": "yizhou",
+  "note": "유비와 유장이 만난 곳. 방통의 계책"
+ },
+ {
+  "id": "mianzhu",
+  "name": "면죽",
+  "hanja": "綿竹",
+  "kind": "town",
+  "lon": 104.3,
+  "lat": 31.25,
+  "province": "yizhou",
+  "note": "263년 제갈첨이 등애에게 전사"
+ },
+ {
+  "id": "luo",
+  "name": "낙성",
+  "hanja": "雒城",
+  "kind": "town",
+  "lon": 104.27,
+  "lat": 30.98,
+  "province": "yizhou",
+  "note": "방통이 화살에 맞아 죽은 성(낙봉파)",
+  "battle_maps": [
+   "luocheng"
+  ]
+ },
+ {
+  "id": "langzhong",
+  "name": "낭중",
+  "hanja": "閬中",
+  "kind": "city",
+  "lon": 106.0,
+  "lat": 31.58,
+  "province": "yizhou",
+  "note": "파서군. 장비가 지키다 죽은 곳"
+ },
+ {
+  "id": "jiangzhou",
+  "name": "강주",
+  "hanja": "江州",
+  "kind": "city",
+  "lon": 106.57,
+  "lat": 29.57,
+  "province": "yizhou",
+  "note": "파군 치소. 장강과 가릉강의 합류점"
+ },
+ {
+  "id": "baidi",
+  "name": "백제성",
+  "hanja": "白帝城",
+  "kind": "town",
+  "lon": 109.57,
+  "lat": 31.06,
+  "province": "yizhou",
+  "note": "223년 유비가 제갈량에게 탁고한 곳"
+ },
+ {
+  "id": "shangyong",
+  "name": "상용",
+  "hanja": "上庸",
+  "kind": "town",
+  "lon": 110.25,
+  "lat": 32.25,
+  "province": "yizhou",
+  "note": "맹달·유봉의 땅. 228년 사마의가 맹달을 벰"
+ },
+ {
+  "id": "yuexi",
+  "name": "월수(공도)",
+  "hanja": "越巂 邛都",
+  "kind": "city",
+  "lon": 102.27,
+  "lat": 27.9,
+  "province": "yizhou",
+  "note": "남중 정벌로 가는 서쪽 길"
+ },
+ {
+  "id": "jianning",
+  "name": "건녕(미현)",
+  "hanja": "建寧 味縣",
+  "kind": "city",
+  "lon": 103.8,
+  "lat": 25.5,
+  "province": "yizhou",
+  "note": "남중의 중심. 맹획·옹개의 반란 무대"
+ },
+ {
+  "id": "yongchang",
+  "name": "영창",
+  "hanja": "永昌",
+  "kind": "city",
+  "lon": 99.16,
+  "lat": 25.1,
+  "province": "yizhou",
+  "note": "남중 서쪽 끝 군. 여개가 끝까지 지킴"
+ },
+ {
+  "id": "zangke",
+  "name": "장가",
+  "hanja": "牂柯",
+  "kind": "city",
+  "lon": 107.5,
+  "lat": 26.55,
+  "province": "yizhou",
+  "note": "남중 동쪽 군. 주포의 반란"
+ },
+ {
+  "id": "wancheng",
+  "name": "완성",
+  "hanja": "宛城",
+  "kind": "city",
+  "lon": 112.53,
+  "lat": 33.0,
+  "province": "jingzhou",
+  "note": "남양군 치소. 197년 장수의 야습으로 전위·조앙 전사",
+  "battle_maps": [
+   "wancheng_night"
+  ]
+ },
+ {
+  "id": "bowang",
+  "name": "박망파",
+  "hanja": "博望坡",
+  "kind": "battlefield",
+  "lon": 112.98,
+  "lat": 33.2,
+  "province": "jingzhou",
+  "note": "유비(제갈량)가 하후돈을 불로 물리친 곳",
+  "battle_maps": [
+   "bowang_fire"
+  ]
+ },
+ {
+  "id": "xinye",
+  "name": "신야",
+  "hanja": "新野",
+  "kind": "town",
+  "lon": 112.36,
+  "lat": 32.52,
+  "province": "jingzhou",
+  "note": "유표에게 의탁한 유비가 머문 현"
+ },
+ {
+  "id": "fancheng",
+  "name": "번성",
+  "hanja": "樊城",
+  "kind": "town",
+  "lon": 112.15,
+  "lat": 32.09,
+  "province": "jingzhou",
+  "note": "한수 북안. 219년 관우의 수공과 조인의 농성",
+  "battle_maps": [
+   "fancheng_flood"
+  ]
+ },
+ {
+  "id": "xiangyang",
+  "name": "양양",
+  "hanja": "襄陽",
+  "kind": "capital",
+  "lon": 112.13,
+  "lat": 31.99,
+  "province": "jingzhou",
+  "note": "한수 남안. 유표의 형주 치소"
+ },
+ {
+  "id": "changban",
+  "name": "장판",
+  "hanja": "長坂",
+  "kind": "battlefield",
+  "lon": 111.82,
+  "lat": 30.82,
+  "province": "jingzhou",
+  "note": "208년 조운의 단기 구출과 장비의 장판교",
+  "battle_maps": [
+   "changban"
+  ]
+ },
+ {
+  "id": "maicheng",
+  "name": "맥성",
+  "hanja": "麥城",
+  "kind": "town",
+  "lon": 111.92,
+  "lat": 30.62,
+  "province": "jingzhou",
+  "note": "219년 관우가 패주해 고립된 성"
+ },
+ {
+  "id": "yiling",
+  "name": "이릉",
+  "hanja": "夷陵",
+  "kind": "battlefield",
+  "lon": 111.3,
+  "lat": 30.72,
+  "province": "jingzhou",
+  "note": "222년 육손이 유비의 대군을 불태운 싸움"
+ },
+ {
+  "id": "jiangling",
+  "name": "강릉",
+  "hanja": "江陵",
+  "kind": "city",
+  "lon": 112.2,
+  "lat": 30.35,
+  "province": "jingzhou",
+  "note": "남군 치소. 장강 북안의 형주 요충"
+ },
+ {
+  "id": "gongan",
+  "name": "공안",
+  "hanja": "公安",
+  "kind": "town",
+  "lon": 112.23,
+  "lat": 30.05,
+  "province": "jingzhou",
+  "note": "장강 남안. 유비가 머문 유강구"
+ },
+ {
+  "id": "wulin",
+  "name": "오림",
+  "hanja": "烏林",
+  "kind": "battlefield",
+  "lon": 113.55,
+  "lat": 29.98,
+  "province": "jingzhou",
+  "note": "장강 북안. 적벽 대전 때 조조의 진영"
+ },
+ {
+  "id": "chibi",
+  "name": "적벽",
+  "hanja": "赤壁",
+  "kind": "battlefield",
+  "lon": 113.65,
+  "lat": 29.85,
+  "province": "jingzhou",
+  "note": "장강 남안. 208년 손권·유비 연합의 화공",
+  "battle_maps": [
+   "chibi"
+  ]
+ },
+ {
+  "id": "lukou",
+  "name": "육구",
+  "hanja": "陸口",
+  "kind": "port",
+  "lon": 113.95,
+  "lat": 29.93,
+  "province": "jingzhou",
+  "note": "장강 남안. 노숙·여몽이 주둔한 오의 전진 기지"
+ },
+ {
+  "id": "baqiu",
+  "name": "파구",
+  "hanja": "巴丘",
+  "kind": "port",
+  "lon": 113.13,
+  "lat": 29.37,
+  "province": "jingzhou",
+  "note": "동정호 어귀(악양). 주유가 병사한 곳"
+ },
+ {
+  "id": "xiakou",
+  "name": "하구",
+  "hanja": "夏口",
+  "kind": "port",
+  "lon": 114.32,
+  "lat": 30.52,
+  "province": "jingzhou",
+  "note": "한수가 장강에 드는 어귀. 유기의 근거"
+ },
+ {
+  "id": "jiangxia",
+  "name": "강하(서릉)",
+  "hanja": "江夏 西陵",
+  "kind": "city",
+  "lon": 114.75,
+  "lat": 30.68,
+  "province": "jingzhou",
+  "note": "강하군. 황조가 손견을 죽이고 손권에게 멸망"
+ },
+ {
+  "id": "wuling",
+  "name": "무릉(임원)",
+  "hanja": "武陵 臨沅",
+  "kind": "city",
+  "lon": 111.7,
+  "lat": 29.04,
+  "province": "jingzhou",
+  "note": "형남 4군의 하나. 원수 가의 군"
+ },
+ {
+  "id": "changsha",
+  "name": "장사(임상)",
+  "hanja": "長沙 臨湘",
+  "kind": "city",
+  "lon": 112.98,
+  "lat": 28.2,
+  "province": "jingzhou",
+  "note": "손견이 태수를 지낸 곳. 한현·황충",
+  "battle_maps": [
+   "changsha"
+  ]
+ },
+ {
+  "id": "yiyang",
+  "name": "익양",
+  "hanja": "益陽",
+  "kind": "town",
+  "lon": 112.35,
+  "lat": 28.57,
+  "province": "jingzhou",
+  "note": "관우와 노숙의 단도부회"
+ },
+ {
+  "id": "lingling",
+  "name": "영릉(천릉)",
+  "hanja": "零陵 泉陵",
+  "kind": "city",
+  "lon": 111.6,
+  "lat": 26.43,
+  "province": "jingzhou",
+  "note": "형남 4군의 하나. 유도·장완의 고향"
+ },
+ {
+  "id": "guiyang",
+  "name": "계양(침)",
+  "hanja": "桂陽 郴",
+  "kind": "city",
+  "lon": 113.03,
+  "lat": 25.8,
+  "province": "jingzhou",
+  "note": "형남 4군의 하나. 조범이 조운에게 항복"
+ },
+ {
+  "id": "jianye",
+  "name": "건업(말릉)",
+  "hanja": "建業 秣陵",
+  "kind": "capital",
+  "lon": 118.78,
+  "lat": 32.04,
+  "province": "yangzhou",
+  "note": "장강 남안. 손권의 도읍"
+ },
+ {
+  "id": "jingkou",
+  "name": "경구",
+  "hanja": "京口",
+  "kind": "port",
+  "lon": 119.45,
+  "lat": 32.18,
+  "province": "yangzhou",
+  "note": "장강 남안 나루. 손권의 초기 거점"
+ },
+ {
+  "id": "wu",
+  "name": "오(오군)",
+  "hanja": "吳",
+  "kind": "city",
+  "lon": 120.62,
+  "lat": 31.3,
+  "province": "yangzhou",
+  "note": "손씨의 고향 오군. 태호 동쪽"
+ },
+ {
+  "id": "kuaiji",
+  "name": "회계(산음)",
+  "hanja": "會稽 山陰",
+  "kind": "city",
+  "lon": 120.58,
+  "lat": 30.0,
+  "province": "yangzhou",
+  "note": "손책이 왕랑을 물리친 회계군"
+ },
+ {
+  "id": "houguan",
+  "name": "후관",
+  "hanja": "侯官",
+  "kind": "port",
+  "lon": 119.3,
+  "lat": 26.08,
+  "province": "yangzhou",
+  "note": "회계 남부 건안 땅. 바닷길 항구"
+ },
+ {
+  "id": "yuzhang",
+  "name": "예장(남창)",
+  "hanja": "豫章 南昌",
+  "kind": "city",
+  "lon": 115.92,
+  "lat": 28.68,
+  "province": "yangzhou",
+  "note": "감강 가의 예장군. 화흠이 손책에게 항복"
+ },
+ {
+  "id": "chaisang",
+  "name": "시상",
+  "hanja": "柴桑",
+  "kind": "port",
+  "lon": 115.92,
+  "lat": 29.65,
+  "province": "yangzhou",
+  "note": "장강 남안. 제갈량이 손권을 설득한 곳"
+ },
+ {
+  "id": "wan",
+  "name": "환(완)",
+  "hanja": "皖",
+  "kind": "town",
+  "lon": 116.57,
+  "lat": 30.63,
+  "province": "yangzhou",
+  "note": "여강군. 손책이 빼앗아 대교·소교를 얻음"
+ },
+ {
+  "id": "hefei",
+  "name": "합비",
+  "hanja": "合肥",
+  "kind": "city",
+  "lon": 117.27,
+  "lat": 31.86,
+  "province": "yangzhou",
+  "note": "소호 북쪽. 215년 장료의 소요진 싸움"
+ },
+ {
+  "id": "ruxu",
+  "name": "유수구",
+  "hanja": "濡須口",
+  "kind": "pass",
+  "lon": 117.98,
+  "lat": 31.2,
+  "province": "yangzhou",
+  "note": "소호 물이 장강에 드는 어귀. 오의 요새"
+ },
+ {
+  "id": "dongkou",
+  "name": "동구",
+  "hanja": "洞口",
+  "kind": "port",
+  "lon": 118.33,
+  "lat": 31.72,
+  "province": "yangzhou",
+  "note": "장강 북안 나루. 222년 조휴의 남정"
+ },
+ {
+  "id": "niuzhu",
+  "name": "우저",
+  "hanja": "牛渚",
+  "kind": "port",
+  "lon": 118.52,
+  "lat": 31.6,
+  "province": "yangzhou",
+  "note": "장강 남안 나루. 손책이 강을 건넌 곳"
+ },
+ {
+  "id": "shouchun",
+  "name": "수춘",
+  "hanja": "壽春",
+  "kind": "city",
+  "lon": 116.77,
+  "lat": 32.55,
+  "province": "yangzhou",
+  "note": "회수 남안. 원술이 황제를 칭한 곳"
+ },
+ {
+  "id": "panyu",
+  "name": "번우(남해)",
+  "hanja": "番禺 南海",
+  "kind": "city",
+  "lon": 113.27,
+  "lat": 23.13,
+  "province": "jiaozhou",
+  "note": "남해군 치소. 주강 어귀의 항구"
+ },
+ {
+  "id": "cangwu",
+  "name": "창오(광신)",
+  "hanja": "蒼梧 廣信",
+  "kind": "city",
+  "lon": 111.3,
+  "lat": 23.52,
+  "province": "jiaozhou",
+  "note": "교주 치소. 오수 합류점"
+ },
+ {
+  "id": "hepu",
+  "name": "합포",
+  "hanja": "合浦",
+  "kind": "port",
+  "lon": 109.2,
+  "lat": 21.66,
+  "province": "jiaozhou",
+  "note": "진주의 고장. 남해 바닷길"
+ },
+ {
+  "id": "jiaozhi",
+  "name": "교지(용편)",
+  "hanja": "交趾 龍編",
+  "kind": "city",
+  "lon": 105.98,
+  "lat": 21.07,
+  "province": "jiaozhou",
+  "note": "사섭이 다스린 교지군"
+ },
+ {
+  "id": "lelang",
+  "name": "낙랑",
+  "hanja": "樂浪",
+  "kind": "city",
+  "lon": 125.75,
+  "lat": 39.02,
+  "province": "youzhou",
+  "note": "한의 낙랑군. 공손씨가 다스렸고 남쪽에 대방군을 나눴다"
+ },
+ {
+  "id": "daifang",
+  "name": "대방",
+  "hanja": "帶方",
+  "kind": "town",
+  "lon": 125.9,
+  "lat": 38.45,
+  "province": "youzhou",
+  "note": "204년 무렵 공손강이 낙랑 남쪽을 떼어 세운 군"
+ },
+ {
+  "id": "guonei",
+  "name": "국내성",
+  "hanja": "國內城",
+  "kind": "city",
+  "lon": 126.18,
+  "lat": 41.13,
+  "province": "foreign",
+  "note": "고구려의 도읍. 산상왕이 환도성을 쌓았다"
+ },
+ {
+  "id": "buyeo",
+  "name": "부여",
+  "hanja": "夫餘",
+  "kind": "town",
+  "lon": 126.55,
+  "lat": 43.75,
+  "province": "foreign",
+  "note": "송화강 가의 부여. 공손도와 혼인을 맺었다"
+ },
+ {
+  "id": "mokji",
+  "name": "목지국",
+  "hanja": "目支國",
+  "kind": "town",
+  "lon": 127.15,
+  "lat": 36.8,
+  "province": "foreign",
+  "note": "마한 54국의 맹주 진왕이 머문 곳"
+ },
+ {
+  "id": "saro",
+  "name": "사로",
+  "hanja": "斯盧",
+  "kind": "town",
+  "lon": 129.21,
+  "lat": 35.84,
+  "province": "foreign",
+  "note": "진한 12국 가운데 하나. 훗날의 신라"
+ },
+ {
+  "id": "guya",
+  "name": "구야",
+  "hanja": "狗邪",
+  "kind": "port",
+  "lon": 128.88,
+  "lat": 35.23,
+  "province": "foreign",
+  "note": "변한의 철 나라. 낙랑·왜와 바닷길로 이어진다"
+ },
+ {
+  "id": "nuguo",
+  "name": "노국",
+  "hanja": "奴國",
+  "kind": "port",
+  "lon": 130.4,
+  "lat": 33.6,
+  "province": "foreign",
+  "note": "왜의 나라. 57년 광무제에게 금인을 받았다"
+ },
+ {
+  "id": "yizhou",
+  "name": "이주",
+  "hanja": "夷洲",
+  "kind": "town",
+  "lon": 120.6,
+  "lat": 23.9,
+  "province": "foreign",
+  "note": "230년 손권이 위온·제갈직을 보내 찾게 한 섬 (대만)"
+ },
+ {
+  "id": "luofeng",
+  "name": "낙봉파",
+  "hanja": "落鳳坡",
+  "kind": "battlefield",
+  "lon": 104.5,
+  "lat": 31.3,
+  "province": "yizhou",
+  "note": "부성에서 낙성으로 가는 좁은 고갯길. 연의에서 방통이 장임의 복병에 쓰러진 곳"
+ }
+]

@@ -1,0 +1,2125 @@
+{
+ "id": "liubei",
+ "title": "유비전 — 한실 부흥",
+ "_doc": "가상 캠페인(docs/유비전_시나리오.md). 손권과의 맹약이 끝까지 깨지지 않는다: 방통 생존(낙봉파), 관우 생존(여몽 기습 없음), 촉·오가 위를 무너뜨린 뒤 마지막으로 강동과 맞선다. 단계 형식은 docs/월드맵_구조.md. | 장 연출 단계 추가: {scene: 그림, lines|lines_from: 나레이션 줄(파일 json 배열)} 삽화 나레이션, {comic: 폴더, pages: [첫 쪽, 끝 쪽], mode: book|scroll} 만화책·웹툰 — 그림·폴더가 없으면 건너뛴다 (docs/스토리북_가이드.md).",
+ "roster_start": [
+  "liubei",
+  "guanyu",
+  "zhangfei"
+ ],
+ "start_control": {
+  "luoyang": "han",
+  "changan": "han",
+  "xuchang": "han",
+  "chenliu": "han",
+  "puyang": "han",
+  "ye": "han",
+  "nanpi": "han",
+  "ji": "han",
+  "beiping": "han",
+  "jinyang": "han",
+  "wancheng": "han",
+  "xiangyang": "han",
+  "jiangling": "han",
+  "chengdu": "han",
+  "hanzhong": "han",
+  "wu": "han",
+  "kuaiji": "han",
+  "shouchun": "han",
+  "xiapi": "han",
+  "pengcheng": "han",
+  "linzi": "han",
+  "changsha": "han",
+  "tianshui": "han",
+  "wuwei": "han",
+  "runan": "han",
+  "qiao": "han",
+  "yingchuan": "yt",
+  "guangzong": "yt",
+  "julu": "yt",
+  "pingyuan": "yt",
+  "beihai": "yt",
+  "zhuo": "han",
+  "yijing": "han",
+  "zhongshan": "han",
+  "xiaopei": "han",
+  "xinye": "han",
+  "fancheng": "han"
+ },
+ "chapters": [
+  {
+   "id": "ch01",
+   "title": "도원결의 — 탁현 의용군",
+   "year": 184,
+   "season": "spring",
+   "battle": "zhuo_yt",
+   "battle_title": "탁현 들판",
+   "rewards": {
+    "join": [],
+    "items": [
+     {
+      "id": "shuanggu_jian",
+      "to": "liubei"
+     },
+     {
+      "id": "qinglong_yanyue",
+      "to": "guanyu"
+     },
+     {
+      "id": "zhangba_shemao",
+      "to": "zhangfei"
+     }
+    ],
+    "gold": 300
+   },
+   "intro": [
+    {
+     "focus": [
+      114.5,
+      36.0
+     ],
+     "zoom": 1.0,
+     "dur": 0.1
+    },
+    {
+     "narrate": "한나라 사백 년, 조정은 환관의 손에 썩고 들에는 굶주린 백성이 넘쳤다. 거록의 장각이 누런 두건을 두르자 천하가 들끓었다."
+    },
+    {
+     "focus": "julu",
+     "zoom": 2.2
+    },
+    {
+     "control": {
+      "zhongshan": "yt",
+      "yijing": "yt"
+     }
+    },
+    {
+     "narrate": "황건의 무리는 북으로 번져 유주의 들머리까지 밀려왔다. 탁군 태수는 성문에 의병을 모으는 방을 붙였다."
+    },
+    {
+     "focus": "zhuo",
+     "zoom": 3.2
+    },
+    {
+     "scene": "res://assets/story/liubei/ch01_intro/scene.png",
+     "lines_from": "res://assets/story/liubei/ch01_intro/narration.json"
+    },
+    {
+     "comic": "res://assets/story/liubei/ch01_intro",
+     "pages": [
+      1,
+      4
+     ]
+    },
+    {
+     "march": {
+      "faction": "yt",
+      "label": "정원지 황건",
+      "path": [
+       "zhongshan",
+       "yijing",
+       "zhuo"
+      ]
+     }
+    },
+    {
+     "mark": {
+      "place": "zhuo",
+      "icon": "battle"
+     }
+    },
+    {
+     "narrate": "거록에서 온 정원지의 황건군 오만이 탁현 들판에 닿았다."
+    },
+    {
+     "comic": "res://assets/story/liubei/ch01_intro",
+     "pages": [
+      5,
+      6
+     ]
+    }
+   ],
+   "win": [
+    {
+     "comic": "res://assets/story/liubei/ch01_win"
+    },
+    {
+     "control": {
+      "yijing": "han",
+      "zhongshan": "han"
+     }
+    },
+    {
+     "mark": {
+      "place": "zhuo",
+      "icon": "flag"
+     }
+    },
+    {
+     "narrate": "탁현 들판에서 정원지와 등무가 쓰러졌다. 오백 의용군이 오만 황건을 물리쳤다는 소문이 유주를 휘돌았다."
+    }
+   ],
+   "lose": [
+    {
+     "narrate": "의용군이 흩어졌다… 다시 깃발을 세운다."
+    }
+   ]
+  },
+  {
+   "id": "ch02",
+   "title": "호뢰관 삼영전",
+   "year": 190,
+   "season": "spring",
+   "battle": "hulao_liubei",
+   "rewards": {
+    "join": [
+     "r303",
+     "r150",
+     "r148"
+    ],
+    "items": [],
+    "gold": 500
+   },
+   "intro": [
+    {
+     "year": 189,
+     "season": "autumn"
+    },
+    {
+     "focus": "luoyang",
+     "zoom": 2.0
+    },
+    {
+     "narrate": "황건은 꺾였으나 공을 세운 유비에게 돌아온 것은 작은 고을의 벼슬뿐이었다. 그사이 서량의 동탁이 낙양에 들어와 황제를 갈아 세웠다."
+    },
+    {
+     "control": {
+      "luoyang": "dong",
+      "changan": "dong",
+      "wancheng": "dong",
+      "hongnong": "dong"
+     }
+    },
+    {
+     "year": 190,
+     "season": "spring"
+    },
+    {
+     "focus": "chenliu",
+     "zoom": 2.4
+    },
+    {
+     "control": {
+      "chenliu": "cao",
+      "ye": "yuanshao",
+      "nanpi": "yuanshao",
+      "shouchun": "yuanshu",
+      "changsha": "sun",
+      "beiping": "gongsun",
+      "ji": "gongsun",
+      "pingyuan": "liu"
+     }
+    },
+    {
+     "narrate": "조조의 격문이 돌자 열여덟 제후가 일어나 산조로 모였다. 유비 삼형제는 옛 벗 공손찬의 군에 몸을 붙여 남으로 내려왔다."
+    },
+    {
+     "march": {
+      "faction": "gongsun",
+      "label": "공손찬·유관장",
+      "path": [
+       "beiping",
+       "ji",
+       "zhuo",
+       "yijing",
+       "nanpi",
+       "pingyuan",
+       "puyang",
+       "chenliu",
+       "guandu"
+      ],
+      "dur": 4.0
+     }
+    },
+    {
+     "comic": "res://assets/story/liubei/ch02_intro",
+     "pages": [
+      1,
+      2
+     ]
+    },
+    {
+     "focus": "hulao",
+     "zoom": 3.4
+    },
+    {
+     "mark": {
+      "place": "hulao",
+      "icon": "battle"
+     }
+    },
+    {
+     "scene": "res://assets/story/liubei/ch02_intro/scene.png",
+     "lines_from": "res://assets/story/liubei/ch02_intro/narration.json"
+    },
+    {
+     "comic": "res://assets/story/liubei/ch02_intro",
+     "pages": [
+      3,
+      4
+     ]
+    }
+   ],
+   "win": [
+    {
+     "narrate": "세 형제의 칼과 창에 여포가 말머리를 돌렸다. 호뢰관이 열리자 동탁은 낙양을 불사르고 장안으로 달아났다."
+    },
+    {
+     "mark": {
+      "place": "luoyang",
+      "icon": "fire"
+     }
+    },
+    {
+     "comic": "res://assets/story/liubei/ch02_win",
+     "pages": [
+      1,
+      3
+     ]
+    },
+    {
+     "control": {
+      "luoyang": "han",
+      "hongnong": "han",
+      "wancheng": "han"
+     }
+    }
+   ],
+   "lose": [
+    {
+     "narrate": "관문은 굳게 닫혔다… 다시 진을 가다듬는다."
+    }
+   ],
+   "battle_title": "호뢰관"
+  },
+  {
+   "id": "ch03",
+   "title": "하비성 수비",
+   "year": 198,
+   "season": "winter",
+   "battle": "xiapi_defense",
+   "rewards": {
+    "join": [],
+    "items": [],
+    "gold": 600
+   },
+   "intro": [
+    {
+     "year": 194,
+     "season": "autumn"
+    },
+    {
+     "focus": "xiapi",
+     "zoom": 2.6
+    },
+    {
+     "narrate": "잇따른 싸움에 지친 서주에서, 병든 자사 도겸이 유비를 침상 곁으로 불렀다."
+    },
+    {
+     "comic": "res://assets/story/liubei/ch03_intro",
+     "pages": [
+      1,
+      2
+     ]
+    },
+    {
+     "control": {
+      "xiapi": "liu",
+      "pengcheng": "liu",
+      "tan": "liu",
+      "xiaopei": "liu",
+      "guangling": "liu",
+      "pingyuan": "yuanshao"
+     }
+    },
+    {
+     "year": 198,
+     "season": "winter"
+    },
+    {
+     "control": {
+      "xuchang": "cao",
+      "yingchuan": "cao",
+      "chenliu": "cao",
+      "puyang": "cao",
+      "luoyang": "cao",
+      "chen": "cao",
+      "suiyang": "cao",
+      "juancheng": "cao",
+      "changyi": "cao",
+      "lu": "cao",
+      "qiao": "cao",
+      "runan": "cao",
+      "wancheng": "cao",
+      "handan": "yuanshao",
+      "julu": "yuanshao",
+      "guangzong": "yuanshao",
+      "linzi": "yuanshao",
+      "beihai": "yuanshao",
+      "pengcheng": "cao",
+      "xiaopei": "lu"
+     }
+    },
+    {
+     "narrate": "그러나 서주는 범들 사이에 놓인 고기였다. 소패를 빼앗은 여포와 허창의 조조가 동시에 하비를 노렸다."
+    },
+    {
+     "march": {
+      "faction": "lu",
+      "label": "여포군",
+      "path": [
+       "xiaopei",
+       "pengcheng",
+       "xiapi"
+      ]
+     }
+    },
+    {
+     "march": {
+      "faction": "cao",
+      "label": "조조군",
+      "path": [
+       "xuchang",
+       "chen",
+       "qiao",
+       "pengcheng"
+      ]
+     }
+    },
+    {
+     "mark": {
+      "place": "xiapi",
+      "icon": "battle"
+     }
+    },
+    {
+     "comic": "res://assets/story/liubei/ch03_intro",
+     "pages": [
+      3,
+      4
+     ]
+    },
+    {
+     "scene": "res://assets/story/liubei/ch03_intro/scene.png",
+     "lines_from": "res://assets/story/liubei/ch03_intro/narration.json"
+    },
+    {
+     "comic": "res://assets/story/liubei/ch03_intro",
+     "pages": [
+      5,
+      6
+     ]
+    }
+   ],
+   "win": [
+    {
+     "narrate": "하비는 끝내 떨어지지 않았다. 두 적은 서로를 의심했고, 여포는 조조의 칼끝을 피해 소패로 물러났다."
+    },
+    {
+     "comic": "res://assets/story/liubei/ch03_win",
+     "pages": [
+      1,
+      3
+     ]
+    },
+    {
+     "control": {
+      "xiaopei": "liu"
+     }
+    }
+   ],
+   "lose": [
+    {
+     "narrate": "성벽이 무너졌다… 다시 성루에 오른다."
+    }
+   ]
+  },
+  {
+   "id": "ch04",
+   "title": "박망파 화공",
+   "year": 200,
+   "season": "spring",
+   "battle": "bowang_fire",
+   "battle_title": "박망파",
+   "rewards": {
+    "join": [
+     "r130"
+    ],
+    "items": [
+     {
+      "id": "sunzi_bingfa",
+      "to": ""
+     }
+    ],
+    "gold": 800
+   },
+   "intro": [
+    {
+     "focus": "xuchang",
+     "zoom": 2.6
+    },
+    {
+     "narrate": "허창의 천자는 허울뿐이었다. 헌제가 옷띠에 숨겨 내린 밀조에 유비도 이름을 올렸고, 일이 새자 조조가 대군을 몰고 왔다."
+    },
+    {
+     "march": {
+      "faction": "cao",
+      "label": "조조 대군",
+      "path": [
+       "xuchang",
+       "chen",
+       "qiao",
+       "pengcheng",
+       "xiaopei"
+      ]
+     }
+    },
+    {
+     "control": {
+      "xiapi": "cao",
+      "xiaopei": "cao",
+      "tan": "cao",
+      "guangling": "cao"
+     }
+    },
+    {
+     "comic": "res://assets/story/liubei/ch04_intro",
+     "pages": [
+      1,
+      1
+     ]
+    },
+    {
+     "march": {
+      "faction": "liu",
+      "label": "유비",
+      "path": [
+       "xiaopei",
+       "pengcheng",
+       "suiyang",
+       "chenliu",
+       "puyang",
+       "ye"
+      ],
+      "dur": 3.0
+     }
+    },
+    {
+     "narrate": "북쪽 업에서 유비는 공손찬을 잃고 떠돌던 조운을 다시 만났다. 두 사람은 한 군막에서 밤을 새워 이야기했다."
+    },
+    {
+     "join": [
+      "zhaoyun"
+     ]
+    },
+    {
+     "year": 201,
+     "season": "summer"
+    },
+    {
+     "narrate": "관도에서 원소가 무너지자 유비는 남은 무리를 이끌고 형주의 유표에게 몸을 맡겼다. 유표는 그에게 신야를 내주었다."
+    },
+    {
+     "control": {
+      "ye": "cao",
+      "nanpi": "cao",
+      "handan": "cao",
+      "julu": "cao",
+      "guangzong": "cao",
+      "pingyuan": "cao",
+      "linzi": "cao",
+      "beihai": "cao",
+      "xiangyang": "liubiao",
+      "fancheng": "liubiao",
+      "jiangling": "liubiao",
+      "jiangxia": "liubiao",
+      "changsha": "liubiao",
+      "lingling": "liubiao",
+      "guiyang": "liubiao",
+      "wuling": "liubiao",
+      "xinye": "liu"
+     }
+    },
+    {
+     "march": {
+      "faction": "liu",
+      "label": "유비",
+      "path": [
+       "ye",
+       "henei",
+       "luoyang",
+       "wancheng",
+       "xinye"
+      ],
+      "dur": 3.0
+     }
+    },
+    {
+     "comic": "res://assets/story/liubei/ch04_intro",
+     "pages": [
+      2,
+      2
+     ]
+    },
+    {
+     "year": 207,
+     "season": "winter"
+    },
+    {
+     "focus": "xinye",
+     "zoom": 3.2
+    },
+    {
+     "scene": "res://assets/story/liubei/ch04_intro/scene.png",
+     "lines_from": "res://assets/story/liubei/ch04_intro/narration.json"
+    },
+    {
+     "comic": "res://assets/story/liubei/ch04_intro",
+     "pages": [
+      3,
+      5
+     ]
+    },
+    {
+     "join": [
+      "zhugeliang"
+     ],
+     "items": [
+      {
+       "id": "baiyu_shan",
+       "to": "zhugeliang"
+      },
+      {
+       "id": "zhuge_liannu",
+       "to": "zhugeliang"
+      },
+      {
+       "id": "dilu",
+       "to": "liubei"
+      }
+     ]
+    },
+    {
+     "year": 208,
+     "season": "spring"
+    },
+    {
+     "march": {
+      "faction": "cao",
+      "label": "하후돈 십만",
+      "path": [
+       "xuchang",
+       "bowang"
+      ]
+     }
+    },
+    {
+     "mark": {
+      "place": "bowang",
+      "icon": "battle"
+     }
+    },
+    {
+     "say": "박망 언덕 갈대가 바싹 말랐습니다. 자룡이 적을 골짜기로 끌어들이고, 불길이 오르거든 두 분 장군이 좌우에서 치십시오.",
+     "who": "제갈량"
+    },
+    {
+     "comic": "res://assets/story/liubei/ch04_intro",
+     "pages": [
+      6,
+      7
+     ]
+    }
+   ],
+   "win": [
+    {
+     "mark": {
+      "place": "bowang",
+      "icon": "fire"
+     }
+    },
+    {
+     "narrate": "좁은 골짜기에 불이 번지자 하후돈의 십만은 제 발에 밟혀 무너졌다. 새로 온 군사의 첫 싸움이었다."
+    },
+    {
+     "comic": "res://assets/story/liubei/ch04_win",
+     "pages": [
+      1,
+      3
+     ]
+    }
+   ],
+   "lose": [
+    {
+     "narrate": "불길이 뜻대로 번지지 않았다… 다시 계책을 세운다."
+    }
+   ]
+  },
+  {
+   "id": "ch05",
+   "title": "장판파",
+   "year": 208,
+   "season": "autumn",
+   "battle": "changban",
+   "rewards": {
+    "join": [],
+    "items": [
+     {
+      "id": "qinggang_jian",
+      "to": "zhaoyun"
+     }
+    ],
+    "gold": 600
+   },
+   "intro": [
+    {
+     "focus": "ye",
+     "zoom": 2.0
+    },
+    {
+     "narrate": "하북을 삼킨 조조가 남쪽으로 고개를 돌렸다. 마침 유표가 병으로 죽고, 아들 유종은 싸움 한 번 없이 형주를 바쳤다."
+    },
+    {
+     "control": {
+      "changan": "cao",
+      "ji": "cao",
+      "beiping": "cao",
+      "jinyang": "cao",
+      "zhuo": "cao",
+      "yijing": "cao",
+      "zhongshan": "cao",
+      "hongnong": "cao",
+      "shouchun": "cao",
+      "hefei": "cao"
+     }
+    },
+    {
+     "focus": "xiangyang",
+     "zoom": 2.6
+    },
+    {
+     "comic": "res://assets/story/liubei/ch05_intro",
+     "pages": [
+      1,
+      2
+     ]
+    },
+    {
+     "control": {
+      "xiangyang": "cao",
+      "fancheng": "cao",
+      "xinye": "cao",
+      "wancheng": "cao"
+     }
+    },
+    {
+     "march": {
+      "faction": "liu",
+      "label": "유비와 백성",
+      "path": [
+       "xinye",
+       "fancheng",
+       "xiangyang",
+       "changban"
+      ],
+      "dur": 4.0
+     }
+    },
+    {
+     "scene": "res://assets/story/liubei/ch05_intro/scene.png",
+     "lines_from": "res://assets/story/liubei/ch05_intro/narration.json"
+    },
+    {
+     "comic": "res://assets/story/liubei/ch05_intro",
+     "pages": [
+      3,
+      3
+     ]
+    },
+    {
+     "march": {
+      "faction": "cao",
+      "label": "호표기",
+      "path": [
+       "xiangyang",
+       "changban"
+      ],
+      "dur": 1.8
+     }
+    },
+    {
+     "mark": {
+      "place": "changban",
+      "icon": "battle"
+     }
+    },
+    {
+     "comic": "res://assets/story/liubei/ch05_intro",
+     "pages": [
+      4,
+      6
+     ]
+    },
+    {
+     "narrate": "장비는 홀로 장판교를 막아서고 조운을 적진으로 보냈다."
+    }
+   ],
+   "win": [
+    {
+     "comic": "res://assets/story/liubei/ch05_win",
+     "pages": [
+      1,
+      2
+     ]
+    },
+    {
+     "march": {
+      "faction": "liu",
+      "label": "유비",
+      "path": [
+       "changban",
+       "xiangyang",
+       "xiakou"
+      ],
+      "dur": 2.4
+     }
+    },
+    {
+     "control": {
+      "jiangling": "cao",
+      "jiangxia": "liu",
+      "xiakou": "liu"
+     }
+    },
+    {
+     "narrate": "유비는 유기가 지키는 강하로 물러났다. 조조의 수군이 장강을 따라 내려오기 시작했다."
+    },
+    {
+     "comic": "res://assets/story/liubei/ch05_win",
+     "pages": [
+      3,
+      3
+     ]
+    }
+   ],
+   "lose": [
+    {
+     "narrate": "포위가 좁혀졌다… 다시."
+    }
+   ]
+  },
+  {
+   "id": "ch06",
+   "title": "적벽대전",
+   "year": 208,
+   "season": "winter",
+   "battle": "chibi",
+   "rewards": {
+    "join": [
+     "pangtong"
+    ],
+    "items": [],
+    "gold": 1200
+   },
+   "intro": [
+    {
+     "control": {
+      "wu": "sun",
+      "kuaiji": "sun",
+      "jianye": "sun",
+      "jingkou": "sun",
+      "chaisang": "sun",
+      "yuzhang": "sun",
+      "houguan": "sun",
+      "niuzhu": "sun",
+      "dongkou": "sun",
+      "wan": "sun",
+      "ruxu": "sun"
+     }
+    },
+    {
+     "focus": "wulin",
+     "zoom": 2.6
+    },
+    {
+     "march": {
+      "faction": "cao",
+      "label": "조조 수군",
+      "path": [
+       "jiangling",
+       "baqiu",
+       "wulin"
+      ]
+     }
+    },
+    {
+     "comic": "res://assets/story/liubei/ch06_intro",
+     "pages": [
+      1,
+      1
+     ]
+    },
+    {
+     "focus": "chaisang",
+     "zoom": 2.6
+    },
+    {
+     "march": {
+      "faction": "liu",
+      "label": "제갈량",
+      "path": [
+       "xiakou",
+       "jiangxia",
+       "chaisang"
+      ]
+     }
+    },
+    {
+     "narrate": "제갈량은 홀몸으로 시상에 건너가 항복을 말하는 강동의 선비들을 말로 꺾었다. 마지막 결단은 손권의 몫이었다.",
+     "unless_comic": "res://assets/story/liubei/ch06_intro"
+    },
+    {
+     "comic": "res://assets/story/liubei/ch06_intro",
+     "pages": [
+      2,
+      4
+     ]
+    },
+    {
+     "say": "아버님과 형님이 일군 강동을 어찌 조조에게 바치겠는가. 다시 항복을 입에 올리는 자는 이 책상처럼 될 것이다!",
+     "who": "손권",
+     "unless_comic": "res://assets/story/liubei/ch06_intro"
+    },
+    {
+     "say": "유 예주와 손을 잡으면 강동도 살고 형주도 삽니다. 이 맹약은 한때의 계책이 아니라 대대로 지킬 약속이어야 합니다.",
+     "who": "노숙",
+     "unless_comic": "res://assets/story/liubei/ch06_intro"
+    },
+    {
+     "march": {
+      "faction": "sun",
+      "label": "주유 수군",
+      "path": [
+       "chaisang",
+       "jiangxia",
+       "xiakou",
+       "lukou",
+       "chibi"
+      ]
+     }
+    },
+    {
+     "focus": "chibi",
+     "zoom": 3.0
+    },
+    {
+     "mark": {
+      "place": "chibi",
+      "icon": "battle"
+     }
+    },
+    {
+     "scene": "res://assets/story/liubei/ch06_intro/scene.png",
+     "lines_from": "res://assets/story/liubei/ch06_intro/narration.json"
+    },
+    {
+     "comic": "res://assets/story/liubei/ch06_intro",
+     "pages": [
+      5,
+      7
+     ]
+    },
+    {
+     "narrate": "주유는 황개의 불배를 준비했고, 제갈량은 사흘 안에 동남풍이 분다고 장담했다.",
+     "unless_comic": "res://assets/story/liubei/ch06_intro"
+    }
+   ],
+   "win": [
+    {
+     "comic": "res://assets/story/liubei/ch06_win"
+    },
+    {
+     "mark": {
+      "place": "wulin",
+      "icon": "fire"
+     }
+    },
+    {
+     "narrate": "동남풍을 탄 불배가 쇠사슬에 묶인 함대를 삼켰다. 강물이 붉게 타오르고, 조조는 화용도로 달아났다."
+    },
+    {
+     "control": {
+      "jiangling": "sun"
+     }
+    },
+    {
+     "narrate": "맹약대로 주유는 강릉을, 유비는 강남의 네 고을을 맡기로 했다."
+    }
+   ],
+   "lose": [
+    {
+     "narrate": "바람이 돌지 않았다… 다시."
+    }
+   ]
+  },
+  {
+   "id": "ch07",
+   "title": "장사 공략",
+   "year": 209,
+   "season": "spring",
+   "battle": "changsha",
+   "recruit": [
+    "huangzhong",
+    "weiyan"
+   ],
+   "rewards": {
+    "join": [
+     "huangzhong",
+     "weiyan"
+    ],
+    "items": [],
+    "gold": 1000
+   },
+   "intro": [
+    {
+     "focus": "gongan",
+     "zoom": 2.4
+    },
+    {
+     "narrate": "적벽의 불이 꺼지자 유비는 강남으로 군을 돌렸다. 영릉의 유도와 계양의 조범, 무릉의 김선이 차례로 깃발을 내렸다."
+    },
+    {
+     "control": {
+      "gongan": "liu",
+      "lingling": "liu",
+      "guiyang": "liu",
+      "wuling": "liu"
+     }
+    },
+    {
+     "march": {
+      "faction": "liu",
+      "label": "관우군",
+      "path": [
+       "gongan",
+       "wuling",
+       "yiyang",
+       "changsha"
+      ]
+     }
+    },
+    {
+     "focus": "changsha",
+     "zoom": 3.0
+    },
+    {
+     "mark": {
+      "place": "changsha",
+      "icon": "battle"
+     }
+    },
+    {
+     "narrate": "남은 것은 장사. 태수 한현은 성질이 급하고 의심이 많았으나, 그 아래에 예순 넘은 명궁 황충이 있었다."
+    },
+    {
+     "scene": "res://assets/story/liubei/ch07_intro/scene.png",
+     "lines_from": "res://assets/story/liubei/ch07_intro/narration.json"
+    },
+    {
+     "comic": "res://assets/story/liubei/ch07_intro",
+     "pages": [
+      1,
+      6
+     ]
+    },
+    {
+     "say": "늙었다고 얕보지 마시오. 이 활이 아직 녹슬지 않았소.",
+     "who": "황충",
+     "unless_comic": "res://assets/story/liubei/ch07_intro"
+    },
+    {
+     "say": "범이 늙어도 범이다. 저 노장은 베지 말고 마음을 얻어야 한다.",
+     "who": "관우",
+     "unless_comic": "res://assets/story/liubei/ch07_intro"
+    },
+    {
+     "narrate": "성 안의 위연은 의심 많은 한현에게서 등을 돌릴 때를 엿보고 있었다.",
+     "unless_comic": "res://assets/story/liubei/ch07_intro"
+    }
+   ],
+   "win": [
+    {
+     "comic": "res://assets/story/liubei/ch07_win"
+    },
+    {
+     "control": {
+      "changsha": "liu",
+      "yiyang": "liu"
+     }
+    },
+    {
+     "narrate": "위연이 한현을 베고 성문을 열었다. 관우의 칼 아래 말에서 떨어지고도 목숨을 건진 황충은 마침내 무릎을 꿇었다."
+    },
+    {
+     "narrate": "유비는 노장을 반겨 맞았다. 강남 네 군이 모두 유비의 깃발 아래 들어왔다."
+    }
+   ],
+   "lose": [
+    {
+     "narrate": "장사의 성벽은 높았다… 다시 공성을 준비한다."
+    }
+   ]
+  },
+  {
+   "id": "ch08",
+   "title": "낙성 공략",
+   "year": 213,
+   "season": "winter",
+   "battle": "luocheng",
+   "recruit": [
+    "r349"
+   ],
+   "rewards": {
+    "join": [
+     "machao",
+     "r123",
+     "r144"
+    ],
+    "items": [
+     {
+      "id": "mingguang_kai",
+      "to": ""
+     }
+    ],
+    "gold": 1500
+   },
+   "intro": [
+    {
+     "year": 209,
+     "season": "winter"
+    },
+    {
+     "focus": "jingkou",
+     "zoom": 2.6
+    },
+    {
+     "narrate": "손권은 누이 손상향을 유비에게 시집보냈다. 강동의 붉은 깃발과 형주의 푸른 깃발이 한 집안이 되었다."
+    },
+    {
+     "scene": "res://assets/story/liubei/ch08_intro/scene.png",
+     "lines_from": "res://assets/story/liubei/ch08_intro/narration.json"
+    },
+    {
+     "comic": "res://assets/story/liubei/ch08_intro",
+     "pages": [
+      1,
+      1
+     ]
+    },
+    {
+     "say": "강릉은 빌려드리겠소. 다만 익주를 얻으시면 상수 동쪽 장사와 계양을 돌려주시오. 그것이 맹약을 오래 지키는 길이오.",
+     "who": "노숙",
+     "unless_comic": "res://assets/story/liubei/ch08_intro"
+    },
+    {
+     "narrate": "유비는 그 약조를 한 글자도 어기지 않겠다고 답했다.",
+     "unless_comic": "res://assets/story/liubei/ch08_intro"
+    },
+    {
+     "control": {
+      "jiangling": "liu",
+      "chengdu": "liuzhang",
+      "jiangzhou": "liuzhang",
+      "langzhong": "liuzhang",
+      "zitong": "liuzhang",
+      "fu": "liuzhang",
+      "mianzhu": "liuzhang",
+      "luo": "liuzhang",
+      "luofeng": "liuzhang",
+      "jiameng": "liuzhang",
+      "jiange": "liuzhang",
+      "baidi": "liuzhang",
+      "hanzhong": "zhanglu",
+      "yangping": "zhanglu"
+     }
+    },
+    {
+     "year": 211,
+     "season": "winter"
+    },
+    {
+     "narrate": "익주의 유장이 장로를 막아 달라며 유비를 불렀다. 유비는 제갈량에게 형주를 맡기고 방통·황충·위연을 이끌고 촉으로 들어갔다."
+    },
+    {
+     "march": {
+      "faction": "liu",
+      "label": "유비군",
+      "path": [
+       "jiangling",
+       "yiling",
+       "baidi",
+       "jiangzhou",
+       "langzhong",
+       "jiameng"
+      ],
+      "dur": 4.0
+     }
+    },
+    {
+     "comic": "res://assets/story/liubei/ch08_intro",
+     "pages": [
+      2,
+      2
+     ]
+    },
+    {
+     "year": 213,
+     "season": "winter"
+    },
+    {
+     "control": {
+      "jiameng": "liu",
+      "jiange": "liu",
+      "zitong": "liu",
+      "fu": "liu"
+     }
+    },
+    {
+     "focus": "luofeng",
+     "zoom": 3.2
+    },
+    {
+     "narrate": "유장과의 사이가 틀어지자 유비는 부성을 빼앗고 낙성으로 향했다. 길은 둘 — 큰길과, 낙봉파를 넘는 좁은 고갯길이었다."
+    },
+    {
+     "comic": "res://assets/story/liubei/ch08_intro",
+     "pages": [
+      3,
+      4
+     ]
+    },
+    {
+     "narrate": "방통은 낙봉파 소로로 군을 나누어 낙성의 등을 찌르자고 했다.",
+     "unless_comic": "res://assets/story/liubei/ch08_intro"
+    },
+    {
+     "narrate": "그러나 유비는 서쪽 별이 흉하다는 제갈량의 서신을 떠올리고, 고개를 먼저 살피게 했다.",
+     "unless_comic": "res://assets/story/liubei/ch08_intro"
+    },
+    {
+     "march": {
+      "faction": "liu",
+      "label": "황충 척후",
+      "path": [
+       "fu",
+       "luofeng"
+      ]
+     }
+    },
+    {
+     "mark": {
+      "place": "luofeng",
+      "icon": "flag"
+     }
+    },
+    {
+     "comic": "res://assets/story/liubei/ch08_intro",
+     "pages": [
+      5,
+      7
+     ]
+    },
+    {
+     "narrate": "낙봉파 숲에는 장임의 궁수 수천이 숨어 있었다. 화살비는 빈 고갯길을 때렸고, 봉추는 살아남았다.",
+     "unless_comic": "res://assets/story/liubei/ch08_intro"
+    },
+    {
+     "say": "하늘이 아직 이 봉황의 날개를 꺾지 않으셨구려. 주공께 빚진 목숨, 낙성으로 갚겠습니다.",
+     "who": "방통",
+     "unless_comic": "res://assets/story/liubei/ch08_intro"
+    },
+    {
+     "march": {
+      "faction": "liu",
+      "label": "유비군",
+      "path": [
+       "luofeng",
+       "luo"
+      ]
+     }
+    },
+    {
+     "mark": {
+      "place": "luo",
+      "icon": "battle"
+     }
+    },
+    {
+     "comic": "res://assets/story/liubei/ch08_intro",
+     "pages": [
+      8,
+      8
+     ]
+    }
+   ],
+   "win": [
+    {
+     "narrate": "방통의 계책으로 장임이 사로잡히고 낙성이 떨어졌다. 서량에서 온 마초가 성도 성 밖에 서자 유장은 성문을 열었다."
+    },
+    {
+     "comic": "res://assets/story/liubei/ch08_win",
+     "pages": [
+      1,
+      2
+     ]
+    },
+    {
+     "year": 214,
+     "season": "summer"
+    },
+    {
+     "control": {
+      "luo": "liu",
+      "luofeng": "liu",
+      "mianzhu": "liu",
+      "chengdu": "liu",
+      "jiangzhou": "liu",
+      "langzhong": "liu",
+      "baidi": "liu"
+     }
+    },
+    {
+     "comic": "res://assets/story/liubei/ch08_win",
+     "pages": [
+      3,
+      4
+     ]
+    },
+    {
+     "narrate": "유비는 약조대로 장사와 계양을 손권에게 돌려주었다. 상수를 경계로 두 나라의 맹약은 한층 굳어졌다."
+    },
+    {
+     "control": {
+      "changsha": "sun",
+      "guiyang": "sun"
+     }
+    }
+   ],
+   "lose": [
+    {
+     "narrate": "낙성의 성문은 열리지 않았다… 다시 포위를 짠다."
+    }
+   ]
+  },
+  {
+   "id": "ch09",
+   "title": "정군산",
+   "year": 219,
+   "season": "spring",
+   "battle": "dingjun_mountain",
+   "rewards": {
+    "join": [
+     "r137"
+    ],
+    "items": [],
+    "gold": 1500
+   },
+   "intro": [
+    {
+     "year": 215,
+     "season": "autumn"
+    },
+    {
+     "focus": "hanzhong",
+     "zoom": 2.4
+    },
+    {
+     "narrate": "조조가 양평관을 넘어 장로를 꺾고 한중을 차지했다. 익주의 문턱에 위의 깃발이 꽂혔다."
+    },
+    {
+     "control": {
+      "hanzhong": "cao",
+      "yangping": "cao",
+      "wudu": "cao",
+      "shangyong": "cao"
+     }
+    },
+    {
+     "comic": "res://assets/story/liubei/ch09_intro",
+     "pages": [
+      1,
+      1
+     ]
+    },
+    {
+     "year": 219,
+     "season": "spring"
+    },
+    {
+     "march": {
+      "faction": "liu",
+      "label": "유비군",
+      "path": [
+       "chengdu",
+       "langzhong",
+       "jiameng",
+       "yangping",
+       "dingjunshan"
+      ],
+      "dur": 3.5
+     }
+    },
+    {
+     "march": {
+      "faction": "cao",
+      "label": "하후연",
+      "path": [
+       "hanzhong",
+       "dingjunshan"
+      ]
+     }
+    },
+    {
+     "mark": {
+      "place": "dingjunshan",
+      "icon": "battle"
+     }
+    },
+    {
+     "scene": "res://assets/story/liubei/ch09_intro/scene.png",
+     "lines_from": "res://assets/story/liubei/ch09_intro/narration.json"
+    },
+    {
+     "comic": "res://assets/story/liubei/ch09_intro",
+     "pages": [
+      2,
+      6
+     ]
+    },
+    {
+     "say": "저 산마루를 차지하면 하후연의 진이 발아래 훤히 내려다보입니다. 적이 지칠 때까지 기다렸다가 내리치시지요.",
+     "who": "법정",
+     "unless_comic": "res://assets/story/liubei/ch09_intro"
+    },
+    {
+     "say": "늙었다고 뒤에 세우지 마시오. 하후연의 목은 이 칼이 가져오겠소.",
+     "who": "황충",
+     "unless_comic": "res://assets/story/liubei/ch09_intro"
+    }
+   ],
+   "win": [
+    {
+     "comic": "res://assets/story/liubei/ch09_win"
+    },
+    {
+     "control": {
+      "hanzhong": "liu",
+      "yangping": "liu",
+      "dingjunshan": "liu",
+      "shangyong": "liu",
+      "wudu": "liu"
+     }
+    },
+    {
+     "narrate": "산마루에서 북소리가 울리자 황충이 바람처럼 내리달려 하후연을 베었다. 조조는 한중을 '닭갈비'라 부르며 물러났다."
+    },
+    {
+     "narrate": "유비는 한중왕에 올랐다. 그 소식은 형주의 관우와 강동의 손권에게도 전해졌다."
+    }
+   ],
+   "lose": [
+    {
+     "narrate": "산을 빼앗지 못했다… 다시."
+    }
+   ]
+  },
+  {
+   "id": "ch10",
+   "title": "번성 수몰",
+   "year": 219,
+   "season": "autumn",
+   "battle": "fancheng_flood",
+   "rewards": {
+    "join": [],
+    "items": [],
+    "gold": 1500
+   },
+   "intro": [
+    {
+     "focus": "fancheng",
+     "zoom": 2.6
+    },
+    {
+     "march": {
+      "faction": "liu",
+      "label": "관우군",
+      "path": [
+       "jiangling",
+       "changban",
+       "xiangyang"
+      ]
+     }
+    },
+    {
+     "comic": "res://assets/story/liubei/ch10_intro",
+     "pages": [
+      1,
+      1
+     ]
+    },
+    {
+     "focus": "jianye",
+     "zoom": 2.4
+    },
+    {
+     "narrate": "관우가 번성을 에워싸자 조조는 손권에게 밀서를 보냈다. '관우의 등 뒤 강릉을 치면 강남을 모두 그대에게 주겠다.'"
+    },
+    {
+     "comic": "res://assets/story/liubei/ch10_intro",
+     "pages": [
+      2,
+      4
+     ]
+    },
+    {
+     "say": "현덕 공은 내 누이의 지아비요, 맹약을 한 번도 어기지 않은 사람이다. 조조의 개가 되어 매부의 등을 찌르라는 말인가. 사자를 돌려보내라!",
+     "who": "손권",
+     "unless_comic": "res://assets/story/liubei/ch10_intro"
+    },
+    {
+     "narrate": "육손의 권유로 손권은 오히려 합비로 군을 내어 조조의 손을 묶었다."
+    },
+    {
+     "march": {
+      "faction": "sun",
+      "label": "손권군",
+      "path": [
+       "jianye",
+       "niuzhu",
+       "ruxu",
+       "hefei"
+      ],
+      "dur": 2.5
+     }
+    },
+    {
+     "focus": "fancheng",
+     "zoom": 3.0
+    },
+    {
+     "march": {
+      "faction": "cao",
+      "label": "칠군(우금)",
+      "path": [
+       "xuchang",
+       "wancheng",
+       "xinye",
+       "fancheng"
+      ]
+     }
+    },
+    {
+     "mark": {
+      "place": "fancheng",
+      "icon": "battle"
+     }
+    },
+    {
+     "narrate": "가을 장마가 한수를 불렸다. 우금의 칠군은 낮은 들판에 진을 쳤다."
+    },
+    {
+     "scene": "res://assets/story/liubei/ch10_intro/scene.png",
+     "lines_from": "res://assets/story/liubei/ch10_intro/narration.json"
+    },
+    {
+     "comic": "res://assets/story/liubei/ch10_intro",
+     "pages": [
+      5,
+      7
+     ]
+    },
+    {
+     "say": "강물이 둑을 넘을 것이다. 배를 띄우고 높은 언덕으로 올라라. 오늘 싸움은 하늘이 함께한다.",
+     "who": "관우",
+     "unless_comic": "res://assets/story/liubei/ch10_intro"
+    }
+   ],
+   "win": [
+    {
+     "comic": "res://assets/story/liubei/ch10_win"
+    },
+    {
+     "narrate": "칠군이 물에 잠겼다. 우금은 항복하고 방덕은 끝내 무릎 꿇지 않았다. 관우의 이름이 허창을 떨게 했다."
+    },
+    {
+     "control": {
+      "fancheng": "liu",
+      "xiangyang": "liu",
+      "xinye": "liu"
+     }
+    },
+    {
+     "narrate": "그때 강릉 앞바다에 여몽의 배가 나타났다 — 칼 대신 군량을 가득 싣고. 강동은 맹약을 지켰다."
+    }
+   ],
+   "lose": [
+    {
+     "narrate": "물길이 뜻대로 되지 않았다… 다시."
+    }
+   ]
+  },
+  {
+   "id": "ch11",
+   "title": "허창 공략",
+   "year": 220,
+   "season": "spring",
+   "battle": "xuchang_siege",
+   "rewards": {
+    "join": [
+     "jiangwei"
+    ],
+    "items": [
+     {
+      "id": "yitian_jian",
+      "to": ""
+     },
+     {
+      "id": "jueying",
+      "to": ""
+     }
+    ],
+    "gold": 2000
+   },
+   "intro": [
+    {
+     "focus": "luoyang",
+     "zoom": 2.4
+    },
+    {
+     "narrate": "이듬해 정월, 조조가 낙양에서 숨을 거두었다. 맏아들 조비가 위왕의 자리를 잇고, 허창의 천자에게 자리를 내놓으라 다그쳤다."
+    },
+    {
+     "comic": "res://assets/story/liubei/ch11_intro",
+     "pages": [
+      1,
+      2
+     ]
+    },
+    {
+     "say": "한의 천명은 이미 다했다. 아버님이 끝내 하지 않으신 일을 이 조비가 마무리하겠다.",
+     "who": "조비",
+     "unless_comic": "res://assets/story/liubei/ch11_intro"
+    },
+    {
+     "focus": "xiangyang",
+     "zoom": 2.4
+    },
+    {
+     "comic": "res://assets/story/liubei/ch11_intro",
+     "pages": [
+      3,
+      4
+     ]
+    },
+    {
+     "say": "역적이 천자의 자리를 넘보는 지금이야말로 대의를 세울 때입니다. 허창을 쳐서 천자를 구하십시오.",
+     "who": "제갈량",
+     "unless_comic": "res://assets/story/liubei/ch11_intro"
+    },
+    {
+     "narrate": "관우·장비·조운·마초가 북으로 나섰다."
+    },
+    {
+     "march": {
+      "faction": "liu",
+      "label": "관우·제갈량",
+      "path": [
+       "xiangyang",
+       "xinye",
+       "wancheng",
+       "bowang",
+       "xuchang"
+      ],
+      "dur": 3.5
+     }
+    },
+    {
+     "march": {
+      "faction": "sun",
+      "label": "감녕 원군",
+      "path": [
+       "hefei",
+       "shouchun",
+       "runan",
+       "chen",
+       "xuchang"
+      ],
+      "dur": 3.0
+     }
+    },
+    {
+     "narrate": "강동의 감녕도 맹약에 따라 원군을 이끌고 왔다."
+    },
+    {
+     "comic": "res://assets/story/liubei/ch11_intro",
+     "pages": [
+      5,
+      5
+     ]
+    },
+    {
+     "focus": "xuchang",
+     "zoom": 3.0
+    },
+    {
+     "mark": {
+      "place": "xuchang",
+      "icon": "battle"
+     }
+    },
+    {
+     "scene": "res://assets/story/liubei/ch11_intro/scene.png",
+     "lines_from": "res://assets/story/liubei/ch11_intro/narration.json"
+    },
+    {
+     "comic": "res://assets/story/liubei/ch11_intro",
+     "pages": [
+      6,
+      6
+     ]
+    }
+   ],
+   "win": [
+    {
+     "comic": "res://assets/story/liubei/ch11_win"
+    },
+    {
+     "narrate": "허창의 성문이 무너졌다. 그러나 조비는 이미 천자를 끌고 황하를 건너 업으로 달아난 뒤였다."
+    },
+    {
+     "control": {
+      "xuchang": "liu",
+      "yingchuan": "liu",
+      "wancheng": "liu",
+      "bowang": "liu",
+      "chen": "liu",
+      "luoyang": "liu",
+      "hulao": "liu",
+      "hefei": "sun",
+      "shouchun": "sun",
+      "runan": "sun"
+     }
+    },
+    {
+     "narrate": "업에 이른 조비는 헌제에게서 옥새를 빼앗고 스스로 위의 황제를 칭했다. 천하에 두 하늘이 섰다."
+    }
+   ],
+   "lose": [
+    {
+     "narrate": "허창의 성벽은 두터웠다… 다시 공성을 준비한다."
+    }
+   ]
+  },
+  {
+   "id": "ch12",
+   "title": "업성 결전",
+   "year": 222,
+   "season": "spring",
+   "battle": "ye_final",
+   "rewards": {
+    "join": [],
+    "items": [
+     {
+      "id": "chuanguo_yuxi",
+      "to": "liubei"
+     },
+     {
+      "id": "mengde_xinshu",
+      "to": ""
+     },
+     {
+      "id": "zhuahuang_feidian",
+      "to": ""
+     }
+    ],
+    "gold": 2500
+   },
+   "intro": [
+    {
+     "year": 221,
+     "season": "summer"
+    },
+    {
+     "focus": "tianshui",
+     "zoom": 2.4
+    },
+    {
+     "narrate": "마초의 서량 철기가 관중을 휩쓸었다. 천수에서는 젊은 장수 강유가 성문을 열고 한의 깃발 아래로 왔다."
+    },
+    {
+     "control": {
+      "changan": "liu",
+      "tongguan": "liu",
+      "hongnong": "liu",
+      "tianshui": "liu",
+      "anding": "liu",
+      "longxi": "liu",
+      "chencang": "liu",
+      "wuzhangyuan": "liu",
+      "qishan": "liu",
+      "jieting": "liu",
+      "ziwugu": "liu"
+     }
+    },
+    {
+     "comic": "res://assets/story/liubei/ch12_intro",
+     "pages": [
+      1,
+      2
+     ]
+    },
+    {
+     "focus": "xiapi",
+     "zoom": 2.4
+    },
+    {
+     "narrate": "강동도 맹약대로 북으로 올라 서주를 거두었다. 위에 남은 것은 황하 북쪽뿐이었다."
+    },
+    {
+     "control": {
+      "xiapi": "sun",
+      "pengcheng": "sun",
+      "tan": "sun",
+      "guangling": "sun",
+      "xiaopei": "sun",
+      "qiao": "sun"
+     }
+    },
+    {
+     "comic": "res://assets/story/liubei/ch12_intro",
+     "pages": [
+      3,
+      3
+     ]
+    },
+    {
+     "year": 222,
+     "season": "spring"
+    },
+    {
+     "focus": "ye",
+     "zoom": 2.8
+    },
+    {
+     "comic": "res://assets/story/liubei/ch12_intro",
+     "pages": [
+      4,
+      4
+     ]
+    },
+    {
+     "say": "폐하, 유비의 군은 의로 뭉쳤으나 길이 멉니다. 황하를 방패 삼아 지치게 한 뒤 내리치소서.",
+     "who": "사마의",
+     "unless_comic": "res://assets/story/liubei/ch12_intro"
+    },
+    {
+     "march": {
+      "faction": "liu",
+      "label": "유비 본대",
+      "path": [
+       "xuchang",
+       "guandu",
+       "baima",
+       "liyang",
+       "ye"
+      ],
+      "dur": 3.5
+     }
+    },
+    {
+     "march": {
+      "faction": "liu",
+      "label": "강유",
+      "path": [
+       "changan",
+       "hongnong",
+       "luoyang",
+       "henei",
+       "ye"
+      ],
+      "dur": 3.5
+     }
+    },
+    {
+     "mark": {
+      "place": "ye",
+      "icon": "battle"
+     }
+    },
+    {
+     "scene": "res://assets/story/liubei/ch12_intro/scene.png",
+     "lines_from": "res://assets/story/liubei/ch12_intro/narration.json"
+    },
+    {
+     "comic": "res://assets/story/liubei/ch12_intro",
+     "pages": [
+      5,
+      6
+     ]
+    },
+    {
+     "say": "이 싸움이 끝나면 다시는 백성이 아비와 아들을 전쟁터에 보내지 않게 하리라. 모두 나아가라!",
+     "who": "유비"
+    }
+   ],
+   "win": [
+    {
+     "comic": "res://assets/story/liubei/ch12_win"
+    },
+    {
+     "narrate": "업의 성루에서 위의 깃발이 내려졌다. 조비는 사로잡히고 사마의는 인수를 바쳤다. 유비는 헌제를 모시고 낙양으로 돌아갔다."
+    },
+    {
+     "control": {
+      "chenliu": "liu",
+      "puyang": "liu",
+      "ye": "liu",
+      "nanpi": "liu",
+      "ji": "liu",
+      "beiping": "liu",
+      "jinyang": "liu",
+      "linzi": "liu",
+      "wuwei": "liu",
+      "guangzong": "liu",
+      "julu": "liu",
+      "pingyuan": "liu",
+      "beihai": "liu",
+      "zhuo": "liu",
+      "yijing": "liu",
+      "zhongshan": "liu",
+      "suiyang": "liu",
+      "juancheng": "liu",
+      "changyi": "liu",
+      "lu": "liu",
+      "handan": "liu"
+     }
+    },
+    {
+     "focus": "luoyang",
+     "zoom": 2.4
+    },
+    {
+     "narrate": "그러나 장강 남쪽에서는 다른 바람이 불기 시작했다."
+    }
+   ],
+   "lose": [
+    {
+     "narrate": "업의 성벽 앞에서 군이 꺾였다… 다시 진을 친다."
+    }
+   ]
+  },
+  {
+   "id": "ch13",
+   "title": "강동 — 천하통일",
+   "year": 225,
+   "season": "spring",
+   "battle": "jianye_final",
+   "battle_title": "유수구·건업",
+   "intro": [
+    {
+     "year": 223,
+     "season": "autumn"
+    },
+    {
+     "focus": "jianye",
+     "zoom": 2.6
+    },
+    {
+     "narrate": "위가 무너지자 손권은 장강 이남을 나누어 오의 황제를 칭했다. 맹약은 위를 치기 위한 것이었다고, 강동의 신하들은 입을 모았다."
+    },
+    {
+     "mark": {
+      "place": "jianye",
+      "icon": "flag"
+     }
+    },
+    {
+     "comic": "res://assets/story/liubei/ch13_intro",
+     "pages": [
+      1,
+      2
+     ]
+    },
+    {
+     "say": "강동은 아버님과 형님이 피로 일군 땅이다. 위가 없어진 지금, 강남은 강남의 것이다.",
+     "who": "손권",
+     "unless_comic": "res://assets/story/liubei/ch13_intro"
+    },
+    {
+     "focus": "luoyang",
+     "zoom": 2.2
+    },
+    {
+     "comic": "res://assets/story/liubei/ch13_intro",
+     "pages": [
+      3,
+      4
+     ]
+    },
+    {
+     "narrate": "제갈량은 천하가 둘일 수 없다면서도, 오와의 의리를 생각해 칼보다 글을 먼저 보내자고 했다.",
+     "unless_comic": "res://assets/story/liubei/ch13_intro"
+    },
+    {
+     "say": "중모는 내 처남이자 오랜 맹우다. 맹약을 먼저 깬 쪽이 되지는 않겠다 — 사신을 보내라.",
+     "who": "유비",
+     "unless_comic": "res://assets/story/liubei/ch13_intro"
+    },
+    {
+     "year": 225,
+     "season": "spring"
+    },
+    {
+     "narrate": "사신은 돌아오지 않았다. 대신 육손이 유수구에 수채를 세우고 장강을 막아섰다. 유비는 마지막 출정을 명했다."
+    },
+    {
+     "comic": "res://assets/story/liubei/ch13_intro",
+     "pages": [
+      5,
+      6
+     ]
+    },
+    {
+     "march": {
+      "faction": "liu",
+      "label": "유비 본대",
+      "path": [
+       "xuchang",
+       "chen",
+       "qiao",
+       "shouchun",
+       "hefei",
+       "ruxu"
+      ],
+      "dur": 4.0
+     }
+    },
+    {
+     "march": {
+      "faction": "liu",
+      "label": "관우 수군",
+      "path": [
+       "jiangling",
+       "baqiu",
+       "chibi",
+       "lukou",
+       "xiakou",
+       "jiangxia",
+       "chaisang",
+       "ruxu"
+      ],
+      "dur": 4.0
+     }
+    },
+    {
+     "march": {
+      "faction": "sun",
+      "label": "육손",
+      "path": [
+       "jianye",
+       "niuzhu",
+       "ruxu"
+      ]
+     }
+    },
+    {
+     "focus": "ruxu",
+     "zoom": 3.0
+    },
+    {
+     "mark": {
+      "place": "ruxu",
+      "icon": "battle"
+     }
+    },
+    {
+     "scene": "res://assets/story/liubei/ch13_intro/scene.png",
+     "lines_from": "res://assets/story/liubei/ch13_intro/narration.json"
+    },
+    {
+     "comic": "res://assets/story/liubei/ch13_intro",
+     "pages": [
+      7,
+      7
+     ]
+    },
+    {
+     "narrate": "허창에서 함께 싸웠던 감녕도 이번에는 강동의 깃발 아래 섰다."
+    }
+   ],
+   "win": [
+    {
+     "comic": "res://assets/story/liubei/ch13_win"
+    },
+    {
+     "narrate": "유수구가 뚫리고 건업 성 아래 강물이 한의 배로 가득 찼다."
+    },
+    {
+     "narrate": "손권은 스스로 성문을 열고 나와, 맹약을 먼저 깨지 않은 유비에게 강동을 바쳤다."
+    },
+    {
+     "narrate": "유비는 강동의 백성도 한의 백성이라며 그를 맞았다."
+    },
+    {
+     "control": {
+      "wu": "liu",
+      "kuaiji": "liu",
+      "shouchun": "liu",
+      "xiapi": "liu",
+      "pengcheng": "liu",
+      "changsha": "liu",
+      "runan": "liu",
+      "qiao": "liu",
+      "xiaopei": "liu",
+      "tan": "liu",
+      "guangling": "liu",
+      "guiyang": "liu",
+      "hefei": "liu",
+      "jianye": "liu",
+      "jingkou": "liu",
+      "chaisang": "liu",
+      "yuzhang": "liu",
+      "houguan": "liu",
+      "niuzhu": "liu",
+      "dongkou": "liu",
+      "wan": "liu",
+      "ruxu": "liu"
+     }
+    },
+    {
+     "year": 225,
+     "season": "winter"
+    },
+    {
+     "narrate": "황건의 난으로부터 마흔 해. 탁현 복숭아밭의 맹세는 마침내 천하를 하나로 이었다. 한실이 다시 일어섰다."
+    }
+   ],
+   "lose": [
+    {
+     "narrate": "장강의 물결이 거셌다… 다시 배를 띄운다."
+    }
+   ]
+  }
+ ]
+}

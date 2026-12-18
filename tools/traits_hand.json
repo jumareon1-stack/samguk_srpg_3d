@@ -1,0 +1,2967 @@
+{
+ "_doc": "손으로 정한 장수 특성·적성·선호 병종. tools/assign_traits.py의 입력. aptitude는 일부만 적어도 되고 나머지는 능력치로 계산한다. extra = 맵에 나오지만 data/generals.json에 없는 장수. map_aliases = 맵 유닛 id → 로스터 id, name_aliases = 맵 유닛 이름 → 로스터 id.",
+ "hand": [
+  {
+   "id": "caocao",
+   "traits": [
+    "yongbyeong",
+    "tongryeong",
+    "sugong"
+   ],
+   "aptitude": {
+    "infantry": "A",
+    "polearm": "A",
+    "cavalry": "A",
+    "strategist": "A",
+    "naval": "C"
+   },
+   "troop": "tiger_cav",
+   "basis": "history",
+   "note": "관도 통솔, 하비에서 기수·사수를 끌어 여포를 잠기게 함(198), 호표기 친솔"
+  },
+  {
+   "id": "xiahoudun",
+   "traits": [
+    "bulgul",
+    "dunjeon"
+   ],
+   "aptitude": {
+    "infantry": "A",
+    "polearm": "A",
+    "cavalry": "B"
+   },
+   "troop": "spear",
+   "basis": "history",
+   "note": "여포군 화살에 눈을 잃고도 싸움, 진류·하남 둔전 감독"
+  },
+  {
+   "id": "xiahouyuan",
+   "traits": [
+    "sinsok",
+    "geupseup",
+    "gungsin"
+   ],
+   "aptitude": {
+    "cavalry": "S",
+    "horse_archer": "A",
+    "archer": "A",
+    "infantry": "B"
+   },
+   "troop": "horse_bow",
+   "basis": "history",
+   "note": "'사흘에 오백 리' 급습, 정군산 전사"
+  },
+  {
+   "id": "caoren",
+   "traits": [
+    "cheolbyeok",
+    "suseong",
+    "jinbeop"
+   ],
+   "aptitude": {
+    "infantry": "S",
+    "polearm": "A",
+    "cavalry": "A"
+   },
+   "troop": "heavy",
+   "basis": "history",
+   "note": "강릉·번성 수성; 팔문금쇄진은 연의"
+  },
+  {
+   "id": "xuchu",
+   "traits": [
+    "maengho",
+    "howi",
+    "wiap"
+   ],
+   "aptitude": {
+    "infantry": "S",
+    "polearm": "A",
+    "cavalry": "B"
+   },
+   "troop": "heavy",
+   "basis": "history",
+   "note": "호치(虎痴), 조조 친위 호사 지휘, 동관에서 조조를 배로 구함"
+  },
+  {
+   "id": "dianwei",
+   "traits": [
+    "maengho",
+    "howi",
+    "gyeolsa"
+   ],
+   "aptitude": {
+    "infantry": "S",
+    "polearm": "S",
+    "cavalry": "C"
+   },
+   "troop": "heavy",
+   "basis": "history",
+   "note": "쌍극의 장사, 완성에서 문을 막고 전사(197)"
+  },
+  {
+   "id": "zhangliao",
+   "traits": [
+    "dolgyeok",
+    "yaseup",
+    "gomu"
+   ],
+   "aptitude": {
+    "cavalry": "S",
+    "horse_archer": "A",
+    "infantry": "A",
+    "polearm": "A"
+   },
+   "troop": "cavalry",
+   "basis": "history",
+   "note": "합비(215) 새벽 800 결사대로 손권 본진 돌파"
+  },
+  {
+   "id": "xuhuang",
+   "traits": [
+    "bangyeok",
+    "dokjeon",
+    "yajeon"
+   ],
+   "aptitude": {
+    "polearm": "S",
+    "infantry": "A",
+    "cavalry": "A"
+   },
+   "troop": "halberd",
+   "basis": "history",
+   "note": "주아부의 풍모, 번성 포위를 풀어 관우 격파"
+  },
+  {
+   "id": "zhanghe",
+   "traits": [
+    "jinbeop",
+    "sanak",
+    "bangyeok"
+   ],
+   "aptitude": {
+    "infantry": "A",
+    "polearm": "A",
+    "cavalry": "A",
+    "archer": "A",
+    "strategist": "C"
+   },
+   "troop": "spear",
+   "basis": "history",
+   "note": "지형과 진영 배치에 밝음(정사 평), 가정에서 마속 격파"
+  },
+  {
+   "id": "r057",
+   "traits": [
+    "dokjeon",
+    "cheolbyeok"
+   ],
+   "aptitude": {
+    "infantry": "A",
+    "polearm": "S",
+    "cavalry": "B"
+   },
+   "troop": "heavy",
+   "basis": "history",
+   "note": "우금: 엄한 군율, 완성에서 청주병 약탈을 진압; 번성 수몰로 항복"
+  },
+  {
+   "id": "r056",
+   "traits": [
+    "seondeung",
+    "seonbong"
+   ],
+   "aptitude": {
+    "infantry": "S",
+    "polearm": "A",
+    "cavalry": "B"
+   },
+   "troop": "spear",
+   "basis": "history",
+   "note": "악진: 매번 먼저 성벽에 오른 선등의 공"
+  },
+  {
+   "id": "r058",
+   "traits": [
+    "gangpa",
+    "jinbeop"
+   ],
+   "aptitude": {
+    "infantry": "A",
+    "polearm": "A",
+    "strategist": "C"
+   },
+   "troop": "spear",
+   "basis": "history",
+   "note": "이전: 박망파 매복을 간파"
+  },
+  {
+   "id": "r062",
+   "traits": [
+    "suseong",
+    "susen"
+   ],
+   "aptitude": {
+    "infantry": "A",
+    "naval": "B"
+   },
+   "troop": "spear",
+   "basis": "history",
+   "note": "장패: 청·서주 해안 방어"
+  },
+  {
+   "id": "r059",
+   "traits": [
+    "gyeolsa",
+    "dolgyeok",
+    "gungsin"
+   ],
+   "aptitude": {
+    "cavalry": "S",
+    "horse_archer": "A",
+    "archer": "A"
+   },
+   "troop": "cavalry",
+   "basis": "history",
+   "note": "방덕: 관을 짊어지고 출진, 관우 이마를 쏘아 맞힘(정사)"
+  },
+  {
+   "id": "r010",
+   "traits": [
+    "dolgyeok"
+   ],
+   "aptitude": {
+    "cavalry": "S",
+    "horse_archer": "A"
+   },
+   "troop": "tiger_cav",
+   "basis": "history",
+   "note": "조휴: 호표기를 이끌고 하변에서 오란 격파"
+  },
+  {
+   "id": "r011",
+   "traits": [
+    "dolgyeok",
+    "howi"
+   ],
+   "aptitude": {
+    "cavalry": "S",
+    "horse_archer": "A"
+   },
+   "troop": "tiger_cav",
+   "basis": "history",
+   "note": "조순: 호표기 통솔, 남피에서 원담 참, 장판 추격"
+  },
+  {
+   "id": "r012",
+   "traits": [
+    "howi"
+   ],
+   "aptitude": {
+    "cavalry": "A",
+    "infantry": "B"
+   },
+   "troop": "cavalry",
+   "basis": "history",
+   "note": "조홍: 형양에서 말을 내주어 조조를 구함"
+  },
+  {
+   "id": "r017",
+   "traits": [
+    "howi"
+   ],
+   "aptitude": {
+    "cavalry": "B",
+    "horse_archer": "B"
+   },
+   "troop": "cavalry",
+   "basis": "history",
+   "note": "조앙: 완성에서 말을 바치고 전사"
+  },
+  {
+   "id": "r009",
+   "traits": [
+    "tongryeong",
+    "cheolbyeok"
+   ],
+   "aptitude": {
+    "infantry": "A",
+    "cavalry": "A",
+    "strategist": "C"
+   },
+   "troop": "cavalry",
+   "basis": "history",
+   "note": "조진: 기산에서 제갈량 1차 북벌 방어"
+  },
+  {
+   "id": "r003",
+   "traits": [
+    "maengho",
+    "dolgyeok",
+    "naehan"
+   ],
+   "aptitude": {
+    "cavalry": "S",
+    "horse_archer": "A"
+   },
+   "troop": "cavalry",
+   "basis": "history",
+   "note": "조창: 황수아, 대군 오환 정벌(218)"
+  },
+  {
+   "id": "r001",
+   "traits": [
+    "chise",
+    "naengjeong"
+   ],
+   "aptitude": {
+    "infantry": "B",
+    "strategist": "B"
+   },
+   "troop": "spear",
+   "basis": "history",
+   "note": "조비: 위 건국"
+  },
+  {
+   "id": "r047",
+   "traits": [
+    "sanak",
+    "dunjeon",
+    "geupseup"
+   ],
+   "aptitude": {
+    "infantry": "A",
+    "strategist": "A",
+    "cavalry": "B",
+    "archer": "B"
+   },
+   "troop": "spear",
+   "basis": "history",
+   "note": "등애: 음평 700리 무인지경 돌파, 회남 둔전 설계"
+  },
+  {
+   "id": "r046",
+   "traits": [
+    "gwimo",
+    "sinsan"
+   ],
+   "aptitude": {
+    "strategist": "S",
+    "infantry": "B"
+   },
+   "troop": "strategist",
+   "basis": "history",
+   "note": "종회: 촉 정벌 총수"
+  },
+  {
+   "id": "r048",
+   "traits": [
+    "seonbong",
+    "sanak"
+   ],
+   "aptitude": {
+    "infantry": "A",
+    "cavalry": "B"
+   },
+   "troop": "spear",
+   "basis": "history",
+   "note": "등충: 면죽에서 제갈첨 격파"
+  },
+  {
+   "id": "r028",
+   "traits": [
+    "sugong",
+    "gwimo",
+    "gangpa"
+   ],
+   "aptitude": {
+    "strategist": "S"
+   },
+   "troop": "strategist",
+   "basis": "history",
+   "note": "순유: 하비 수공·백마 성동격서 헌책"
+  },
+  {
+   "id": "r029",
+   "traits": [
+    "gwimo",
+    "gyoran",
+    "gangpa"
+   ],
+   "aptitude": {
+    "strategist": "S"
+   },
+   "troop": "strategist",
+   "basis": "history",
+   "note": "가후: 완성 반격, 동관 마초·한수 이간"
+  },
+  {
+   "id": "guojia",
+   "traits": [
+    "sinsan",
+    "gangpa"
+   ],
+   "aptitude": {
+    "strategist": "S"
+   },
+   "troop": "strategist",
+   "basis": "history",
+   "note": "곽가: 손책 죽음·여포·원씨 형제 예측"
+  },
+  {
+   "id": "xunyu",
+   "traits": [
+    "bogeup",
+    "chise"
+   ],
+   "aptitude": {
+    "strategist": "A"
+   },
+   "troop": "strategist",
+   "basis": "history",
+   "note": "순욱: 관도 때 허도에서 군량과 후방 유지"
+  },
+  {
+   "id": "r030",
+   "traits": [
+    "gwimo",
+    "suseong"
+   ],
+   "aptitude": {
+    "strategist": "A",
+    "infantry": "B"
+   },
+   "troop": "strategist",
+   "basis": "history",
+   "note": "정욱: 견성을 700명으로 지킴"
+  },
+  {
+   "id": "r031",
+   "traits": [
+    "gangpa",
+    "byeongnyeok"
+   ],
+   "aptitude": {
+    "strategist": "A"
+   },
+   "troop": "strategist",
+   "basis": "history",
+   "note": "유엽: 관도에서 벽력거(발석거) 제작"
+  },
+  {
+   "id": "r032",
+   "traits": [
+    "cheolbyeok",
+    "suseong",
+    "chise"
+   ],
+   "aptitude": {
+    "infantry": "A",
+    "strategist": "B"
+   },
+   "troop": "heavy",
+   "basis": "history",
+   "note": "만총: 합비신성 축조·수비"
+  },
+  {
+   "id": "simayi",
+   "traits": [
+    "naengjeong",
+    "gangpa",
+    "sinsok"
+   ],
+   "aptitude": {
+    "strategist": "S",
+    "cavalry": "A",
+    "infantry": "A"
+   },
+   "troop": "strategist",
+   "basis": "history",
+   "note": "사마의: 신성 맹달을 8일 만에 급습, 오장원 대치"
+  },
+  {
+   "id": "r037",
+   "traits": [
+    "naengjeong",
+    "tongryeong"
+   ],
+   "aptitude": {
+    "strategist": "A",
+    "cavalry": "A",
+    "infantry": "A"
+   },
+   "troop": "spear",
+   "basis": "history",
+   "note": "사마사: 관구검·문흠 난 평정"
+  },
+  {
+   "id": "r038",
+   "traits": [
+    "tongryeong",
+    "chise"
+   ],
+   "aptitude": {
+    "strategist": "A",
+    "infantry": "B"
+   },
+   "troop": "spear",
+   "basis": "history",
+   "note": "사마소: 촉 멸망 총괄"
+  },
+  {
+   "id": "r055",
+   "traits": [
+    "suseong",
+    "bangyeok",
+    "gangpa"
+   ],
+   "aptitude": {
+    "infantry": "A",
+    "cavalry": "A",
+    "strategist": "B"
+   },
+   "troop": "spear",
+   "basis": "history",
+   "note": "곽회: 북원 선점으로 제갈량 차단"
+  },
+  {
+   "id": "r054",
+   "traits": [
+    "gangpa",
+    "suseong"
+   ],
+   "aptitude": {
+    "infantry": "A",
+    "strategist": "B"
+   },
+   "troop": "spear",
+   "basis": "history",
+   "note": "진태: 적도 구원, 강유 견제"
+  },
+  {
+   "id": "r068",
+   "traits": [
+    "suseong",
+    "cheolbyeok",
+    "byeongnyeok"
+   ],
+   "aptitude": {
+    "infantry": "A",
+    "crossbow": "A"
+   },
+   "troop": "heavy",
+   "basis": "history",
+   "note": "학소: 진창 1천으로 제갈량 수만을 20여 일 막음"
+  },
+  {
+   "id": "r052",
+   "traits": [
+    "dangi",
+    "yaseup",
+    "dolgyeok"
+   ],
+   "aptitude": {
+    "cavalry": "S",
+    "horse_archer": "A"
+   },
+   "troop": "cavalry",
+   "basis": "history",
+   "note": "문앙: 야습 실패 후 단기로 추격대를 여러 차례 돌파"
+  },
+  {
+   "id": "r051",
+   "traits": [
+    "dolgyeok"
+   ],
+   "aptitude": {
+    "cavalry": "A",
+    "infantry": "B"
+   },
+   "troop": "cavalry",
+   "basis": "history",
+   "note": "문흠: 수춘의 난"
+  },
+  {
+   "id": "r053",
+   "traits": [
+    "naehan",
+    "tongryeong"
+   ],
+   "aptitude": {
+    "cavalry": "A",
+    "horse_archer": "A",
+    "infantry": "A"
+   },
+   "troop": "cavalry",
+   "basis": "history",
+   "note": "관구검: 고구려 환도성 원정(244)"
+  },
+  {
+   "id": "r049",
+   "traits": [
+    "gangpa"
+   ],
+   "aptitude": {
+    "infantry": "A",
+    "strategist": "B"
+   },
+   "troop": "spear",
+   "basis": "history",
+   "note": "왕기: 회남 진압"
+  },
+  {
+   "id": "r069",
+   "traits": [
+    "maengho"
+   ],
+   "aptitude": {
+    "infantry": "A",
+    "cavalry": "A"
+   },
+   "troop": "cavalry",
+   "basis": "novel",
+   "note": "왕쌍: 연의의 유성추 맹장, 진창에서 위연에게 참수"
+  },
+  {
+   "id": "r061",
+   "traits": [
+    "suseong",
+    "susen"
+   ],
+   "aptitude": {
+    "infantry": "A",
+    "naval": "A"
+   },
+   "troop": "naval",
+   "basis": "history",
+   "note": "문빙: 강하를 수십 년 지켜 손권을 막음"
+  },
+  {
+   "id": "r074",
+   "traits": [
+    "dunjeon",
+    "bogeup"
+   ],
+   "aptitude": {
+    "infantry": "B",
+    "strategist": "B"
+   },
+   "troop": "spear",
+   "basis": "history",
+   "note": "한호: 둔전 실시를 건의"
+  },
+  {
+   "id": "r072",
+   "traits": [
+    "dokjeon"
+   ],
+   "aptitude": {
+    "infantry": "A",
+    "cavalry": "B"
+   },
+   "troop": "spear",
+   "basis": "history",
+   "note": "주령: 조조 휘하 장수, 우금 군 흡수"
+  },
+  {
+   "id": "r026",
+   "traits": [
+    "suseong"
+   ],
+   "aptitude": {
+    "infantry": "B",
+    "polearm": "B"
+   },
+   "troop": "halberd",
+   "basis": "novel",
+   "note": "하후덕: 연의 천탕산 수비"
+  },
+  {
+   "id": "r027",
+   "traits": [
+    "howi"
+   ],
+   "aptitude": {
+    "cavalry": "B"
+   },
+   "troop": "cavalry",
+   "basis": "novel",
+   "note": "하후은: 연의 청강검을 지닌 조조 친위, 장판에서 조운에게 죽음"
+  },
+  {
+   "id": "r025",
+   "traits": [
+    "yajeon"
+   ],
+   "aptitude": {
+    "cavalry": "B",
+    "infantry": "B"
+   },
+   "troop": "cavalry",
+   "basis": "history",
+   "note": "하후상: 강릉 공략"
+  },
+  {
+   "id": "r063",
+   "traits": [
+    "howi"
+   ],
+   "aptitude": {
+    "infantry": "A",
+    "cavalry": "A"
+   },
+   "troop": "cavalry",
+   "basis": "history",
+   "note": "손례: 사냥 중 조예를 덮친 범을 막음"
+  },
+  {
+   "id": "f097",
+   "traits": [
+    "gwimo"
+   ],
+   "aptitude": {
+    "strategist": "B"
+   },
+   "troop": "strategist",
+   "basis": "derived",
+   "note": "왕보(가상): 위 책사"
+  },
+  {
+   "id": "r361",
+   "traits": [
+    "dolgyeok"
+   ],
+   "aptitude": {
+    "cavalry": "A",
+    "horse_archer": "B"
+   },
+   "troop": "cavalry",
+   "basis": "history",
+   "note": "성의: 동관 때 마초 휘하 장수"
+  },
+  {
+   "id": "guanyu",
+   "traits": [
+    "musang",
+    "uiri",
+    "sugong"
+   ],
+   "aptitude": {
+    "infantry": "S",
+    "polearm": "S",
+    "cavalry": "A",
+    "naval": "A",
+    "strategist": "C",
+    "archer": "B",
+    "crossbow": "C"
+   },
+   "troop": "halberd",
+   "basis": "history",
+   "note": "백마에서 안량 참, 형주 수군 운용; 칠군 수몰은 장마를 활용(연의는 수공으로 그림)"
+  },
+  {
+   "id": "zhangfei",
+   "traits": [
+    "wiap",
+    "musang"
+   ],
+   "aptitude": {
+    "infantry": "S",
+    "polearm": "S",
+    "cavalry": "A",
+    "archer": "C",
+    "crossbow": "C"
+   },
+   "troop": "halberd",
+   "basis": "history",
+   "note": "장판교에서 20기로 조조군을 멈춤, 탕거에서 장합 격파"
+  },
+  {
+   "id": "zhaoyun",
+   "traits": [
+    "dangi",
+    "howi",
+    "naengjeong"
+   ],
+   "aptitude": {
+    "cavalry": "S",
+    "horse_archer": "A",
+    "infantry": "S",
+    "polearm": "A"
+   },
+   "troop": "cavalry",
+   "basis": "history",
+   "note": "장판 아두 구출, 한수에서 공영계로 조조군 격퇴"
+  },
+  {
+   "id": "machao",
+   "traits": [
+    "dolgyeok",
+    "musang"
+   ],
+   "aptitude": {
+    "cavalry": "S",
+    "horse_archer": "S",
+    "infantry": "A"
+   },
+   "troop": "xiliang_cav",
+   "basis": "history",
+   "note": "동관에서 조조를 수염 자르고 도망가게 함"
+  },
+  {
+   "id": "huangzhong",
+   "traits": [
+    "gungsin",
+    "seonbong"
+   ],
+   "aptitude": {
+    "archer": "S",
+    "crossbow": "A",
+    "horse_archer": "A",
+    "cavalry": "A",
+    "infantry": "A"
+   },
+   "troop": "bow",
+   "basis": "history",
+   "note": "정군산에서 하후연 참"
+  },
+  {
+   "id": "weiyan",
+   "traits": [
+    "seonbong",
+    "suseong"
+   ],
+   "aptitude": {
+    "infantry": "S",
+    "polearm": "A",
+    "cavalry": "A"
+   },
+   "troop": "halberd",
+   "basis": "history",
+   "note": "한중태수로 실병제외 방어 체계, 자오곡 계책"
+  },
+  {
+   "id": "zhugeliang",
+   "traits": [
+    "sinsan",
+    "cheonmun",
+    "yeonno"
+   ],
+   "aptitude": {
+    "strategist": "S",
+    "crossbow": "S",
+    "infantry": "B",
+    "naval": "B"
+   },
+   "troop": "strategist",
+   "basis": "history",
+   "note": "원융 연노 개량, 목우유마; 동남풍은 연의"
+  },
+  {
+   "id": "pangtong",
+   "traits": [
+    "gwimo"
+   ],
+   "aptitude": {
+    "strategist": "S"
+   },
+   "troop": "strategist",
+   "basis": "history",
+   "note": "방통: 익주 공략 상·중·하책"
+  },
+  {
+   "id": "r123",
+   "traits": [
+    "gwimo",
+    "gangpa"
+   ],
+   "aptitude": {
+    "strategist": "S"
+   },
+   "troop": "strategist",
+   "basis": "history",
+   "note": "법정: 정군산 지형 판단으로 하후연 격파 헌책"
+  },
+  {
+   "id": "r124",
+   "traits": [
+    "jinbeop",
+    "gangpa"
+   ],
+   "aptitude": {
+    "strategist": "S",
+    "infantry": "B",
+    "polearm": "B"
+   },
+   "troop": "strategist",
+   "basis": "novel",
+   "note": "서서: 연의에서 조인의 팔문금쇄진을 깸"
+  },
+  {
+   "id": "jiangwei",
+   "traits": [
+    "jinbeop",
+    "sanak",
+    "gwimo"
+   ],
+   "aptitude": {
+    "infantry": "A",
+    "polearm": "A",
+    "archer": "A",
+    "crossbow": "S",
+    "cavalry": "A",
+    "strategist": "A"
+   },
+   "troop": "liannu",
+   "basis": "history",
+   "note": "강유: 제갈량 병법과 연노를 이어받음, 답중·검각"
+  },
+  {
+   "id": "r137",
+   "traits": [
+    "sanak",
+    "bokbyeong",
+    "suseong"
+   ],
+   "aptitude": {
+    "archer": "A",
+    "crossbow": "A",
+    "infantry": "A"
+   },
+   "troop": "wudang",
+   "basis": "history",
+   "note": "왕평: 무당비군 통솔, 흥세에서 조상 대군 저지"
+  },
+  {
+   "id": "r130",
+   "traits": [
+    "uiri",
+    "howi"
+   ],
+   "aptitude": {
+    "infantry": "A",
+    "polearm": "A",
+    "cavalry": "B"
+   },
+   "troop": "spear",
+   "basis": "history",
+   "note": "관평: 관우와 함께 전사"
+  },
+  {
+   "id": "r131",
+   "traits": [
+    "uiri"
+   ],
+   "aptitude": {
+    "infantry": "A",
+    "polearm": "A",
+    "cavalry": "A"
+   },
+   "troop": "cavalry",
+   "basis": "history",
+   "note": "관흥"
+  },
+  {
+   "id": "r133",
+   "traits": [
+    "maengho"
+   ],
+   "aptitude": {
+    "infantry": "A",
+    "polearm": "S",
+    "cavalry": "A"
+   },
+   "troop": "halberd",
+   "basis": "history",
+   "note": "장포"
+  },
+  {
+   "id": "r136",
+   "traits": [
+    "bokbyeong",
+    "dolgyeok"
+   ],
+   "aptitude": {
+    "cavalry": "S",
+    "horse_archer": "A"
+   },
+   "troop": "cavalry",
+   "basis": "history",
+   "note": "마대: 서량 출신 기병장; 위연 참수는 연의"
+  },
+  {
+   "id": "r138",
+   "traits": [
+    "bulgul",
+    "sanak"
+   ],
+   "aptitude": {
+    "infantry": "A",
+    "cavalry": "B"
+   },
+   "troop": "spear",
+   "basis": "history",
+   "note": "요화: 관우 패망 후 거짓 죽음으로 탈출, 장수"
+  },
+  {
+   "id": "r144",
+   "traits": [
+    "suseong",
+    "bulgul"
+   ],
+   "aptitude": {
+    "infantry": "A",
+    "archer": "A"
+   },
+   "troop": "spear",
+   "basis": "history",
+   "note": "엄안: '머리 잘린 장군은 있어도 항복하는 장군은 없다'"
+  },
+  {
+   "id": "r145",
+   "traits": [
+    "bogeup"
+   ],
+   "aptitude": {
+    "infantry": "B",
+    "strategist": "B"
+   },
+   "troop": "spear",
+   "basis": "history",
+   "note": "이엄: 북벌 군량 수송 책임"
+  },
+  {
+   "id": "r153",
+   "traits": [
+    "howi"
+   ],
+   "aptitude": {
+    "infantry": "S",
+    "polearm": "A"
+   },
+   "troop": "baier",
+   "basis": "history",
+   "note": "진도: 백이병을 거느린 유비 친위"
+  },
+  {
+   "id": "r148",
+   "traits": [
+    "bogeup",
+    "oegyo"
+   ],
+   "aptitude": {
+    "strategist": "C"
+   },
+   "troop": "strategist",
+   "basis": "history",
+   "note": "미축: 재산을 털어 유비 군을 먹임"
+  },
+  {
+   "id": "r149",
+   "traits": [
+    "bogeup"
+   ],
+   "aptitude": {
+    "infantry": "C",
+    "archer": "C"
+   },
+   "troop": "bow",
+   "basis": "history",
+   "note": "미방: 강릉 군량 담당, 관우에게 등을 돌림"
+  },
+  {
+   "id": "r151",
+   "traits": [
+    "oegyo"
+   ],
+   "aptitude": {
+    "strategist": "C"
+   },
+   "troop": "strategist",
+   "basis": "history",
+   "note": "간옹: 유장 설득 사신"
+  },
+  {
+   "id": "r150",
+   "traits": [
+    "oegyo"
+   ],
+   "aptitude": {
+    "strategist": "C"
+   },
+   "troop": "strategist",
+   "basis": "history",
+   "note": "손건: 원소·유표 외교 사신"
+  },
+  {
+   "id": "r126",
+   "traits": [
+    "jinbeop"
+   ],
+   "aptitude": {
+    "strategist": "A",
+    "infantry": "B"
+   },
+   "troop": "strategist",
+   "basis": "history",
+   "note": "마속: 남만 '공심' 헌책, 가정 산위 포진의 패착"
+  },
+  {
+   "id": "r127",
+   "traits": [
+    "chise",
+    "bogeup"
+   ],
+   "aptitude": {
+    "strategist": "B"
+   },
+   "troop": "strategist",
+   "basis": "history",
+   "note": "장완: 제갈량 북벌 때 후방 보급"
+  },
+  {
+   "id": "r128",
+   "traits": [
+    "chise",
+    "oegyo"
+   ],
+   "aptitude": {
+    "strategist": "B"
+   },
+   "troop": "strategist",
+   "basis": "history",
+   "note": "비의: 오 외교"
+  },
+  {
+   "id": "r139",
+   "traits": [
+    "nambang"
+   ],
+   "aptitude": {
+    "infantry": "A",
+    "archer": "A"
+   },
+   "troop": "bow",
+   "basis": "history",
+   "note": "마충(촉): 남중 평정"
+  },
+  {
+   "id": "r141",
+   "traits": [
+    "nambang",
+    "dokjeon"
+   ],
+   "aptitude": {
+    "infantry": "A",
+    "cavalry": "B"
+   },
+   "troop": "spear",
+   "basis": "history",
+   "note": "장의: 남중 반란 진압"
+  },
+  {
+   "id": "r192",
+   "traits": [
+    "suseong"
+   ],
+   "aptitude": {
+    "infantry": "A"
+   },
+   "troop": "spear",
+   "basis": "history",
+   "note": "곽준: 가맹관을 1년 동안 수비"
+  },
+  {
+   "id": "r194",
+   "traits": [
+    "yeonno",
+    "bogeup"
+   ],
+   "aptitude": {
+    "strategist": "A",
+    "crossbow": "A"
+   },
+   "troop": "strategist",
+   "basis": "novel",
+   "note": "황월영: 제갈량 부인, 목우유마·연노 고안 설화"
+  },
+  {
+   "id": "r179",
+   "traits": [
+    "sanak"
+   ],
+   "aptitude": {
+    "infantry": "B"
+   },
+   "troop": "spear",
+   "basis": "history",
+   "note": "진식: 한중 공방"
+  },
+  {
+   "id": "r155",
+   "traits": [
+    "gangpa"
+   ],
+   "aptitude": {
+    "strategist": "A",
+    "naval": "B"
+   },
+   "troop": "strategist",
+   "basis": "history",
+   "note": "황권: 이릉에서 강북 위군 방어 진언"
+  },
+  {
+   "id": "r142",
+   "traits": [
+    "dokjeon"
+   ],
+   "aptitude": {
+    "infantry": "A",
+    "cavalry": "B"
+   },
+   "troop": "spear",
+   "basis": "history",
+   "note": "오의"
+  },
+  {
+   "id": "r146",
+   "traits": [
+    "seonbong"
+   ],
+   "aptitude": {
+    "infantry": "A",
+    "cavalry": "A"
+   },
+   "troop": "spear",
+   "basis": "history",
+   "note": "유봉"
+  },
+  {
+   "id": "r162",
+   "traits": [
+    "gyeolsa"
+   ],
+   "aptitude": {
+    "infantry": "A"
+   },
+   "troop": "spear",
+   "basis": "history",
+   "note": "부첨: 양안관 사수 전사"
+  },
+  {
+   "id": "r163",
+   "traits": [
+    "gyeolsa",
+    "howi"
+   ],
+   "aptitude": {
+    "infantry": "A"
+   },
+   "troop": "baier",
+   "basis": "history",
+   "note": "부동: 이릉에서 유비 후위로 전사"
+  },
+  {
+   "id": "liubei",
+   "traits": [
+    "indeok",
+    "gomu",
+    "myeongseong"
+   ],
+   "aptitude": {
+    "infantry": "A",
+    "polearm": "B",
+    "cavalry": "B",
+    "strategist": "B"
+   },
+   "troop": "baier",
+   "basis": "history",
+   "note": "인덕과 사람을 얻는 힘; 백이병 친위"
+  },
+  {
+   "id": "sunjian",
+   "traits": [
+    "seondeung",
+    "yajeon",
+    "gomu"
+   ],
+   "aptitude": {
+    "infantry": "S",
+    "polearm": "A",
+    "cavalry": "A",
+    "naval": "A"
+   },
+   "troop": "danyang",
+   "basis": "history",
+   "note": "낙양에 먼저 들어감, 양인에서 화웅 참"
+  },
+  {
+   "id": "sunce",
+   "traits": [
+    "dolgyeok",
+    "gomu"
+   ],
+   "aptitude": {
+    "cavalry": "S",
+    "infantry": "A",
+    "naval": "A",
+    "horse_archer": "A"
+   },
+   "troop": "cavalry",
+   "basis": "history",
+   "note": "소패왕, 강동 평정"
+  },
+  {
+   "id": "sunquan",
+   "traits": [
+    "oegyo",
+    "chise"
+   ],
+   "aptitude": {
+    "infantry": "B",
+    "naval": "A",
+    "strategist": "B"
+   },
+   "troop": "naval",
+   "basis": "history",
+   "note": "손권: 외교로 오를 지킴"
+  },
+  {
+   "id": "zhouyu",
+   "traits": [
+    "hwagong",
+    "susen",
+    "sinsan"
+   ],
+   "aptitude": {
+    "strategist": "S",
+    "naval": "S",
+    "infantry": "A"
+   },
+   "troop": "naval",
+   "basis": "history",
+   "note": "적벽 화공 총지휘"
+  },
+  {
+   "id": "luxun",
+   "traits": [
+    "hwasin",
+    "hwagong",
+    "naengjeong"
+   ],
+   "aptitude": {
+    "strategist": "S",
+    "naval": "A",
+    "infantry": "A"
+   },
+   "troop": "strategist",
+   "basis": "history",
+   "note": "이릉 연영 700리를 불사름"
+  },
+  {
+   "id": "lvmeng",
+   "traits": [
+    "geupseup",
+    "susen"
+   ],
+   "aptitude": {
+    "naval": "S",
+    "infantry": "A",
+    "polearm": "A"
+   },
+   "troop": "naval",
+   "basis": "history",
+   "note": "백의도강으로 형주 기습"
+  },
+  {
+   "id": "lusu",
+   "traits": [
+    "oegyo",
+    "chise"
+   ],
+   "aptitude": {
+    "strategist": "A",
+    "naval": "B"
+   },
+   "troop": "strategist",
+   "basis": "history",
+   "note": "손유 동맹 설계"
+  },
+  {
+   "id": "ganning",
+   "traits": [
+    "yaseup",
+    "susen",
+    "seonbong"
+   ],
+   "aptitude": {
+    "naval": "S",
+    "infantry": "A",
+    "archer": "A"
+   },
+   "troop": "naval",
+   "basis": "history",
+   "note": "백 기로 조조 영채 야습(유수), 금범적 출신"
+  },
+  {
+   "id": "taishici",
+   "traits": [
+    "gungsin",
+    "dangi"
+   ],
+   "aptitude": {
+    "archer": "S",
+    "horse_archer": "S",
+    "cavalry": "A"
+   },
+   "troop": "bow",
+   "basis": "history",
+   "note": "원비(猿臂)의 명궁, 손책과 단기 대결"
+  },
+  {
+   "id": "huanggai",
+   "traits": [
+    "hwagong",
+    "bulgul",
+    "susen"
+   ],
+   "aptitude": {
+    "naval": "S",
+    "infantry": "A"
+   },
+   "troop": "naval",
+   "basis": "history",
+   "note": "적벽 화선 거짓 항복"
+  },
+  {
+   "id": "zhoutai",
+   "traits": [
+    "bulgul",
+    "howi",
+    "susen"
+   ],
+   "aptitude": {
+    "infantry": "S",
+    "naval": "A"
+   },
+   "troop": "heavy",
+   "basis": "history",
+   "note": "선성에서 손권을 지키다 12군데 상처"
+  },
+  {
+   "id": "lingtong",
+   "traits": [
+    "gyeolsa",
+    "susen"
+   ],
+   "aptitude": {
+    "naval": "A",
+    "infantry": "A",
+    "cavalry": "A"
+   },
+   "troop": "naval",
+   "basis": "history",
+   "note": "소요진에서 손권을 구하고 홀로 살아남음"
+  },
+  {
+   "id": "sunshangxiang",
+   "traits": [
+    "gungsin",
+    "gisa"
+   ],
+   "aptitude": {
+    "archer": "A",
+    "horse_archer": "A"
+   },
+   "troop": "bow",
+   "basis": "novel",
+   "note": "정사: 시비 백여 명이 칼을 들고 시립; 궁술은 연의 설정"
+  },
+  {
+   "id": "r200",
+   "traits": [
+    "tongryeong",
+    "susen"
+   ],
+   "aptitude": {
+    "naval": "A",
+    "infantry": "A"
+   },
+   "troop": "naval",
+   "basis": "history",
+   "note": "정보: 손씨 3대 노장, 적벽 부도독"
+  },
+  {
+   "id": "r201",
+   "traits": [
+    "susen"
+   ],
+   "aptitude": {
+    "naval": "A",
+    "infantry": "A"
+   },
+   "troop": "naval",
+   "basis": "history",
+   "note": "한당"
+  },
+  {
+   "id": "r202",
+   "traits": [
+    "howi"
+   ],
+   "aptitude": {
+    "infantry": "B"
+   },
+   "troop": "spear",
+   "basis": "history",
+   "note": "조무: 손견의 두건을 대신 쓰고 추격을 끔"
+  },
+  {
+   "id": "r203",
+   "traits": [
+    "chise",
+    "naengjeong"
+   ],
+   "aptitude": {
+    "strategist": "B"
+   },
+   "troop": "strategist",
+   "basis": "history",
+   "note": "장소"
+  },
+  {
+   "id": "r208",
+   "traits": [
+    "oegyo"
+   ],
+   "aptitude": {
+    "strategist": "B"
+   },
+   "troop": "strategist",
+   "basis": "history",
+   "note": "제갈근"
+  },
+  {
+   "id": "r209",
+   "traits": [
+    "gwimo",
+    "sanak"
+   ],
+   "aptitude": {
+    "strategist": "A",
+    "infantry": "A"
+   },
+   "troop": "danyang",
+   "basis": "history",
+   "note": "제갈각: 단양 산월을 평정해 정병 4만을 얻음"
+  },
+  {
+   "id": "r216",
+   "traits": [
+    "suseong"
+   ],
+   "aptitude": {
+    "infantry": "A",
+    "naval": "A"
+   },
+   "troop": "naval",
+   "basis": "history",
+   "note": "주연: 강릉 수비"
+  },
+  {
+   "id": "r217",
+   "traits": [
+    "suseong",
+    "geupseup"
+   ],
+   "aptitude": {
+    "infantry": "A",
+    "naval": "A"
+   },
+   "troop": "danyang",
+   "basis": "history",
+   "note": "주환: 유수에서 조인 격퇴"
+  },
+  {
+   "id": "r218",
+   "traits": [
+    "suseong",
+    "susen"
+   ],
+   "aptitude": {
+    "infantry": "A",
+    "naval": "A"
+   },
+   "troop": "naval",
+   "basis": "history",
+   "note": "서성: 의성(疑城) 계책"
+  },
+  {
+   "id": "r219",
+   "traits": [
+    "seonbong",
+    "naehan"
+   ],
+   "aptitude": {
+    "infantry": "A",
+    "naval": "A"
+   },
+   "troop": "danyang",
+   "basis": "history",
+   "note": "정봉: 동흥(252) 눈 속에 갑옷을 벗고 단병 돌격"
+  },
+  {
+   "id": "r220",
+   "traits": [
+    "bokbyeong"
+   ],
+   "aptitude": {
+    "infantry": "A",
+    "naval": "B"
+   },
+   "troop": "spear",
+   "basis": "history",
+   "note": "반장: 관우를 사로잡음"
+  },
+  {
+   "id": "r221",
+   "traits": [
+    "susen"
+   ],
+   "aptitude": {
+    "naval": "S",
+    "infantry": "A"
+   },
+   "troop": "naval",
+   "basis": "history",
+   "note": "장흠"
+  },
+  {
+   "id": "r222",
+   "traits": [
+    "gyeolsa"
+   ],
+   "aptitude": {
+    "infantry": "A",
+    "naval": "A"
+   },
+   "troop": "naval",
+   "basis": "history",
+   "note": "진무"
+  },
+  {
+   "id": "r223",
+   "traits": [
+    "susen",
+    "gyeolsa"
+   ],
+   "aptitude": {
+    "naval": "A",
+    "infantry": "A"
+   },
+   "troop": "naval",
+   "basis": "history",
+   "note": "동습: 유수 폭풍 속 배를 지키다 전사"
+  },
+  {
+   "id": "r224",
+   "traits": [
+    "seonbong"
+   ],
+   "aptitude": {
+    "naval": "A",
+    "infantry": "A"
+   },
+   "troop": "naval",
+   "basis": "history",
+   "note": "능조"
+  },
+  {
+   "id": "r226",
+   "traits": [
+    "susen"
+   ],
+   "aptitude": {
+    "naval": "A",
+    "infantry": "A"
+   },
+   "troop": "naval",
+   "basis": "history",
+   "note": "전종"
+  },
+  {
+   "id": "r227",
+   "traits": [
+    "gwimo"
+   ],
+   "aptitude": {
+    "strategist": "A",
+    "naval": "B"
+   },
+   "troop": "strategist",
+   "basis": "history",
+   "note": "주방: 단발 거짓 항복으로 조휴를 석정에 끌어들임"
+  },
+  {
+   "id": "r243",
+   "traits": [
+    "suseong",
+    "jinbeop"
+   ],
+   "aptitude": {
+    "infantry": "A",
+    "strategist": "A",
+    "naval": "A"
+   },
+   "troop": "spear",
+   "basis": "history",
+   "note": "육항: 서릉에서 보천 반란 진압, 양호와 대치"
+  },
+  {
+   "id": "r205",
+   "traits": [
+    "cheonmun"
+   ],
+   "aptitude": {
+    "strategist": "B"
+   },
+   "troop": "strategist",
+   "basis": "history",
+   "note": "우번: 역학 주석가, 관우의 죽음을 점침"
+  },
+  {
+   "id": "r210",
+   "traits": [
+    "oegyo"
+   ],
+   "aptitude": {
+    "strategist": "B"
+   },
+   "troop": "strategist",
+   "basis": "history",
+   "note": "감택: 황개 거짓 항복서 전달(연의 강조)"
+  },
+  {
+   "id": "r214",
+   "traits": [
+    "bogeup"
+   ],
+   "aptitude": {
+    "infantry": "B",
+    "naval": "B"
+   },
+   "troop": "spear",
+   "basis": "history",
+   "note": "여범"
+  },
+  {
+   "id": "r206",
+   "traits": [
+    "chise"
+   ],
+   "aptitude": {
+    "strategist": "C"
+   },
+   "troop": "strategist",
+   "basis": "history",
+   "note": "고옹"
+  },
+  {
+   "id": "r207",
+   "traits": [
+    "nambang",
+    "chise"
+   ],
+   "aptitude": {
+    "infantry": "B",
+    "strategist": "B"
+   },
+   "troop": "spear",
+   "basis": "history",
+   "note": "보즐: 교주 평정"
+  },
+  {
+   "id": "lvbu",
+   "traits": [
+    "musang",
+    "gisa",
+    "gungsin"
+   ],
+   "aptitude": {
+    "cavalry": "S",
+    "horse_archer": "S",
+    "infantry": "A",
+    "polearm": "A",
+    "archer": "A"
+   },
+   "troop": "cavalry",
+   "basis": "history",
+   "note": "비장, 원문사극"
+  },
+  {
+   "id": "r297",
+   "traits": [
+    "dokjeon",
+    "seonbong"
+   ],
+   "aptitude": {
+    "infantry": "S",
+    "polearm": "A"
+   },
+   "troop": "xianzhen",
+   "basis": "history",
+   "note": "고순: 함진영 700, 공격마다 깨뜨림"
+  },
+  {
+   "id": "r296",
+   "traits": [
+    "gwimo",
+    "gangpa"
+   ],
+   "aptitude": {
+    "strategist": "A"
+   },
+   "troop": "strategist",
+   "basis": "history",
+   "note": "진궁: 연주 반란 설계"
+  },
+  {
+   "id": "r303",
+   "traits": [
+    "bokbyeong",
+    "gwimo"
+   ],
+   "aptitude": {
+    "strategist": "A",
+    "infantry": "B",
+    "naval": "B"
+   },
+   "troop": "strategist",
+   "basis": "history",
+   "note": "진등: 광릉에서 손책군을 거짓 후퇴·복병으로 격파"
+  },
+  {
+   "id": "dongzhuo",
+   "traits": [
+    "wiap",
+    "gisa"
+   ],
+   "aptitude": {
+    "cavalry": "A",
+    "horse_archer": "S",
+    "infantry": "A"
+   },
+   "troop": "xiliang_cav",
+   "basis": "history",
+   "note": "좌우로 활을 쏘며 말을 달림(정사), 서량군 통솔"
+  },
+  {
+   "id": "huaxiong",
+   "traits": [
+    "maengho",
+    "seonbong"
+   ],
+   "aptitude": {
+    "cavalry": "A",
+    "infantry": "A"
+   },
+   "troop": "xiliang_cav",
+   "basis": "history",
+   "note": "화웅: 양인에서 손견에게 패해 참수(관우 참은 연의)"
+  },
+  {
+   "id": "lijue",
+   "traits": [
+    "dolgyeok"
+   ],
+   "aptitude": {
+    "cavalry": "A",
+    "horse_archer": "A"
+   },
+   "troop": "xiliang_cav",
+   "basis": "history",
+   "note": "이각: 장안 점령, 헌제 추격"
+  },
+  {
+   "id": "guosi",
+   "traits": [
+    "dolgyeok"
+   ],
+   "aptitude": {
+    "cavalry": "A",
+    "horse_archer": "A"
+   },
+   "troop": "xiliang_cav",
+   "basis": "history",
+   "note": "곽사"
+  },
+  {
+   "id": "r289",
+   "traits": [
+    "dolgyeok"
+   ],
+   "aptitude": {
+    "cavalry": "A"
+   },
+   "troop": "cavalry",
+   "basis": "history",
+   "note": "장제"
+  },
+  {
+   "id": "r288",
+   "traits": [
+    "gwimo"
+   ],
+   "aptitude": {
+    "strategist": "A"
+   },
+   "troop": "strategist",
+   "basis": "history",
+   "note": "이유"
+  },
+  {
+   "id": "r293",
+   "traits": [
+    "yajeon"
+   ],
+   "aptitude": {
+    "infantry": "A",
+    "cavalry": "A"
+   },
+   "troop": "cavalry",
+   "basis": "history",
+   "note": "서영: 형양에서 조조, 양인에서 손견 격파"
+  },
+  {
+   "id": "yuanshao",
+   "traits": [
+    "myeongseong",
+    "tongryeong"
+   ],
+   "aptitude": {
+    "infantry": "A",
+    "polearm": "A",
+    "cavalry": "B",
+    "strategist": "B"
+   },
+   "troop": "daji",
+   "basis": "history",
+   "note": "사세삼공의 명망, 하북 4주"
+  },
+  {
+   "id": "yanliang",
+   "traits": [
+    "maengho",
+    "seonbong"
+   ],
+   "aptitude": {
+    "cavalry": "A",
+    "infantry": "A"
+   },
+   "troop": "cavalry",
+   "basis": "history",
+   "note": "안량: 백마에서 관우에게 참수"
+  },
+  {
+   "id": "wenchou",
+   "traits": [
+    "maengho",
+    "dolgyeok"
+   ],
+   "aptitude": {
+    "cavalry": "A",
+    "infantry": "A"
+   },
+   "troop": "cavalry",
+   "basis": "history",
+   "note": "문추: 연진에서 전사"
+  },
+  {
+   "id": "r319",
+   "traits": [
+    "gangno",
+    "seondeung"
+   ],
+   "aptitude": {
+    "crossbow": "S",
+    "archer": "A",
+    "infantry": "A"
+   },
+   "troop": "xiandeng",
+   "basis": "history",
+   "note": "국의: 계교에서 선등사로 백마의종 격파"
+  },
+  {
+   "id": "r310",
+   "traits": [
+    "gangpa",
+    "gwimo"
+   ],
+   "aptitude": {
+    "strategist": "S"
+   },
+   "troop": "strategist",
+   "basis": "history",
+   "note": "전풍: 관도 지구전 진언"
+  },
+  {
+   "id": "r311",
+   "traits": [
+    "gangpa",
+    "jinbeop"
+   ],
+   "aptitude": {
+    "strategist": "S",
+    "infantry": "B"
+   },
+   "troop": "strategist",
+   "basis": "history",
+   "note": "저수: 오소 경계 진언"
+  },
+  {
+   "id": "r312",
+   "traits": [
+    "suseong"
+   ],
+   "aptitude": {
+    "infantry": "A",
+    "strategist": "B"
+   },
+   "troop": "spear",
+   "basis": "history",
+   "note": "심배: 업성 수비"
+  },
+  {
+   "id": "r317",
+   "traits": [
+    "seonbong"
+   ],
+   "aptitude": {
+    "infantry": "A",
+    "polearm": "A"
+   },
+   "troop": "halberd",
+   "basis": "history",
+   "note": "고람"
+  },
+  {
+   "id": "r318",
+   "traits": [
+    "bogeup"
+   ],
+   "aptitude": {
+    "infantry": "B"
+   },
+   "troop": "supply",
+   "basis": "history",
+   "note": "순우경: 오소 군량 수비 실패(군량 수송 지휘관)"
+  },
+  {
+   "id": "r309",
+   "traits": [
+    "naehan"
+   ],
+   "aptitude": {
+    "cavalry": "A",
+    "horse_archer": "B"
+   },
+   "troop": "cavalry",
+   "basis": "history",
+   "note": "원상: 오환에 망명"
+  },
+  {
+   "id": "r308",
+   "traits": [
+    "naehan"
+   ],
+   "aptitude": {
+    "infantry": "B",
+    "cavalry": "B"
+   },
+   "troop": "spear",
+   "basis": "history",
+   "note": "원희: 유주자사, 오환 망명"
+  },
+  {
+   "id": "gongsunzan",
+   "traits": [
+    "baekma",
+    "gisa",
+    "naehan"
+   ],
+   "aptitude": {
+    "horse_archer": "S",
+    "cavalry": "S",
+    "archer": "A"
+   },
+   "troop": "baima",
+   "basis": "history",
+   "note": "백마장군, 백마의종"
+  },
+  {
+   "id": "r377",
+   "traits": [
+    "baekma",
+    "dolgyeok"
+   ],
+   "aptitude": {
+    "cavalry": "A",
+    "horse_archer": "A"
+   },
+   "troop": "baima",
+   "basis": "history",
+   "note": "엄강: 계교에서 백마의종을 이끌다 전사"
+  },
+  {
+   "id": "r378",
+   "traits": [
+    "baekma"
+   ],
+   "aptitude": {
+    "cavalry": "B",
+    "horse_archer": "B"
+   },
+   "troop": "baima",
+   "basis": "history",
+   "note": "전해"
+  },
+  {
+   "id": "r384",
+   "traits": [
+    "naehan",
+    "tongryeong"
+   ],
+   "aptitude": {
+    "cavalry": "A",
+    "horse_archer": "A"
+   },
+   "troop": "wuhuan_cav",
+   "basis": "history",
+   "note": "공손도: 요동 자립"
+  },
+  {
+   "id": "yuanshu",
+   "traits": [
+    "myeongseong"
+   ],
+   "aptitude": {
+    "infantry": "B",
+    "strategist": "C"
+   },
+   "troop": "spear",
+   "basis": "history",
+   "note": "원술: 사세삼공 명문, 칭제"
+  },
+  {
+   "id": "r323",
+   "traits": [
+    "maengho"
+   ],
+   "aptitude": {
+    "infantry": "A",
+    "cavalry": "A"
+   },
+   "troop": "halberd",
+   "basis": "novel",
+   "note": "기령: 연의의 삼첨도"
+  },
+  {
+   "id": "r333",
+   "traits": [
+    "chise",
+    "oegyo"
+   ],
+   "aptitude": {
+    "strategist": "B",
+    "naval": "A"
+   },
+   "troop": "naval",
+   "basis": "history",
+   "note": "유표: 형주 안정"
+  },
+  {
+   "id": "caimao",
+   "traits": [
+    "susen"
+   ],
+   "aptitude": {
+    "naval": "A",
+    "infantry": "B"
+   },
+   "troop": "naval",
+   "basis": "history",
+   "note": "채모: 형주 수군 도독"
+  },
+  {
+   "id": "zhangyun",
+   "traits": [
+    "susen"
+   ],
+   "aptitude": {
+    "naval": "A"
+   },
+   "troop": "naval",
+   "basis": "history",
+   "note": "장윤: 형주 수군"
+  },
+  {
+   "id": "r337",
+   "traits": [
+    "gwimo",
+    "oegyo"
+   ],
+   "aptitude": {
+    "strategist": "A"
+   },
+   "troop": "strategist",
+   "basis": "history",
+   "note": "괴월"
+  },
+  {
+   "id": "r346",
+   "traits": [
+    "chise"
+   ],
+   "aptitude": {
+    "strategist": "C"
+   },
+   "troop": "spear",
+   "basis": "history",
+   "note": "유장"
+  },
+  {
+   "id": "r347",
+   "traits": [
+    "bokbyeong",
+    "gungsin"
+   ],
+   "aptitude": {
+    "archer": "A",
+    "crossbow": "A",
+    "infantry": "A"
+   },
+   "troop": "crossbow",
+   "basis": "novel",
+   "note": "장임: 낙봉파 매복(연의 방통 사살), 정사는 안현교 패배"
+  },
+  {
+   "id": "r349",
+   "traits": [
+    "sugong"
+   ],
+   "aptitude": {
+    "infantry": "A"
+   },
+   "troop": "spear",
+   "basis": "novel",
+   "note": "냉포: 연의에서 둑을 터 수공을 꾀함"
+  },
+  {
+   "id": "r357",
+   "traits": [
+    "tongryeong",
+    "dolgyeok"
+   ],
+   "aptitude": {
+    "cavalry": "S",
+    "horse_archer": "A"
+   },
+   "troop": "xiliang_cav",
+   "basis": "history",
+   "note": "마등: 서량 군벌"
+  },
+  {
+   "id": "r360",
+   "traits": [
+    "gwimo",
+    "gyoran"
+   ],
+   "aptitude": {
+    "strategist": "A",
+    "cavalry": "A",
+    "horse_archer": "A"
+   },
+   "troop": "strategist",
+   "basis": "history",
+   "note": "한수: 구곡황하, 30년 서량 군벌"
+  },
+  {
+   "id": "r362",
+   "traits": [
+    "maengho",
+    "dolgyeok"
+   ],
+   "aptitude": {
+    "cavalry": "A",
+    "horse_archer": "A"
+   },
+   "troop": "cavalry",
+   "basis": "history",
+   "note": "염행: 창으로 마초를 거의 찔러 죽일 뻔함(정사 주)"
+  },
+  {
+   "id": "r363",
+   "traits": [
+    "naehan"
+   ],
+   "aptitude": {
+    "cavalry": "B",
+    "horse_archer": "A"
+   },
+   "troop": "horse_bow",
+   "basis": "history",
+   "note": "양추: 동관 서량 연합"
+  },
+  {
+   "id": "r364",
+   "traits": [
+    "dolgyeok"
+   ],
+   "aptitude": {
+    "cavalry": "B",
+    "horse_archer": "A"
+   },
+   "troop": "horse_bow",
+   "basis": "history",
+   "note": "후선: 동관 서량 연합"
+  },
+  {
+   "id": "r369",
+   "traits": [
+    "myeongseong"
+   ],
+   "aptitude": {
+    "strategist": "B"
+   },
+   "troop": "strategist",
+   "basis": "history",
+   "note": "장로: 오두미도 교주"
+  },
+  {
+   "id": "zhangjiao",
+   "traits": [
+    "yosul",
+    "cheonmun",
+    "myeongseong"
+   ],
+   "aptitude": {
+    "strategist": "A"
+   },
+   "troop": "strategist",
+   "basis": "history",
+   "note": "태평도 교주; 바람·비 요술은 연의"
+  },
+  {
+   "id": "zhangbao",
+   "traits": [
+    "yosul"
+   ],
+   "aptitude": {
+    "strategist": "B",
+    "infantry": "B"
+   },
+   "troop": "strategist",
+   "basis": "novel",
+   "note": "장보: 연의의 요술(흑기·풍뢰)"
+  },
+  {
+   "id": "zhangliang",
+   "traits": [
+    "yosul"
+   ],
+   "aptitude": {
+    "strategist": "B",
+    "infantry": "B"
+   },
+   "troop": "peasant",
+   "basis": "novel",
+   "note": "장량: 연의"
+  },
+  {
+   "id": "r452",
+   "traits": [
+    "uiri",
+    "sinsok"
+   ],
+   "aptitude": {
+    "infantry": "A",
+    "polearm": "A"
+   },
+   "troop": "halberd",
+   "basis": "novel",
+   "note": "주창: 연의, 관우의 칼을 메고 달림"
+  },
+  {
+   "id": "r400",
+   "traits": [
+    "geupseup",
+    "yaseup"
+   ],
+   "aptitude": {
+    "cavalry": "A",
+    "infantry": "A"
+   },
+   "troop": "cavalry",
+   "basis": "history",
+   "note": "장수: 완성(197) 조조 기습"
+  },
+  {
+   "id": "r401",
+   "traits": [
+    "maengho"
+   ],
+   "aptitude": {
+    "infantry": "A",
+    "polearm": "A"
+   },
+   "troop": "halberd",
+   "basis": "history",
+   "note": "호거아: 용력이 군에서 으뜸(부자)"
+  },
+  {
+   "id": "menghuo",
+   "traits": [
+    "manyong",
+    "nambang"
+   ],
+   "aptitude": {
+    "infantry": "A",
+    "polearm": "B"
+   },
+   "troop": "heavy",
+   "basis": "novel",
+   "note": "맹획: 칠종칠금은 연의(정사 주 한진춘추)"
+  },
+  {
+   "id": "r429",
+   "traits": [
+    "manyong",
+    "nambang"
+   ],
+   "aptitude": {
+    "infantry": "A",
+    "archer": "A"
+   },
+   "troop": "spear",
+   "basis": "novel",
+   "note": "축융: 비도를 던지는 여장"
+  },
+  {
+   "id": "r433",
+   "traits": [
+    "manyong",
+    "nambang"
+   ],
+   "aptitude": {
+    "infantry": "S"
+   },
+   "troop": "rattan",
+   "basis": "novel",
+   "note": "올돌골: 등갑병"
+  },
+  {
+   "id": "r434",
+   "traits": [
+    "gusu",
+    "yosul"
+   ],
+   "aptitude": {
+    "cavalry": "A"
+   },
+   "troop": "elephant",
+   "basis": "novel",
+   "note": "목록대왕: 맹수와 코끼리를 부림"
+  },
+  {
+   "id": "r430",
+   "traits": [
+    "nambang"
+   ],
+   "aptitude": {
+    "infantry": "B"
+   },
+   "troop": "spear",
+   "basis": "novel",
+   "note": "맹우"
+  },
+  {
+   "id": "r432",
+   "traits": [
+    "nambang",
+    "gusu"
+   ],
+   "aptitude": {
+    "infantry": "B"
+   },
+   "troop": "spear",
+   "basis": "novel",
+   "note": "대래동주"
+  },
+  {
+   "id": "r437",
+   "traits": [
+    "nambang"
+   ],
+   "aptitude": {
+    "infantry": "B"
+   },
+   "troop": "spear",
+   "basis": "novel",
+   "note": "동도나"
+  },
+  {
+   "id": "r438",
+   "traits": [
+    "nambang"
+   ],
+   "aptitude": {
+    "infantry": "B"
+   },
+   "troop": "spear",
+   "basis": "novel",
+   "note": "아회남"
+  },
+  {
+   "id": "r439",
+   "traits": [
+    "manyong",
+    "nambang"
+   ],
+   "aptitude": {
+    "infantry": "A"
+   },
+   "troop": "spear",
+   "basis": "novel",
+   "note": "망아장"
+  },
+  {
+   "id": "r466",
+   "traits": [
+    "myeongui"
+   ],
+   "aptitude": {
+    "strategist": "D"
+   },
+   "troop": "strategist",
+   "basis": "history",
+   "note": "화타"
+  },
+  {
+   "id": "r472",
+   "traits": [
+    "myeongui"
+   ],
+   "aptitude": {
+    "strategist": "D"
+   },
+   "troop": "strategist",
+   "basis": "history",
+   "note": "길평"
+  },
+  {
+   "id": "r468",
+   "traits": [
+    "cheonmun"
+   ],
+   "aptitude": {
+    "strategist": "C"
+   },
+   "troop": "strategist",
+   "basis": "history",
+   "note": "관로: 점술가"
+  },
+  {
+   "id": "r467",
+   "traits": [
+    "yosul",
+    "cheonmun"
+   ],
+   "aptitude": {
+    "strategist": "B"
+   },
+   "troop": "strategist",
+   "basis": "novel",
+   "note": "좌자"
+  },
+  {
+   "id": "r469",
+   "traits": [
+    "yosul",
+    "myeongui"
+   ],
+   "aptitude": {
+    "strategist": "C"
+   },
+   "troop": "strategist",
+   "basis": "novel",
+   "note": "우길: 부수로 병을 고침"
+  },
+  {
+   "id": "r461",
+   "traits": [
+    "myeongseong",
+    "cheonmun"
+   ],
+   "aptitude": {
+    "strategist": "B"
+   },
+   "troop": "strategist",
+   "basis": "history",
+   "note": "사마휘: 인물 감식"
+  },
+  {
+   "id": "r267",
+   "traits": [
+    "myeongseong"
+   ],
+   "aptitude": {
+    "infantry": "D",
+    "strategist": "D"
+   },
+   "troop": "emperor",
+   "basis": "history",
+   "note": "헌제: 낙양 동귀(195~196)"
+  },
+  {
+   "id": "r276",
+   "traits": [
+    "tongryeong",
+    "myeongseong"
+   ],
+   "aptitude": {
+    "infantry": "A",
+    "strategist": "A"
+   },
+   "troop": "spear",
+   "basis": "history",
+   "note": "노식: 광종에서 장각 포위"
+  },
+  {
+   "id": "r277",
+   "traits": [
+    "hwagong",
+    "tongryeong"
+   ],
+   "aptitude": {
+    "infantry": "A",
+    "cavalry": "A",
+    "strategist": "A"
+   },
+   "troop": "cavalry",
+   "basis": "history",
+   "note": "황보숭: 장사에서 바람을 타 화공으로 황건 격파(184)"
+  },
+  {
+   "id": "r278",
+   "traits": [
+    "seondeung"
+   ],
+   "aptitude": {
+    "infantry": "A",
+    "cavalry": "A"
+   },
+   "troop": "spear",
+   "basis": "history",
+   "note": "주준: 완성 황건 공략에서 성벽에 먼저 오름"
+  },
+  {
+   "id": "r279",
+   "traits": [
+    "gwimo",
+    "chise"
+   ],
+   "aptitude": {
+    "strategist": "A"
+   },
+   "troop": "strategist",
+   "basis": "history",
+   "note": "왕윤: 여포를 움직여 동탁 제거(초선 연환계는 연의)"
+  },
+  {
+   "id": "diaochan",
+   "traits": [
+    "gyoran"
+   ],
+   "aptitude": {
+    "strategist": "C"
+   },
+   "troop": "strategist",
+   "basis": "novel",
+   "note": "초선: 연의의 연환계"
+  },
+  {
+   "id": "r389",
+   "traits": [
+    "chise"
+   ],
+   "aptitude": {
+    "infantry": "B",
+    "strategist": "C"
+   },
+   "troop": "danyang",
+   "basis": "history",
+   "note": "도겸: 단양 출신, 단양병을 거느림"
+  },
+  {
+   "id": "r390",
+   "traits": [
+    "dokjeon"
+   ],
+   "aptitude": {
+    "infantry": "B"
+   },
+   "troop": "danyang",
+   "basis": "history",
+   "note": "조표: 서주 단양병 장수"
+  },
+  {
+   "id": "r455",
+   "traits": [
+    "indeok",
+    "chise"
+   ],
+   "aptitude": {
+    "strategist": "A",
+    "infantry": "A"
+   },
+   "troop": "spear",
+   "basis": "history",
+   "note": "양호: 형주 도독, 덕으로 오 백성을 얻음"
+  },
+  {
+   "id": "r456",
+   "traits": [
+    "gwimo",
+    "bogeup"
+   ],
+   "aptitude": {
+    "strategist": "S",
+    "infantry": "B"
+   },
+   "troop": "strategist",
+   "basis": "history",
+   "note": "두예: 오 평정, 좌전벽"
+  },
+  {
+   "id": "r457",
+   "traits": [
+    "susen",
+    "hwagong"
+   ],
+   "aptitude": {
+    "naval": "S",
+    "infantry": "A"
+   },
+   "troop": "naval",
+   "basis": "history",
+   "note": "왕준: 누선 대함대, 횃불로 쇠사슬을 녹여 장강을 내려감"
+  },
+  {
+   "id": "r402",
+   "traits": [
+    "nambang",
+    "chise"
+   ],
+   "aptitude": {
+    "strategist": "B",
+    "naval": "B"
+   },
+   "troop": "spear",
+   "basis": "history",
+   "note": "사섭: 교지 자립"
+  },
+  {
+   "id": "r427",
+   "traits": [
+    "sanak",
+    "sinsok"
+   ],
+   "aptitude": {
+    "infantry": "A",
+    "cavalry": "A"
+   },
+   "troop": "spear",
+   "basis": "history",
+   "note": "장연: 흑산적, '비연(飛燕)'"
+  },
+  {
+   "id": "r411",
+   "traits": [
+    "tongryeong"
+   ],
+   "aptitude": {
+    "infantry": "A",
+    "cavalry": "B"
+   },
+   "troop": "spear",
+   "basis": "history",
+   "note": "포신: 반동탁 연합, 황건과 싸우다 전사"
+  }
+ ],
+ "extra": [
+  {
+   "id": "dingfei",
+   "name": "정비",
+   "faction": "wei",
+   "traits": [
+    "gwimo"
+   ],
+   "aptitude": {
+    "strategist": "B"
+   },
+   "troop": "strategist",
+   "basis": "history",
+   "note": "정비(丁斐): 동관에서 소·말을 풀어 마초 추격을 끊고 조조를 구함"
+  },
+  {
+   "id": "dongchao",
+   "name": "동초",
+   "faction": "wei",
+   "traits": [
+    "dokjeon"
+   ],
+   "aptitude": {
+    "polearm": "B",
+    "infantry": "B"
+   },
+   "troop": "halberd",
+   "basis": "novel",
+   "note": "동초: 연의 번성, 우금 칠군 부장"
+  },
+  {
+   "id": "dongheng",
+   "name": "동형",
+   "faction": "wei",
+   "traits": [
+    "suseong"
+   ],
+   "aptitude": {
+    "infantry": "B"
+   },
+   "troop": "spear",
+   "basis": "novel",
+   "note": "동형: 연의 번성, 우금 칠군 부장"
+  },
+  {
+   "id": "chengha",
+   "name": "성하",
+   "faction": "wei",
+   "traits": [
+    "seonbong"
+   ],
+   "aptitude": {
+    "infantry": "B"
+   },
+   "troop": "spear",
+   "basis": "novel",
+   "note": "성하: 연의 번성, 관우의 화살에 전사"
+  },
+  {
+   "id": "louban",
+   "name": "누반",
+   "faction": "yuanshao",
+   "traits": [
+    "gisa",
+    "naehan"
+   ],
+   "aptitude": {
+    "horse_archer": "A",
+    "cavalry": "B"
+   },
+   "troop": "wuhuan_cav",
+   "basis": "history",
+   "note": "누반: 오환 선우, 백랑산 뒤 요동으로 달아남"
+  },
+  {
+   "id": "supuyan",
+   "name": "소복연",
+   "faction": "yuanshao",
+   "traits": [
+    "gisa"
+   ],
+   "aptitude": {
+    "horse_archer": "A",
+    "cavalry": "A"
+   },
+   "troop": "wuhuan_cav",
+   "basis": "history",
+   "note": "소복연: 요동속국 오환 대인"
+  },
+  {
+   "id": "tadun",
+   "name": "답돈",
+   "faction": "yuanshao",
+   "traits": [
+    "gisa",
+    "naehan",
+    "dolgyeok"
+   ],
+   "aptitude": {
+    "horse_archer": "S",
+    "cavalry": "A"
+   },
+   "troop": "wuhuan_cav",
+   "basis": "history",
+   "note": "답돈: 요서 오환 왕, 백랑산(207)에서 장료에게 참수"
+  },
+  {
+   "id": "caoanmin",
+   "name": "조안민",
+   "faction": "wei",
+   "traits": [
+    "howi"
+   ],
+   "aptitude": {
+    "infantry": "B",
+    "cavalry": "B"
+   },
+   "troop": "spear",
+   "basis": "history",
+   "note": "조안민: 조조의 조카, 완성(197)에서 전사"
+  }
+ ],
+ "map_aliases": {
+  "caoang": "r017",
+  "caochun": "r011",
+  "caohong": "r012",
+  "chengyi": "r361",
+  "chenshi": "r179",
+  "fazheng": "r123",
+  "guanping": "r130",
+  "hanhao": "r074",
+  "hansui": "r360",
+  "houxuan": "r364",
+  "huchuer": "r401",
+  "jianyong": "r151",
+  "jiaxu": "r029",
+  "liaohua": "r138",
+  "madai": "r136",
+  "mifang": "r149",
+  "mizhu": "r148",
+  "pangde": "r059",
+  "wangfu": "f097",
+  "wenpin": "r061",
+  "xiahoude": "r026",
+  "xiahouen": "r027",
+  "xiahoushang": "r025",
+  "yangqiu": "r363",
+  "yuanshang": "r309",
+  "yuanxi": "r308",
+  "yujin": "r057",
+  "zhangxiu": "r400",
+  "zhoucang": "r452",
+  "zhuling": "r072",
+  "zhuge": "zhugeliang",
+  "p0": "caocao",
+  "p1": "xiahoudun",
+  "p2": "guanyu",
+  "p3": "xiahouyuan"
+ },
+ "name_aliases": {
+  "채모(수군도독)": "caimao",
+  "장윤(수군)": "zhangyun",
+  "황개(화공)": "huanggai",
+  "능통(화공)": "lingtong",
+  "황건 두목 장보": "zhangbao"
+ }
+}

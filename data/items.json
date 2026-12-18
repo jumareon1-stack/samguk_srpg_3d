@@ -1,0 +1,2041 @@
+{
+ "_doc": "장비: slot weapon 무기 / armor 방어구 / accessory 보물(말·병서·인장·기타). 장수는 칸마다 하나. bonus: 능력치(lead…cha 가산), hp·atk(배율 가산), def·move·range·crit·pierce·evade·status_resist·skill_power·fire_taken·arrow_taken(가산). traits: 장비 특성(traits.json kind item). fits: 무기가 맞는 병과(맞지 않으면 효과 절반). grade: 범용 장비 등급 일반/양품/명품(없으면 고유 명품). price: 상점 금.",
+ "_schema": {
+  "id": "영문 소문자 id",
+  "name/hanja": "이름",
+  "kind": "weapon 무기 / armor 갑옷 / horse 명마 / book 병서·서책 / seal 인수 / treasure 보물",
+  "rarity": "common 보통 / rare 희귀 / epic 영웅 / legendary 전설",
+  "owner": "원래 주인 장수 id(힌트, '' = 없음)",
+  "basis": "history 정사 / novel 연의 / fiction 가상",
+  "bonus": {
+   "lead": "통솔 가산",
+   "war": "무력 가산",
+   "int": "지력 가산",
+   "pol": "정치 가산",
+   "cha": "매력 가산",
+   "hp": "최대 HP 배율 가산(0.1 = +10%)",
+   "atk": "공격 배율 가산(0.05 = +5%)",
+   "def": "방어 가산(병종 def 척도)",
+   "move": "이동 가산",
+   "range": "최대 사거리 가산",
+   "crit": "필살 확률 가산"
+  },
+  "traits": "장착하면 얻는 특성 id (data/traits.json)",
+  "abilities": "장착하면 얻는 병종 능력 id → 파라미터 (data/troop_types.json _abilities)",
+  "description": "설명"
+ },
+ "items": [
+  {
+   "id": "qinglong_yanyue",
+   "name": "청룡언월도",
+   "hanja": "靑龍偃月刀",
+   "kind": "weapon",
+   "rarity": "legendary",
+   "owner": "guanyu",
+   "basis": "novel",
+   "bonus": {
+    "war": 5,
+    "crit": 0.05,
+    "atk": 0.08
+   },
+   "traits": [
+    "it_chamjang"
+   ],
+   "abilities": {},
+   "description": "관우의 언월도. 무게 82근이라 전한다(연의).",
+   "slot": "weapon",
+   "fits": [
+    "polearm",
+    "cavalry",
+    "infantry"
+   ],
+   "price": 3000
+  },
+  {
+   "id": "zhangba_shemao",
+   "name": "장팔사모",
+   "hanja": "丈八蛇矛",
+   "kind": "weapon",
+   "rarity": "legendary",
+   "owner": "zhangfei",
+   "basis": "novel",
+   "bonus": {
+    "war": 5,
+    "atk": 0.07
+   },
+   "traits": [
+    "it_jangpan"
+   ],
+   "abilities": {},
+   "description": "장비의 1장 8척 뱀 모양 창(연의).",
+   "slot": "weapon",
+   "fits": [
+    "polearm",
+    "cavalry",
+    "infantry"
+   ],
+   "price": 3000
+  },
+  {
+   "id": "fangtian_huaji",
+   "name": "방천화극",
+   "hanja": "方天畫戟",
+   "kind": "weapon",
+   "rarity": "legendary",
+   "owner": "lvbu",
+   "basis": "novel",
+   "bonus": {
+    "war": 6,
+    "atk": 0.1
+   },
+   "traits": [
+    "it_musang"
+   ],
+   "abilities": {},
+   "description": "여포의 화극. 원문사극(轅門射戟)의 그 극.",
+   "slot": "weapon",
+   "fits": [
+    "polearm",
+    "cavalry",
+    "heavy"
+   ],
+   "price": 3000
+  },
+  {
+   "id": "shuanggu_jian",
+   "name": "쌍고검",
+   "hanja": "雙股劍",
+   "kind": "weapon",
+   "rarity": "rare",
+   "owner": "liubei",
+   "basis": "novel",
+   "bonus": {
+    "war": 2,
+    "cha": 2
+   },
+   "traits": [],
+   "abilities": {},
+   "description": "유비의 한 쌍의 검(연의).",
+   "slot": "weapon",
+   "fits": [
+    "infantry",
+    "cavalry",
+    "heavy",
+    "militia"
+   ],
+   "price": 700
+  },
+  {
+   "id": "yitian_jian",
+   "name": "의천검",
+   "hanja": "倚天劍",
+   "kind": "weapon",
+   "rarity": "epic",
+   "owner": "caocao",
+   "basis": "novel",
+   "bonus": {
+    "war": 2,
+    "lead": 3,
+    "atk": 0.05
+   },
+   "traits": [
+    "it_yicheon"
+   ],
+   "abilities": {},
+   "description": "조조가 차던 보검. 청강검과 한 쌍(연의).",
+   "slot": "weapon",
+   "fits": [
+    "infantry",
+    "cavalry",
+    "heavy",
+    "strategist"
+   ],
+   "price": 1500
+  },
+  {
+   "id": "qinggang_jian",
+   "name": "청강검",
+   "hanja": "靑釭劍",
+   "kind": "weapon",
+   "rarity": "epic",
+   "owner": "zhaoyun",
+   "basis": "novel",
+   "bonus": {
+    "war": 3,
+    "atk": 0.05
+   },
+   "traits": [
+    "it_cheonggang"
+   ],
+   "abilities": {
+    "pierce": {
+     "ignore_def": 0.2
+    }
+   },
+   "description": "쇠를 진흙처럼 벤다. 장판에서 조운이 하후은에게서 빼앗았다(연의).",
+   "slot": "weapon",
+   "fits": [
+    "infantry",
+    "cavalry",
+    "heavy"
+   ],
+   "price": 1500
+  },
+  {
+   "id": "guding_dao",
+   "name": "고정도",
+   "hanja": "古錠刀",
+   "kind": "weapon",
+   "rarity": "rare",
+   "owner": "sunjian",
+   "basis": "novel",
+   "bonus": {
+    "war": 3
+   },
+   "traits": [],
+   "abilities": {},
+   "description": "손견의 고정도. 뒤에 손책이 물려받았다(연의).",
+   "slot": "weapon",
+   "fits": [
+    "infantry",
+    "cavalry",
+    "naval"
+   ],
+   "price": 700
+  },
+  {
+   "id": "qixing_baodao",
+   "name": "칠성보도",
+   "hanja": "七星寶刀",
+   "kind": "weapon",
+   "rarity": "rare",
+   "owner": "caocao",
+   "basis": "novel",
+   "bonus": {
+    "war": 1,
+    "int": 1
+   },
+   "traits": [],
+   "abilities": {},
+   "description": "왕윤이 조조에게 주어 동탁 암살에 쓰려 한 칼(연의).",
+   "slot": "weapon",
+   "fits": [
+    "infantry",
+    "strategist",
+    "cavalry"
+   ],
+   "price": 700
+  },
+  {
+   "id": "zhuge_liannu",
+   "name": "제갈연노",
+   "hanja": "諸葛連弩",
+   "kind": "weapon",
+   "rarity": "epic",
+   "owner": "zhugeliang",
+   "basis": "history",
+   "bonus": {
+    "lead": 1
+   },
+   "traits": [],
+   "abilities": {
+    "multi_shot": {
+     "hits": 2,
+     "mult": 0.6
+    }
+   },
+   "description": "한 번에 열 발을 쏘는 연노(원융). 제갈량이 개량했다.",
+   "slot": "weapon",
+   "fits": [
+    "crossbow",
+    "strategist",
+    "archer"
+   ],
+   "price": 1500
+  },
+  {
+   "id": "tieji_shemao",
+   "name": "철척사모",
+   "hanja": "鐵脊蛇矛",
+   "kind": "weapon",
+   "rarity": "rare",
+   "owner": "r200",
+   "basis": "novel",
+   "bonus": {
+    "war": 2
+   },
+   "traits": [],
+   "abilities": {},
+   "description": "정보가 쓴 쇠 등줄기 사모(연의).",
+   "slot": "weapon",
+   "fits": [
+    "polearm",
+    "cavalry",
+    "infantry"
+   ],
+   "price": 700
+  },
+  {
+   "id": "chitu",
+   "name": "적토마",
+   "hanja": "赤兎馬",
+   "kind": "horse",
+   "rarity": "legendary",
+   "owner": "lvbu",
+   "basis": "history",
+   "bonus": {
+    "move": 1,
+    "war": 2
+   },
+   "traits": [
+    "it_jeokto"
+   ],
+   "abilities": {},
+   "description": "사람 가운데 여포, 말 가운데 적토. 뒤에 관우가 탔다(연의).",
+   "slot": "accessory",
+   "price": 3000
+  },
+  {
+   "id": "dilu",
+   "name": "적로",
+   "hanja": "的盧",
+   "kind": "horse",
+   "rarity": "epic",
+   "owner": "liubei",
+   "basis": "history",
+   "bonus": {
+    "move": 1
+   },
+   "traits": [
+    "it_dilu"
+   ],
+   "abilities": {},
+   "description": "단계(檀溪)를 뛰어넘어 유비를 살린 말.",
+   "slot": "accessory",
+   "price": 1500
+  },
+  {
+   "id": "jueying",
+   "name": "절영",
+   "hanja": "絕影",
+   "kind": "horse",
+   "rarity": "epic",
+   "owner": "caocao",
+   "basis": "history",
+   "bonus": {
+    "move": 1
+   },
+   "traits": [],
+   "abilities": {},
+   "description": "완성에서 화살을 맞고도 조조를 태워 달아난 말.",
+   "slot": "accessory",
+   "price": 1500
+  },
+  {
+   "id": "zhuahuang_feidian",
+   "name": "조황비전",
+   "hanja": "爪黃飛電",
+   "kind": "horse",
+   "rarity": "rare",
+   "owner": "caocao",
+   "basis": "novel",
+   "bonus": {
+    "move": 1,
+    "cha": 1
+   },
+   "traits": [],
+   "abilities": {},
+   "description": "조조의 흰 명마. 허전 사냥에 탔다(연의).",
+   "slot": "accessory",
+   "price": 700
+  },
+  {
+   "id": "sunzi_bingfa",
+   "name": "손자병법",
+   "hanja": "孫子兵法",
+   "kind": "book",
+   "rarity": "epic",
+   "owner": "",
+   "basis": "history",
+   "bonus": {
+    "lead": 3,
+    "int": 2
+   },
+   "traits": [],
+   "abilities": {},
+   "description": "손무의 병법 13편. 조조가 주석을 달았다(위무주손자).",
+   "slot": "accessory",
+   "price": 1500
+  },
+  {
+   "id": "mengde_xinshu",
+   "name": "맹덕신서",
+   "hanja": "孟德新書",
+   "kind": "book",
+   "rarity": "epic",
+   "owner": "caocao",
+   "basis": "novel",
+   "bonus": {
+    "lead": 2,
+    "int": 3
+   },
+   "traits": [],
+   "abilities": {},
+   "description": "조조가 지은 병서. 장송이 한 번 보고 외웠다 하여 불태웠다(연의).",
+   "slot": "accessory",
+   "price": 1500
+  },
+  {
+   "id": "taiping_yaoshu",
+   "name": "태평요술",
+   "hanja": "太平要術",
+   "kind": "book",
+   "rarity": "legendary",
+   "owner": "zhangjiao",
+   "basis": "novel",
+   "bonus": {
+    "int": 4
+   },
+   "traits": [
+    "yosul"
+   ],
+   "abilities": {},
+   "description": "남화노선이 장각에게 준 천서. 바람과 비를 부른다(연의).",
+   "slot": "accessory",
+   "price": 3000
+  },
+  {
+   "id": "dunjia_tianshu",
+   "name": "둔갑천서",
+   "hanja": "遁甲天書",
+   "kind": "book",
+   "rarity": "epic",
+   "owner": "r467",
+   "basis": "novel",
+   "bonus": {
+    "int": 5
+   },
+   "traits": [],
+   "abilities": {},
+   "description": "좌자가 얻은 둔갑술의 책(연의).",
+   "slot": "accessory",
+   "price": 1500
+  },
+  {
+   "id": "qingnang_shu",
+   "name": "청낭서",
+   "hanja": "靑囊書",
+   "kind": "book",
+   "rarity": "epic",
+   "owner": "r466",
+   "basis": "novel",
+   "bonus": {
+    "int": 2,
+    "pol": 1
+   },
+   "traits": [
+    "it_chongnang",
+    "myeongui"
+   ],
+   "abilities": {},
+   "description": "화타의 의서. 옥중에서 불태워졌다(연의).",
+   "slot": "accessory",
+   "price": 1500
+  },
+  {
+   "id": "chuanguo_yuxi",
+   "name": "전국옥새",
+   "hanja": "傳國玉璽",
+   "kind": "seal",
+   "rarity": "legendary",
+   "owner": "yuanshu",
+   "basis": "history",
+   "bonus": {
+    "cha": 6,
+    "pol": 3
+   },
+   "traits": [
+    "it_okse"
+   ],
+   "abilities": {},
+   "description": "진시황 이래 천자의 도장. 손견이 낙양 우물에서 얻고 원술이 빼앗았다.",
+   "slot": "accessory",
+   "price": 3000
+  },
+  {
+   "id": "hanshou_tinghou_yin",
+   "name": "한수정후인",
+   "hanja": "漢壽亭侯印",
+   "kind": "seal",
+   "rarity": "rare",
+   "owner": "guanyu",
+   "basis": "history",
+   "bonus": {
+    "cha": 3
+   },
+   "traits": [],
+   "abilities": {},
+   "description": "조조가 관우에게 내린 한수정후의 인수.",
+   "slot": "accessory",
+   "price": 700
+  },
+  {
+   "id": "mingguang_kai",
+   "name": "명광개",
+   "hanja": "明光鎧",
+   "kind": "armor",
+   "rarity": "epic",
+   "owner": "",
+   "basis": "history",
+   "bonus": {
+    "def": 0.06,
+    "hp": 0.1
+   },
+   "traits": [
+    "it_mingguang"
+   ],
+   "abilities": {},
+   "description": "가슴의 둥근 경판이 빛나는 갑옷(조식 '선제사신개표').",
+   "slot": "armor",
+   "price": 1500
+  },
+  {
+   "id": "tengjia",
+   "name": "등갑",
+   "hanja": "藤甲",
+   "kind": "armor",
+   "rarity": "rare",
+   "owner": "r433",
+   "basis": "novel",
+   "bonus": {
+    "def": 0.03,
+    "hp": 0.05
+   },
+   "traits": [
+    "it_tengjia"
+   ],
+   "abilities": {},
+   "description": "기름 먹인 등나무 갑옷. 화살과 물에 강하나 불에 약하다(연의 올돌골).",
+   "slot": "armor",
+   "price": 700
+  },
+  {
+   "id": "baiyu_shan",
+   "name": "백우선",
+   "hanja": "白羽扇",
+   "kind": "treasure",
+   "rarity": "epic",
+   "owner": "zhugeliang",
+   "basis": "novel",
+   "bonus": {
+    "int": 2,
+    "cha": 1
+   },
+   "traits": [],
+   "abilities": {},
+   "description": "제갈량의 흰 깃털 부채.",
+   "slot": "accessory",
+   "price": 1500
+  },
+  {
+   "id": "shuangtie_ji",
+   "name": "쌍철극",
+   "hanja": "雙鐵戟",
+   "kind": "weapon",
+   "rarity": "epic",
+   "owner": "dianwei",
+   "basis": "history",
+   "bonus": {
+    "war": 3,
+    "atk": 0.06
+   },
+   "traits": [
+    "it_ssangcheol"
+   ],
+   "fits": [
+    "polearm",
+    "heavy",
+    "infantry"
+   ],
+   "description": "전위가 쓰던 80근 쌍극.",
+   "abilities": {},
+   "slot": "weapon",
+   "price": 1500
+  },
+  {
+   "id": "baodiao_gong",
+   "name": "보조궁",
+   "hanja": "寶雕弓",
+   "kind": "weapon",
+   "rarity": "epic",
+   "owner": "huangzhong",
+   "basis": "novel",
+   "bonus": {
+    "atk": 0.08,
+    "range": 1
+   },
+   "traits": [
+    "it_baekbo"
+   ],
+   "fits": [
+    "archer",
+    "horse_archer"
+   ],
+   "description": "황충의 강궁. 2석 활을 당겼다(연의).",
+   "abilities": {},
+   "slot": "weapon",
+   "price": 1500
+  },
+  {
+   "id": "kaishan_fu",
+   "name": "개산대부",
+   "hanja": "開山大斧",
+   "kind": "weapon",
+   "rarity": "rare",
+   "owner": "xuhuang",
+   "basis": "novel",
+   "bonus": {
+    "war": 2,
+    "atk": 0.06,
+    "pierce": 0.1
+   },
+   "traits": [],
+   "fits": [
+    "infantry",
+    "heavy",
+    "polearm",
+    "cavalry"
+   ],
+   "description": "서황의 큰 도끼(연의).",
+   "abilities": {},
+   "slot": "weapon",
+   "price": 700
+  },
+  {
+   "id": "liuxing_chui",
+   "name": "유성추",
+   "hanja": "流星錘",
+   "kind": "weapon",
+   "rarity": "rare",
+   "owner": "",
+   "basis": "novel",
+   "bonus": {
+    "atk": 0.05
+   },
+   "traits": [
+    "it_yuseong"
+   ],
+   "fits": [
+    "cavalry",
+    "infantry",
+    "heavy"
+   ],
+   "description": "쇠사슬 끝의 철퇴. 왕쌍이 던졌다(연의).",
+   "abilities": {},
+   "slot": "weapon",
+   "price": 700
+  },
+  {
+   "id": "bawang_qiang",
+   "name": "패왕창",
+   "hanja": "霸王槍",
+   "kind": "weapon",
+   "rarity": "epic",
+   "owner": "sunce",
+   "basis": "fiction",
+   "bonus": {
+    "war": 3,
+    "atk": 0.06
+   },
+   "traits": [
+    "it_paewang"
+   ],
+   "fits": [
+    "cavalry",
+    "polearm",
+    "infantry"
+   ],
+   "description": "소패왕의 창.",
+   "abilities": {},
+   "slot": "weapon",
+   "price": 1500
+  },
+  {
+   "id": "duan_ji",
+   "name": "쌍단극",
+   "hanja": "雙短戟",
+   "kind": "weapon",
+   "rarity": "rare",
+   "owner": "taishici",
+   "basis": "history",
+   "bonus": {
+    "war": 2,
+    "atk": 0.05,
+    "crit": 0.04
+   },
+   "traits": [],
+   "fits": [
+    "cavalry",
+    "infantry"
+   ],
+   "description": "태사자가 허리에 찬 짧은 극 둘.",
+   "abilities": {},
+   "slot": "weapon",
+   "price": 700
+  },
+  {
+   "id": "tiebian",
+   "name": "철편",
+   "hanja": "鐵鞭",
+   "kind": "weapon",
+   "rarity": "rare",
+   "owner": "huanggai",
+   "basis": "novel",
+   "bonus": {
+    "war": 2,
+    "atk": 0.05
+   },
+   "traits": [],
+   "fits": [
+    "infantry",
+    "naval",
+    "cavalry"
+   ],
+   "description": "황개의 쇠 채찍(연의).",
+   "abilities": {},
+   "slot": "weapon",
+   "price": 700
+  },
+  {
+   "id": "lianhuan_jia",
+   "name": "연환갑",
+   "hanja": "連環甲",
+   "kind": "armor",
+   "rarity": "epic",
+   "owner": "",
+   "basis": "novel",
+   "bonus": {
+    "hp": 0.12,
+    "def": 0.08,
+    "move": -1
+   },
+   "traits": [
+    "it_yeonhwan"
+   ],
+   "description": "쇠고리를 엮은 무거운 갑옷. 밀리지 않는다.",
+   "abilities": {},
+   "slot": "armor",
+   "price": 1500
+  },
+  {
+   "id": "baiyin_kai",
+   "name": "백은갑",
+   "hanja": "白銀鎧",
+   "kind": "armor",
+   "rarity": "epic",
+   "owner": "zhaoyun",
+   "basis": "fiction",
+   "bonus": {
+    "hp": 0.08,
+    "def": 0.04
+   },
+   "traits": [
+    "it_baekeun"
+   ],
+   "description": "조운의 흰 은빛 갑옷.",
+   "abilities": {},
+   "slot": "armor",
+   "price": 1500
+  },
+  {
+   "id": "heiguang_kai",
+   "name": "흑광개",
+   "hanja": "黑光鎧",
+   "kind": "armor",
+   "rarity": "epic",
+   "owner": "",
+   "basis": "history",
+   "bonus": {
+    "hp": 0.08,
+    "def": 0.06
+   },
+   "traits": [
+    "it_heukgwang"
+   ],
+   "description": "검게 옻칠한 판갑(조식 표).",
+   "abilities": {},
+   "slot": "armor",
+   "price": 1500
+  },
+  {
+   "id": "suanni_kai",
+   "name": "산예개",
+   "hanja": "狻猊鎧",
+   "kind": "armor",
+   "rarity": "rare",
+   "owner": "lvbu",
+   "basis": "novel",
+   "bonus": {
+    "hp": 0.1,
+    "def": 0.05
+   },
+   "traits": [],
+   "description": "사자 머리 장식의 갑옷. 여포가 입었다(연의).",
+   "abilities": {},
+   "slot": "armor",
+   "price": 700
+  },
+  {
+   "id": "zhaoye_shizi",
+   "name": "조야옥사자",
+   "hanja": "照夜玉獅子",
+   "kind": "horse",
+   "rarity": "epic",
+   "owner": "",
+   "basis": "novel",
+   "bonus": {
+    "move": 1,
+    "evade": 0.05
+   },
+   "traits": [],
+   "description": "밤을 비추는 흰 사자마(연의 조운).",
+   "abilities": {},
+   "slot": "accessory",
+   "price": 1500
+  },
+  {
+   "id": "huangbiao_ma",
+   "name": "황표마",
+   "hanja": "黃驃馬",
+   "kind": "horse",
+   "rarity": "rare",
+   "owner": "",
+   "basis": "fiction",
+   "bonus": {
+    "move": 1
+   },
+   "traits": [],
+   "description": "누런 바탕에 흰 점의 준마.",
+   "abilities": {},
+   "slot": "accessory",
+   "price": 700
+  },
+  {
+   "id": "liutao",
+   "name": "육도삼략",
+   "hanja": "六韜三略",
+   "kind": "book",
+   "rarity": "epic",
+   "owner": "",
+   "basis": "history",
+   "bonus": {
+    "lead": 3,
+    "int": 3
+   },
+   "traits": [
+    "it_yukdo"
+   ],
+   "description": "태공망·황석공의 병법서.",
+   "abilities": {},
+   "slot": "accessory",
+   "price": 1500
+  },
+  {
+   "id": "wuzi_bingfa",
+   "name": "오자병법",
+   "hanja": "吳子兵法",
+   "kind": "book",
+   "rarity": "rare",
+   "owner": "",
+   "basis": "history",
+   "bonus": {
+    "lead": 3,
+    "war": 2
+   },
+   "traits": [],
+   "description": "오기의 병법서.",
+   "abilities": {},
+   "slot": "accessory",
+   "price": 700
+  },
+  {
+   "id": "yulong_pei",
+   "name": "옥룡패",
+   "hanja": "玉龍佩",
+   "kind": "treasure",
+   "rarity": "rare",
+   "owner": "",
+   "basis": "fiction",
+   "bonus": {
+    "cha": 2
+   },
+   "traits": [
+    "it_okryong"
+   ],
+   "description": "용을 새긴 옥 노리개.",
+   "abilities": {},
+   "slot": "accessory",
+   "price": 700
+  },
+  {
+   "id": "tongque_fu",
+   "name": "동작부",
+   "hanja": "銅雀賦",
+   "kind": "treasure",
+   "rarity": "rare",
+   "owner": "",
+   "basis": "history",
+   "bonus": {
+    "cha": 3,
+    "pol": 2
+   },
+   "traits": [],
+   "description": "조식이 동작대에서 지은 부.",
+   "abilities": {},
+   "slot": "accessory",
+   "price": 700
+  },
+  {
+   "id": "qibao_dao",
+   "name": "칠보검",
+   "hanja": "七寶劍",
+   "kind": "weapon",
+   "rarity": "rare",
+   "owner": "",
+   "basis": "fiction",
+   "bonus": {
+    "atk": 0.05,
+    "crit": 0.05
+   },
+   "traits": [],
+   "fits": [
+    "infantry",
+    "cavalry",
+    "strategist"
+   ],
+   "description": "일곱 보석을 박은 검.",
+   "abilities": {},
+   "slot": "weapon",
+   "price": 700
+  },
+  {
+   "id": "xiangya_jia",
+   "name": "상아갑",
+   "hanja": "象牙甲",
+   "kind": "armor",
+   "rarity": "rare",
+   "owner": "",
+   "basis": "fiction",
+   "bonus": {
+    "hp": 0.1,
+    "def": 0.03,
+    "fire_taken": 0.2
+   },
+   "traits": [],
+   "description": "남만의 상아 비늘 갑옷. 불에 조금 약하다.",
+   "abilities": {},
+   "slot": "armor",
+   "price": 700
+  },
+  {
+   "id": "yinyang_shan",
+   "name": "음양선",
+   "hanja": "陰陽扇",
+   "kind": "weapon",
+   "rarity": "rare",
+   "owner": "",
+   "basis": "fiction",
+   "bonus": {
+    "int": 4,
+    "skill_power": 0.08
+   },
+   "traits": [],
+   "fits": [
+    "strategist"
+   ],
+   "description": "음양을 그린 군사의 부채.",
+   "abilities": {},
+   "slot": "weapon",
+   "price": 700
+  },
+  {
+   "id": "w_sword_1",
+   "name": "철검",
+   "kind": "weapon",
+   "slot": "weapon",
+   "family": "sword",
+   "grade": "일반",
+   "rarity": "common",
+   "fits": [
+    "infantry",
+    "heavy",
+    "militia",
+    "strategist",
+    "naval"
+   ],
+   "owner": "",
+   "basis": "fiction",
+   "price": 120,
+   "bonus": {
+    "atk": 0.04,
+    "crit": 0.03
+   },
+   "traits": [],
+   "abilities": {},
+   "description": "범용 무기(일반). 맞는 병종: infantry·heavy·militia·strategist·naval. 맞지 않는 병종이 들면 효과 절반."
+  },
+  {
+   "id": "w_sword_2",
+   "name": "강철검",
+   "kind": "weapon",
+   "slot": "weapon",
+   "family": "sword",
+   "grade": "양품",
+   "rarity": "rare",
+   "fits": [
+    "infantry",
+    "heavy",
+    "militia",
+    "strategist",
+    "naval"
+   ],
+   "owner": "",
+   "basis": "fiction",
+   "price": 320,
+   "bonus": {
+    "atk": 0.072,
+    "crit": 0.054
+   },
+   "traits": [],
+   "abilities": {},
+   "description": "범용 무기(양품). 맞는 병종: infantry·heavy·militia·strategist·naval. 맞지 않는 병종이 들면 효과 절반."
+  },
+  {
+   "id": "w_sword_3",
+   "name": "명검",
+   "kind": "weapon",
+   "slot": "weapon",
+   "family": "sword",
+   "grade": "명품",
+   "rarity": "epic",
+   "fits": [
+    "infantry",
+    "heavy",
+    "militia",
+    "strategist",
+    "naval"
+   ],
+   "owner": "",
+   "basis": "fiction",
+   "price": 800,
+   "bonus": {
+    "atk": 0.104,
+    "crit": 0.078
+   },
+   "traits": [],
+   "abilities": {},
+   "description": "범용 무기(명품). 맞는 병종: infantry·heavy·militia·strategist·naval. 맞지 않는 병종이 들면 효과 절반."
+  },
+  {
+   "id": "w_spear_1",
+   "name": "철창",
+   "kind": "weapon",
+   "slot": "weapon",
+   "family": "spear",
+   "grade": "일반",
+   "rarity": "common",
+   "fits": [
+    "infantry",
+    "polearm",
+    "militia"
+   ],
+   "owner": "",
+   "basis": "fiction",
+   "price": 120,
+   "bonus": {
+    "atk": 0.05,
+    "pierce": 0.04
+   },
+   "traits": [],
+   "abilities": {},
+   "description": "범용 무기(일반). 맞는 병종: infantry·polearm·militia. 맞지 않는 병종이 들면 효과 절반."
+  },
+  {
+   "id": "w_spear_2",
+   "name": "강창",
+   "kind": "weapon",
+   "slot": "weapon",
+   "family": "spear",
+   "grade": "양품",
+   "rarity": "rare",
+   "fits": [
+    "infantry",
+    "polearm",
+    "militia"
+   ],
+   "owner": "",
+   "basis": "fiction",
+   "price": 320,
+   "bonus": {
+    "atk": 0.09,
+    "pierce": 0.072
+   },
+   "traits": [],
+   "abilities": {},
+   "description": "범용 무기(양품). 맞는 병종: infantry·polearm·militia. 맞지 않는 병종이 들면 효과 절반."
+  },
+  {
+   "id": "w_spear_3",
+   "name": "명창",
+   "kind": "weapon",
+   "slot": "weapon",
+   "family": "spear",
+   "grade": "명품",
+   "rarity": "epic",
+   "fits": [
+    "infantry",
+    "polearm",
+    "militia"
+   ],
+   "owner": "",
+   "basis": "fiction",
+   "price": 800,
+   "bonus": {
+    "atk": 0.13,
+    "pierce": 0.104
+   },
+   "traits": [],
+   "abilities": {},
+   "description": "범용 무기(명품). 맞는 병종: infantry·polearm·militia. 맞지 않는 병종이 들면 효과 절반."
+  },
+  {
+   "id": "w_halberd_1",
+   "name": "철극",
+   "kind": "weapon",
+   "slot": "weapon",
+   "family": "halberd",
+   "grade": "일반",
+   "rarity": "common",
+   "fits": [
+    "polearm",
+    "heavy"
+   ],
+   "owner": "",
+   "basis": "fiction",
+   "price": 120,
+   "bonus": {
+    "atk": 0.06,
+    "crit": 0.02
+   },
+   "traits": [],
+   "abilities": {},
+   "description": "범용 무기(일반). 맞는 병종: polearm·heavy. 맞지 않는 병종이 들면 효과 절반."
+  },
+  {
+   "id": "w_halberd_2",
+   "name": "강극",
+   "kind": "weapon",
+   "slot": "weapon",
+   "family": "halberd",
+   "grade": "양품",
+   "rarity": "rare",
+   "fits": [
+    "polearm",
+    "heavy"
+   ],
+   "owner": "",
+   "basis": "fiction",
+   "price": 320,
+   "bonus": {
+    "atk": 0.108,
+    "crit": 0.036
+   },
+   "traits": [],
+   "abilities": {},
+   "description": "범용 무기(양품). 맞는 병종: polearm·heavy. 맞지 않는 병종이 들면 효과 절반."
+  },
+  {
+   "id": "w_halberd_3",
+   "name": "명극",
+   "kind": "weapon",
+   "slot": "weapon",
+   "family": "halberd",
+   "grade": "명품",
+   "rarity": "epic",
+   "fits": [
+    "polearm",
+    "heavy"
+   ],
+   "owner": "",
+   "basis": "fiction",
+   "price": 800,
+   "bonus": {
+    "atk": 0.156,
+    "crit": 0.052
+   },
+   "traits": [],
+   "abilities": {},
+   "description": "범용 무기(명품). 맞는 병종: polearm·heavy. 맞지 않는 병종이 들면 효과 절반."
+  },
+  {
+   "id": "w_lance_1",
+   "name": "마창",
+   "kind": "weapon",
+   "slot": "weapon",
+   "family": "lance",
+   "grade": "일반",
+   "rarity": "common",
+   "fits": [
+    "cavalry",
+    "beast"
+   ],
+   "owner": "",
+   "basis": "fiction",
+   "price": 120,
+   "bonus": {
+    "atk": 0.06
+   },
+   "traits": [],
+   "abilities": {},
+   "description": "범용 무기(일반). 맞는 병종: cavalry·beast. 맞지 않는 병종이 들면 효과 절반."
+  },
+  {
+   "id": "w_lance_2",
+   "name": "강마창",
+   "kind": "weapon",
+   "slot": "weapon",
+   "family": "lance",
+   "grade": "양품",
+   "rarity": "rare",
+   "fits": [
+    "cavalry",
+    "beast"
+   ],
+   "owner": "",
+   "basis": "fiction",
+   "price": 320,
+   "bonus": {
+    "atk": 0.108
+   },
+   "traits": [],
+   "abilities": {},
+   "description": "범용 무기(양품). 맞는 병종: cavalry·beast. 맞지 않는 병종이 들면 효과 절반."
+  },
+  {
+   "id": "w_lance_3",
+   "name": "명마창",
+   "kind": "weapon",
+   "slot": "weapon",
+   "family": "lance",
+   "grade": "명품",
+   "rarity": "epic",
+   "fits": [
+    "cavalry",
+    "beast"
+   ],
+   "owner": "",
+   "basis": "fiction",
+   "price": 800,
+   "bonus": {
+    "atk": 0.156
+   },
+   "traits": [],
+   "abilities": {},
+   "description": "범용 무기(명품). 맞는 병종: cavalry·beast. 맞지 않는 병종이 들면 효과 절반."
+  },
+  {
+   "id": "w_flail_1",
+   "name": "철편",
+   "kind": "weapon",
+   "slot": "weapon",
+   "family": "flail",
+   "grade": "일반",
+   "rarity": "common",
+   "fits": [
+    "cavalry",
+    "heavy",
+    "beast"
+   ],
+   "owner": "",
+   "basis": "fiction",
+   "price": 120,
+   "bonus": {
+    "atk": 0.04,
+    "crit": 0.04
+   },
+   "traits": [],
+   "abilities": {},
+   "description": "범용 무기(일반). 맞는 병종: cavalry·heavy·beast. 맞지 않는 병종이 들면 효과 절반."
+  },
+  {
+   "id": "w_flail_2",
+   "name": "강철편",
+   "kind": "weapon",
+   "slot": "weapon",
+   "family": "flail",
+   "grade": "양품",
+   "rarity": "rare",
+   "fits": [
+    "cavalry",
+    "heavy",
+    "beast"
+   ],
+   "owner": "",
+   "basis": "fiction",
+   "price": 320,
+   "bonus": {
+    "atk": 0.072,
+    "crit": 0.072
+   },
+   "traits": [],
+   "abilities": {},
+   "description": "범용 무기(양품). 맞는 병종: cavalry·heavy·beast. 맞지 않는 병종이 들면 효과 절반."
+  },
+  {
+   "id": "w_flail_3",
+   "name": "명편",
+   "kind": "weapon",
+   "slot": "weapon",
+   "family": "flail",
+   "grade": "명품",
+   "rarity": "epic",
+   "fits": [
+    "cavalry",
+    "heavy",
+    "beast"
+   ],
+   "owner": "",
+   "basis": "fiction",
+   "price": 800,
+   "bonus": {
+    "atk": 0.104,
+    "crit": 0.104
+   },
+   "traits": [],
+   "abilities": {},
+   "description": "범용 무기(명품). 맞는 병종: cavalry·heavy·beast. 맞지 않는 병종이 들면 효과 절반."
+  },
+  {
+   "id": "w_bow_1",
+   "name": "단궁",
+   "kind": "weapon",
+   "slot": "weapon",
+   "family": "bow",
+   "grade": "일반",
+   "rarity": "common",
+   "fits": [
+    "archer",
+    "horse_archer"
+   ],
+   "owner": "",
+   "basis": "fiction",
+   "price": 120,
+   "bonus": {
+    "atk": 0.05,
+    "crit": 0.02
+   },
+   "traits": [],
+   "abilities": {},
+   "description": "범용 무기(일반). 맞는 병종: archer·horse_archer. 맞지 않는 병종이 들면 효과 절반."
+  },
+  {
+   "id": "w_bow_2",
+   "name": "각궁",
+   "kind": "weapon",
+   "slot": "weapon",
+   "family": "bow",
+   "grade": "양품",
+   "rarity": "rare",
+   "fits": [
+    "archer",
+    "horse_archer"
+   ],
+   "owner": "",
+   "basis": "fiction",
+   "price": 320,
+   "bonus": {
+    "atk": 0.09,
+    "crit": 0.036
+   },
+   "traits": [],
+   "abilities": {},
+   "description": "범용 무기(양품). 맞는 병종: archer·horse_archer. 맞지 않는 병종이 들면 효과 절반."
+  },
+  {
+   "id": "w_bow_3",
+   "name": "명궁",
+   "kind": "weapon",
+   "slot": "weapon",
+   "family": "bow",
+   "grade": "명품",
+   "rarity": "epic",
+   "fits": [
+    "archer",
+    "horse_archer"
+   ],
+   "owner": "",
+   "basis": "fiction",
+   "price": 800,
+   "bonus": {
+    "atk": 0.13,
+    "crit": 0.052,
+    "range": 1
+   },
+   "traits": [],
+   "abilities": {},
+   "description": "범용 무기(명품). 맞는 병종: archer·horse_archer. 맞지 않는 병종이 들면 효과 절반."
+  },
+  {
+   "id": "w_xbow_1",
+   "name": "목노",
+   "kind": "weapon",
+   "slot": "weapon",
+   "family": "xbow",
+   "grade": "일반",
+   "rarity": "common",
+   "fits": [
+    "crossbow"
+   ],
+   "owner": "",
+   "basis": "fiction",
+   "price": 120,
+   "bonus": {
+    "atk": 0.05,
+    "pierce": 0.05
+   },
+   "traits": [],
+   "abilities": {},
+   "description": "범용 무기(일반). 맞는 병종: crossbow. 맞지 않는 병종이 들면 효과 절반."
+  },
+  {
+   "id": "w_xbow_2",
+   "name": "강노",
+   "kind": "weapon",
+   "slot": "weapon",
+   "family": "xbow",
+   "grade": "양품",
+   "rarity": "rare",
+   "fits": [
+    "crossbow"
+   ],
+   "owner": "",
+   "basis": "fiction",
+   "price": 320,
+   "bonus": {
+    "atk": 0.09,
+    "pierce": 0.09
+   },
+   "traits": [],
+   "abilities": {},
+   "description": "범용 무기(양품). 맞는 병종: crossbow. 맞지 않는 병종이 들면 효과 절반."
+  },
+  {
+   "id": "w_xbow_3",
+   "name": "명노",
+   "kind": "weapon",
+   "slot": "weapon",
+   "family": "xbow",
+   "grade": "명품",
+   "rarity": "epic",
+   "fits": [
+    "crossbow"
+   ],
+   "owner": "",
+   "basis": "fiction",
+   "price": 800,
+   "bonus": {
+    "atk": 0.13,
+    "pierce": 0.13
+   },
+   "traits": [],
+   "abilities": {},
+   "description": "범용 무기(명품). 맞는 병종: crossbow. 맞지 않는 병종이 들면 효과 절반."
+  },
+  {
+   "id": "w_fan_1",
+   "name": "우선",
+   "kind": "weapon",
+   "slot": "weapon",
+   "family": "fan",
+   "grade": "일반",
+   "rarity": "common",
+   "fits": [
+    "strategist"
+   ],
+   "owner": "",
+   "basis": "fiction",
+   "price": 120,
+   "bonus": {
+    "int": 3,
+    "skill_power": 0.04
+   },
+   "traits": [],
+   "abilities": {},
+   "description": "범용 무기(일반). 맞는 병종: strategist. 맞지 않는 병종이 들면 효과 절반."
+  },
+  {
+   "id": "w_fan_2",
+   "name": "학우선",
+   "kind": "weapon",
+   "slot": "weapon",
+   "family": "fan",
+   "grade": "양품",
+   "rarity": "rare",
+   "fits": [
+    "strategist"
+   ],
+   "owner": "",
+   "basis": "fiction",
+   "price": 320,
+   "bonus": {
+    "int": 5,
+    "skill_power": 0.072
+   },
+   "traits": [],
+   "abilities": {},
+   "description": "범용 무기(양품). 맞는 병종: strategist. 맞지 않는 병종이 들면 효과 절반."
+  },
+  {
+   "id": "w_fan_3",
+   "name": "명선",
+   "kind": "weapon",
+   "slot": "weapon",
+   "family": "fan",
+   "grade": "명품",
+   "rarity": "epic",
+   "fits": [
+    "strategist"
+   ],
+   "owner": "",
+   "basis": "fiction",
+   "price": 800,
+   "bonus": {
+    "int": 8,
+    "skill_power": 0.104
+   },
+   "traits": [],
+   "abilities": {},
+   "description": "범용 무기(명품). 맞는 병종: strategist. 맞지 않는 병종이 들면 효과 절반."
+  },
+  {
+   "id": "w_dao_1",
+   "name": "환수도",
+   "kind": "weapon",
+   "slot": "weapon",
+   "family": "dao",
+   "grade": "일반",
+   "rarity": "common",
+   "fits": [
+    "naval",
+    "infantry"
+   ],
+   "owner": "",
+   "basis": "fiction",
+   "price": 120,
+   "bonus": {
+    "atk": 0.05
+   },
+   "traits": [],
+   "abilities": {},
+   "description": "범용 무기(일반). 맞는 병종: naval·infantry. 맞지 않는 병종이 들면 효과 절반."
+  },
+  {
+   "id": "w_dao_2",
+   "name": "강환도",
+   "kind": "weapon",
+   "slot": "weapon",
+   "family": "dao",
+   "grade": "양품",
+   "rarity": "rare",
+   "fits": [
+    "naval",
+    "infantry"
+   ],
+   "owner": "",
+   "basis": "fiction",
+   "price": 320,
+   "bonus": {
+    "atk": 0.09
+   },
+   "traits": [],
+   "abilities": {},
+   "description": "범용 무기(양품). 맞는 병종: naval·infantry. 맞지 않는 병종이 들면 효과 절반."
+  },
+  {
+   "id": "w_dao_3",
+   "name": "명도",
+   "kind": "weapon",
+   "slot": "weapon",
+   "family": "dao",
+   "grade": "명품",
+   "rarity": "epic",
+   "fits": [
+    "naval",
+    "infantry"
+   ],
+   "owner": "",
+   "basis": "fiction",
+   "price": 800,
+   "bonus": {
+    "atk": 0.13
+   },
+   "traits": [],
+   "abilities": {},
+   "description": "범용 무기(명품). 맞는 병종: naval·infantry. 맞지 않는 병종이 들면 효과 절반."
+  },
+  {
+   "id": "a_light_1",
+   "name": "경갑",
+   "kind": "armor",
+   "slot": "armor",
+   "family": "light",
+   "grade": "일반",
+   "rarity": "common",
+   "owner": "",
+   "basis": "fiction",
+   "price": 120,
+   "bonus": {
+    "hp": 0.04,
+    "def": 0.02
+   },
+   "traits": [],
+   "abilities": {},
+   "description": "범용 방어구(일반)."
+  },
+  {
+   "id": "a_light_2",
+   "name": "양품 경갑",
+   "kind": "armor",
+   "slot": "armor",
+   "family": "light",
+   "grade": "양품",
+   "rarity": "rare",
+   "owner": "",
+   "basis": "fiction",
+   "price": 320,
+   "bonus": {
+    "hp": 0.072,
+    "def": 0.036
+   },
+   "traits": [],
+   "abilities": {},
+   "description": "범용 방어구(양품)."
+  },
+  {
+   "id": "a_light_3",
+   "name": "명품 경갑",
+   "kind": "armor",
+   "slot": "armor",
+   "family": "light",
+   "grade": "명품",
+   "rarity": "epic",
+   "owner": "",
+   "basis": "fiction",
+   "price": 800,
+   "bonus": {
+    "hp": 0.104,
+    "def": 0.052
+   },
+   "traits": [],
+   "abilities": {},
+   "description": "범용 방어구(명품)."
+  },
+  {
+   "id": "a_lamellar_1",
+   "name": "찰갑",
+   "kind": "armor",
+   "slot": "armor",
+   "family": "lamellar",
+   "grade": "일반",
+   "rarity": "common",
+   "owner": "",
+   "basis": "fiction",
+   "price": 120,
+   "bonus": {
+    "hp": 0.06,
+    "def": 0.04
+   },
+   "traits": [],
+   "abilities": {},
+   "description": "범용 방어구(일반)."
+  },
+  {
+   "id": "a_lamellar_2",
+   "name": "양품 찰갑",
+   "kind": "armor",
+   "slot": "armor",
+   "family": "lamellar",
+   "grade": "양품",
+   "rarity": "rare",
+   "owner": "",
+   "basis": "fiction",
+   "price": 320,
+   "bonus": {
+    "hp": 0.108,
+    "def": 0.072
+   },
+   "traits": [],
+   "abilities": {},
+   "description": "범용 방어구(양품)."
+  },
+  {
+   "id": "a_lamellar_3",
+   "name": "명품 찰갑",
+   "kind": "armor",
+   "slot": "armor",
+   "family": "lamellar",
+   "grade": "명품",
+   "rarity": "epic",
+   "owner": "",
+   "basis": "fiction",
+   "price": 800,
+   "bonus": {
+    "hp": 0.156,
+    "def": 0.104
+   },
+   "traits": [],
+   "abilities": {},
+   "description": "범용 방어구(명품)."
+  },
+  {
+   "id": "a_heavy_1",
+   "name": "중갑",
+   "kind": "armor",
+   "slot": "armor",
+   "family": "heavy",
+   "grade": "일반",
+   "rarity": "common",
+   "owner": "",
+   "basis": "fiction",
+   "price": 120,
+   "bonus": {
+    "hp": 0.09,
+    "def": 0.06,
+    "move": -1
+   },
+   "traits": [],
+   "abilities": {},
+   "description": "범용 방어구(일반)."
+  },
+  {
+   "id": "a_heavy_2",
+   "name": "양품 중갑",
+   "kind": "armor",
+   "slot": "armor",
+   "family": "heavy",
+   "grade": "양품",
+   "rarity": "rare",
+   "owner": "",
+   "basis": "fiction",
+   "price": 320,
+   "bonus": {
+    "hp": 0.162,
+    "def": 0.108,
+    "move": -1
+   },
+   "traits": [],
+   "abilities": {},
+   "description": "범용 방어구(양품)."
+  },
+  {
+   "id": "a_heavy_3",
+   "name": "명품 중갑",
+   "kind": "armor",
+   "slot": "armor",
+   "family": "heavy",
+   "grade": "명품",
+   "rarity": "epic",
+   "owner": "",
+   "basis": "fiction",
+   "price": 800,
+   "bonus": {
+    "hp": 0.234,
+    "def": 0.156,
+    "move": 0
+   },
+   "traits": [],
+   "abilities": {},
+   "description": "범용 방어구(명품)."
+  },
+  {
+   "id": "a_shield_1",
+   "name": "등패",
+   "kind": "armor",
+   "slot": "armor",
+   "family": "shield",
+   "grade": "일반",
+   "rarity": "common",
+   "owner": "",
+   "basis": "fiction",
+   "price": 120,
+   "bonus": {
+    "def": 0.05,
+    "arrow_taken": -0.1
+   },
+   "traits": [],
+   "abilities": {},
+   "description": "범용 방어구(일반)."
+  },
+  {
+   "id": "a_shield_2",
+   "name": "양품 등패",
+   "kind": "armor",
+   "slot": "armor",
+   "family": "shield",
+   "grade": "양품",
+   "rarity": "rare",
+   "owner": "",
+   "basis": "fiction",
+   "price": 320,
+   "bonus": {
+    "def": 0.09,
+    "arrow_taken": -0.18
+   },
+   "traits": [],
+   "abilities": {},
+   "description": "범용 방어구(양품)."
+  },
+  {
+   "id": "a_shield_3",
+   "name": "명품 등패",
+   "kind": "armor",
+   "slot": "armor",
+   "family": "shield",
+   "grade": "명품",
+   "rarity": "epic",
+   "owner": "",
+   "basis": "fiction",
+   "price": 800,
+   "bonus": {
+    "def": 0.13,
+    "arrow_taken": -0.26
+   },
+   "traits": [],
+   "abilities": {},
+   "description": "범용 방어구(명품)."
+  },
+  {
+   "id": "a_leather_1",
+   "name": "피갑",
+   "kind": "armor",
+   "slot": "armor",
+   "family": "leather",
+   "grade": "일반",
+   "rarity": "common",
+   "owner": "",
+   "basis": "fiction",
+   "price": 120,
+   "bonus": {
+    "hp": 0.045,
+    "evade": 0.03
+   },
+   "traits": [],
+   "abilities": {},
+   "description": "범용 방어구(일반)."
+  },
+  {
+   "id": "a_leather_2",
+   "name": "양품 피갑",
+   "kind": "armor",
+   "slot": "armor",
+   "family": "leather",
+   "grade": "양품",
+   "rarity": "rare",
+   "owner": "",
+   "basis": "fiction",
+   "price": 320,
+   "bonus": {
+    "hp": 0.081,
+    "evade": 0.054
+   },
+   "traits": [],
+   "abilities": {},
+   "description": "범용 방어구(양품)."
+  },
+  {
+   "id": "a_leather_3",
+   "name": "명품 피갑",
+   "kind": "armor",
+   "slot": "armor",
+   "family": "leather",
+   "grade": "명품",
+   "rarity": "epic",
+   "owner": "",
+   "basis": "fiction",
+   "price": 800,
+   "bonus": {
+    "hp": 0.117,
+    "evade": 0.078
+   },
+   "traits": [],
+   "abilities": {},
+   "description": "범용 방어구(명품)."
+  },
+  {
+   "id": "x_horse_1",
+   "name": "군마",
+   "kind": "horse",
+   "slot": "accessory",
+   "family": "horse",
+   "grade": "일반",
+   "rarity": "common",
+   "owner": "",
+   "basis": "fiction",
+   "price": 120,
+   "bonus": {
+    "hp": 0.03
+   },
+   "traits": [],
+   "abilities": {},
+   "description": "범용 보물(일반)."
+  },
+  {
+   "id": "x_horse_2",
+   "name": "준마",
+   "kind": "horse",
+   "slot": "accessory",
+   "family": "horse",
+   "grade": "양품",
+   "rarity": "rare",
+   "owner": "",
+   "basis": "fiction",
+   "price": 320,
+   "bonus": {
+    "hp": 0.054
+   },
+   "traits": [],
+   "abilities": {},
+   "description": "범용 보물(양품)."
+  },
+  {
+   "id": "x_horse_3",
+   "name": "천리마",
+   "kind": "horse",
+   "slot": "accessory",
+   "family": "horse",
+   "grade": "명품",
+   "rarity": "epic",
+   "owner": "",
+   "basis": "fiction",
+   "price": 800,
+   "bonus": {
+    "hp": 0.078,
+    "move": 1
+   },
+   "traits": [],
+   "abilities": {},
+   "description": "범용 보물(명품)."
+  },
+  {
+   "id": "x_manual_1",
+   "name": "병법서",
+   "kind": "book",
+   "slot": "accessory",
+   "family": "manual",
+   "grade": "일반",
+   "rarity": "common",
+   "owner": "",
+   "basis": "fiction",
+   "price": 120,
+   "bonus": {
+    "lead": 2,
+    "int": 2
+   },
+   "traits": [],
+   "abilities": {},
+   "description": "범용 보물(일반)."
+  },
+  {
+   "id": "x_manual_2",
+   "name": "양품 병서",
+   "kind": "book",
+   "slot": "accessory",
+   "family": "manual",
+   "grade": "양품",
+   "rarity": "rare",
+   "owner": "",
+   "basis": "fiction",
+   "price": 320,
+   "bonus": {
+    "lead": 4,
+    "int": 4
+   },
+   "traits": [],
+   "abilities": {},
+   "description": "범용 보물(양품)."
+  },
+  {
+   "id": "x_manual_3",
+   "name": "비전 병서",
+   "kind": "book",
+   "slot": "accessory",
+   "family": "manual",
+   "grade": "명품",
+   "rarity": "epic",
+   "owner": "",
+   "basis": "fiction",
+   "price": 800,
+   "bonus": {
+    "lead": 5,
+    "int": 5
+   },
+   "traits": [],
+   "abilities": {},
+   "description": "범용 보물(명품)."
+  },
+  {
+   "id": "x_charm_1",
+   "name": "호부",
+   "kind": "treasure",
+   "slot": "accessory",
+   "family": "charm",
+   "grade": "일반",
+   "rarity": "common",
+   "owner": "",
+   "basis": "fiction",
+   "price": 120,
+   "bonus": {
+    "status_resist": 0.1
+   },
+   "traits": [],
+   "abilities": {},
+   "description": "범용 보물(일반)."
+  },
+  {
+   "id": "x_charm_2",
+   "name": "양품 호부",
+   "kind": "treasure",
+   "slot": "accessory",
+   "family": "charm",
+   "grade": "양품",
+   "rarity": "rare",
+   "owner": "",
+   "basis": "fiction",
+   "price": 320,
+   "bonus": {
+    "status_resist": 0.18
+   },
+   "traits": [],
+   "abilities": {},
+   "description": "범용 보물(양품)."
+  },
+  {
+   "id": "x_charm_3",
+   "name": "명품 호부",
+   "kind": "treasure",
+   "slot": "accessory",
+   "family": "charm",
+   "grade": "명품",
+   "rarity": "epic",
+   "owner": "",
+   "basis": "fiction",
+   "price": 800,
+   "bonus": {
+    "status_resist": 0.26
+   },
+   "traits": [],
+   "abilities": {},
+   "description": "범용 보물(명품)."
+  }
+ ]
+}

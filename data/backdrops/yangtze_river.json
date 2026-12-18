@@ -1,0 +1,131 @@
+{
+ "_doc": "장강 배경: 강이 동·서로 맵 밖까지 이어진다. 동·서 방향은 산 봉우리와 산 레이어를 비우고(window), 그 자리에 강이 지평선으로 사라지는 수묵 레이어.",
+ "name": "장강 — 동서로 흐르는 큰 강",
+ "margin": 12,
+ "ground_fade": [
+  2.5,
+  11.0
+ ],
+ "mountains": {
+  "radius": "auto",
+  "height": 10.0,
+  "center_y": -6.0,
+  "bases": [
+   0.62,
+   0.55,
+   0.47
+  ],
+  "amps": [
+   0.25,
+   0.2,
+   0.15
+  ],
+  "tones": [
+   0.3,
+   0.45,
+   0.6
+  ]
+ },
+ "scatter": {
+  "band": [
+   0.3,
+   6.0
+  ],
+  "tree": 0.22,
+  "pine": 0.1,
+  "rock_small": 0.04
+ },
+ "peaks": {
+  "from": 3.0,
+  "to": 9.0,
+  "height": 0.8,
+  "sides": {
+   "N": 1.0,
+   "S": 0.9,
+   "E": 0.0,
+   "W": 0.0
+  }
+ },
+ "layers": [
+  {
+   "image": "res://assets/backdrop/ink_river_vista.png",
+   "radius_add": 18,
+   "size": 0.3,
+   "lift": 0.02,
+   "opacity": 0.95,
+   "haze": 0.25,
+   "offset_u": 0.5,
+   "window": [
+    0.0,
+    0.5,
+    0.11
+   ],
+   "only_window": true
+  },
+  {
+   "image": "res://assets/backdrop/ink_far.png",
+   "radius_add": 22,
+   "size": 0.36,
+   "lift": 0.12,
+   "opacity": 0.75,
+   "haze": 0.55,
+   "offset_u": 0.3,
+   "window": [
+    0.0,
+    0.5,
+    0.09
+   ]
+  },
+  {
+   "image": "res://assets/backdrop/ink_mid.png",
+   "radius_add": 10,
+   "size": 0.3,
+   "lift": 0.04,
+   "opacity": 0.9,
+   "haze": 0.3,
+   "offset_u": 0.1,
+   "window": [
+    0.0,
+    0.5,
+    0.09
+   ]
+  },
+  {
+   "image": "res://assets/backdrop/ink_near.png",
+   "radius_add": 2,
+   "size": 0.24,
+   "lift": -0.02,
+   "opacity": 1.0,
+   "haze": 0.0,
+   "window": [
+    0.0,
+    0.5,
+    0.09
+   ]
+  }
+ ],
+ "spires": {
+  "count": 7,
+  "band": [
+   3.0,
+   7.0
+  ],
+  "height": [
+   3.5,
+   7.5
+  ],
+  "radius": [
+   0.5,
+   0.95
+  ],
+  "sides": {
+   "N": 1.0,
+   "S": 0.8,
+   "E": 0.0,
+   "W": 0.0
+  },
+  "cluster": 5,
+  "mist": 0.6,
+  "seed": 3
+ }
+}

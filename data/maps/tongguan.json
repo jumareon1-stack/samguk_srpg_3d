@@ -1,0 +1,1154 @@
+{
+ "_doc": "동관 전투(211) 위수 도하: 위수 남안 나루터에 막 건너온 조조를 마초의 서량 기병이 덮친다. 황토 대지(절벽)를 가른 골짜기 셋과 서쪽 강변길로 기병이 몰려오고, 골짜기 어귀·나루·여울을 지켜 8턴을 버틴다. 동관 성벽은 동쪽 끝 배경.",
+ "name": "동관 전투",
+ "cols": 40,
+ "rows": 30,
+ "tile_size": 1.0,
+ "origin": [
+  0,
+  0,
+  0
+ ],
+ "backdrop": "grand_plains_mountains",
+ "region": "xiliang",
+ "objective": "8턴 동안 조조를 지켜라 (또는 마초 격파) / 조조가 쓰러지면 패배",
+ "rules": {
+  "weather_plan": [
+   {
+    "turn": 3,
+    "weather": "sandstorm"
+   },
+   {
+    "turn": 6,
+    "weather": "clear"
+   }
+  ],
+  "turn_limit": 0,
+  "smooth_ground": true,
+  "weather": "clear",
+  "win_text": "승리! 버텨냈다 — 허저가 조조를 배에 태워 위기를 넘겼다",
+  "win": [
+   {
+    "type": "survive",
+    "turns": 8,
+    "text": "승리! 버텨냈다 — 허저가 조조를 배에 태워 위기를 넘겼다"
+   },
+   {
+    "type": "defeat",
+    "ids": [
+     "machao"
+    ],
+    "text": "승리! 마초가 물러났다"
+   }
+  ],
+  "lose": [
+   {
+    "type": "dead",
+    "ids": [
+     "caocao"
+    ],
+    "text": "패배 — 조조가 마초에게 쓰러졌다"
+   }
+  ]
+ },
+ "camera": {
+  "focus": [
+   22,
+   15
+  ],
+  "zoom": 30
+ },
+ "field": {
+  "legend": {
+   "a": [
+    "sand",
+    0.75
+   ],
+   "b": [
+    "meadow",
+    0.75
+   ],
+   "c": [
+    "camp",
+    0.75
+   ],
+   "d": [
+    "camp",
+    0.5
+   ],
+   "e": [
+    "meadow",
+    0.5
+   ],
+   "f": [
+    "sand",
+    0.5
+   ],
+   "g": [
+    "camp",
+    0.25
+   ],
+   "h": [
+    "sand",
+    0.25
+   ],
+   "i": [
+    "reed_bank",
+    0.0
+   ],
+   "j": [
+    "shingle",
+    0.0
+   ],
+   "k": [
+    "meadow",
+    0.25
+   ],
+   "w": [
+    "river",
+    -0.3
+   ],
+   "l": [
+    "tidal_flat",
+    0.0
+   ],
+   "m": [
+    "road",
+    0.0
+   ],
+   "n": [
+    "shingle",
+    0.25
+   ],
+   "o": [
+    "road",
+    0.25
+   ],
+   "p": [
+    "sand",
+    0.0
+   ],
+   "q": [
+    "dune",
+    1.75
+   ],
+   "r": [
+    "sand",
+    1.75
+   ],
+   "s": [
+    "dune",
+    2.0
+   ],
+   "t": [
+    "sand",
+    2.0
+   ],
+   "u": [
+    "ramp",
+    0.5
+   ],
+   "v": [
+    "plateau",
+    2.0
+   ],
+   "x": [
+    "scree",
+    0.25
+   ],
+   "y": [
+    "plateau",
+    1.75
+   ],
+   "z": [
+    "ramp",
+    1.0
+   ],
+   "A": [
+    "ramp",
+    0.75
+   ],
+   "B": [
+    "ramp",
+    1.5
+   ],
+   "C": [
+    "ramp",
+    1.25
+   ],
+   "D": [
+    "shingle",
+    0.5
+   ],
+   "E": [
+    "shingle",
+    0.75
+   ],
+   "F": [
+    "scree",
+    0.75
+   ],
+   "G": [
+    "scree",
+    0.5
+   ]
+  },
+  "rows": [
+   "aabbaaaaaaaaaaabbaaaaaaaccdddddcaaaaaaaa",
+   "baabaaaaaaabbaabefffffffddgggggdffaaaaab",
+   "efaffffffaabbfffhhhhhhhhggiijjjghhfffffe",
+   "hhfhhhhhheeffkhhjjjjjjjjjjwwwwwjiihhhkkh",
+   "jihiiiiiikkhhjjjllwwwwwwwwwwwwwwwwiiijjj",
+   "wwiwwwwwwjjjjwwwllwwwwwwwwwwwwwwwwwwwwww",
+   "wwwwwwwwwwwwwwwwllwwwwwwwwwwwwwwwwwwwwww",
+   "wwwwwwwwwwwwwwwwllwwwwwwwwwjiiwwwwwwwwww",
+   "wwwwwwwwwwwwwwwwjjjjjiiiijjmmmiijwwwwwww",
+   "iwwwiiijwwwwwjjjhnnhhhhooooppjmoojjjjjjj",
+   "niijppppjjjjjnnhhnhhhhhhhhjppjnhhooooooo",
+   "qpjjrrrrhhhnnhnnnhhhhnnnjppstuhhhhhhhhhn",
+   "qqqrrrrrrrhnnnnnhhhhvnnxqyvvvzAvvhhhnnhn",
+   "rqrrrrrrrrrrrnnnyyvvvnnxyyyvvBCvyhhhnnnn",
+   "rrrrrrrrrrrrnnnyyvvvvxnnyyrttrBvyhnnhnnh",
+   "rrrrrrrrrrrrnnnyyyBCAnnnyyrtttrvyynnhhnh",
+   "rrrrrrrrrrrDnhhyysrBzDnnyyrrttryyyynhhhh",
+   "rrrrrrrrrrrDffyvvttttnnDvyrrrrrrryyyhhhh",
+   "ErrrrrqrrrDDffvvvttvvnDDvvyrrrrrryyyyhhh",
+   "EFFDDGfqrDDDfvvvttryyDDDvvyyyrrrrryyyyhh",
+   "EFFDDDfDDDDDvssvttryyDDDDvryyrrrrrryyyyp",
+   "rrrttDDDfffvvtvtttyyyDDDDGGyyyyyrqqqyyyy",
+   "rrqtttrDffystvtttryyyDDDGDDGGyyyyyqqqyyy",
+   "rqqsttDDffzByttttyyyDDDGrrfDDDyyyyyqqrrr",
+   "qqqqttEDfvyvttttryyyDDGrrrqqDDDEyyyqqrrt",
+   "qqqqqFEDvsvvtrrrryyEEDGrrqqqqDEEayqyrrtt",
+   "sqqqqFEEvvvtrrrrryyEEEFrrrqqqqaaEyryrrtt",
+   "srrqqaaFvvttrrrrryyrFEEqrrrqqqsFEEyyyttt",
+   "ttrrqaaFvvttrrrrryyrFaaqqrrrqssFEEyyyttt",
+   "ttrrqaEEvvtrrrrrrryyEaaqqrrrqsssEEEyyttt"
+  ]
+ },
+ "structures": [
+  {
+   "kind": "dock",
+   "cell": [
+    27,
+    6
+   ],
+   "rot": 90
+  },
+  {
+   "kind": "dock",
+   "cell": [
+    27,
+    3
+   ],
+   "rot": 90
+  },
+  {
+   "kind": "doujian",
+   "cell": [
+    27,
+    4
+   ],
+   "rot": 90,
+   "flammable": false
+  },
+  {
+   "kind": "boat",
+   "cell": [
+    29,
+    4
+   ],
+   "rot": 90
+  },
+  {
+   "kind": "boat",
+   "cell": [
+    20,
+    7
+   ],
+   "rot": 0
+  },
+  {
+   "kind": "boat",
+   "cell": [
+    32,
+    7
+   ],
+   "rot": 0
+  },
+  {
+   "kind": "boat",
+   "cell": [
+    8,
+    6
+   ],
+   "rot": 0
+  },
+  {
+   "kind": "boat",
+   "cell": [
+    34,
+    6
+   ],
+   "rot": 0
+  },
+  {
+   "kind": "boat",
+   "cell": [
+    20,
+    4
+   ],
+   "rot": 0
+  },
+  {
+   "kind": "tent_cao",
+   "cell": [
+    25,
+    1
+   ]
+  },
+  {
+   "kind": "tent_cao",
+   "cell": [
+    28,
+    1
+   ]
+  },
+  {
+   "kind": "tent_cao",
+   "cell": [
+    31,
+    2
+   ]
+  },
+  {
+   "kind": "tent_cao",
+   "cell": [
+    22,
+    2
+   ]
+  },
+  {
+   "kind": "command_tent",
+   "cell": [
+    29,
+    0
+   ]
+  },
+  {
+   "kind": "supplies",
+   "cell": [
+    24,
+    3
+   ]
+  },
+  {
+   "kind": "supply_cart",
+   "cell": [
+    32,
+    3
+   ]
+  },
+  {
+   "kind": "horse_rail",
+   "cell": [
+    20,
+    1
+   ]
+  },
+  {
+   "kind": "campfire",
+   "cell": [
+    27,
+    2
+   ]
+  },
+  {
+   "kind": "weapon_rack",
+   "cell": [
+    23,
+    1
+   ]
+  },
+  {
+   "kind": "banner_cao",
+   "cell": [
+    26,
+    8
+   ]
+  },
+  {
+   "kind": "supplies",
+   "cell": [
+    29,
+    8
+   ]
+  },
+  {
+   "kind": "supply_cart",
+   "cell": [
+    30,
+    10
+   ]
+  },
+  {
+   "kind": "wall_corner",
+   "cell": [
+    37,
+    9
+   ],
+   "rot": 90
+  },
+  {
+   "kind": "wall",
+   "cell": [
+    37,
+    12
+   ],
+   "rot": 90
+  },
+  {
+   "kind": "wall",
+   "cell": [
+    37,
+    13
+   ],
+   "rot": 90
+  },
+  {
+   "kind": "wall",
+   "cell": [
+    37,
+    14
+   ],
+   "rot": 90
+  },
+  {
+   "kind": "wall",
+   "cell": [
+    37,
+    15
+   ],
+   "rot": 90
+  },
+  {
+   "kind": "wall",
+   "cell": [
+    37,
+    16
+   ],
+   "rot": 90
+  },
+  {
+   "kind": "wall",
+   "cell": [
+    37,
+    17
+   ],
+   "rot": 90
+  },
+  {
+   "kind": "wall_corner",
+   "cell": [
+    37,
+    18
+   ],
+   "rot": 90
+  },
+  {
+   "kind": "gate2",
+   "cell": [
+    37,
+    10
+   ],
+   "rot": 90
+  },
+  {
+   "kind": "watchtower",
+   "cell": [
+    39,
+    18
+   ]
+  },
+  {
+   "kind": "banner_cao",
+   "cell": [
+    38,
+    9
+   ]
+  },
+  {
+   "kind": "tent_cao",
+   "cell": [
+    39,
+    10
+   ]
+  },
+  {
+   "kind": "mesa",
+   "cell": [
+    2,
+    15
+   ]
+  },
+  {
+   "kind": "mesa",
+   "cell": [
+    2,
+    24
+   ]
+  },
+  {
+   "kind": "mesa",
+   "cell": [
+    16,
+    24
+   ]
+  },
+  {
+   "kind": "mesa",
+   "cell": [
+    17,
+    19
+   ]
+  },
+  {
+   "kind": "mesa",
+   "cell": [
+    27,
+    16
+   ]
+  },
+  {
+   "kind": "mesa",
+   "cell": [
+    34,
+    22
+   ]
+  },
+  {
+   "kind": "mesa",
+   "cell": [
+    12,
+    27
+   ]
+  },
+  {
+   "kind": "mesa",
+   "cell": [
+    28,
+    28
+   ]
+  },
+  {
+   "kind": "mesa",
+   "cell": [
+    37,
+    27
+   ]
+  },
+  {
+   "kind": "mesa",
+   "cell": [
+    6,
+    14
+   ]
+  },
+  {
+   "kind": "yurt",
+   "cell": [
+    5,
+    28
+   ]
+  },
+  {
+   "kind": "yurt",
+   "cell": [
+    9,
+    29
+   ]
+  },
+  {
+   "kind": "yurt",
+   "cell": [
+    19,
+    29
+   ]
+  },
+  {
+   "kind": "yurt",
+   "cell": [
+    24,
+    29
+   ]
+  },
+  {
+   "kind": "yurt",
+   "cell": [
+    35,
+    29
+   ]
+  },
+  {
+   "kind": "yurt",
+   "cell": [
+    37,
+    25
+   ]
+  },
+  {
+   "kind": "dead_tree",
+   "cell": [
+    35,
+    20
+   ]
+  },
+  {
+   "kind": "boulder_big",
+   "cell": [
+    36,
+    25
+   ]
+  },
+  {
+   "kind": "boulder_big",
+   "cell": [
+    27,
+    19
+   ]
+  },
+  {
+   "kind": "boulder_big",
+   "cell": [
+    32,
+    21
+   ]
+  },
+  {
+   "kind": "dead_tree",
+   "cell": [
+    15,
+    28
+   ]
+  },
+  {
+   "kind": "boulder_big",
+   "cell": [
+    8,
+    19
+   ]
+  },
+  {
+   "kind": "dead_tree",
+   "cell": [
+    10,
+    22
+   ]
+  },
+  {
+   "kind": "rock_cluster",
+   "cell": [
+    33,
+    18
+   ]
+  },
+  {
+   "kind": "boulder_big",
+   "cell": [
+    17,
+    26
+   ]
+  },
+  {
+   "kind": "dead_tree",
+   "cell": [
+    37,
+    23
+   ]
+  },
+  {
+   "kind": "rock_cluster",
+   "cell": [
+    19,
+    27
+   ]
+  },
+  {
+   "kind": "dead_tree",
+   "cell": [
+    17,
+    27
+   ]
+  },
+  {
+   "kind": "boulder_big",
+   "cell": [
+    39,
+    29
+   ]
+  },
+  {
+   "kind": "dead_tree",
+   "cell": [
+    25,
+    18
+   ]
+  },
+  {
+   "kind": "rock_cluster",
+   "cell": [
+    7,
+    13
+   ]
+  },
+  {
+   "kind": "boulder_big",
+   "cell": [
+    0,
+    28
+   ]
+  },
+  {
+   "kind": "boulder_big",
+   "cell": [
+    9,
+    28
+   ]
+  },
+  {
+   "kind": "dead_tree",
+   "cell": [
+    11,
+    14
+   ]
+  },
+  {
+   "kind": "dead_tree",
+   "cell": [
+    11,
+    29
+   ]
+  },
+  {
+   "kind": "rock_cluster",
+   "cell": [
+    19,
+    24
+   ]
+  },
+  {
+   "kind": "boulder_big",
+   "cell": [
+    17,
+    14
+   ]
+  },
+  {
+   "kind": "dead_tree",
+   "cell": [
+    28,
+    19
+   ]
+  },
+  {
+   "kind": "dead_tree",
+   "cell": [
+    24,
+    18
+   ]
+  },
+  {
+   "kind": "dead_tree",
+   "cell": [
+    7,
+    20
+   ]
+  },
+  {
+   "kind": "dead_tree",
+   "cell": [
+    10,
+    18
+   ]
+  },
+  {
+   "kind": "dead_tree",
+   "cell": [
+    31,
+    25
+   ]
+  }
+ ],
+ "units": [
+  {
+   "id": "caocao",
+   "name": "조조",
+   "side": "player",
+   "glb": "unit_caocao.glb",
+   "tile": [
+    27,
+    7
+   ],
+   "yaw": 3.1416,
+   "move": 4,
+   "hp": 120,
+   "atk": 28,
+   "troop": "spear"
+  },
+  {
+   "id": "xuchu",
+   "name": "허저",
+   "side": "player",
+   "glb": "unit_xiahoudun.glb",
+   "tile": [
+    26,
+    8
+   ],
+   "yaw": 3.1416,
+   "move": 4,
+   "hp": 190,
+   "atk": 44,
+   "troop": "heavy"
+  },
+  {
+   "id": "guard_spear",
+   "name": "호위 창병",
+   "side": "player",
+   "glb": "unit_xiahoudun.glb",
+   "tile": [
+    24,
+    8
+   ],
+   "yaw": 3.1416,
+   "move": 4,
+   "hp": 110,
+   "atk": 26,
+   "troop": "spear"
+  },
+  {
+   "id": "guard_heavy",
+   "name": "호위 중갑병",
+   "side": "player",
+   "glb": "unit_xiahoudun.glb",
+   "tile": [
+    23,
+    8
+   ],
+   "yaw": 3.1416,
+   "move": 4,
+   "hp": 120,
+   "atk": 26,
+   "troop": "heavy"
+  },
+  {
+   "id": "guard_bow",
+   "name": "호위 궁병",
+   "side": "player",
+   "glb": "unit_guanyu.glb",
+   "tile": [
+    28,
+    7
+   ],
+   "yaw": 3.1416,
+   "move": 4,
+   "hp": 80,
+   "atk": 24,
+   "range": 2,
+   "troop": "bow"
+  },
+  {
+   "id": "dingfei",
+   "name": "정비",
+   "side": "player",
+   "glb": "unit_caocao.glb",
+   "tile": [
+    27,
+    4
+   ],
+   "yaw": 3.1416,
+   "move": 4,
+   "hp": 100,
+   "atk": 26,
+   "range": 2,
+   "troop": "strategist"
+  },
+  {
+   "id": "caohong",
+   "name": "조홍",
+   "side": "player",
+   "glb": "unit_caocao.glb",
+   "tile": [
+    27,
+    2
+   ],
+   "yaw": 3.1416,
+   "move": 6,
+   "hp": 160,
+   "atk": 38,
+   "troop": "cavalry"
+  },
+  {
+   "id": "xuhuang",
+   "name": "서황",
+   "side": "player",
+   "glb": "unit_xiahoudun.glb",
+   "tile": [
+    16,
+    3
+   ],
+   "yaw": 3.1416,
+   "move": 4,
+   "hp": 170,
+   "atk": 40,
+   "troop": "halberd"
+  },
+  {
+   "id": "zhuling",
+   "name": "주령",
+   "side": "player",
+   "glb": "unit_xiahoudun.glb",
+   "tile": [
+    18,
+    3
+   ],
+   "yaw": 3.1416,
+   "move": 4,
+   "hp": 150,
+   "atk": 34,
+   "troop": "spear"
+  },
+  {
+   "id": "machao",
+   "name": "마초",
+   "side": "enemy",
+   "glb": "unit_caocao.glb",
+   "tile": [
+    22,
+    25
+   ],
+   "yaw": 0.0,
+   "move": 6,
+   "hp": 190,
+   "atk": 44,
+   "boss": true,
+   "troop": "cavalry"
+  },
+  {
+   "id": "pangde",
+   "name": "방덕",
+   "side": "enemy",
+   "glb": "unit_xiahoudun.glb",
+   "tile": [
+    7,
+    24
+   ],
+   "yaw": 0.0,
+   "move": 6,
+   "hp": 170,
+   "atk": 40,
+   "troop": "cavalry"
+  },
+  {
+   "id": "madai",
+   "name": "마대",
+   "side": "enemy",
+   "glb": "unit_caocao.glb",
+   "tile": [
+    1,
+    10
+   ],
+   "yaw": 0.0,
+   "move": 6,
+   "hp": 150,
+   "atk": 36,
+   "troop": "cavalry"
+  },
+  {
+   "id": "hansui",
+   "name": "한수",
+   "side": "enemy",
+   "glb": "unit_guanyu.glb",
+   "tile": [
+    32,
+    28
+   ],
+   "yaw": 0.0,
+   "move": 5,
+   "hp": 130,
+   "atk": 30,
+   "range": 2,
+   "troop": "strategist",
+   "hold": true
+  },
+  {
+   "id": "chengyi",
+   "name": "성의",
+   "side": "enemy",
+   "glb": "unit_caocao.glb",
+   "tile": [
+    31,
+    26
+   ],
+   "yaw": 0.0,
+   "move": 6,
+   "hp": 140,
+   "atk": 34,
+   "troop": "cavalry"
+  },
+  {
+   "id": "yangqiu",
+   "name": "양추",
+   "side": "enemy",
+   "glb": "unit_guanyu.glb",
+   "tile": [
+    2,
+    20
+   ],
+   "yaw": 0.0,
+   "move": 6,
+   "hp": 130,
+   "atk": 32,
+   "range": 2,
+   "troop": "horse_bow"
+  },
+  {
+   "id": "houxuan",
+   "name": "후선",
+   "side": "enemy",
+   "glb": "unit_guanyu.glb",
+   "tile": [
+    7,
+    28
+   ],
+   "yaw": 0.0,
+   "move": 6,
+   "hp": 130,
+   "atk": 32,
+   "range": 2,
+   "troop": "horse_bow"
+  },
+  {
+   "id": "e7",
+   "name": "서량 기병",
+   "side": "enemy",
+   "glb": "unit_yellowturban.glb",
+   "tile": [
+    2,
+    11
+   ],
+   "yaw": 0.0,
+   "move": 6,
+   "hp": 95,
+   "atk": 28,
+   "troop": "cavalry"
+  },
+  {
+   "id": "e8",
+   "name": "서량 기병",
+   "side": "enemy",
+   "glb": "unit_yellowturban.glb",
+   "tile": [
+    21,
+    28
+   ],
+   "yaw": 0.0,
+   "move": 6,
+   "hp": 95,
+   "atk": 28,
+   "troop": "cavalry"
+  },
+  {
+   "id": "e9",
+   "name": "서량 기병",
+   "side": "enemy",
+   "glb": "unit_yellowturban.glb",
+   "tile": [
+    22,
+    26
+   ],
+   "yaw": 0.0,
+   "move": 6,
+   "hp": 95,
+   "atk": 28,
+   "troop": "cavalry"
+  },
+  {
+   "id": "e10",
+   "name": "서량 기병",
+   "side": "enemy",
+   "glb": "unit_yellowturban.glb",
+   "tile": [
+    7,
+    25
+   ],
+   "yaw": 0.0,
+   "move": 6,
+   "hp": 95,
+   "atk": 28,
+   "troop": "cavalry"
+  },
+  {
+   "id": "e11",
+   "name": "서량 기병",
+   "side": "enemy",
+   "glb": "unit_yellowturban.glb",
+   "tile": [
+    30,
+    26
+   ],
+   "yaw": 0.0,
+   "move": 6,
+   "hp": 95,
+   "atk": 28,
+   "troop": "cavalry"
+  },
+  {
+   "id": "e12",
+   "name": "서량 궁기병",
+   "side": "enemy",
+   "glb": "unit_yellowturban.glb",
+   "tile": [
+    22,
+    29
+   ],
+   "yaw": 0.0,
+   "move": 6,
+   "hp": 85,
+   "atk": 26,
+   "range": 2,
+   "troop": "horse_bow"
+  },
+  {
+   "id": "e13",
+   "name": "서량 궁기병",
+   "side": "enemy",
+   "glb": "unit_yellowturban.glb",
+   "tile": [
+    3,
+    10
+   ],
+   "yaw": 0.0,
+   "move": 6,
+   "hp": 85,
+   "atk": 26,
+   "range": 2,
+   "troop": "horse_bow"
+  },
+  {
+   "id": "e14",
+   "name": "서량 궁기병",
+   "side": "enemy",
+   "glb": "unit_yellowturban.glb",
+   "tile": [
+    5,
+    20
+   ],
+   "yaw": 0.0,
+   "move": 6,
+   "hp": 85,
+   "atk": 26,
+   "range": 2,
+   "troop": "horse_bow"
+  }
+ ]
+}

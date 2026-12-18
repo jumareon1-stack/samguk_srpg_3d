@@ -1,0 +1,19 @@
+{
+ "_doc": {
+  "설명": "난이도 규칙 (scripts/difficulty.gd). levels 의 순서가 타이틀 화면 단추 순서. 캠페인은 Campaign.difficulty, 단독 전투·시뮬레이션은 --difficulty=<id>.",
+  "default": "기본 난이도 id",
+  "levels.<id>.name": "화면에 보이는 이름",
+  "levels.<id>.note": "타이틀 화면의 짧은 설명",
+  "levels.<id>.enemy_hp": "적 부대 HP 배율",
+  "levels.<id>.enemy_atk": "적 부대 공격 배율",
+  "levels.<id>.player_exp": "아군 경험치 배율 (전투 중 병종 경험치와 전투 끝 생존·승리 보너스)",
+  "levels.<id>.ai_level": "적 AI 수준 0/1/2 (전투 meta \"ai_level\", Difficulty.ai_level())",
+  "levels.<id>.player_rout": "true 면 아군 부대도 사기 와해한다"
+ },
+ "default": "normal",
+ "levels": {
+  "easy": {"name": "입문", "note": "적 약화 · 경험치 ×1.25", "enemy_hp": 0.85, "enemy_atk": 0.85, "player_exp": 1.25, "ai_level": 0, "player_rout": false},
+  "normal": {"name": "보통", "note": "기본", "enemy_hp": 1.0, "enemy_atk": 1.0, "player_exp": 1.0, "ai_level": 1, "player_rout": false},
+  "hard": {"name": "명장", "note": "적 강화 · 아군도 와해", "enemy_hp": 1.12, "enemy_atk": 1.12, "player_exp": 0.9, "ai_level": 2, "player_rout": true}
+ }
+}

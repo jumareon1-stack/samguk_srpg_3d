@@ -1,0 +1,58 @@
+{
+ "_doc": {
+  "설명": "싸움터 규칙 (scripts/wind.gd 바람, scripts/skill_fx.gd 밀치기·추락). 맵마다의 바람은 맵 JSON rules.wind.",
+  "wind.start_weights": "맵에 바람이 없을 때 시작 세기의 비율 [없음, 약함, 강함]",
+  "wind.every": "바람이 바뀌는 간격(턴)",
+  "wind.every_rand": "간격에 더하는 무작위 턴 수의 최댓값",
+  "wind.spread": "큰불이 이웃 칸으로 번지는 기본 비율 (지형의 burn 값에 곱한다)",
+  "wind.weak.down": "약한 바람: 바람 부는 쪽으로 번지는 배수",
+  "wind.weak.side": "약한 바람: 옆으로 번지는 배수",
+  "wind.weak.up": "약한 바람: 거슬러 번지는 배수",
+  "wind.strong.down": "강한 바람: 바람 부는 쪽으로 번지는 배수",
+  "wind.strong.side": "강한 바람: 옆으로 번지는 배수",
+  "wind.strong.up": "강한 바람: 거슬러 번지는 배수",
+  "wind.reach.calm": "바람이 없을 때 불이 처음 붙은 자리에서 번져 가는 최대 걸음",
+  "wind.reach.weak": "약한 바람일 때의 최대 걸음",
+  "wind.reach.strong": "강한 바람일 때의 최대 걸음",
+  "wind.reach.ship": "묶인 배를 타고 번지는 최대 걸음 (적벽)",
+  "wind.ember": "강풍에 불씨가 한 칸을 건너뛰어 붙을 비율 (그 칸의 burn 값에 곱한다. 배는 0.4로 친다)",
+  "wind.ship_up": "묶인 배에서 배로 바람을 거슬러 번질 확률 (다른 쪽은 반드시 번진다)",
+  "wind.ship_steps": "적벽: 동남풍이 부는 동안 묶인 배를 타고 한 턴에 번지는 칸 수",
+  "wind.ship_catch": "적벽: 불길이 새로 덮친 배에 탄 부대가 바로 입는 피해 (최대 HP 비율)",
+  "wind.ai_risk": "적 AI: 번져 올 불 곁에 서는 벌점 (불 속에 서는 벌점의 배수)",
+  "fire.big_burn": "지형의 burn 값이 이 이상이면 큰불이 붙는다 (숲 0.7 · 갈대 0.65 · 밭 0.55 · 진영 0.5, 배는 언제나). 풀밭 0.4 등은 작은 불",
+  "fire.plain_life": "일반 지형의 작은 불이 타는 턴 수 (큰불은 4턴)",
+  "push.fall_min": "이보다 적게 떨어지면 추락 피해가 없다 (높이; 언덕 0.3, 높은 언덕 0.6, 성벽 0.95)",
+  "push.fall_base": "추락 피해의 기본 (최대 HP 비율)",
+  "push.fall_per": "떨어진 높이 1마다 더하는 추락 피해 (최대 HP 비율)",
+  "push.fall_max": "추락 피해의 상한 (최대 HP 비율)",
+  "push.roll": "내리막으로 밀렸을 때 더 구르는 칸 수",
+  "push.up_cost": "오르막 한 칸을 미는 데 드는 칸 수"
+ },
+ "wind": {
+  "start_weights": [0.25, 0.5, 0.25],
+  "every": 3,
+  "every_rand": 1,
+  "spread": 0.35,
+  "weak": {"down": 1.6, "side": 0.8, "up": 0.35},
+  "strong": {"down": 2.4, "side": 0.6, "up": 0.1},
+  "reach": {"calm": 3, "weak": 4, "strong": 5, "ship": 12},
+  "ember": 0.25,
+  "ship_up": 0.5,
+  "ship_catch": 0.25,
+  "ship_steps": 2,
+  "ai_risk": 0.5
+ },
+ "fire": {
+  "big_burn": 0.5,
+  "plain_life": 1
+ },
+ "push": {
+  "fall_min": 0.2,
+  "fall_base": 0.03,
+  "fall_per": 0.18,
+  "fall_max": 0.25,
+  "roll": 1,
+  "up_cost": 2
+ }
+}

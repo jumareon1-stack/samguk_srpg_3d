@@ -1,0 +1,1099 @@
+{
+ "_doc": "장판파 추격전(208): 서→동 협곡. 서쪽 입구에서 호표기에 둘러싸인 조운이 피난길(초가·수레·불탄 터)을 따라 협곡 목(문빙)을 지나, 북→남 강 위 장판교(장비)를 건너 동쪽 강변에 닿으면 승리. 북쪽 벼랑에 궁병, 경산에 조조·허저, 남쪽 개울과 갈대 강가.",
+ "name": "장판파 추격전",
+ "cols": 40,
+ "rows": 28,
+ "tile_size": 1.0,
+ "origin": [
+  0,
+  0,
+  0
+ ],
+ "backdrop": "grand_plains_mountains",
+ "objective": "조운이 아두를 품고 장판교를 건너 동쪽 강변에 닿으면 승리 / 조운 전사·14턴 초과 시 패배",
+ "rules": {
+  "time": {
+   "start": "dusk",
+   "cycle": true,
+   "per_phase": 4
+  },
+  "turn_limit": 14,
+  "smooth_ground": true,
+  "weather": "clear",
+  "win": [
+   {
+    "type": "reach",
+    "rect": [
+     33,
+     0,
+     39,
+     27
+    ],
+    "ids": [
+     "zhaoyun"
+    ],
+    "text": "승리! 조운이 아두를 품고 장판교를 건넜다"
+   }
+  ],
+  "lose": [
+   {
+    "type": "dead",
+    "ids": [
+     "zhaoyun"
+    ],
+    "text": "패배 — 조운이 쓰러졌다"
+   }
+  ],
+  "timeout_text": "패배 — 조조군의 포위를 벗어나지 못했다",
+  "ai": {
+   "objective": {
+    "block": {
+     "ids": [
+      "zhaoyun"
+     ],
+     "rect": [
+      33,
+      0,
+      39,
+      27
+     ]
+    },
+    "kill": [
+     "zhaoyun"
+    ]
+   },
+   "groups": [
+    {
+     "id": "hq",
+     "name": "조조 본진",
+     "units": [
+      "caocao",
+      "xuchu"
+     ],
+     "order": "guard",
+     "radius": 2
+    },
+    {
+     "id": "chase",
+     "name": "호표기 추격대",
+     "units": [
+      "caochun",
+      "xiahouen",
+      "e4",
+      "e5",
+      "e6",
+      "e7",
+      "e8"
+     ],
+     "order": "pursue",
+     "target": "zhaoyun"
+    },
+    {
+     "id": "block",
+     "name": "장판 길목",
+     "units": [
+      "chunyudao",
+      "wenpin",
+      "zhanghe",
+      "e12",
+      "e13"
+     ],
+     "order": "block"
+    },
+    {
+     "id": "ridge",
+     "name": "북쪽 궁병",
+     "units": [
+      "e14",
+      "e15",
+      "e16"
+     ],
+     "order": "hold"
+    },
+    {
+     "id": "bridge",
+     "name": "다리목 궁병",
+     "units": [
+      "e17",
+      "e18"
+     ],
+     "order": "guard",
+     "radius": 2
+    }
+   ]
+  }
+ },
+ "camera": {
+  "focus": [
+   12,
+   13
+  ],
+  "zoom": 22
+ },
+ "field": {
+  "legend": {
+   "M": [
+    "mountain",
+    4.0
+   ],
+   "w": [
+    "river",
+    -0.3
+   ],
+   "a": [
+    "forest",
+    1.0
+   ],
+   "b": [
+    "hill",
+    1.0
+   ],
+   "c": [
+    "reed_bank",
+    0.25
+   ],
+   "d": [
+    "forest",
+    0.75
+   ],
+   "e": [
+    "hill",
+    0.75
+   ],
+   "f": [
+    "forest",
+    0.5
+   ],
+   "g": [
+    "plateau",
+    1.75
+   ],
+   "h": [
+    "forest",
+    0.25
+   ],
+   "i": [
+    "knoll_top",
+    1.25
+   ],
+   "j": [
+    "hill",
+    0.5
+   ],
+   "k": [
+    "grass",
+    0.25
+   ],
+   "l": [
+    "knoll_top",
+    1.5
+   ],
+   "m": [
+    "ramp",
+    0.5
+   ],
+   "n": [
+    "ramp",
+    1.0
+   ],
+   "o": [
+    "ramp",
+    1.25
+   ],
+   "p": [
+    "knoll",
+    1.0
+   ],
+   "q": [
+    "grass",
+    0.0
+   ],
+   "r": [
+    "meadow",
+    0.25
+   ],
+   "s": [
+    "meadow",
+    0.0
+   ],
+   "t": [
+    "forest",
+    0.0
+   ],
+   "u": [
+    "ash",
+    0.0
+   ],
+   "v": [
+    "road",
+    0.25
+   ],
+   "x": [
+    "road",
+    0.0
+   ],
+   "y": [
+    "field",
+    0.25
+   ],
+   "z": [
+    "field",
+    0.0
+   ],
+   "A": [
+    "reed_bank",
+    0.0
+   ],
+   "B": [
+    "mountain",
+    1.75
+   ],
+   "C": [
+    "hill_high",
+    1.25
+   ],
+   "D": [
+    "mountain",
+    2.25
+   ]
+  },
+  "rows": [
+   "MMMMMMMMMMMMMMMMMMMMMMMMMMMMMMwwwMMMMMMM",
+   "MMMMMMMMMMMMMMMMMMMMMMMMMMMMMMwwwMMMMMMM",
+   "MMMMMMMaaaaMabbbMMMMMMMMMMMabMwwwcdMMMMM",
+   "dddaaeefdddaggggeeMMMMMMMMaddcwwwhdaadeb",
+   "fffdiiaffffgggggggeMMMMMMbdffcwwwhhfffje",
+   "kkkdilafkmnoggggggeMMMMMMbdfkkwwwkkkkkkk",
+   "kkkdppfqqqjjgggggrjeMMMMaejkkhwwwkkkkkkk",
+   "kkkkffhqqqsskqqqsrjeMMMMaejkcwwwkkkkkkkk",
+   "kkkkqttqqssrkkqqssrebMMMadkkkwwwkkrrkkkk",
+   "kkkkqqqqqssrkkkqqqjeaMMadfkkkwwwkkrrkkkk",
+   "kkkqqqqqqqsrkkkqqqkfdaadfkkkkwwwckkkkkkk",
+   "kkkqqqsqqqqqkrrkuqkkfdfkkhhkkwwwckkkkvvx",
+   "xxxxxxxxxxquxxvvvvvvvvvvvvvvvwwwvvvvvxxx",
+   "xxxxxxxxxxxxxxvvvvvvvvvvvvvvvwwwvvxqqsss",
+   "qqqqsrrrkqqqqqkkkhhhkkkkkkkkkcwwwkqqqqqq",
+   "qqqqurrkkkqqqqyyyhhkkkkkkkkkkrwwwqqzzqqq",
+   "qsssqkkkkkkqqkhhykkkkkkkkkrrkkwwwqqzzzqq",
+   "sssskkkkkkkkkhhhkkkkkkkkkrrrrkwwwAqqqqtt",
+   "sssskkkkkkkkhhhhkkkkkfkkkrrrsqwwwAqqqttt",
+   "srccccccckkkhhhhkkkkebejkrrsqqwwwAqqqttt",
+   "ccwwwwwwwccccchkkkkjbBCerrrsqqwwwAqkkhhh",
+   "wwwcccccwwwwwwckkjebBBBbekkqAwwwAqqkkkkk",
+   "ccckkkkkcccccwwckjebBBBbekqqAwwwAthhkfjj",
+   "fffffkkkhhfkkcwwcebBBBBBbdkkcwwwchfffeee",
+   "dddddjjfdddfjecwwceBBBBBbfffcwwwkddddbbb",
+   "aaaaadddaaBabbeBBBBBBBBBBaddcwwwkdaaaBBB",
+   "DDDDDDDDDDDDDDDDDDDDDDDDDDDDDwwwDDDDDDDD",
+   "DDDDDDDDDDDDDDDDDDDDDDDDDDDDDwwwDDDDDDDD"
+  ]
+ },
+ "structures": [
+  {
+   "kind": "bridge",
+   "cell": [
+    29,
+    12
+   ],
+   "label": "장판교"
+  },
+  {
+   "kind": "bridge",
+   "cell": [
+    30,
+    12
+   ],
+   "label": "장판교"
+  },
+  {
+   "kind": "bridge",
+   "cell": [
+    31,
+    12
+   ],
+   "label": "장판교"
+  },
+  {
+   "kind": "bridge",
+   "cell": [
+    7,
+    20
+   ],
+   "rot": 90
+  },
+  {
+   "kind": "hut_thatch",
+   "cell": [
+    8,
+    15
+   ]
+  },
+  {
+   "kind": "hut_thatch",
+   "cell": [
+    13,
+    14
+   ]
+  },
+  {
+   "kind": "hut_thatch",
+   "cell": [
+    17,
+    15
+   ]
+  },
+  {
+   "kind": "hut_thatch",
+   "cell": [
+    26,
+    15
+   ]
+  },
+  {
+   "kind": "house_burning",
+   "cell": [
+    12,
+    10
+   ]
+  },
+  {
+   "kind": "hut_thatch",
+   "cell": [
+    36,
+    14
+   ]
+  },
+  {
+   "kind": "hut_thatch",
+   "cell": [
+    37,
+    10
+   ]
+  },
+  {
+   "kind": "supply_cart",
+   "cell": [
+    10,
+    11
+   ]
+  },
+  {
+   "kind": "supply_cart",
+   "cell": [
+    19,
+    14
+   ]
+  },
+  {
+   "kind": "supply_cart",
+   "cell": [
+    24,
+    11
+   ]
+  },
+  {
+   "kind": "supply_cart",
+   "cell": [
+    7,
+    11
+   ]
+  },
+  {
+   "kind": "hay",
+   "cell": [
+    14,
+    11
+   ]
+  },
+  {
+   "kind": "hay",
+   "cell": [
+    9,
+    15
+   ]
+  },
+  {
+   "kind": "hay",
+   "cell": [
+    18,
+    15
+   ]
+  },
+  {
+   "kind": "hay",
+   "cell": [
+    27,
+    15
+   ]
+  },
+  {
+   "kind": "hay",
+   "cell": [
+    36,
+    16
+   ]
+  },
+  {
+   "kind": "burnt_ruin",
+   "cell": [
+    11,
+    12
+   ]
+  },
+  {
+   "kind": "burnt_ruin",
+   "cell": [
+    16,
+    11
+   ]
+  },
+  {
+   "kind": "burnt_ruin",
+   "cell": [
+    23,
+    13
+   ]
+  },
+  {
+   "kind": "burnt_ruin",
+   "cell": [
+    4,
+    15
+   ]
+  },
+  {
+   "kind": "well",
+   "cell": [
+    15,
+    14
+   ]
+  },
+  {
+   "kind": "scarecrow",
+   "cell": [
+    15,
+    16
+   ]
+  },
+  {
+   "kind": "dead_tree",
+   "cell": [
+    20,
+    15
+   ]
+  },
+  {
+   "kind": "dead_tree",
+   "cell": [
+    6,
+    9
+   ]
+  },
+  {
+   "kind": "banner_cao",
+   "cell": [
+    4,
+    4
+   ]
+  },
+  {
+   "kind": "banner_cao",
+   "cell": [
+    6,
+    4
+   ]
+  },
+  {
+   "kind": "war_drum",
+   "cell": [
+    3,
+    6
+   ]
+  },
+  {
+   "kind": "tent_cao",
+   "cell": [
+    6,
+    7
+   ]
+  },
+  {
+   "kind": "stele",
+   "cell": [
+    34,
+    9
+   ]
+  },
+  {
+   "kind": "fence",
+   "cell": [
+    35,
+    14
+   ],
+   "edge": "W"
+  },
+  {
+   "kind": "horse_rail",
+   "cell": [
+    37,
+    12
+   ]
+  },
+  {
+   "kind": "campfire",
+   "cell": [
+    35,
+    11
+   ]
+  },
+  {
+   "kind": "reeds",
+   "cell": [
+    33,
+    2
+   ]
+  },
+  {
+   "kind": "reeds",
+   "cell": [
+    29,
+    4
+   ]
+  },
+  {
+   "kind": "reeds",
+   "cell": [
+    32,
+    10
+   ]
+  },
+  {
+   "kind": "reeds",
+   "cell": [
+    33,
+    17
+   ]
+  },
+  {
+   "kind": "reeds",
+   "cell": [
+    4,
+    19
+   ]
+  },
+  {
+   "kind": "reeds",
+   "cell": [
+    5,
+    19
+   ]
+  },
+  {
+   "kind": "reeds",
+   "cell": [
+    7,
+    19
+   ]
+  },
+  {
+   "kind": "reeds",
+   "cell": [
+    0,
+    20
+   ]
+  },
+  {
+   "kind": "reeds",
+   "cell": [
+    1,
+    20
+   ]
+  },
+  {
+   "kind": "reeds",
+   "cell": [
+    9,
+    20
+   ]
+  },
+  {
+   "kind": "reeds",
+   "cell": [
+    11,
+    20
+   ]
+  },
+  {
+   "kind": "reeds",
+   "cell": [
+    33,
+    20
+   ]
+  },
+  {
+   "kind": "reeds",
+   "cell": [
+    32,
+    21
+   ]
+  },
+  {
+   "kind": "reeds",
+   "cell": [
+    15,
+    22
+   ]
+  },
+  {
+   "kind": "reeds",
+   "cell": [
+    16,
+    23
+   ]
+  },
+  {
+   "kind": "reeds",
+   "cell": [
+    32,
+    23
+   ]
+  },
+  {
+   "kind": "reeds",
+   "cell": [
+    28,
+    24
+   ]
+  },
+  {
+   "kind": "reeds",
+   "cell": [
+    28,
+    25
+   ]
+  },
+  {
+   "kind": "rock_cluster",
+   "cell": [
+    11,
+    6
+   ]
+  },
+  {
+   "kind": "rock_cluster",
+   "cell": [
+    16,
+    4
+   ]
+  }
+ ],
+ "units": [
+  {
+   "id": "zhaoyun",
+   "name": "조운",
+   "side": "player",
+   "glb": "unit_xiahoudun.glb",
+   "tile": [
+    5,
+    13
+   ],
+   "yaw": 1.5708,
+   "move": 7,
+   "hp": 190,
+   "atk": 44,
+   "troop": "cavalry",
+   "traits_add": [
+    "ilsin"
+   ]
+  },
+  {
+   "id": "zhangfei",
+   "name": "장비",
+   "side": "player",
+   "glb": "unit_guanyu.glb",
+   "tile": [
+    33,
+    12
+   ],
+   "yaw": -1.5708,
+   "move": 4,
+   "hp": 185,
+   "atk": 44,
+   "troop": "halberd"
+  },
+  {
+   "id": "jianyong",
+   "name": "간옹",
+   "side": "player",
+   "glb": "unit_yellowturban.glb",
+   "tile": [
+    16,
+    14
+   ],
+   "yaw": -1.5708,
+   "move": 4,
+   "hp": 100,
+   "atk": 28,
+   "range": 2,
+   "troop": "strategist"
+  },
+  {
+   "id": "mizhu",
+   "name": "미축",
+   "side": "player",
+   "glb": "unit_xiahoudun.glb",
+   "tile": [
+    18,
+    13
+   ],
+   "yaw": -1.5708,
+   "move": 5,
+   "hp": 130,
+   "atk": 30,
+   "troop": "spear"
+  },
+  {
+   "id": "mifang",
+   "name": "미방",
+   "side": "player",
+   "glb": "unit_guanyu.glb",
+   "tile": [
+    15,
+    13
+   ],
+   "yaw": -1.5708,
+   "move": 5,
+   "hp": 120,
+   "atk": 30,
+   "range": 2,
+   "troop": "bow"
+  },
+  {
+   "id": "shu_guard1",
+   "name": "유비군 호위병",
+   "side": "player",
+   "glb": "unit_xiahoudun.glb",
+   "tile": [
+    17,
+    12
+   ],
+   "yaw": -1.5708,
+   "move": 5,
+   "hp": 110,
+   "atk": 26,
+   "troop": "heavy"
+  },
+  {
+   "id": "shu_guard2",
+   "name": "유비군 호위병",
+   "side": "player",
+   "glb": "unit_xiahoudun.glb",
+   "tile": [
+    36,
+    12
+   ],
+   "yaw": -1.5708,
+   "move": 5,
+   "hp": 110,
+   "atk": 26,
+   "troop": "spear"
+  },
+  {
+   "id": "caocao",
+   "name": "조조",
+   "side": "enemy",
+   "glb": "unit_caocao.glb",
+   "tile": [
+    5,
+    5
+   ],
+   "yaw": 1.5708,
+   "move": 6,
+   "hp": 170,
+   "atk": 36,
+   "hold": true,
+   "troop": "cavalry"
+  },
+  {
+   "id": "xuchu",
+   "name": "허저",
+   "side": "enemy",
+   "glb": "unit_xiahoudun.glb",
+   "tile": [
+    6,
+    6
+   ],
+   "yaw": 1.5708,
+   "move": 4,
+   "hp": 185,
+   "atk": 42,
+   "hold": true,
+   "troop": "heavy"
+  },
+  {
+   "id": "caochun",
+   "name": "조순",
+   "side": "enemy",
+   "glb": "unit_caocao.glb",
+   "tile": [
+    2,
+    13
+   ],
+   "yaw": 1.5708,
+   "move": 6,
+   "hp": 175,
+   "atk": 40,
+   "troop": "cavalry"
+  },
+  {
+   "id": "xiahouen",
+   "name": "하후은",
+   "side": "enemy",
+   "glb": "unit_caocao.glb",
+   "tile": [
+    7,
+    14
+   ],
+   "yaw": 1.5708,
+   "move": 6,
+   "hp": 140,
+   "atk": 34,
+   "troop": "cavalry"
+  },
+  {
+   "id": "e4",
+   "name": "호표기",
+   "side": "enemy",
+   "glb": "unit_caocao.glb",
+   "tile": [
+    1,
+    11
+   ],
+   "yaw": 1.5708,
+   "move": 6,
+   "hp": 100,
+   "atk": 30,
+   "troop": "cavalry"
+  },
+  {
+   "id": "e5",
+   "name": "호표기",
+   "side": "enemy",
+   "glb": "unit_caocao.glb",
+   "tile": [
+    1,
+    15
+   ],
+   "yaw": 1.5708,
+   "move": 6,
+   "hp": 100,
+   "atk": 30,
+   "troop": "cavalry"
+  },
+  {
+   "id": "e6",
+   "name": "호표기",
+   "side": "enemy",
+   "glb": "unit_caocao.glb",
+   "tile": [
+    4,
+    10
+   ],
+   "yaw": 1.5708,
+   "move": 6,
+   "hp": 100,
+   "atk": 30,
+   "troop": "cavalry"
+  },
+  {
+   "id": "e7",
+   "name": "호표기",
+   "side": "enemy",
+   "glb": "unit_caocao.glb",
+   "tile": [
+    3,
+    16
+   ],
+   "yaw": 1.5708,
+   "move": 6,
+   "hp": 100,
+   "atk": 30,
+   "troop": "cavalry"
+  },
+  {
+   "id": "e8",
+   "name": "호표기",
+   "side": "enemy",
+   "glb": "unit_caocao.glb",
+   "tile": [
+    0,
+    13
+   ],
+   "yaw": 1.5708,
+   "move": 6,
+   "hp": 100,
+   "atk": 30,
+   "troop": "cavalry"
+  },
+  {
+   "id": "chunyudao",
+   "name": "순우도",
+   "side": "enemy",
+   "glb": "unit_caocao.glb",
+   "tile": [
+    12,
+    13
+   ],
+   "yaw": 1.5708,
+   "move": 6,
+   "hp": 140,
+   "atk": 34,
+   "troop": "cavalry"
+  },
+  {
+   "id": "wenpin",
+   "name": "문빙",
+   "side": "enemy",
+   "glb": "unit_caocao.glb",
+   "tile": [
+    21,
+    12
+   ],
+   "yaw": 1.5708,
+   "move": 4,
+   "hp": 165,
+   "atk": 38,
+   "troop": "spear"
+  },
+  {
+   "id": "zhanghe",
+   "name": "장합",
+   "side": "enemy",
+   "glb": "unit_caocao.glb",
+   "tile": [
+    25,
+    14
+   ],
+   "yaw": 1.5708,
+   "move": 4,
+   "hp": 170,
+   "atk": 40,
+   "troop": "spear"
+  },
+  {
+   "id": "e12",
+   "name": "조조군 창병",
+   "side": "enemy",
+   "glb": "unit_xiahoudun.glb",
+   "tile": [
+    22,
+    14
+   ],
+   "yaw": 1.5708,
+   "move": 4,
+   "hp": 90,
+   "atk": 26,
+   "troop": "spear"
+  },
+  {
+   "id": "e13",
+   "name": "조조군 창병",
+   "side": "enemy",
+   "glb": "unit_xiahoudun.glb",
+   "tile": [
+    20,
+    10
+   ],
+   "yaw": 1.5708,
+   "move": 4,
+   "hp": 90,
+   "atk": 26,
+   "troop": "spear"
+  },
+  {
+   "id": "e14",
+   "name": "조조군 궁병",
+   "side": "enemy",
+   "glb": "unit_guanyu.glb",
+   "tile": [
+    13,
+    5
+   ],
+   "yaw": 1.5708,
+   "move": 4,
+   "hp": 70,
+   "atk": 24,
+   "range": 2,
+   "troop": "bow",
+   "hold": true
+  },
+  {
+   "id": "e15",
+   "name": "조조군 궁병",
+   "side": "enemy",
+   "glb": "unit_guanyu.glb",
+   "tile": [
+    15,
+    5
+   ],
+   "yaw": 1.5708,
+   "move": 4,
+   "hp": 70,
+   "atk": 24,
+   "range": 2,
+   "troop": "bow",
+   "hold": true
+  },
+  {
+   "id": "e16",
+   "name": "조조군 궁병",
+   "side": "enemy",
+   "glb": "unit_guanyu.glb",
+   "tile": [
+    17,
+    5
+   ],
+   "yaw": 1.5708,
+   "move": 4,
+   "hp": 70,
+   "atk": 24,
+   "range": 2,
+   "troop": "bow",
+   "hold": true
+  },
+  {
+   "id": "e17",
+   "name": "조조군 궁병",
+   "side": "enemy",
+   "glb": "unit_guanyu.glb",
+   "tile": [
+    27,
+    18
+   ],
+   "yaw": 1.5708,
+   "move": 4,
+   "hp": 70,
+   "atk": 24,
+   "range": 2,
+   "troop": "bow",
+   "hold": true
+  },
+  {
+   "id": "e18",
+   "name": "조조군 궁병",
+   "side": "enemy",
+   "glb": "unit_guanyu.glb",
+   "tile": [
+    24,
+    9
+   ],
+   "yaw": 1.5708,
+   "move": 4,
+   "hp": 70,
+   "atk": 24,
+   "range": 2,
+   "troop": "bow",
+   "hold": true
+  }
+ ]
+}

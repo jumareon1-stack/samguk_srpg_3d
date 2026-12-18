@@ -1,0 +1,892 @@
+{
+ "_doc": "병과 견본: 기존 8 + 특수 19 병과. 각 병과마다 위 = 장수 분대, 아래 = 일반 부대. 아군(청)/적군(적) 번갈아. 1줄: 보병·중보병·도부수·궁병·기병·기마궁병·책사·농민군·노병 / 2줄: 연노병·선등사·호표기·청주병·함진영·대극사·백마의종·서량철기·오환돌기 / 3줄: 백이병·무당비군·단양병·수군·등갑병·상병·수송대·목우유마·황제 어가",
+ "name": "병과 견본",
+ "cols": 21,
+ "rows": 17,
+ "tile_size": 1,
+ "origin": [
+  0,
+  0,
+  0
+ ],
+ "backdrop": "grand_plains_mountains",
+ "objective": "병과 견본 (왼쪽→오른쪽, 위 장수 / 아래 부대)",
+ "camera": {
+  "focus": [
+   10,
+   8
+  ],
+  "zoom": 30
+ },
+ "field": {
+  "legend": {
+   "g": [
+    "grass",
+    0
+   ],
+   "r": [
+    "road",
+    0
+   ]
+  },
+  "rows": [
+   "ggggggggggggggggggggg",
+   "ggggggggggggggggggggg",
+   "ggggggggggggggggggggg",
+   "ggggggggggggggggggggg",
+   "ggggggggggggggggggggg",
+   "ggggggggggggggggggggg",
+   "ggggggggggggggggggggg",
+   "ggggggggggggggggggggg",
+   "ggggggggggggggggggggg",
+   "ggggggggggggggggggggg",
+   "ggggggggggggggggggggg",
+   "ggggggggggggggggggggg",
+   "ggggggggggggggggggggg",
+   "ggggggggggggggggggggg",
+   "ggggggggggggggggggggg",
+   "ggggggggggggggggggggg",
+   "ggggggggggggggggggggg"
+  ]
+ },
+ "structures": [],
+ "units": [
+  {
+   "id": "spear_g",
+   "name": "보병 장수",
+   "side": "player",
+   "glb": "unit_xiahoudun.glb",
+   "troop": "spear",
+   "general": true,
+   "tile": [
+    2,
+    2
+   ],
+   "yaw": 1.0,
+   "move": 5,
+   "hp": 100,
+   "atk": 30
+  },
+  {
+   "id": "spear_b",
+   "name": "보병 부대",
+   "side": "player",
+   "troop": "spear",
+   "general": false,
+   "tile": [
+    2,
+    4
+   ],
+   "yaw": 1.0,
+   "move": 4,
+   "hp": 80,
+   "atk": 24
+  },
+  {
+   "id": "heavy_g",
+   "name": "중보병 장수",
+   "side": "enemy",
+   "glb": "unit_guanyu.glb",
+   "troop": "heavy",
+   "general": true,
+   "tile": [
+    4,
+    2
+   ],
+   "yaw": 1.0,
+   "move": 5,
+   "hp": 100,
+   "atk": 30
+  },
+  {
+   "id": "heavy_b",
+   "name": "중보병 부대",
+   "side": "enemy",
+   "troop": "heavy",
+   "general": false,
+   "tile": [
+    4,
+    4
+   ],
+   "yaw": 1.0,
+   "move": 4,
+   "hp": 80,
+   "atk": 24
+  },
+  {
+   "id": "halberd_g",
+   "name": "도부수 장수",
+   "side": "player",
+   "glb": "unit_xiahoudun.glb",
+   "troop": "halberd",
+   "general": true,
+   "tile": [
+    6,
+    2
+   ],
+   "yaw": 1.0,
+   "move": 5,
+   "hp": 100,
+   "atk": 30
+  },
+  {
+   "id": "halberd_b",
+   "name": "도부수 부대",
+   "side": "player",
+   "troop": "halberd",
+   "general": false,
+   "tile": [
+    6,
+    4
+   ],
+   "yaw": 1.0,
+   "move": 4,
+   "hp": 80,
+   "atk": 24
+  },
+  {
+   "id": "bow_g",
+   "name": "궁병 장수",
+   "side": "enemy",
+   "glb": "unit_guanyu.glb",
+   "troop": "bow",
+   "general": true,
+   "tile": [
+    8,
+    2
+   ],
+   "yaw": 1.0,
+   "move": 5,
+   "hp": 100,
+   "atk": 30
+  },
+  {
+   "id": "bow_b",
+   "name": "궁병 부대",
+   "side": "enemy",
+   "troop": "bow",
+   "general": false,
+   "tile": [
+    8,
+    4
+   ],
+   "yaw": 1.0,
+   "move": 4,
+   "hp": 80,
+   "atk": 24
+  },
+  {
+   "id": "cavalry_g",
+   "name": "기병 장수",
+   "side": "player",
+   "glb": "unit_xiahoudun.glb",
+   "troop": "cavalry",
+   "general": true,
+   "tile": [
+    10,
+    2
+   ],
+   "yaw": 1.0,
+   "move": 5,
+   "hp": 100,
+   "atk": 30
+  },
+  {
+   "id": "cavalry_b",
+   "name": "기병 부대",
+   "side": "player",
+   "troop": "cavalry",
+   "general": false,
+   "tile": [
+    10,
+    4
+   ],
+   "yaw": 1.0,
+   "move": 4,
+   "hp": 80,
+   "atk": 24
+  },
+  {
+   "id": "horse_bow_g",
+   "name": "기마궁병 장수",
+   "side": "enemy",
+   "glb": "unit_guanyu.glb",
+   "troop": "horse_bow",
+   "general": true,
+   "tile": [
+    12,
+    2
+   ],
+   "yaw": 1.0,
+   "move": 5,
+   "hp": 100,
+   "atk": 30
+  },
+  {
+   "id": "horse_bow_b",
+   "name": "기마궁병 부대",
+   "side": "enemy",
+   "troop": "horse_bow",
+   "general": false,
+   "tile": [
+    12,
+    4
+   ],
+   "yaw": 1.0,
+   "move": 4,
+   "hp": 80,
+   "atk": 24
+  },
+  {
+   "id": "strategist_g",
+   "name": "책사 장수",
+   "side": "player",
+   "glb": "unit_xiahoudun.glb",
+   "troop": "strategist",
+   "general": true,
+   "tile": [
+    14,
+    2
+   ],
+   "yaw": 1.0,
+   "move": 5,
+   "hp": 100,
+   "atk": 30
+  },
+  {
+   "id": "strategist_b",
+   "name": "책사 부대",
+   "side": "player",
+   "troop": "strategist",
+   "general": false,
+   "tile": [
+    14,
+    4
+   ],
+   "yaw": 1.0,
+   "move": 4,
+   "hp": 80,
+   "atk": 24
+  },
+  {
+   "id": "peasant_g",
+   "name": "농민군 장수",
+   "side": "enemy",
+   "glb": "unit_guanyu.glb",
+   "troop": "peasant",
+   "general": true,
+   "tile": [
+    16,
+    2
+   ],
+   "yaw": 1.0,
+   "move": 5,
+   "hp": 100,
+   "atk": 30
+  },
+  {
+   "id": "peasant_b",
+   "name": "농민군 부대",
+   "side": "enemy",
+   "troop": "peasant",
+   "general": false,
+   "tile": [
+    16,
+    4
+   ],
+   "yaw": 1.0,
+   "move": 4,
+   "hp": 80,
+   "atk": 24
+  },
+  {
+   "id": "crossbow_g",
+   "name": "노병 장수",
+   "side": "player",
+   "glb": "unit_xiahoudun.glb",
+   "troop": "crossbow",
+   "general": true,
+   "tile": [
+    18,
+    2
+   ],
+   "yaw": 1.0,
+   "move": 5,
+   "hp": 100,
+   "atk": 30
+  },
+  {
+   "id": "crossbow_b",
+   "name": "노병 부대",
+   "side": "player",
+   "troop": "crossbow",
+   "general": false,
+   "tile": [
+    18,
+    4
+   ],
+   "yaw": 1.0,
+   "move": 4,
+   "hp": 80,
+   "atk": 24
+  },
+  {
+   "id": "liannu_g",
+   "name": "연노병 장수",
+   "side": "enemy",
+   "glb": "unit_guanyu.glb",
+   "troop": "liannu",
+   "general": true,
+   "tile": [
+    2,
+    7
+   ],
+   "yaw": 1.0,
+   "move": 5,
+   "hp": 100,
+   "atk": 30
+  },
+  {
+   "id": "liannu_b",
+   "name": "연노병 부대",
+   "side": "enemy",
+   "troop": "liannu",
+   "general": false,
+   "tile": [
+    2,
+    9
+   ],
+   "yaw": 1.0,
+   "move": 4,
+   "hp": 80,
+   "atk": 24
+  },
+  {
+   "id": "xiandeng_g",
+   "name": "선등사 장수",
+   "side": "player",
+   "glb": "unit_xiahoudun.glb",
+   "troop": "xiandeng",
+   "general": true,
+   "tile": [
+    4,
+    7
+   ],
+   "yaw": 1.0,
+   "move": 5,
+   "hp": 100,
+   "atk": 30
+  },
+  {
+   "id": "xiandeng_b",
+   "name": "선등사 부대",
+   "side": "player",
+   "troop": "xiandeng",
+   "general": false,
+   "tile": [
+    4,
+    9
+   ],
+   "yaw": 1.0,
+   "move": 4,
+   "hp": 80,
+   "atk": 24
+  },
+  {
+   "id": "tiger_cav_g",
+   "name": "호표기 장수",
+   "side": "enemy",
+   "glb": "unit_guanyu.glb",
+   "troop": "tiger_cav",
+   "general": true,
+   "tile": [
+    6,
+    7
+   ],
+   "yaw": 1.0,
+   "move": 5,
+   "hp": 100,
+   "atk": 30
+  },
+  {
+   "id": "tiger_cav_b",
+   "name": "호표기 부대",
+   "side": "enemy",
+   "troop": "tiger_cav",
+   "general": false,
+   "tile": [
+    6,
+    9
+   ],
+   "yaw": 1.0,
+   "move": 4,
+   "hp": 80,
+   "atk": 24
+  },
+  {
+   "id": "qingzhou_g",
+   "name": "청주병 장수",
+   "side": "player",
+   "glb": "unit_xiahoudun.glb",
+   "troop": "qingzhou",
+   "general": true,
+   "tile": [
+    8,
+    7
+   ],
+   "yaw": 1.0,
+   "move": 5,
+   "hp": 100,
+   "atk": 30
+  },
+  {
+   "id": "qingzhou_b",
+   "name": "청주병 부대",
+   "side": "player",
+   "troop": "qingzhou",
+   "general": false,
+   "tile": [
+    8,
+    9
+   ],
+   "yaw": 1.0,
+   "move": 4,
+   "hp": 80,
+   "atk": 24
+  },
+  {
+   "id": "xianzhen_g",
+   "name": "함진영 장수",
+   "side": "enemy",
+   "glb": "unit_guanyu.glb",
+   "troop": "xianzhen",
+   "general": true,
+   "tile": [
+    10,
+    7
+   ],
+   "yaw": 1.0,
+   "move": 5,
+   "hp": 100,
+   "atk": 30
+  },
+  {
+   "id": "xianzhen_b",
+   "name": "함진영 부대",
+   "side": "enemy",
+   "troop": "xianzhen",
+   "general": false,
+   "tile": [
+    10,
+    9
+   ],
+   "yaw": 1.0,
+   "move": 4,
+   "hp": 80,
+   "atk": 24
+  },
+  {
+   "id": "daji_g",
+   "name": "대극사 장수",
+   "side": "player",
+   "glb": "unit_xiahoudun.glb",
+   "troop": "daji",
+   "general": true,
+   "tile": [
+    12,
+    7
+   ],
+   "yaw": 1.0,
+   "move": 5,
+   "hp": 100,
+   "atk": 30
+  },
+  {
+   "id": "daji_b",
+   "name": "대극사 부대",
+   "side": "player",
+   "troop": "daji",
+   "general": false,
+   "tile": [
+    12,
+    9
+   ],
+   "yaw": 1.0,
+   "move": 4,
+   "hp": 80,
+   "atk": 24
+  },
+  {
+   "id": "baima_g",
+   "name": "백마의종 장수",
+   "side": "enemy",
+   "glb": "unit_guanyu.glb",
+   "troop": "baima",
+   "general": true,
+   "tile": [
+    14,
+    7
+   ],
+   "yaw": 1.0,
+   "move": 5,
+   "hp": 100,
+   "atk": 30
+  },
+  {
+   "id": "baima_b",
+   "name": "백마의종 부대",
+   "side": "enemy",
+   "troop": "baima",
+   "general": false,
+   "tile": [
+    14,
+    9
+   ],
+   "yaw": 1.0,
+   "move": 4,
+   "hp": 80,
+   "atk": 24
+  },
+  {
+   "id": "xiliang_cav_g",
+   "name": "서량철기 장수",
+   "side": "player",
+   "glb": "unit_xiahoudun.glb",
+   "troop": "xiliang_cav",
+   "general": true,
+   "tile": [
+    16,
+    7
+   ],
+   "yaw": 1.0,
+   "move": 5,
+   "hp": 100,
+   "atk": 30
+  },
+  {
+   "id": "xiliang_cav_b",
+   "name": "서량철기 부대",
+   "side": "player",
+   "troop": "xiliang_cav",
+   "general": false,
+   "tile": [
+    16,
+    9
+   ],
+   "yaw": 1.0,
+   "move": 4,
+   "hp": 80,
+   "atk": 24
+  },
+  {
+   "id": "wuhuan_cav_g",
+   "name": "오환돌기 장수",
+   "side": "enemy",
+   "glb": "unit_guanyu.glb",
+   "troop": "wuhuan_cav",
+   "general": true,
+   "tile": [
+    18,
+    7
+   ],
+   "yaw": 1.0,
+   "move": 5,
+   "hp": 100,
+   "atk": 30
+  },
+  {
+   "id": "wuhuan_cav_b",
+   "name": "오환돌기 부대",
+   "side": "enemy",
+   "troop": "wuhuan_cav",
+   "general": false,
+   "tile": [
+    18,
+    9
+   ],
+   "yaw": 1.0,
+   "move": 4,
+   "hp": 80,
+   "atk": 24
+  },
+  {
+   "id": "baier_g",
+   "name": "백이병 장수",
+   "side": "player",
+   "glb": "unit_xiahoudun.glb",
+   "troop": "baier",
+   "general": true,
+   "tile": [
+    2,
+    12
+   ],
+   "yaw": 1.0,
+   "move": 5,
+   "hp": 100,
+   "atk": 30
+  },
+  {
+   "id": "baier_b",
+   "name": "백이병 부대",
+   "side": "player",
+   "troop": "baier",
+   "general": false,
+   "tile": [
+    2,
+    14
+   ],
+   "yaw": 1.0,
+   "move": 4,
+   "hp": 80,
+   "atk": 24
+  },
+  {
+   "id": "wudang_g",
+   "name": "무당비군 장수",
+   "side": "enemy",
+   "glb": "unit_guanyu.glb",
+   "troop": "wudang",
+   "general": true,
+   "tile": [
+    4,
+    12
+   ],
+   "yaw": 1.0,
+   "move": 5,
+   "hp": 100,
+   "atk": 30
+  },
+  {
+   "id": "wudang_b",
+   "name": "무당비군 부대",
+   "side": "enemy",
+   "troop": "wudang",
+   "general": false,
+   "tile": [
+    4,
+    14
+   ],
+   "yaw": 1.0,
+   "move": 4,
+   "hp": 80,
+   "atk": 24
+  },
+  {
+   "id": "danyang_g",
+   "name": "단양병 장수",
+   "side": "player",
+   "glb": "unit_xiahoudun.glb",
+   "troop": "danyang",
+   "general": true,
+   "tile": [
+    6,
+    12
+   ],
+   "yaw": 1.0,
+   "move": 5,
+   "hp": 100,
+   "atk": 30
+  },
+  {
+   "id": "danyang_b",
+   "name": "단양병 부대",
+   "side": "player",
+   "troop": "danyang",
+   "general": false,
+   "tile": [
+    6,
+    14
+   ],
+   "yaw": 1.0,
+   "move": 4,
+   "hp": 80,
+   "atk": 24
+  },
+  {
+   "id": "naval_g",
+   "name": "수군 장수",
+   "side": "enemy",
+   "glb": "unit_guanyu.glb",
+   "troop": "naval",
+   "general": true,
+   "tile": [
+    8,
+    12
+   ],
+   "yaw": 1.0,
+   "move": 5,
+   "hp": 100,
+   "atk": 30
+  },
+  {
+   "id": "naval_b",
+   "name": "수군 부대",
+   "side": "enemy",
+   "troop": "naval",
+   "general": false,
+   "tile": [
+    8,
+    14
+   ],
+   "yaw": 1.0,
+   "move": 4,
+   "hp": 80,
+   "atk": 24
+  },
+  {
+   "id": "rattan_g",
+   "name": "등갑병 장수",
+   "side": "player",
+   "glb": "unit_xiahoudun.glb",
+   "troop": "rattan",
+   "general": true,
+   "tile": [
+    10,
+    12
+   ],
+   "yaw": 1.0,
+   "move": 5,
+   "hp": 100,
+   "atk": 30
+  },
+  {
+   "id": "rattan_b",
+   "name": "등갑병 부대",
+   "side": "player",
+   "troop": "rattan",
+   "general": false,
+   "tile": [
+    10,
+    14
+   ],
+   "yaw": 1.0,
+   "move": 4,
+   "hp": 80,
+   "atk": 24
+  },
+  {
+   "id": "elephant_g",
+   "name": "상병 장수",
+   "side": "enemy",
+   "glb": "unit_guanyu.glb",
+   "troop": "elephant",
+   "general": true,
+   "tile": [
+    12,
+    12
+   ],
+   "yaw": 1.0,
+   "move": 5,
+   "hp": 100,
+   "atk": 30
+  },
+  {
+   "id": "elephant_b",
+   "name": "상병 부대",
+   "side": "enemy",
+   "troop": "elephant",
+   "general": false,
+   "tile": [
+    12,
+    14
+   ],
+   "yaw": 1.0,
+   "move": 4,
+   "hp": 80,
+   "atk": 24
+  },
+  {
+   "id": "supply_g",
+   "name": "수송대 장수",
+   "side": "player",
+   "glb": "unit_xiahoudun.glb",
+   "troop": "supply",
+   "general": true,
+   "tile": [
+    14,
+    12
+   ],
+   "yaw": 1.0,
+   "move": 5,
+   "hp": 100,
+   "atk": 30
+  },
+  {
+   "id": "supply_b",
+   "name": "수송대 부대",
+   "side": "player",
+   "troop": "supply",
+   "general": false,
+   "tile": [
+    14,
+    14
+   ],
+   "yaw": 1.0,
+   "move": 4,
+   "hp": 80,
+   "atk": 24
+  },
+  {
+   "id": "muniu_g",
+   "name": "목우유마 장수",
+   "side": "enemy",
+   "glb": "unit_guanyu.glb",
+   "troop": "muniu",
+   "general": true,
+   "tile": [
+    16,
+    12
+   ],
+   "yaw": 1.0,
+   "move": 5,
+   "hp": 100,
+   "atk": 30
+  },
+  {
+   "id": "muniu_b",
+   "name": "목우유마 부대",
+   "side": "enemy",
+   "troop": "muniu",
+   "general": false,
+   "tile": [
+    16,
+    14
+   ],
+   "yaw": 1.0,
+   "move": 4,
+   "hp": 80,
+   "atk": 24
+  },
+  {
+   "id": "emperor_g",
+   "name": "황제 어가 장수",
+   "side": "player",
+   "glb": "unit_xiahoudun.glb",
+   "troop": "emperor",
+   "general": true,
+   "tile": [
+    18,
+    12
+   ],
+   "yaw": 1.0,
+   "move": 5,
+   "hp": 100,
+   "atk": 30
+  },
+  {
+   "id": "emperor_b",
+   "name": "황제 어가 부대",
+   "side": "player",
+   "troop": "emperor",
+   "general": false,
+   "tile": [
+    18,
+    14
+   ],
+   "yaw": 1.0,
+   "move": 4,
+   "hp": 80,
+   "atk": 24
+  }
+ ]
+}

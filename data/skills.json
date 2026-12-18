@@ -1,0 +1,2401 @@
+{
+ "_doc": "스킬 (docs/성장_특성_스킬_장비.md 3장). 장수는 배운 스킬(learn 조건) 중 3종을 장착한다. passive: effect 는 특성과 같은 수정자. active: 전투 명령 — target(enemy 적 / ally 아군 / self 자신 / cell 칸) shape(single 하나 / radius 반경 / line 직선 / cone 부채꼴) range [최소, 최대] radius length cooldown(라운드) uses(전투당, 0=무제한) effects[] classes(쓸 수 있는 병과) dash(대상 곁으로 달려감). tactic 이 있으면 data/tactics.json 의 계책을 쓴다(책사 병종은 모든 계책을 늘 가진다).",
+ "_schema": {
+  "effects": {
+   "damage": "피해: power(공격 배율) pierce(방어 무시) element(fire/thunder) kill_fear(쓰러뜨리면 반경 공포)",
+   "status": "상태: status turns chance int_based(지력 차로 명중)",
+   "knockback": "밀어내기: cells collide(막히면 충돌 피해 비율)",
+   "pull": "끌어오기: cells",
+   "heal": "회복: amount(최대 HP 비율)",
+   "cleanse": "상태 이상 해제",
+   "morale": "사기: amount",
+   "self_status": "자신에게 상태",
+   "self_heal": "자신 회복",
+   "self_damage": "자신 HP 깎음",
+   "area_status": "대상 둘레 radius 적 상태"
+  },
+  "learn": {
+   "lv": "장수 레벨",
+   "stat": "능력치 하한 {war: 70}",
+   "apt": "병종 적성 하한 {cavalry: 'A'}",
+   "unique": "이 장수만"
+  }
+ },
+ "skills": [
+  {
+   "id": "p_yeongyeok",
+   "name": "연격",
+   "hanja": "連擊",
+   "type": "passive",
+   "description": "공격할 때 30% 확률로 한 번 더 친다(60%).",
+   "effect": [
+    {
+     "stat": "double_strike",
+     "op": "chance",
+     "value": 0.3,
+     "params": {
+      "mult": 0.6
+     }
+    }
+   ],
+   "learn": {
+    "lv": 5,
+    "stat": {
+     "war": 70
+    }
+   }
+  },
+  {
+   "id": "p_yeokseup",
+   "name": "역습",
+   "hanja": "逆襲",
+   "type": "passive",
+   "description": "반격 배율 0.8.",
+   "effect": [
+    {
+     "stat": "counter_mult",
+     "op": "set",
+     "value": 0.8
+    }
+   ],
+   "learn": {
+    "lv": 1,
+    "stat": {
+     "war": 65
+    }
+   }
+  },
+  {
+   "id": "p_seonje",
+   "name": "선제",
+   "hanja": "先制",
+   "type": "passive",
+   "description": "근접 공격을 받으면 먼저 받아친다.",
+   "effect": [
+    {
+     "stat": "first_strike",
+     "op": "flag",
+     "value": true
+    }
+   ],
+   "learn": {
+    "lv": 10,
+    "stat": {
+     "war": 80
+    }
+   }
+  },
+  {
+   "id": "p_heupgi",
+   "name": "흡기",
+   "hanja": "吸氣",
+   "type": "passive",
+   "description": "준 피해의 15%를 HP로 회복.",
+   "effect": [
+    {
+     "stat": "lifesteal",
+     "op": "add",
+     "value": 0.15
+    }
+   ],
+   "learn": {
+    "lv": 5,
+    "stat": {
+     "war": 75
+    }
+   }
+  },
+  {
+   "id": "p_hyeopgong",
+   "name": "협공",
+   "hanja": "挾攻",
+   "type": "passive",
+   "description": "아군 둘 이상이 둘러싼 적에게 필살 +20%p.",
+   "effect": [
+    {
+     "stat": "crit",
+     "op": "add",
+     "value": 0.2,
+     "when": {
+      "target_surrounded": 2
+     }
+    }
+   ],
+   "learn": {
+    "lv": 1,
+    "stat": {
+     "lead": 60
+    }
+   }
+  },
+  {
+   "id": "p_singyeong",
+   "name": "신경",
+   "hanja": "身輕",
+   "type": "passive",
+   "description": "12% 확률로 공격을 피한다.",
+   "effect": [
+    {
+     "stat": "evade",
+     "op": "chance",
+     "value": 0.12
+    }
+   ],
+   "learn": {
+    "lv": 5,
+    "stat": {
+     "war": 70
+    }
+   }
+  },
+  {
+   "id": "p_gwantong",
+   "name": "관통",
+   "hanja": "貫通",
+   "type": "passive",
+   "description": "근접 공격이 40% 확률로 뒤의 적도 꿰뚫는다(50%).",
+   "effect": [
+    {
+     "stat": "pierce_through",
+     "op": "chance",
+     "value": 0.4,
+     "params": {
+      "mult": 0.5
+     }
+    }
+   ],
+   "learn": {
+    "lv": 5,
+    "apt": {
+     "polearm": "A"
+    }
+   },
+   "classes": [
+    "infantry",
+    "polearm",
+    "cavalry",
+    "heavy"
+   ]
+  },
+  {
+   "id": "p_dokin",
+   "name": "독인",
+   "hanja": "毒刃",
+   "type": "passive",
+   "description": "공격한 적을 25% 확률로 중독(3라운드).",
+   "effect": [
+    {
+     "stat": "inflict",
+     "op": "chance",
+     "value": 0.25,
+     "when": {
+      "status": "poison",
+      "attacking": true
+     },
+     "params": {
+      "turns": 3
+     }
+    }
+   ],
+   "learn": {
+    "lv": 5,
+    "stat": {
+     "int": 60
+    }
+   }
+  },
+  {
+   "id": "p_wita",
+   "name": "위타",
+   "hanja": "威打",
+   "type": "passive",
+   "description": "공격한 적을 20% 확률로 공포(1라운드).",
+   "effect": [
+    {
+     "stat": "inflict",
+     "op": "chance",
+     "value": 0.2,
+     "when": {
+      "status": "fear",
+      "attacking": true
+     },
+     "params": {
+      "turns": 1
+     }
+    }
+   ],
+   "learn": {
+    "lv": 1,
+    "stat": {
+     "war": 80
+    }
+   }
+  },
+  {
+   "id": "p_nangyeok",
+   "name": "난격",
+   "hanja": "亂擊",
+   "type": "passive",
+   "description": "공격한 적을 12% 확률로 혼란(1라운드).",
+   "effect": [
+    {
+     "stat": "inflict",
+     "op": "chance",
+     "value": 0.12,
+     "when": {
+      "status": "confuse",
+      "attacking": true
+     },
+     "params": {
+      "turns": 1
+     }
+    }
+   ],
+   "learn": {
+    "lv": 10,
+    "stat": {
+     "int": 70
+    }
+   }
+  },
+  {
+   "id": "p_junggyeok",
+   "name": "중격",
+   "hanja": "重擊",
+   "type": "passive",
+   "description": "근접 공격이 10% 확률로 기절(1라운드).",
+   "effect": [
+    {
+     "stat": "inflict",
+     "op": "chance",
+     "value": 0.1,
+     "when": {
+      "status": "stun",
+      "attacking": true,
+      "troop_class": [
+       "infantry",
+       "heavy",
+       "polearm",
+       "cavalry",
+       "naval",
+       "beast",
+       "militia"
+      ]
+     },
+     "params": {
+      "turns": 1
+     }
+    }
+   ],
+   "learn": {
+    "lv": 10,
+    "stat": {
+     "war": 85
+    }
+   }
+  },
+  {
+   "id": "p_seungse",
+   "name": "승세",
+   "hanja": "乘勢",
+   "type": "passive",
+   "description": "적을 쓰러뜨리면 공격 상승(2라운드).",
+   "effect": [
+    {
+     "stat": "kill_status",
+     "op": "set",
+     "value": "atk_up",
+     "params": {
+      "turns": 2
+     }
+    }
+   ],
+   "learn": {
+    "lv": 1,
+    "stat": {
+     "war": 60
+    }
+   }
+  },
+  {
+   "id": "p_cheolgap",
+   "name": "철갑",
+   "hanja": "鐵甲",
+   "type": "passive",
+   "description": "방어 +0.08.",
+   "effect": [
+    {
+     "stat": "def",
+     "op": "add",
+     "value": 0.08
+    }
+   ],
+   "learn": {
+    "lv": 1,
+    "stat": {
+     "lead": 60
+    }
+   }
+  },
+  {
+   "id": "p_hyeongeuk",
+   "name": "형극",
+   "hanja": "荊棘",
+   "type": "passive",
+   "description": "받은 근접 피해의 15%를 되돌려 준다.",
+   "effect": [
+    {
+     "stat": "reflect",
+     "op": "add",
+     "value": 0.15
+    }
+   ],
+   "learn": {
+    "lv": 5,
+    "stat": {
+     "lead": 70
+    }
+   }
+  },
+  {
+   "id": "p_jaesaeng",
+   "name": "재생",
+   "hanja": "再生",
+   "type": "passive",
+   "description": "라운드마다 HP 5% 회복.",
+   "effect": [
+    {
+     "stat": "heal_round",
+     "op": "add",
+     "value": 0.05
+    }
+   ],
+   "learn": {
+    "lv": 5,
+    "stat": {
+     "pol": 60
+    }
+   }
+  },
+  {
+   "id": "p_ganggung",
+   "name": "강궁",
+   "hanja": "强弓",
+   "type": "passive",
+   "description": "원거리 공격 +12%.",
+   "effect": [
+    {
+     "stat": "atk",
+     "op": "mul",
+     "value": 1.12,
+     "when": {
+      "troop_class": [
+       "archer",
+       "crossbow",
+       "horse_archer"
+      ]
+     }
+    }
+   ],
+   "learn": {
+    "lv": 1,
+    "apt": {
+     "archer": "B"
+    }
+   },
+   "classes": [
+    "archer",
+    "crossbow",
+    "horse_archer"
+   ]
+  },
+  {
+   "id": "p_dolpa",
+   "name": "돌파",
+   "hanja": "突破",
+   "type": "passive",
+   "description": "방어 15% 무시.",
+   "effect": [
+    {
+     "stat": "pierce",
+     "op": "add",
+     "value": 0.15
+    }
+   ],
+   "learn": {
+    "lv": 5,
+    "stat": {
+     "war": 75
+    }
+   }
+  },
+  {
+   "id": "p_jilpung",
+   "name": "질풍",
+   "hanja": "疾風",
+   "type": "passive",
+   "description": "기병 이동 +1.",
+   "effect": [
+    {
+     "stat": "move",
+     "op": "add",
+     "value": 1,
+     "when": {
+      "troop_class": [
+       "cavalry",
+       "horse_archer"
+      ]
+     }
+    }
+   ],
+   "learn": {
+    "lv": 10,
+    "apt": {
+     "cavalry": "A"
+    }
+   },
+   "classes": [
+    "cavalry",
+    "horse_archer"
+   ]
+  },
+  {
+   "id": "p_myeonggyeong",
+   "name": "명경",
+   "hanja": "明鏡",
+   "type": "passive",
+   "description": "상태 이상 50% 저항.",
+   "effect": [
+    {
+     "stat": "status_resist",
+     "op": "add",
+     "value": 0.5
+    }
+   ],
+   "learn": {
+    "lv": 5,
+    "stat": {
+     "int": 70
+    }
+   }
+  },
+  {
+   "id": "p_chaeksa",
+   "name": "책사",
+   "hanja": "策士",
+   "type": "passive",
+   "description": "계책 +15%, 스킬 +10%.",
+   "effect": [
+    {
+     "stat": "tactic_power",
+     "op": "mul",
+     "value": 1.15
+    },
+    {
+     "stat": "skill_power",
+     "op": "mul",
+     "value": 1.1
+    }
+   ],
+   "learn": {
+    "lv": 1,
+    "stat": {
+     "int": 75
+    }
+   }
+  },
+  {
+   "id": "p_bulgul",
+   "name": "불굴",
+   "hanja": "不屈",
+   "type": "passive",
+   "description": "전투당 한 번 HP 1로 버틴다.",
+   "effect": [
+    {
+     "stat": "last_stand",
+     "op": "flag",
+     "value": 1
+    }
+   ],
+   "learn": {
+    "lv": 10,
+    "stat": {
+     "lead": 70
+    }
+   }
+  },
+  {
+   "id": "p_jindu",
+   "name": "진두",
+   "hanja": "陣頭",
+   "type": "passive",
+   "description": "곁의 아군 공격 +5%.",
+   "effect": [
+    {
+     "stat": "aura_atk",
+     "op": "mul",
+     "value": 1.05,
+     "when": {
+      "radius": 1
+     }
+    }
+   ],
+   "learn": {
+    "lv": 5,
+    "stat": {
+     "lead": 75
+    }
+   }
+  },
+  {
+   "id": "p_uisul",
+   "name": "의술",
+   "hanja": "醫術",
+   "type": "passive",
+   "description": "라운드마다 곁의 아군 HP 4% 회복, 치유 +20%.",
+   "effect": [
+    {
+     "stat": "aura_pulse",
+     "op": "set",
+     "value": 1,
+     "params": {
+      "radius": 1,
+      "heal": 0.04,
+      "morale": 0,
+      "period": 1
+     }
+    },
+    {
+     "stat": "heal_power",
+     "op": "mul",
+     "value": 1.2
+    }
+   ],
+   "learn": {
+    "lv": 5,
+    "stat": {
+     "int": 65
+    }
+   }
+  },
+  {
+   "id": "p_noryeon",
+   "name": "노련",
+   "hanja": "老鍊",
+   "type": "passive",
+   "description": "필살 +8%p.",
+   "effect": [
+    {
+     "stat": "crit",
+     "op": "add",
+     "value": 0.08
+    }
+   ],
+   "learn": {
+    "lv": 10
+   }
+  },
+  {
+   "id": "p_sujeon",
+   "name": "수전",
+   "hanja": "水戰",
+   "type": "passive",
+   "description": "물 위 공격 +15%.",
+   "effect": [
+    {
+     "stat": "atk",
+     "op": "mul",
+     "value": 1.15,
+     "when": {
+      "on_water": true
+     }
+    }
+   ],
+   "learn": {
+    "lv": 1,
+    "apt": {
+     "naval": "B"
+    }
+   }
+  },
+  {
+   "id": "p_yajeon",
+   "name": "야전",
+   "hanja": "夜戰",
+   "type": "passive",
+   "description": "밤·황혼 공격 +12%.",
+   "effect": [
+    {
+     "stat": "atk",
+     "op": "mul",
+     "value": 1.12,
+     "when": {
+      "phase": [
+       "night",
+       "dusk"
+      ]
+     }
+    }
+   ],
+   "learn": {
+    "lv": 5
+   }
+  },
+  {
+   "id": "a_gangta",
+   "name": "강타",
+   "hanja": "强打",
+   "type": "active",
+   "description": "곁의 적 하나를 160%로 친다.",
+   "target": "enemy",
+   "shape": "single",
+   "range": [
+    1,
+    1
+   ],
+   "radius": 0,
+   "cooldown": 3,
+   "uses": 0,
+   "effects": [
+    {
+     "type": "damage",
+     "power": 1.6
+    }
+   ],
+   "learn": {
+    "lv": 1,
+    "stat": {
+     "war": 60
+    }
+   },
+   "classes": [
+    "infantry",
+    "heavy",
+    "polearm",
+    "cavalry",
+    "naval",
+    "beast",
+    "militia"
+   ]
+  },
+  {
+   "id": "a_dolgyeok",
+   "name": "돌진",
+   "hanja": "突進",
+   "type": "active",
+   "description": "2~4칸 앞 적 곁으로 달려가 140%로 치고 1칸 밀어낸다.",
+   "target": "enemy",
+   "shape": "single",
+   "range": [
+    2,
+    4
+   ],
+   "radius": 0,
+   "cooldown": 3,
+   "uses": 0,
+   "effects": [
+    {
+     "type": "damage",
+     "power": 1.4
+    },
+    {
+     "type": "knockback",
+     "cells": 1
+    }
+   ],
+   "learn": {
+    "lv": 5,
+    "apt": {
+     "cavalry": "B"
+    }
+   },
+   "classes": [
+    "cavalry",
+    "horse_archer"
+   ],
+   "dash": true
+  },
+  {
+   "id": "a_nanmu",
+   "name": "난무",
+   "hanja": "亂舞",
+   "type": "active",
+   "description": "곁의 모든 적을 90%로 친다.",
+   "target": "self",
+   "shape": "radius",
+   "range": [
+    0,
+    0
+   ],
+   "radius": 1,
+   "cooldown": 3,
+   "uses": 0,
+   "effects": [
+    {
+     "type": "damage",
+     "power": 0.9
+    }
+   ],
+   "learn": {
+    "lv": 5,
+    "stat": {
+     "war": 75
+    }
+   },
+   "classes": [
+    "infantry",
+    "heavy",
+    "polearm",
+    "cavalry",
+    "naval",
+    "beast",
+    "militia"
+   ]
+  },
+  {
+   "id": "a_iljeom",
+   "name": "일점돌파",
+   "hanja": "一點突破",
+   "type": "active",
+   "description": "앞으로 3칸 직선의 적을 110%로 꿰뚫는다.",
+   "target": "cell",
+   "shape": "line",
+   "range": [
+    1,
+    1
+   ],
+   "radius": 0,
+   "cooldown": 3,
+   "uses": 0,
+   "effects": [
+    {
+     "type": "damage",
+     "power": 1.1
+    }
+   ],
+   "learn": {
+    "lv": 5,
+    "apt": {
+     "polearm": "B"
+    }
+   },
+   "length": 3,
+   "classes": [
+    "polearm",
+    "infantry",
+    "heavy"
+   ]
+  },
+  {
+   "id": "a_hoengso",
+   "name": "횡소천군",
+   "hanja": "橫掃千軍",
+   "type": "active",
+   "description": "앞쪽 부채꼴(3칸)의 적을 100%로 쓸어 친다.",
+   "target": "cell",
+   "shape": "cone",
+   "range": [
+    1,
+    1
+   ],
+   "radius": 0,
+   "cooldown": 3,
+   "uses": 0,
+   "effects": [
+    {
+     "type": "damage",
+     "power": 1.0
+    }
+   ],
+   "learn": {
+    "lv": 10,
+    "stat": {
+     "war": 80
+    }
+   },
+   "length": 2,
+   "classes": [
+    "infantry",
+    "heavy",
+    "polearm",
+    "cavalry",
+    "naval",
+    "beast",
+    "militia"
+   ]
+  },
+  {
+   "id": "a_hwasi",
+   "name": "화시",
+   "hanja": "火矢",
+   "type": "active",
+   "description": "불화살: 적 하나를 100%로 쏘고 70% 화상(3라운드).",
+   "target": "enemy",
+   "shape": "single",
+   "range": [
+    2,
+    3
+   ],
+   "radius": 0,
+   "cooldown": 2,
+   "uses": 0,
+   "effects": [
+    {
+     "type": "damage",
+     "power": 1.0
+    },
+    {
+     "type": "status",
+     "status": "burning",
+     "turns": 3,
+     "chance": 0.7
+    }
+   ],
+   "learn": {
+    "lv": 1,
+    "apt": {
+     "archer": "B"
+    }
+   },
+   "classes": [
+    "archer",
+    "crossbow",
+    "horse_archer"
+   ],
+   "use_attack_range": true
+  },
+  {
+   "id": "a_doksi",
+   "name": "독시",
+   "hanja": "毒矢",
+   "type": "active",
+   "description": "독화살: 적 하나를 80%로 쏘고 80% 중독(3라운드).",
+   "target": "enemy",
+   "shape": "single",
+   "range": [
+    2,
+    3
+   ],
+   "radius": 0,
+   "cooldown": 2,
+   "uses": 0,
+   "effects": [
+    {
+     "type": "damage",
+     "power": 0.8
+    },
+    {
+     "type": "status",
+     "status": "poison",
+     "turns": 3,
+     "chance": 0.8
+    }
+   ],
+   "learn": {
+    "lv": 5,
+    "apt": {
+     "archer": "B"
+    }
+   },
+   "classes": [
+    "archer",
+    "crossbow",
+    "horse_archer"
+   ],
+   "use_attack_range": true
+  },
+  {
+   "id": "a_nansa",
+   "name": "난사",
+   "hanja": "亂射",
+   "type": "active",
+   "description": "2~4칸의 칸 둘레 1칸 적을 70%로 쏜다.",
+   "target": "cell",
+   "shape": "radius",
+   "range": [
+    2,
+    4
+   ],
+   "radius": 1,
+   "cooldown": 3,
+   "uses": 0,
+   "effects": [
+    {
+     "type": "damage",
+     "power": 0.7
+    }
+   ],
+   "learn": {
+    "lv": 5,
+    "apt": {
+     "crossbow": "B"
+    }
+   },
+   "classes": [
+    "archer",
+    "crossbow",
+    "horse_archer"
+   ]
+  },
+  {
+   "id": "a_jeogyeok",
+   "name": "저격",
+   "hanja": "狙擊",
+   "type": "active",
+   "description": "2~5칸 적 하나를 150%·방어 30% 무시로 쏜다.",
+   "target": "enemy",
+   "shape": "single",
+   "range": [
+    2,
+    5
+   ],
+   "radius": 0,
+   "cooldown": 3,
+   "uses": 0,
+   "effects": [
+    {
+     "type": "damage",
+     "power": 1.5,
+     "pierce": 0.3
+    }
+   ],
+   "learn": {
+    "lv": 10,
+    "apt": {
+     "archer": "A"
+    }
+   },
+   "classes": [
+    "archer",
+    "crossbow",
+    "horse_archer"
+   ]
+  },
+  {
+   "id": "a_chugyeok",
+   "name": "추격",
+   "hanja": "推擊",
+   "type": "active",
+   "description": "곁의 적을 100%로 치고 2칸 밀어낸다(막히면 충돌 피해 15%).",
+   "target": "enemy",
+   "shape": "single",
+   "range": [
+    1,
+    1
+   ],
+   "radius": 0,
+   "cooldown": 2,
+   "uses": 0,
+   "effects": [
+    {
+     "type": "damage",
+     "power": 1.0
+    },
+    {
+     "type": "knockback",
+     "cells": 2,
+     "collide": 0.15
+    }
+   ],
+   "learn": {
+    "lv": 1,
+    "stat": {
+     "war": 70
+    }
+   },
+   "classes": [
+    "infantry",
+    "heavy",
+    "polearm",
+    "cavalry",
+    "naval",
+    "beast",
+    "militia"
+   ]
+  },
+  {
+   "id": "a_yuin",
+   "name": "유인",
+   "hanja": "誘引",
+   "type": "active",
+   "description": "2~4칸 적을 2칸 끌어오고 도발(1라운드).",
+   "target": "enemy",
+   "shape": "single",
+   "range": [
+    2,
+    4
+   ],
+   "radius": 0,
+   "cooldown": 3,
+   "uses": 0,
+   "effects": [
+    {
+     "type": "pull",
+     "cells": 2
+    },
+    {
+     "type": "status",
+     "status": "taunt",
+     "turns": 1,
+     "chance": 1.0
+    }
+   ],
+   "learn": {
+    "lv": 5,
+    "stat": {
+     "cha": 60
+    }
+   }
+  },
+  {
+   "id": "a_dobal",
+   "name": "도발",
+   "hanja": "挑發",
+   "type": "active",
+   "description": "2칸 안의 적을 도발(2라운드)하고 자기 방어 상승.",
+   "target": "self",
+   "shape": "radius",
+   "range": [
+    0,
+    0
+   ],
+   "radius": 2,
+   "cooldown": 4,
+   "uses": 0,
+   "effects": [
+    {
+     "type": "status",
+     "status": "taunt",
+     "turns": 2,
+     "chance": 1.0
+    },
+    {
+     "type": "self_status",
+     "status": "def_up",
+     "turns": 2
+    }
+   ],
+   "learn": {
+    "lv": 1,
+    "stat": {
+     "lead": 60
+    }
+   }
+  },
+  {
+   "id": "a_honran",
+   "name": "혼란",
+   "hanja": "混亂",
+   "type": "active",
+   "description": "1~4칸 적 하나를 혼란(2라운드). 지력 차로 명중.",
+   "target": "enemy",
+   "shape": "single",
+   "range": [
+    1,
+    4
+   ],
+   "radius": 0,
+   "cooldown": 3,
+   "uses": 0,
+   "effects": [
+    {
+     "type": "status",
+     "status": "confuse",
+     "turns": 2,
+     "chance": 0.85,
+     "int_based": true
+    }
+   ],
+   "learn": {
+    "lv": 1,
+    "stat": {
+     "int": 70
+    }
+   }
+  },
+  {
+   "id": "a_wihyeop",
+   "name": "위협",
+   "hanja": "威嚇",
+   "type": "active",
+   "description": "2칸 안의 적을 60% 공포(2라운드).",
+   "target": "self",
+   "shape": "radius",
+   "range": [
+    0,
+    0
+   ],
+   "radius": 2,
+   "cooldown": 4,
+   "uses": 0,
+   "effects": [
+    {
+     "type": "status",
+     "status": "fear",
+     "turns": 2,
+     "chance": 0.6
+    }
+   ],
+   "learn": {
+    "lv": 5,
+    "stat": {
+     "war": 75
+    }
+   }
+  },
+  {
+   "id": "a_sokbak",
+   "name": "속박",
+   "hanja": "束縛",
+   "type": "active",
+   "description": "1~3칸 적 하나를 속박(이동 불가 2라운드).",
+   "target": "enemy",
+   "shape": "single",
+   "range": [
+    1,
+    3
+   ],
+   "radius": 0,
+   "cooldown": 3,
+   "uses": 0,
+   "effects": [
+    {
+     "type": "status",
+     "status": "bind",
+     "turns": 2,
+     "chance": 0.9,
+     "int_based": true
+    }
+   ],
+   "learn": {
+    "lv": 5,
+    "stat": {
+     "int": 65
+    }
+   }
+  },
+  {
+   "id": "a_gijeol",
+   "name": "기절타",
+   "hanja": "氣絶打",
+   "type": "active",
+   "description": "곁의 적을 120%로 치고 50% 기절(1라운드).",
+   "target": "enemy",
+   "shape": "single",
+   "range": [
+    1,
+    1
+   ],
+   "radius": 0,
+   "cooldown": 4,
+   "uses": 0,
+   "effects": [
+    {
+     "type": "damage",
+     "power": 1.2
+    },
+    {
+     "type": "status",
+     "status": "stun",
+     "turns": 1,
+     "chance": 0.5
+    }
+   ],
+   "learn": {
+    "lv": 10,
+    "stat": {
+     "war": 80
+    }
+   },
+   "classes": [
+    "infantry",
+    "heavy",
+    "polearm",
+    "cavalry",
+    "naval",
+    "beast",
+    "militia"
+   ]
+  },
+  {
+   "id": "a_chiyu",
+   "name": "치유",
+   "hanja": "治癒",
+   "type": "active",
+   "description": "0~3칸 아군 하나 HP 30% 회복.",
+   "target": "ally",
+   "shape": "single",
+   "range": [
+    0,
+    3
+   ],
+   "radius": 0,
+   "cooldown": 2,
+   "uses": 0,
+   "effects": [
+    {
+     "type": "heal",
+     "amount": 0.3
+    }
+   ],
+   "learn": {
+    "lv": 1,
+    "stat": {
+     "int": 60
+    }
+   }
+  },
+  {
+   "id": "a_guho",
+   "name": "구호",
+   "hanja": "救護",
+   "type": "active",
+   "description": "2칸 안 아군 모두 HP 15% 회복.",
+   "target": "self",
+   "shape": "radius",
+   "range": [
+    0,
+    0
+   ],
+   "radius": 2,
+   "cooldown": 4,
+   "uses": 0,
+   "effects": [
+    {
+     "type": "heal",
+     "amount": 0.15
+    }
+   ],
+   "learn": {
+    "lv": 5,
+    "stat": {
+     "pol": 65
+    }
+   }
+  },
+  {
+   "id": "a_jinjeong",
+   "name": "진정",
+   "hanja": "鎭靜",
+   "type": "active",
+   "description": "2칸 안 아군의 상태 이상을 풀고 사기 +15.",
+   "target": "self",
+   "shape": "radius",
+   "range": [
+    0,
+    0
+   ],
+   "radius": 2,
+   "cooldown": 3,
+   "uses": 0,
+   "effects": [
+    {
+     "type": "cleanse"
+    },
+    {
+     "type": "morale",
+     "amount": 15
+    }
+   ],
+   "learn": {
+    "lv": 1,
+    "stat": {
+     "cha": 65
+    }
+   }
+  },
+  {
+   "id": "a_gyeongnyeo",
+   "name": "격려",
+   "hanja": "激勵",
+   "type": "active",
+   "description": "2칸 안 아군 공격 상승(2라운드).",
+   "target": "self",
+   "shape": "radius",
+   "range": [
+    0,
+    0
+   ],
+   "radius": 2,
+   "cooldown": 4,
+   "uses": 0,
+   "effects": [
+    {
+     "type": "status",
+     "status": "atk_up",
+     "turns": 2,
+     "chance": 1.0
+    }
+   ],
+   "learn": {
+    "lv": 5,
+    "stat": {
+     "cha": 70
+    }
+   }
+  },
+  {
+   "id": "a_cheolbyeok",
+   "name": "철벽진",
+   "hanja": "鐵壁陣",
+   "type": "active",
+   "description": "곁의 아군과 자신 방어 상승(2라운드).",
+   "target": "self",
+   "shape": "radius",
+   "range": [
+    0,
+    0
+   ],
+   "radius": 1,
+   "cooldown": 4,
+   "uses": 0,
+   "effects": [
+    {
+     "type": "status",
+     "status": "def_up",
+     "turns": 2,
+     "chance": 1.0
+    }
+   ],
+   "learn": {
+    "lv": 5,
+    "stat": {
+     "lead": 70
+    }
+   }
+  },
+  {
+   "id": "a_geuphaeng",
+   "name": "급행",
+   "hanja": "急行",
+   "type": "active",
+   "description": "2칸 안 아군 이동 +1(2라운드).",
+   "target": "self",
+   "shape": "radius",
+   "range": [
+    0,
+    0
+   ],
+   "radius": 2,
+   "cooldown": 4,
+   "uses": 0,
+   "effects": [
+    {
+     "type": "status",
+     "status": "haste",
+     "turns": 2,
+     "chance": 1.0
+    }
+   ],
+   "learn": {
+    "lv": 10,
+    "stat": {
+     "lead": 75
+    }
+   }
+  },
+  {
+   "id": "a_yakhwa",
+   "name": "약화",
+   "hanja": "弱化",
+   "type": "active",
+   "description": "1~4칸 칸 둘레 1칸 적 공격 하락(2라운드).",
+   "target": "cell",
+   "shape": "radius",
+   "range": [
+    1,
+    4
+   ],
+   "radius": 1,
+   "cooldown": 3,
+   "uses": 0,
+   "effects": [
+    {
+     "type": "status",
+     "status": "atk_down",
+     "turns": 2,
+     "chance": 0.9,
+     "int_based": true
+    }
+   ],
+   "learn": {
+    "lv": 5,
+    "stat": {
+     "int": 70
+    }
+   }
+  },
+  {
+   "id": "a_pagap",
+   "name": "파갑",
+   "hanja": "破甲",
+   "type": "active",
+   "description": "곁의 적을 100%로 치고 방어 하락(3라운드).",
+   "target": "enemy",
+   "shape": "single",
+   "range": [
+    1,
+    1
+   ],
+   "radius": 0,
+   "cooldown": 3,
+   "uses": 0,
+   "effects": [
+    {
+     "type": "damage",
+     "power": 1.0
+    },
+    {
+     "type": "status",
+     "status": "def_down",
+     "turns": 3,
+     "chance": 1.0
+    }
+   ],
+   "learn": {
+    "lv": 5,
+    "stat": {
+     "war": 70
+    }
+   },
+   "classes": [
+    "infantry",
+    "heavy",
+    "polearm",
+    "cavalry",
+    "naval",
+    "beast",
+    "militia"
+   ]
+  },
+  {
+   "id": "a_jiche",
+   "name": "지체",
+   "hanja": "遲滯",
+   "type": "active",
+   "description": "1~4칸 칸 둘레 1칸 적 이동 −1(2라운드).",
+   "target": "cell",
+   "shape": "radius",
+   "range": [
+    1,
+    4
+   ],
+   "radius": 1,
+   "cooldown": 3,
+   "uses": 0,
+   "effects": [
+    {
+     "type": "status",
+     "status": "slow",
+     "turns": 2,
+     "chance": 0.9
+    }
+   ],
+   "learn": {
+    "lv": 1,
+    "stat": {
+     "int": 60
+    }
+   }
+  },
+  {
+   "id": "a_dokmu",
+   "name": "독무",
+   "hanja": "毒霧",
+   "type": "active",
+   "description": "1~4칸 칸 둘레 1칸 적 60% 중독(3라운드).",
+   "target": "cell",
+   "shape": "radius",
+   "range": [
+    1,
+    4
+   ],
+   "radius": 1,
+   "cooldown": 4,
+   "uses": 0,
+   "effects": [
+    {
+     "type": "status",
+     "status": "poison",
+     "turns": 3,
+     "chance": 0.6,
+     "int_based": true
+    }
+   ],
+   "learn": {
+    "lv": 10,
+    "stat": {
+     "int": 75
+    }
+   }
+  },
+  {
+   "id": "t_fire",
+   "name": "화계",
+   "hanja": "火計",
+   "type": "active",
+   "tactic": "fire",
+   "description": "계책 화계 (data/tactics.json — 사거리·위력·날씨는 그쪽). 책사 병종은 늘 가진다; 다른 장수는 장착해 쓴다.",
+   "learn": {
+    "lv": 1,
+    "stat": {
+     "int": 70
+    }
+   },
+   "cooldown": 0,
+   "uses": 0
+  },
+  {
+   "id": "t_water",
+   "name": "수계",
+   "hanja": "水計",
+   "type": "active",
+   "tactic": "water",
+   "description": "계책 수계 (data/tactics.json — 사거리·위력·날씨는 그쪽). 책사 병종은 늘 가진다; 다른 장수는 장착해 쓴다.",
+   "learn": {
+    "lv": 5,
+    "stat": {
+     "int": 70
+    }
+   },
+   "cooldown": 0,
+   "uses": 0
+  },
+  {
+   "id": "t_rock",
+   "name": "낙석",
+   "hanja": "落石",
+   "type": "active",
+   "tactic": "rock",
+   "description": "계책 낙석 (data/tactics.json — 사거리·위력·날씨는 그쪽). 책사 병종은 늘 가진다; 다른 장수는 장착해 쓴다.",
+   "learn": {
+    "lv": 1,
+    "stat": {
+     "int": 70
+    }
+   },
+   "cooldown": 0,
+   "uses": 0
+  },
+  {
+   "id": "t_thunder",
+   "name": "낙뢰",
+   "hanja": "落雷",
+   "type": "active",
+   "tactic": "thunder",
+   "description": "계책 낙뢰 (data/tactics.json — 사거리·위력·날씨는 그쪽). 책사 병종은 늘 가진다; 다른 장수는 장착해 쓴다.",
+   "learn": {
+    "lv": 10,
+    "stat": {
+     "int": 80
+    }
+   },
+   "cooldown": 0,
+   "uses": 0
+  },
+  {
+   "id": "t_rally",
+   "name": "고무",
+   "hanja": "鼓舞",
+   "type": "active",
+   "tactic": "rally",
+   "description": "계책 고무 (data/tactics.json — 사거리·위력·날씨는 그쪽). 책사 병종은 늘 가진다; 다른 장수는 장착해 쓴다.",
+   "learn": {
+    "lv": 1,
+    "stat": {
+     "int": 70
+    }
+   },
+   "cooldown": 0,
+   "uses": 0
+  },
+  {
+   "id": "t_dragon",
+   "name": "화룡계",
+   "hanja": "火龍計",
+   "type": "active",
+   "tactic": "dragon",
+   "description": "계책 화룡계 (data/tactics.json — 사거리·위력·날씨는 그쪽). 책사 병종은 늘 가진다; 다른 장수는 장착해 쓴다.",
+   "learn": {
+    "lv": 15,
+    "stat": {
+     "int": 80
+    }
+   },
+   "cooldown": 0,
+   "uses": 0
+  },
+  {
+   "id": "t_dragon_line",
+   "name": "화룡돌격",
+   "hanja": "火龍突擊",
+   "type": "active",
+   "tactic": "dragon_line",
+   "description": "계책 화룡돌격 (data/tactics.json — 사거리·위력·날씨는 그쪽). 책사 병종은 늘 가진다; 다른 장수는 장착해 쓴다.",
+   "learn": {
+    "lv": 15,
+    "stat": {
+     "int": 80
+    }
+   },
+   "cooldown": 0,
+   "uses": 0
+  },
+  {
+   "id": "t_tail",
+   "name": "청룡미",
+   "hanja": "靑龍尾",
+   "type": "active",
+   "tactic": "tail",
+   "description": "계책 청룡미 (data/tactics.json — 사거리·위력·날씨는 그쪽). 책사 병종은 늘 가진다; 다른 장수는 장착해 쓴다.",
+   "learn": {
+    "lv": 15,
+    "stat": {
+     "int": 80
+    }
+   },
+   "cooldown": 0,
+   "uses": 0
+  },
+  {
+   "id": "u_qinglong",
+   "name": "청룡참",
+   "hanja": "靑龍斬",
+   "type": "active",
+   "description": "곁의 적을 220%로 벤다. 쓰러뜨리면 2칸 적 공포.",
+   "target": "enemy",
+   "shape": "single",
+   "range": [
+    1,
+    1
+   ],
+   "radius": 0,
+   "cooldown": 4,
+   "uses": 2,
+   "effects": [
+    {
+     "type": "damage",
+     "power": 2.2,
+     "kill_fear": 2
+    }
+   ],
+   "learn": {
+    "unique": "guanyu"
+   },
+   "owner": "guanyu"
+  },
+  {
+   "id": "u_changban",
+   "name": "장판일갈",
+   "hanja": "長坂一喝",
+   "type": "active",
+   "description": "2칸 안의 모든 적 80% 공포(2라운드)·30% 기절.",
+   "target": "self",
+   "shape": "radius",
+   "range": [
+    0,
+    0
+   ],
+   "radius": 2,
+   "cooldown": 0,
+   "uses": 1,
+   "effects": [
+    {
+     "type": "status",
+     "status": "fear",
+     "turns": 2,
+     "chance": 0.8
+    },
+    {
+     "type": "status",
+     "status": "stun",
+     "turns": 1,
+     "chance": 0.3
+    }
+   ],
+   "learn": {
+    "unique": "zhangfei"
+   },
+   "owner": "zhangfei"
+  },
+  {
+   "id": "u_qijin",
+   "name": "칠진칠출",
+   "hanja": "七進七出",
+   "type": "active",
+   "description": "2~5칸 적 곁으로 뚫고 들어가 160%로 치고 HP 20% 회복.",
+   "target": "enemy",
+   "shape": "single",
+   "range": [
+    2,
+    5
+   ],
+   "radius": 0,
+   "cooldown": 3,
+   "uses": 0,
+   "effects": [
+    {
+     "type": "damage",
+     "power": 1.6
+    },
+    {
+     "type": "self_heal",
+     "amount": 0.2
+    }
+   ],
+   "learn": {
+    "unique": "zhaoyun"
+   },
+   "owner": "zhaoyun",
+   "dash": true
+  },
+  {
+   "id": "u_baekbo",
+   "name": "백보천양",
+   "hanja": "百步穿楊",
+   "type": "active",
+   "description": "2~6칸 적 하나를 200%·방어 40% 무시로 쏜다.",
+   "target": "enemy",
+   "shape": "single",
+   "range": [
+    2,
+    6
+   ],
+   "radius": 0,
+   "cooldown": 3,
+   "uses": 0,
+   "effects": [
+    {
+     "type": "damage",
+     "power": 2.0,
+     "pierce": 0.4
+    }
+   ],
+   "learn": {
+    "unique": "huangzhong"
+   },
+   "owner": "huangzhong"
+  },
+  {
+   "id": "u_bajin",
+   "name": "팔진도",
+   "hanja": "八陣圖",
+   "type": "active",
+   "description": "1~4칸 칸 둘레 2칸 적 70% 혼란·속박(2라운드).",
+   "target": "cell",
+   "shape": "radius",
+   "range": [
+    1,
+    4
+   ],
+   "radius": 2,
+   "cooldown": 0,
+   "uses": 1,
+   "effects": [
+    {
+     "type": "status",
+     "status": "confuse",
+     "turns": 2,
+     "chance": 0.7
+    },
+    {
+     "type": "status",
+     "status": "bind",
+     "turns": 2,
+     "chance": 0.7
+    }
+   ],
+   "learn": {
+    "unique": "zhugeliang"
+   },
+   "owner": "zhugeliang"
+  },
+  {
+   "id": "u_taoyuan",
+   "name": "도원결의",
+   "hanja": "桃園結義",
+   "type": "active",
+   "description": "3칸 안 아군 HP 25% 회복·공격 상승(2라운드)·상태 이상 해제.",
+   "target": "self",
+   "shape": "radius",
+   "range": [
+    0,
+    0
+   ],
+   "radius": 3,
+   "cooldown": 0,
+   "uses": 1,
+   "effects": [
+    {
+     "type": "heal",
+     "amount": 0.25
+    },
+    {
+     "type": "status",
+     "status": "atk_up",
+     "turns": 2,
+     "chance": 1.0
+    },
+    {
+     "type": "cleanse"
+    }
+   ],
+   "learn": {
+    "unique": "liubei"
+   },
+   "owner": "liubei"
+  },
+  {
+   "id": "u_xietianzi",
+   "name": "협천자",
+   "hanja": "挾天子",
+   "type": "active",
+   "description": "3칸 안 아군 공격·방어 상승(3라운드), 사기 +15.",
+   "target": "self",
+   "shape": "radius",
+   "range": [
+    0,
+    0
+   ],
+   "radius": 3,
+   "cooldown": 0,
+   "uses": 1,
+   "effects": [
+    {
+     "type": "status",
+     "status": "atk_up",
+     "turns": 3,
+     "chance": 1.0
+    },
+    {
+     "type": "status",
+     "status": "def_up",
+     "turns": 3,
+     "chance": 1.0
+    },
+    {
+     "type": "morale",
+     "amount": 15
+    }
+   ],
+   "learn": {
+    "unique": "caocao"
+   },
+   "owner": "caocao"
+  },
+  {
+   "id": "u_wushuang",
+   "name": "무쌍난무",
+   "hanja": "無雙亂舞",
+   "type": "active",
+   "description": "곁의 모든 적을 150%로 치고 1칸 밀어낸다.",
+   "target": "self",
+   "shape": "radius",
+   "range": [
+    0,
+    0
+   ],
+   "radius": 1,
+   "cooldown": 3,
+   "uses": 0,
+   "effects": [
+    {
+     "type": "damage",
+     "power": 1.5
+    },
+    {
+     "type": "knockback",
+     "cells": 1,
+     "collide": 0.15
+    }
+   ],
+   "learn": {
+    "unique": "lvbu"
+   },
+   "owner": "lvbu"
+  },
+  {
+   "id": "u_xiliang",
+   "name": "서량철기",
+   "hanja": "西涼鐵騎",
+   "type": "active",
+   "description": "앞으로 4칸 직선의 적을 130%로 짓밟고 공포(1라운드).",
+   "target": "cell",
+   "shape": "line",
+   "range": [
+    1,
+    1
+   ],
+   "radius": 0,
+   "cooldown": 4,
+   "uses": 0,
+   "effects": [
+    {
+     "type": "damage",
+     "power": 1.3
+    },
+    {
+     "type": "status",
+     "status": "fear",
+     "turns": 1,
+     "chance": 0.6
+    }
+   ],
+   "learn": {
+    "unique": "machao"
+   },
+   "length": 4,
+   "owner": "machao"
+  },
+  {
+   "id": "u_chibi",
+   "name": "적벽대화",
+   "hanja": "赤壁大火",
+   "type": "active",
+   "description": "1~5칸 칸 둘레 1칸 적을 80%로 태우고 화상(3라운드).",
+   "target": "cell",
+   "shape": "radius",
+   "range": [
+    1,
+    5
+   ],
+   "radius": 1,
+   "cooldown": 0,
+   "uses": 1,
+   "effects": [
+    {
+     "type": "damage",
+     "power": 0.8,
+     "element": "fire"
+    },
+    {
+     "type": "status",
+     "status": "burning",
+     "turns": 3,
+     "chance": 1.0
+    }
+   ],
+   "learn": {
+    "unique": "zhouyu"
+   },
+   "owner": "zhouyu"
+  },
+  {
+   "id": "u_lianying",
+   "name": "화소연영",
+   "hanja": "火燒連營",
+   "type": "active",
+   "description": "앞으로 5칸 직선의 적을 70%로 태우고 화상(3라운드).",
+   "target": "cell",
+   "shape": "line",
+   "range": [
+    1,
+    1
+   ],
+   "radius": 0,
+   "cooldown": 0,
+   "uses": 1,
+   "effects": [
+    {
+     "type": "damage",
+     "power": 0.7,
+     "element": "fire"
+    },
+    {
+     "type": "status",
+     "status": "burning",
+     "turns": 3,
+     "chance": 1.0
+    }
+   ],
+   "learn": {
+    "unique": "luxun"
+   },
+   "length": 5,
+   "owner": "luxun"
+  },
+  {
+   "id": "u_lianhuan",
+   "name": "연환계",
+   "hanja": "連環計",
+   "type": "active",
+   "description": "1~4칸 칸 둘레 1칸 적 속박·방어 하락(2라운드).",
+   "target": "cell",
+   "shape": "radius",
+   "range": [
+    1,
+    4
+   ],
+   "radius": 1,
+   "cooldown": 0,
+   "uses": 1,
+   "effects": [
+    {
+     "type": "status",
+     "status": "bind",
+     "turns": 2,
+     "chance": 1.0
+    },
+    {
+     "type": "status",
+     "status": "def_down",
+     "turns": 2,
+     "chance": 1.0
+    }
+   ],
+   "learn": {
+    "unique": "pangtong"
+   },
+   "owner": "pangtong"
+  },
+  {
+   "id": "u_jianshou",
+   "name": "견수불출",
+   "hanja": "堅守不出",
+   "type": "active",
+   "description": "2칸 안 아군 방어 상승(3라운드)·상태 이상 해제.",
+   "target": "self",
+   "shape": "radius",
+   "range": [
+    0,
+    0
+   ],
+   "radius": 2,
+   "cooldown": 5,
+   "uses": 0,
+   "effects": [
+    {
+     "type": "status",
+     "status": "def_up",
+     "turns": 3,
+     "chance": 1.0
+    },
+    {
+     "type": "cleanse"
+    }
+   ],
+   "learn": {
+    "unique": "simayi"
+   },
+   "owner": "simayi"
+  },
+  {
+   "id": "u_yice",
+   "name": "유책",
+   "hanja": "遺策",
+   "type": "active",
+   "description": "1~5칸 적 하나를 혼란(3라운드). 반드시 맞는다.",
+   "target": "enemy",
+   "shape": "single",
+   "range": [
+    1,
+    5
+   ],
+   "radius": 0,
+   "cooldown": 4,
+   "uses": 0,
+   "effects": [
+    {
+     "type": "status",
+     "status": "confuse",
+     "turns": 3,
+     "chance": 1.0
+    }
+   ],
+   "learn": {
+    "unique": "guojia"
+   },
+   "owner": "guojia"
+  },
+  {
+   "id": "u_xiaoyao",
+   "name": "소요진돌격",
+   "hanja": "逍遙津突擊",
+   "type": "active",
+   "description": "2~5칸 적 곁으로 달려가 180%로 치고 2칸 적 공포.",
+   "target": "enemy",
+   "shape": "single",
+   "range": [
+    2,
+    5
+   ],
+   "radius": 0,
+   "cooldown": 4,
+   "uses": 0,
+   "effects": [
+    {
+     "type": "damage",
+     "power": 1.8
+    },
+    {
+     "type": "area_status",
+     "status": "fear",
+     "turns": 1,
+     "radius": 2,
+     "chance": 0.7
+    }
+   ],
+   "learn": {
+    "unique": "zhangliao"
+   },
+   "owner": "zhangliao",
+   "dash": true
+  },
+  {
+   "id": "u_bawang",
+   "name": "패왕돌격",
+   "hanja": "霸王突擊",
+   "type": "active",
+   "description": "2~4칸 적 곁으로 달려가 170%로 치고 2칸 밀어낸다.",
+   "target": "enemy",
+   "shape": "single",
+   "range": [
+    2,
+    4
+   ],
+   "radius": 0,
+   "cooldown": 3,
+   "uses": 0,
+   "effects": [
+    {
+     "type": "damage",
+     "power": 1.7
+    },
+    {
+     "type": "knockback",
+     "cells": 2,
+     "collide": 0.2
+    }
+   ],
+   "learn": {
+    "unique": "sunce"
+   },
+   "owner": "sunce",
+   "dash": true
+  },
+  {
+   "id": "u_jieying",
+   "name": "백기겁영",
+   "hanja": "百騎劫營",
+   "type": "active",
+   "description": "1~3칸 칸 둘레 1칸 적을 110%로 치고 40% 혼란.",
+   "target": "cell",
+   "shape": "radius",
+   "range": [
+    1,
+    3
+   ],
+   "radius": 1,
+   "cooldown": 0,
+   "uses": 1,
+   "effects": [
+    {
+     "type": "damage",
+     "power": 1.1
+    },
+    {
+     "type": "status",
+     "status": "confuse",
+     "turns": 1,
+     "chance": 0.4
+    }
+   ],
+   "learn": {
+    "unique": "ganning"
+   },
+   "owner": "ganning"
+  },
+  {
+   "id": "u_baiyi",
+   "name": "백의기습",
+   "hanja": "白衣奇襲",
+   "type": "active",
+   "description": "1~2칸 적 하나를 180%로 치고 반격을 받지 않는다.",
+   "target": "enemy",
+   "shape": "single",
+   "range": [
+    1,
+    2
+   ],
+   "radius": 0,
+   "cooldown": 4,
+   "uses": 0,
+   "effects": [
+    {
+     "type": "damage",
+     "power": 1.8
+    }
+   ],
+   "learn": {
+    "unique": "lvmeng"
+   },
+   "owner": "lvmeng",
+   "no_counter": true
+  },
+  {
+   "id": "u_lijian",
+   "name": "이간계",
+   "hanja": "離間計",
+   "type": "active",
+   "description": "1~4칸 적 하나를 반드시 혼란(3라운드).",
+   "target": "enemy",
+   "shape": "single",
+   "range": [
+    1,
+    4
+   ],
+   "radius": 0,
+   "cooldown": 0,
+   "uses": 1,
+   "effects": [
+    {
+     "type": "status",
+     "status": "confuse",
+     "turns": 3,
+     "chance": 1.0
+    }
+   ],
+   "learn": {
+    "unique": "diaochan"
+   },
+   "owner": "diaochan"
+  },
+  {
+   "id": "u_kurou",
+   "name": "고육계",
+   "hanja": "苦肉計",
+   "type": "active",
+   "description": "자기 HP 20%를 깎아 2칸 안 아군 공격 상승(3라운드)·사기 +20.",
+   "target": "self",
+   "shape": "radius",
+   "range": [
+    0,
+    0
+   ],
+   "radius": 2,
+   "cooldown": 0,
+   "uses": 1,
+   "effects": [
+    {
+     "type": "self_damage",
+     "amount": 0.2
+    },
+    {
+     "type": "status",
+     "status": "atk_up",
+     "turns": 3,
+     "chance": 1.0
+    },
+    {
+     "type": "morale",
+     "amount": 20
+    }
+   ],
+   "learn": {
+    "unique": "huanggai"
+   },
+   "owner": "huanggai"
+  },
+  {
+   "id": "u_bashi",
+   "name": "발시담정",
+   "hanja": "拔矢啖睛",
+   "type": "active",
+   "description": "자기 HP 40% 회복·상태 해제·공격 상승(2라운드).",
+   "target": "self",
+   "shape": "single",
+   "range": [
+    0,
+    0
+   ],
+   "radius": 0,
+   "cooldown": 0,
+   "uses": 1,
+   "effects": [
+    {
+     "type": "self_heal",
+     "amount": 0.4
+    },
+    {
+     "type": "cleanse"
+    },
+    {
+     "type": "self_status",
+     "status": "atk_up",
+     "turns": 2
+    }
+   ],
+   "learn": {
+    "unique": "xiahoudun"
+   },
+   "owner": "xiahoudun"
+  },
+  {
+   "id": "u_huangtian",
+   "name": "황천당립",
+   "hanja": "黃天當立",
+   "type": "active",
+   "description": "1~5칸 칸 둘레 2칸 적을 120% 벼락으로 치고 30% 기절.",
+   "target": "cell",
+   "shape": "radius",
+   "range": [
+    1,
+    5
+   ],
+   "radius": 2,
+   "cooldown": 0,
+   "uses": 2,
+   "effects": [
+    {
+     "type": "damage",
+     "power": 1.2,
+     "element": "thunder"
+    },
+    {
+     "type": "status",
+     "status": "stun",
+     "turns": 1,
+     "chance": 0.3
+    }
+   ],
+   "learn": {
+    "unique": "zhangjiao"
+   },
+   "owner": "zhangjiao"
+  },
+  {
+   "id": "u_tianxia",
+   "name": "천하무쌍",
+   "hanja": "天下無雙",
+   "type": "active",
+   "description": "1~3칸 적 곁으로 달려가 250%로 치고 2칸 적 공포.",
+   "target": "enemy",
+   "shape": "single",
+   "range": [
+    1,
+    3
+   ],
+   "radius": 0,
+   "cooldown": 0,
+   "uses": 1,
+   "effects": [
+    {
+     "type": "damage",
+     "power": 2.5
+    },
+    {
+     "type": "area_status",
+     "status": "fear",
+     "turns": 2,
+     "radius": 2,
+     "chance": 0.8
+    }
+   ],
+   "learn": {
+    "unique": "lvbu"
+   },
+   "owner": "lvbu",
+   "dash": true
+  }
+ ]
+}

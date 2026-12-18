@@ -1,0 +1,255 @@
+{
+ "_doc": "장수 모델 견본 (tools/blender/build_heroes.py). 1줄 도보: 창·검방패·궁·극·쌍검(유비)·노·우선(책사)·대도 중갑 / 2줄 기마: 장창·기마궁·방천화극(여포)·검, 비교용 관우·조조. 아군/적군 번갈아.",
+ "name": "장수 모델 견본",
+ "cols": 17,
+ "rows": 9,
+ "tile_size": 1,
+ "origin": [
+  0,
+  0,
+  0
+ ],
+ "backdrop": "grand_plains_mountains",
+ "objective": "장수 모델 견본",
+ "camera": {
+  "focus": [
+   8,
+   4
+  ],
+  "zoom": 16
+ },
+ "field": {
+  "legend": {
+   "g": [
+    "grass",
+    0
+   ]
+  },
+  "rows": [
+   "ggggggggggggggggg",
+   "ggggggggggggggggg",
+   "ggggggggggggggggg",
+   "ggggggggggggggggg",
+   "ggggggggggggggggg",
+   "ggggggggggggggggg",
+   "ggggggggggggggggg",
+   "ggggggggggggggggg",
+   "ggggggggggggggggg"
+  ]
+ },
+ "structures": [],
+ "units": [
+  {
+   "id": "h0",
+   "name": "창 장수",
+   "side": "player",
+   "troop": "spear",
+   "general": true,
+   "tile": [
+    1,
+    3
+   ],
+   "yaw": 0.0,
+   "move": 5,
+   "hp": 100,
+   "atk": 30
+  },
+  {
+   "id": "h1",
+   "name": "검방패 장수",
+   "side": "enemy",
+   "troop": "naval",
+   "general": true,
+   "tile": [
+    3,
+    3
+   ],
+   "yaw": 0.0,
+   "move": 5,
+   "hp": 100,
+   "atk": 30
+  },
+  {
+   "id": "h2",
+   "name": "궁 장수",
+   "side": "player",
+   "troop": "bow",
+   "general": true,
+   "tile": [
+    5,
+    3
+   ],
+   "yaw": 0.0,
+   "move": 5,
+   "hp": 100,
+   "atk": 30
+  },
+  {
+   "id": "h3",
+   "name": "극 장수",
+   "side": "enemy",
+   "troop": "halberd",
+   "general": true,
+   "tile": [
+    7,
+    3
+   ],
+   "yaw": 0.0,
+   "move": 5,
+   "hp": 100,
+   "atk": 30
+  },
+  {
+   "id": "h4",
+   "name": "유비",
+   "side": "player",
+   "troop": "spear",
+   "general": true,
+   "tile": [
+    9,
+    3
+   ],
+   "yaw": 0.0,
+   "move": 5,
+   "hp": 100,
+   "atk": 30
+  },
+  {
+   "id": "h5",
+   "name": "노 장수",
+   "side": "enemy",
+   "troop": "crossbow",
+   "general": true,
+   "tile": [
+    11,
+    3
+   ],
+   "yaw": 0.0,
+   "move": 5,
+   "hp": 100,
+   "atk": 30
+  },
+  {
+   "id": "h6",
+   "name": "우선 책사",
+   "side": "player",
+   "troop": "strategist",
+   "general": true,
+   "tile": [
+    13,
+    3
+   ],
+   "yaw": 0.0,
+   "move": 5,
+   "hp": 100,
+   "atk": 30
+  },
+  {
+   "id": "h7",
+   "name": "대도 중갑",
+   "side": "enemy",
+   "troop": "heavy",
+   "general": true,
+   "tile": [
+    15,
+    3
+   ],
+   "yaw": 0.0,
+   "move": 5,
+   "hp": 100,
+   "atk": 30
+  },
+  {
+   "id": "h8",
+   "name": "장창 기마",
+   "side": "player",
+   "troop": "cavalry",
+   "general": true,
+   "tile": [
+    3,
+    6
+   ],
+   "yaw": 0.0,
+   "move": 5,
+   "hp": 100,
+   "atk": 30
+  },
+  {
+   "id": "h9",
+   "name": "기마궁 장수",
+   "side": "enemy",
+   "troop": "horse_bow",
+   "general": true,
+   "tile": [
+    5,
+    6
+   ],
+   "yaw": 0.0,
+   "move": 5,
+   "hp": 100,
+   "atk": 30
+  },
+  {
+   "id": "h10",
+   "name": "여포",
+   "side": "player",
+   "troop": "cavalry",
+   "general": true,
+   "tile": [
+    7,
+    6
+   ],
+   "yaw": 0.0,
+   "move": 5,
+   "hp": 100,
+   "atk": 30
+  },
+  {
+   "id": "h11",
+   "name": "검 기마",
+   "side": "enemy",
+   "troop": "tiger_cav",
+   "general": true,
+   "tile": [
+    9,
+    6
+   ],
+   "yaw": 0.0,
+   "move": 5,
+   "hp": 100,
+   "atk": 30
+  },
+  {
+   "id": "h12",
+   "name": "관우",
+   "side": "player",
+   "troop": "halberd",
+   "general": true,
+   "tile": [
+    11,
+    6
+   ],
+   "yaw": 0.0,
+   "move": 5,
+   "hp": 100,
+   "atk": 30,
+   "glb": "unit_guanyu.glb"
+  },
+  {
+   "id": "h13",
+   "name": "조조",
+   "side": "enemy",
+   "troop": "cavalry",
+   "general": true,
+   "tile": [
+    13,
+    6
+   ],
+   "yaw": 0.0,
+   "move": 5,
+   "hp": 100,
+   "atk": 30,
+   "glb": "unit_caocao.glb"
+  }
+ ]
+}

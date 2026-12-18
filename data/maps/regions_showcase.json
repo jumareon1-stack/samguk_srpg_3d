@@ -1,0 +1,1774 @@
+{
+ "_doc": "다섯 지역 성곽 견본: 왼쪽부터 강북(기본)·서량(흙성, 게르)·서촉(돌성, 고상가옥)·형주(흰 벽, 마두벽 가옥)·강동(회색 벽돌, 누선). 같은 배치를 지역 양식만 바꿔 보여 준다.",
+ "name": "다섯 지역 성곽 견본",
+ "cols": 60,
+ "rows": 16,
+ "tile_size": 1.0,
+ "origin": [
+  0,
+  0,
+  0
+ ],
+ "backdrop": "grand_plains_mountains",
+ "objective": "강북 · 서량 · 서촉 · 형주 · 강동 (왼쪽→오른쪽)",
+ "camera": {
+  "focus": [
+   30,
+   9
+  ],
+  "zoom": 50
+ },
+ "field": {
+  "legend": {
+   "g": [
+    "grass",
+    0.0
+   ],
+   "s": [
+    "sand",
+    0.0
+   ],
+   "d": [
+    "dune",
+    0.25
+   ],
+   "F": [
+    "forest",
+    0.0
+   ],
+   "M": [
+    "mountain",
+    0.7
+   ],
+   "h": [
+    "hill",
+    0.3
+   ],
+   "x": [
+    "marsh",
+    -0.05
+   ],
+   "e": [
+    "road",
+    0.0
+   ],
+   "w": [
+    "river",
+    -0.3
+   ]
+  },
+  "rows": [
+   "ggggggggggggsssssssssssshhhhhhhhhhhhggggggggggggxxxxxxxxxxxx",
+   "ggggggggggggsssssssssssshhhhhhhhhhhhggggggggggggxxxxxxxxxxxx",
+   "ggggggggggggssssssssssssFFFFFFFFFFFFggggggggggggxxxxxxxxxxxx",
+   "ggeeeeeeeeggsseeeeeeeessFFeeeeeeeeFFggeeeeeeeeggxxeeeeeeeexx",
+   "ggeeeeeeeeggsseeeeeeeessFFeeeeeeeeFFggeeeeeeeeggxxeeeeeeeexx",
+   "ggeeeeeeeeggsseeeeeeeessFFeeeeeeeeFFggeeeeeeeeggxxeeeeeeeexx",
+   "ggeeeeeeeeggsseeeeeeeessFFeeeeeeeeFFggeeeeeeeeggxxeeeeeeeexx",
+   "ggeeeeeeeeggsseeeeeeeessFFeeeeeeeeFFggeeeeeeeeggxxeeeeeeeexx",
+   "ggeeeeeeeeggsseeeeeeeessFFeeeeeeeeFFggeeeeeeeeggxxeeeeeeeexx",
+   "ggeeeeeeeeggsseeeeeeeessFFeeeeeeeeFFggeeeeeeeeggxxeeeeeeeexx",
+   "ggeeeeeeeeggsseeeeeeeessFFeeeeeeeeFFggeeeeeeeeggxxeeeeeeeexx",
+   "ggeeeeeeeeggsseeeeeeeessFFeeeeeeeeFFggeeeeeeeeggxxeeeeeeeexx",
+   "ggggggggggggssssssssssssFFFFFFFFFFFFggggggggggggxxxxxxxxxxxx",
+   "ggggggggggggsdssssssssdsFFFFFFFFFFFFggggggggggggxxxxxxxxxxxx",
+   "wwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwww",
+   "ggggggggggggssssssssssssFFFFFFFFFFFFggggggggggggxxxxxxxxxxxx"
+  ]
+ },
+ "structures": [
+  {
+   "kind": "wall_corner",
+   "cell": [
+    2,
+    3
+   ]
+  },
+  {
+   "kind": "wall_corner",
+   "cell": [
+    2,
+    11
+   ]
+  },
+  {
+   "kind": "wall",
+   "cell": [
+    3,
+    3
+   ]
+  },
+  {
+   "kind": "wall",
+   "cell": [
+    3,
+    11
+   ]
+  },
+  {
+   "kind": "wall",
+   "cell": [
+    4,
+    3
+   ]
+  },
+  {
+   "kind": "archer_tower",
+   "cell": [
+    4,
+    11
+   ]
+  },
+  {
+   "kind": "wall",
+   "cell": [
+    5,
+    3
+   ]
+  },
+  {
+   "kind": "gate2_closed",
+   "cell": [
+    5,
+    11
+   ],
+   "label": "강북 성문",
+   "hp": 200
+  },
+  {
+   "kind": "wall",
+   "cell": [
+    6,
+    3
+   ]
+  },
+  {
+   "kind": "archer_tower",
+   "cell": [
+    7,
+    11
+   ]
+  },
+  {
+   "kind": "postern",
+   "cell": [
+    7,
+    3
+   ],
+   "exit": "N"
+  },
+  {
+   "kind": "wall",
+   "cell": [
+    8,
+    3
+   ]
+  },
+  {
+   "kind": "wall",
+   "cell": [
+    8,
+    11
+   ]
+  },
+  {
+   "kind": "wall_corner",
+   "cell": [
+    9,
+    3
+   ]
+  },
+  {
+   "kind": "wall_corner",
+   "cell": [
+    9,
+    11
+   ]
+  },
+  {
+   "kind": "wall",
+   "cell": [
+    2,
+    4
+   ],
+   "rot": 90
+  },
+  {
+   "kind": "wall",
+   "cell": [
+    9,
+    4
+   ],
+   "rot": 90
+  },
+  {
+   "kind": "wall",
+   "cell": [
+    2,
+    5
+   ],
+   "rot": 90
+  },
+  {
+   "kind": "wall",
+   "cell": [
+    9,
+    5
+   ],
+   "rot": 90
+  },
+  {
+   "kind": "wall",
+   "cell": [
+    2,
+    6
+   ],
+   "rot": 90
+  },
+  {
+   "kind": "wall",
+   "cell": [
+    9,
+    6
+   ],
+   "rot": 90
+  },
+  {
+   "kind": "wall",
+   "cell": [
+    2,
+    7
+   ],
+   "rot": 90
+  },
+  {
+   "kind": "wall",
+   "cell": [
+    9,
+    7
+   ],
+   "rot": 90
+  },
+  {
+   "kind": "wall",
+   "cell": [
+    2,
+    8
+   ],
+   "rot": 90
+  },
+  {
+   "kind": "wall",
+   "cell": [
+    9,
+    8
+   ],
+   "rot": 90
+  },
+  {
+   "kind": "wall",
+   "cell": [
+    2,
+    9
+   ],
+   "rot": 90
+  },
+  {
+   "kind": "wall",
+   "cell": [
+    9,
+    9
+   ],
+   "rot": 90
+  },
+  {
+   "kind": "wall",
+   "cell": [
+    2,
+    10
+   ],
+   "rot": 90
+  },
+  {
+   "kind": "wall",
+   "cell": [
+    9,
+    10
+   ],
+   "rot": 90
+  },
+  {
+   "kind": "stairs",
+   "cell": [
+    3,
+    10
+   ],
+   "rot": 180
+  },
+  {
+   "kind": "govt_hall",
+   "cell": [
+    4,
+    4
+   ]
+  },
+  {
+   "kind": "minga",
+   "cell": [
+    3,
+    6
+   ]
+  },
+  {
+   "kind": "minga",
+   "cell": [
+    7,
+    6
+   ]
+  },
+  {
+   "kind": "shophouse",
+   "cell": [
+    7,
+    8
+   ]
+  },
+  {
+   "kind": "bridge",
+   "cell": [
+    5,
+    14
+   ],
+   "rot": 90
+  },
+  {
+   "kind": "boat",
+   "cell": [
+    8,
+    14
+   ],
+   "rot": 90
+  },
+  {
+   "kind": "wall_corner",
+   "cell": [
+    14,
+    3
+   ],
+   "style": "xiliang"
+  },
+  {
+   "kind": "wall_corner",
+   "cell": [
+    14,
+    11
+   ],
+   "style": "xiliang"
+  },
+  {
+   "kind": "wall",
+   "cell": [
+    15,
+    3
+   ],
+   "style": "xiliang"
+  },
+  {
+   "kind": "wall",
+   "cell": [
+    15,
+    11
+   ],
+   "style": "xiliang"
+  },
+  {
+   "kind": "wall",
+   "cell": [
+    16,
+    3
+   ],
+   "style": "xiliang"
+  },
+  {
+   "kind": "archer_tower",
+   "cell": [
+    16,
+    11
+   ],
+   "style": "xiliang"
+  },
+  {
+   "kind": "wall",
+   "cell": [
+    17,
+    3
+   ],
+   "style": "xiliang"
+  },
+  {
+   "kind": "gate2_closed",
+   "cell": [
+    17,
+    11
+   ],
+   "label": "서량 성문",
+   "hp": 200,
+   "style": "xiliang"
+  },
+  {
+   "kind": "wall",
+   "cell": [
+    18,
+    3
+   ],
+   "style": "xiliang"
+  },
+  {
+   "kind": "archer_tower",
+   "cell": [
+    19,
+    11
+   ],
+   "style": "xiliang"
+  },
+  {
+   "kind": "postern",
+   "cell": [
+    19,
+    3
+   ],
+   "exit": "N",
+   "style": "xiliang"
+  },
+  {
+   "kind": "wall",
+   "cell": [
+    20,
+    3
+   ],
+   "style": "xiliang"
+  },
+  {
+   "kind": "wall",
+   "cell": [
+    20,
+    11
+   ],
+   "style": "xiliang"
+  },
+  {
+   "kind": "wall_corner",
+   "cell": [
+    21,
+    3
+   ],
+   "style": "xiliang"
+  },
+  {
+   "kind": "wall_corner",
+   "cell": [
+    21,
+    11
+   ],
+   "style": "xiliang"
+  },
+  {
+   "kind": "wall",
+   "cell": [
+    14,
+    4
+   ],
+   "rot": 90,
+   "style": "xiliang"
+  },
+  {
+   "kind": "wall",
+   "cell": [
+    21,
+    4
+   ],
+   "rot": 90,
+   "style": "xiliang"
+  },
+  {
+   "kind": "wall",
+   "cell": [
+    14,
+    5
+   ],
+   "rot": 90,
+   "style": "xiliang"
+  },
+  {
+   "kind": "wall",
+   "cell": [
+    21,
+    5
+   ],
+   "rot": 90,
+   "style": "xiliang"
+  },
+  {
+   "kind": "wall",
+   "cell": [
+    14,
+    6
+   ],
+   "rot": 90,
+   "style": "xiliang"
+  },
+  {
+   "kind": "wall",
+   "cell": [
+    21,
+    6
+   ],
+   "rot": 90,
+   "style": "xiliang"
+  },
+  {
+   "kind": "wall",
+   "cell": [
+    14,
+    7
+   ],
+   "rot": 90,
+   "style": "xiliang"
+  },
+  {
+   "kind": "wall",
+   "cell": [
+    21,
+    7
+   ],
+   "rot": 90,
+   "style": "xiliang"
+  },
+  {
+   "kind": "wall",
+   "cell": [
+    14,
+    8
+   ],
+   "rot": 90,
+   "style": "xiliang"
+  },
+  {
+   "kind": "wall",
+   "cell": [
+    21,
+    8
+   ],
+   "rot": 90,
+   "style": "xiliang"
+  },
+  {
+   "kind": "wall",
+   "cell": [
+    14,
+    9
+   ],
+   "rot": 90,
+   "style": "xiliang"
+  },
+  {
+   "kind": "wall",
+   "cell": [
+    21,
+    9
+   ],
+   "rot": 90,
+   "style": "xiliang"
+  },
+  {
+   "kind": "wall",
+   "cell": [
+    14,
+    10
+   ],
+   "rot": 90,
+   "style": "xiliang"
+  },
+  {
+   "kind": "wall",
+   "cell": [
+    21,
+    10
+   ],
+   "rot": 90,
+   "style": "xiliang"
+  },
+  {
+   "kind": "stairs",
+   "cell": [
+    15,
+    10
+   ],
+   "rot": 180
+  },
+  {
+   "kind": "govt_hall",
+   "cell": [
+    16,
+    4
+   ],
+   "style": "xiliang"
+  },
+  {
+   "kind": "minga",
+   "cell": [
+    15,
+    6
+   ],
+   "style": "xiliang"
+  },
+  {
+   "kind": "minga",
+   "cell": [
+    19,
+    6
+   ],
+   "style": "xiliang"
+  },
+  {
+   "kind": "shophouse",
+   "cell": [
+    19,
+    8
+   ],
+   "style": "xiliang"
+  },
+  {
+   "kind": "yurt",
+   "cell": [
+    16,
+    8
+   ]
+  },
+  {
+   "kind": "bridge",
+   "cell": [
+    17,
+    14
+   ],
+   "rot": 90
+  },
+  {
+   "kind": "boat",
+   "cell": [
+    20,
+    14
+   ],
+   "rot": 90
+  },
+  {
+   "kind": "wall_corner",
+   "cell": [
+    26,
+    3
+   ],
+   "style": "shu"
+  },
+  {
+   "kind": "wall_corner",
+   "cell": [
+    26,
+    11
+   ],
+   "style": "shu"
+  },
+  {
+   "kind": "wall",
+   "cell": [
+    27,
+    3
+   ],
+   "style": "shu"
+  },
+  {
+   "kind": "wall",
+   "cell": [
+    27,
+    11
+   ],
+   "style": "shu"
+  },
+  {
+   "kind": "wall",
+   "cell": [
+    28,
+    3
+   ],
+   "style": "shu"
+  },
+  {
+   "kind": "archer_tower",
+   "cell": [
+    28,
+    11
+   ],
+   "style": "shu"
+  },
+  {
+   "kind": "wall",
+   "cell": [
+    29,
+    3
+   ],
+   "style": "shu"
+  },
+  {
+   "kind": "gate2_closed",
+   "cell": [
+    29,
+    11
+   ],
+   "label": "서촉 성문",
+   "hp": 200,
+   "style": "shu"
+  },
+  {
+   "kind": "wall",
+   "cell": [
+    30,
+    3
+   ],
+   "style": "shu"
+  },
+  {
+   "kind": "archer_tower",
+   "cell": [
+    31,
+    11
+   ],
+   "style": "shu"
+  },
+  {
+   "kind": "postern",
+   "cell": [
+    31,
+    3
+   ],
+   "exit": "N",
+   "style": "shu"
+  },
+  {
+   "kind": "wall",
+   "cell": [
+    32,
+    3
+   ],
+   "style": "shu"
+  },
+  {
+   "kind": "wall",
+   "cell": [
+    32,
+    11
+   ],
+   "style": "shu"
+  },
+  {
+   "kind": "wall_corner",
+   "cell": [
+    33,
+    3
+   ],
+   "style": "shu"
+  },
+  {
+   "kind": "wall_corner",
+   "cell": [
+    33,
+    11
+   ],
+   "style": "shu"
+  },
+  {
+   "kind": "wall",
+   "cell": [
+    26,
+    4
+   ],
+   "rot": 90,
+   "style": "shu"
+  },
+  {
+   "kind": "wall",
+   "cell": [
+    33,
+    4
+   ],
+   "rot": 90,
+   "style": "shu"
+  },
+  {
+   "kind": "wall",
+   "cell": [
+    26,
+    5
+   ],
+   "rot": 90,
+   "style": "shu"
+  },
+  {
+   "kind": "wall",
+   "cell": [
+    33,
+    5
+   ],
+   "rot": 90,
+   "style": "shu"
+  },
+  {
+   "kind": "wall",
+   "cell": [
+    26,
+    6
+   ],
+   "rot": 90,
+   "style": "shu"
+  },
+  {
+   "kind": "wall",
+   "cell": [
+    33,
+    6
+   ],
+   "rot": 90,
+   "style": "shu"
+  },
+  {
+   "kind": "wall",
+   "cell": [
+    26,
+    7
+   ],
+   "rot": 90,
+   "style": "shu"
+  },
+  {
+   "kind": "wall",
+   "cell": [
+    33,
+    7
+   ],
+   "rot": 90,
+   "style": "shu"
+  },
+  {
+   "kind": "wall",
+   "cell": [
+    26,
+    8
+   ],
+   "rot": 90,
+   "style": "shu"
+  },
+  {
+   "kind": "wall",
+   "cell": [
+    33,
+    8
+   ],
+   "rot": 90,
+   "style": "shu"
+  },
+  {
+   "kind": "wall",
+   "cell": [
+    26,
+    9
+   ],
+   "rot": 90,
+   "style": "shu"
+  },
+  {
+   "kind": "wall",
+   "cell": [
+    33,
+    9
+   ],
+   "rot": 90,
+   "style": "shu"
+  },
+  {
+   "kind": "wall",
+   "cell": [
+    26,
+    10
+   ],
+   "rot": 90,
+   "style": "shu"
+  },
+  {
+   "kind": "wall",
+   "cell": [
+    33,
+    10
+   ],
+   "rot": 90,
+   "style": "shu"
+  },
+  {
+   "kind": "stairs",
+   "cell": [
+    27,
+    10
+   ],
+   "rot": 180
+  },
+  {
+   "kind": "govt_hall",
+   "cell": [
+    28,
+    4
+   ],
+   "style": "shu"
+  },
+  {
+   "kind": "minga",
+   "cell": [
+    27,
+    6
+   ],
+   "style": "shu"
+  },
+  {
+   "kind": "minga",
+   "cell": [
+    31,
+    6
+   ],
+   "style": "shu"
+  },
+  {
+   "kind": "shophouse",
+   "cell": [
+    31,
+    8
+   ],
+   "style": "shu"
+  },
+  {
+   "kind": "stilt_house",
+   "cell": [
+    28,
+    8
+   ]
+  },
+  {
+   "kind": "bridge",
+   "cell": [
+    29,
+    14
+   ],
+   "rot": 90
+  },
+  {
+   "kind": "boat",
+   "cell": [
+    32,
+    14
+   ],
+   "rot": 90
+  },
+  {
+   "kind": "wall_corner",
+   "cell": [
+    38,
+    3
+   ],
+   "style": "jingzhou"
+  },
+  {
+   "kind": "wall_corner",
+   "cell": [
+    38,
+    11
+   ],
+   "style": "jingzhou"
+  },
+  {
+   "kind": "wall",
+   "cell": [
+    39,
+    3
+   ],
+   "style": "jingzhou"
+  },
+  {
+   "kind": "wall",
+   "cell": [
+    39,
+    11
+   ],
+   "style": "jingzhou"
+  },
+  {
+   "kind": "wall",
+   "cell": [
+    40,
+    3
+   ],
+   "style": "jingzhou"
+  },
+  {
+   "kind": "archer_tower",
+   "cell": [
+    40,
+    11
+   ],
+   "style": "jingzhou"
+  },
+  {
+   "kind": "wall",
+   "cell": [
+    41,
+    3
+   ],
+   "style": "jingzhou"
+  },
+  {
+   "kind": "gate2_closed",
+   "cell": [
+    41,
+    11
+   ],
+   "label": "형주 성문",
+   "hp": 200,
+   "style": "jingzhou"
+  },
+  {
+   "kind": "wall",
+   "cell": [
+    42,
+    3
+   ],
+   "style": "jingzhou"
+  },
+  {
+   "kind": "archer_tower",
+   "cell": [
+    43,
+    11
+   ],
+   "style": "jingzhou"
+  },
+  {
+   "kind": "postern",
+   "cell": [
+    43,
+    3
+   ],
+   "exit": "N",
+   "style": "jingzhou"
+  },
+  {
+   "kind": "wall",
+   "cell": [
+    44,
+    3
+   ],
+   "style": "jingzhou"
+  },
+  {
+   "kind": "wall",
+   "cell": [
+    44,
+    11
+   ],
+   "style": "jingzhou"
+  },
+  {
+   "kind": "wall_corner",
+   "cell": [
+    45,
+    3
+   ],
+   "style": "jingzhou"
+  },
+  {
+   "kind": "wall_corner",
+   "cell": [
+    45,
+    11
+   ],
+   "style": "jingzhou"
+  },
+  {
+   "kind": "wall",
+   "cell": [
+    38,
+    4
+   ],
+   "rot": 90,
+   "style": "jingzhou"
+  },
+  {
+   "kind": "wall",
+   "cell": [
+    45,
+    4
+   ],
+   "rot": 90,
+   "style": "jingzhou"
+  },
+  {
+   "kind": "wall",
+   "cell": [
+    38,
+    5
+   ],
+   "rot": 90,
+   "style": "jingzhou"
+  },
+  {
+   "kind": "wall",
+   "cell": [
+    45,
+    5
+   ],
+   "rot": 90,
+   "style": "jingzhou"
+  },
+  {
+   "kind": "wall",
+   "cell": [
+    38,
+    6
+   ],
+   "rot": 90,
+   "style": "jingzhou"
+  },
+  {
+   "kind": "wall",
+   "cell": [
+    45,
+    6
+   ],
+   "rot": 90,
+   "style": "jingzhou"
+  },
+  {
+   "kind": "wall",
+   "cell": [
+    38,
+    7
+   ],
+   "rot": 90,
+   "style": "jingzhou"
+  },
+  {
+   "kind": "wall",
+   "cell": [
+    45,
+    7
+   ],
+   "rot": 90,
+   "style": "jingzhou"
+  },
+  {
+   "kind": "wall",
+   "cell": [
+    38,
+    8
+   ],
+   "rot": 90,
+   "style": "jingzhou"
+  },
+  {
+   "kind": "wall",
+   "cell": [
+    45,
+    8
+   ],
+   "rot": 90,
+   "style": "jingzhou"
+  },
+  {
+   "kind": "wall",
+   "cell": [
+    38,
+    9
+   ],
+   "rot": 90,
+   "style": "jingzhou"
+  },
+  {
+   "kind": "wall",
+   "cell": [
+    45,
+    9
+   ],
+   "rot": 90,
+   "style": "jingzhou"
+  },
+  {
+   "kind": "wall",
+   "cell": [
+    38,
+    10
+   ],
+   "rot": 90,
+   "style": "jingzhou"
+  },
+  {
+   "kind": "wall",
+   "cell": [
+    45,
+    10
+   ],
+   "rot": 90,
+   "style": "jingzhou"
+  },
+  {
+   "kind": "stairs",
+   "cell": [
+    39,
+    10
+   ],
+   "rot": 180
+  },
+  {
+   "kind": "govt_hall",
+   "cell": [
+    40,
+    4
+   ],
+   "style": "jingzhou"
+  },
+  {
+   "kind": "minga",
+   "cell": [
+    39,
+    6
+   ],
+   "style": "jingzhou"
+  },
+  {
+   "kind": "minga",
+   "cell": [
+    43,
+    6
+   ],
+   "style": "jingzhou"
+  },
+  {
+   "kind": "shophouse",
+   "cell": [
+    43,
+    8
+   ],
+   "style": "jingzhou"
+  },
+  {
+   "kind": "horsehead_house",
+   "cell": [
+    40,
+    8
+   ]
+  },
+  {
+   "kind": "bridge",
+   "cell": [
+    41,
+    14
+   ],
+   "rot": 90
+  },
+  {
+   "kind": "boat",
+   "cell": [
+    44,
+    14
+   ],
+   "rot": 90
+  },
+  {
+   "kind": "wall_corner",
+   "cell": [
+    50,
+    3
+   ],
+   "style": "jiangdong"
+  },
+  {
+   "kind": "wall_corner",
+   "cell": [
+    50,
+    11
+   ],
+   "style": "jiangdong"
+  },
+  {
+   "kind": "wall",
+   "cell": [
+    51,
+    3
+   ],
+   "style": "jiangdong"
+  },
+  {
+   "kind": "wall",
+   "cell": [
+    51,
+    11
+   ],
+   "style": "jiangdong"
+  },
+  {
+   "kind": "wall",
+   "cell": [
+    52,
+    3
+   ],
+   "style": "jiangdong"
+  },
+  {
+   "kind": "archer_tower",
+   "cell": [
+    52,
+    11
+   ],
+   "style": "jiangdong"
+  },
+  {
+   "kind": "wall",
+   "cell": [
+    53,
+    3
+   ],
+   "style": "jiangdong"
+  },
+  {
+   "kind": "gate2_closed",
+   "cell": [
+    53,
+    11
+   ],
+   "label": "강동 성문",
+   "hp": 200,
+   "style": "jiangdong"
+  },
+  {
+   "kind": "wall",
+   "cell": [
+    54,
+    3
+   ],
+   "style": "jiangdong"
+  },
+  {
+   "kind": "archer_tower",
+   "cell": [
+    55,
+    11
+   ],
+   "style": "jiangdong"
+  },
+  {
+   "kind": "postern",
+   "cell": [
+    55,
+    3
+   ],
+   "exit": "N",
+   "style": "jiangdong"
+  },
+  {
+   "kind": "wall",
+   "cell": [
+    56,
+    3
+   ],
+   "style": "jiangdong"
+  },
+  {
+   "kind": "wall",
+   "cell": [
+    56,
+    11
+   ],
+   "style": "jiangdong"
+  },
+  {
+   "kind": "wall_corner",
+   "cell": [
+    57,
+    3
+   ],
+   "style": "jiangdong"
+  },
+  {
+   "kind": "wall_corner",
+   "cell": [
+    57,
+    11
+   ],
+   "style": "jiangdong"
+  },
+  {
+   "kind": "wall",
+   "cell": [
+    50,
+    4
+   ],
+   "rot": 90,
+   "style": "jiangdong"
+  },
+  {
+   "kind": "wall",
+   "cell": [
+    57,
+    4
+   ],
+   "rot": 90,
+   "style": "jiangdong"
+  },
+  {
+   "kind": "wall",
+   "cell": [
+    50,
+    5
+   ],
+   "rot": 90,
+   "style": "jiangdong"
+  },
+  {
+   "kind": "wall",
+   "cell": [
+    57,
+    5
+   ],
+   "rot": 90,
+   "style": "jiangdong"
+  },
+  {
+   "kind": "wall",
+   "cell": [
+    50,
+    6
+   ],
+   "rot": 90,
+   "style": "jiangdong"
+  },
+  {
+   "kind": "wall",
+   "cell": [
+    57,
+    6
+   ],
+   "rot": 90,
+   "style": "jiangdong"
+  },
+  {
+   "kind": "wall",
+   "cell": [
+    50,
+    7
+   ],
+   "rot": 90,
+   "style": "jiangdong"
+  },
+  {
+   "kind": "wall",
+   "cell": [
+    57,
+    7
+   ],
+   "rot": 90,
+   "style": "jiangdong"
+  },
+  {
+   "kind": "wall",
+   "cell": [
+    50,
+    8
+   ],
+   "rot": 90,
+   "style": "jiangdong"
+  },
+  {
+   "kind": "wall",
+   "cell": [
+    57,
+    8
+   ],
+   "rot": 90,
+   "style": "jiangdong"
+  },
+  {
+   "kind": "wall",
+   "cell": [
+    50,
+    9
+   ],
+   "rot": 90,
+   "style": "jiangdong"
+  },
+  {
+   "kind": "wall",
+   "cell": [
+    57,
+    9
+   ],
+   "rot": 90,
+   "style": "jiangdong"
+  },
+  {
+   "kind": "wall",
+   "cell": [
+    50,
+    10
+   ],
+   "rot": 90,
+   "style": "jiangdong"
+  },
+  {
+   "kind": "wall",
+   "cell": [
+    57,
+    10
+   ],
+   "rot": 90,
+   "style": "jiangdong"
+  },
+  {
+   "kind": "stairs",
+   "cell": [
+    51,
+    10
+   ],
+   "rot": 180
+  },
+  {
+   "kind": "govt_hall",
+   "cell": [
+    52,
+    4
+   ],
+   "style": "jiangdong"
+  },
+  {
+   "kind": "minga",
+   "cell": [
+    51,
+    6
+   ],
+   "style": "jiangdong"
+  },
+  {
+   "kind": "minga",
+   "cell": [
+    55,
+    6
+   ],
+   "style": "jiangdong"
+  },
+  {
+   "kind": "shophouse",
+   "cell": [
+    55,
+    8
+   ],
+   "style": "jiangdong"
+  },
+  {
+   "kind": "bridge",
+   "cell": [
+    53,
+    14
+   ],
+   "rot": 90
+  },
+  {
+   "kind": "warship",
+   "cell": [
+    56,
+    14
+   ],
+   "rot": 90
+  },
+  {
+   "kind": "bridge",
+   "cell": [
+    6,
+    14
+   ],
+   "rot": 90
+  },
+  {
+   "kind": "bridge",
+   "cell": [
+    18,
+    14
+   ],
+   "rot": 90
+  },
+  {
+   "kind": "bridge",
+   "cell": [
+    30,
+    14
+   ],
+   "rot": 90
+  },
+  {
+   "kind": "bridge",
+   "cell": [
+    42,
+    14
+   ],
+   "rot": 90
+  },
+  {
+   "kind": "bridge",
+   "cell": [
+    54,
+    14
+   ],
+   "rot": 90
+  }
+ ],
+ "units": [
+  {
+   "id": "caocao",
+   "name": "조조",
+   "side": "player",
+   "glb": "unit_caocao.glb",
+   "tile": [
+    5,
+    13
+   ],
+   "yaw": 3.1416,
+   "move": 5,
+   "hp": 150,
+   "atk": 36
+  },
+  {
+   "id": "xiahoudun",
+   "name": "하후돈",
+   "side": "player",
+   "glb": "unit_xiahoudun.glb",
+   "tile": [
+    17,
+    13
+   ],
+   "yaw": 3.1416,
+   "move": 5,
+   "hp": 150,
+   "atk": 40
+  },
+  {
+   "id": "guanyu",
+   "name": "관우",
+   "side": "player",
+   "glb": "unit_guanyu.glb",
+   "tile": [
+    29,
+    13
+   ],
+   "yaw": 3.1416,
+   "move": 5,
+   "hp": 160,
+   "atk": 42
+  },
+  {
+   "id": "boss",
+   "name": "황건 두목",
+   "side": "enemy",
+   "glb": "unit_yellowturban.glb",
+   "tile": [
+    54,
+    7
+   ],
+   "yaw": 0,
+   "move": 3,
+   "hp": 90,
+   "atk": 22,
+   "boss": true,
+   "hold": true
+  },
+  {
+   "id": "t0",
+   "name": "성루 궁수",
+   "side": "enemy",
+   "glb": "unit_yellowturban.glb",
+   "tile": [
+    4,
+    11
+   ],
+   "yaw": 0,
+   "move": 3,
+   "hp": 50,
+   "atk": 16,
+   "range": 2,
+   "hold": true
+  },
+  {
+   "id": "t1",
+   "name": "성루 궁수",
+   "side": "enemy",
+   "glb": "unit_yellowturban.glb",
+   "tile": [
+    16,
+    11
+   ],
+   "yaw": 0,
+   "move": 3,
+   "hp": 50,
+   "atk": 16,
+   "range": 2,
+   "hold": true
+  },
+  {
+   "id": "t2",
+   "name": "성루 궁수",
+   "side": "enemy",
+   "glb": "unit_yellowturban.glb",
+   "tile": [
+    28,
+    11
+   ],
+   "yaw": 0,
+   "move": 3,
+   "hp": 50,
+   "atk": 16,
+   "range": 2,
+   "hold": true
+  },
+  {
+   "id": "t3",
+   "name": "성루 궁수",
+   "side": "enemy",
+   "glb": "unit_yellowturban.glb",
+   "tile": [
+    40,
+    11
+   ],
+   "yaw": 0,
+   "move": 3,
+   "hp": 50,
+   "atk": 16,
+   "range": 2,
+   "hold": true
+  },
+  {
+   "id": "t4",
+   "name": "성루 궁수",
+   "side": "enemy",
+   "glb": "unit_yellowturban.glb",
+   "tile": [
+    52,
+    11
+   ],
+   "yaw": 0,
+   "move": 3,
+   "hp": 50,
+   "atk": 16,
+   "range": 2,
+   "hold": true
+  }
+ ]
+}

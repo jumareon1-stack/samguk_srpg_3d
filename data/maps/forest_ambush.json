@@ -1,0 +1,1393 @@
+{
+ "_doc": "숲길 기습: 128x128 스트리밍 필드. 처음엔 덤불숲 사이 좁은 숲길만 활성. 숲 속 공터에 들어서면 복병이 나타나고 필드가 공터와 주변 숲으로 넓어짐. 숲을 빠져나가면 대초원 전체가 열리고 적 기병 진영이 드러남.",
+ "name": "숲길 기습 — 대초원으로",
+ "cols": 128,
+ "rows": 128,
+ "tile_size": 1.0,
+ "origin": [
+  0,
+  0,
+  0
+ ],
+ "backdrop": "grand_plains_mountains",
+ "objective": "숲길을 지나 대초원의 황건 두목 장보 격파",
+ "streaming": {
+  "chunk": 16,
+  "radius": 46
+ },
+ "active": [
+  57,
+  101,
+  71,
+  127
+ ],
+ "events": [
+  {
+   "trigger": [
+    50,
+    92,
+    76,
+    101
+   ],
+   "reveal": [
+    40,
+    58,
+    86,
+    127
+   ],
+   "look": [
+    62,
+    90
+   ],
+   "zoom": 26,
+   "spawn": [
+    "e1",
+    "e2",
+    "e3",
+    "e4",
+    "e5",
+    "e6",
+    "e7",
+    "e8",
+    "e9",
+    "e10",
+    "e11",
+    "e12",
+    "e13",
+    "e14"
+   ],
+   "message": "숲에서 복병이다! — 사방의 숲에서 적이 쏟아진다"
+  },
+  {
+   "trigger": [
+    0,
+    0,
+    127,
+    61
+   ],
+   "reveal": [
+    0,
+    0,
+    127,
+    127
+   ],
+   "look": [
+    64,
+    36
+   ],
+   "zoom": 34,
+   "spawn": [
+    "e15",
+    "e16",
+    "e17",
+    "e18",
+    "e19",
+    "e20",
+    "e21",
+    "e22",
+    "e23",
+    "e24",
+    "e25"
+   ],
+   "message": "숲을 빠져나오자 눈앞에 대초원이 펼쳐진다 — 적 기병 진영!"
+  }
+ ],
+ "camera": {
+  "focus": [
+   64,
+   116
+  ],
+  "zoom": 18
+ },
+ "block_layout": [
+  "GGGGMHGGGGGGGGGG",
+  "GGHHGGGGGGGGGGGG",
+  "GGGGGGGGGGGGHHGG",
+  "GGGGGGGGGGGGGHGG",
+  "GGGGGLGGGGGGGGGG",
+  "GFGGGGGGGGHGGGGG",
+  "GGGGGGGGGGGGGGFG",
+  "TTFTTFTTFTTFTTFT",
+  "TTTTTTTTTTTTTTTT",
+  "TTTTTTTTTTTTTTTT",
+  "TTTTTTTTTTTTTTTT",
+  "TTTTTTTTTTTTTTTT",
+  "TTTTTTTTTTTTTTTT",
+  "TTTTTTTTTTTTTTTT",
+  "TTTTTTTTTTTTTTTT",
+  "TTTTTTTTTTTTTTTT"
+ ],
+ "field": {
+  "legend": {
+   "~": [
+    "sea",
+    -0.3
+   ],
+   "w": [
+    "river",
+    -0.3
+   ],
+   "b": [
+    "sand",
+    0.0
+   ],
+   "p": [
+    "shingle",
+    0.0
+   ],
+   "k": [
+    "rocky_shore",
+    0.05
+   ],
+   "u": [
+    "tidal_flat",
+    0.0
+   ],
+   "m": [
+    "reed_bank",
+    0.0
+   ],
+   "g": [
+    "grass",
+    0.0
+   ],
+   "q": [
+    "meadow",
+    0.0
+   ],
+   "f": [
+    "field",
+    0.0
+   ],
+   "y": [
+    "paddy",
+    0.0
+   ],
+   "F": [
+    "forest",
+    0.0
+   ],
+   "h": [
+    "hill",
+    0.3
+   ],
+   "H": [
+    "hill_high",
+    0.6
+   ],
+   "x": [
+    "scree",
+    0.45
+   ],
+   "M": [
+    "mountain",
+    0.9
+   ],
+   "e": [
+    "road",
+    0.0
+   ],
+   "v": [
+    "village",
+    0.0
+   ],
+   "r": [
+    "road",
+    0.3
+   ],
+   "T": [
+    "thicket",
+    0.0
+   ]
+  },
+  "rows": [
+   "hhgqqqqqqqqqqqggggggqqqqqqqqqqqhhHxxMMxHHHHHhhhhggggqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqgggqgggqqggqqqqgqqqqqqqqqqqqqqqqqqqqgggqqqqqg",
+   "hggqqqqqqqqqqqqqggqqqqqqqggggqqhhHxMMxxHHHHhhhhhhggqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqggqqgqgqqqgggggqqqqqqqqqqqqqqqqqqqqqgqqqqqqq",
+   "gggqqqqqqqqqqqqqqqqqqqqqgggggggghHxMMxxHHHhhhhhhhqqqqqqqqqqqgqqqqqqqqqqqqqqqqqqqqqqqggqqqqgqqqggggggqqgqqqqgggggqqqqqqqqqqqqqqqq",
+   "gggqqqqqqqqqqqqqqqqqqqgggggggggghHxMxxxxHHhhhhhhhqqqqqqqqqqqgqqqqqqqqqqqqqqqqqqqqqqqgggqqqgqqgggggggqqqqqqgggggggqqqqqqqqqqqqqqq",
+   "ggqqqqqqqqqqqqqqqqqqggggggqggggghHxxxxxHHHhhhhhhhqqqqqqqqqqggqqqqqqqqqqqqqqqqqqqqqqgggggqgggqggggggggqqqqqgggggggqqqqqqqqqqqqqqq",
+   "gggqqqqqqqqqqqqqqqqggggggggggggghHHxxHHHHhhhhhhhhqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqgggggqqgggggggqggqqqqqgqqggqqqqqqqqqqqqqqqqq",
+   "gggqqqqqqqqqqqqqqggggggqqqqqqggghhHHHHHHhhhhhhhhqqqqqqqqgqqqqqqqqqqqqqqqqqqqqqqqqqqqgggggqqgggqqqqqqggqqqqgqqqqqqqqqqgggqqqqqqqq",
+   "gggqqqqqqqqqqqqggggggggqqqgqqggqhhhhhhhhhhgqqhhqqqqqqqqqgqqqqqqqqqqqqqqqqqqqqqqqqqqqggggggqggqqqqqqggggqqqqqqqqqqqqgggggggqqqqqq",
+   "ggqqqqqqqqqqggggggggqggqqqggqggqqqqqqqqgggqqqqqqqqqqqqqggqqqqqqqqqqqqqqqqqqqqqqqqqqqggggggqggqqqqqqggggqqqqqqqqqqqggggggggqqqqqq",
+   "ggqqqqqqqqqqgggggghhhhhFFFFqqqqqqqqqqqqqggqqqqqqqqqqqqqgggqqgqqqqqqqqqqqqqqqqqqqqqqqggggggqggqqqqqqqqggqqqqqqqqqqqqgggggggqqqqqq",
+   "gqqqqqqqqqqqqgggghhhhhhhhhgFqqqqqqqqqqqqqqqqqqqqqqqqqqggggggggqqqqqqqqgqqqqqqqqqqqqqggqqqqqggqqqqqqqqqqqqqqqqqqqqqqgggggggqqqqqq",
+   "qqqqqqqqqqqgggggghhhhhhhhhhhqqqqqqqqqqqqqqqqqqqqqqqqqqqgggggggqqqqqqqqgqqqqqqqqqqqqqggqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqggggggqqqqqq",
+   "qqqqqqqqqgggggggghhhhhhhhhhgqqgqqqqqqqqqqqgqqqqqqqqqqqqqqgggggqqqqqqqqqggqqqqqqqqqqqqqqqqqqqqqgggqqqqqqqgggggqqqqqqqqqggggqqqqqq",
+   "qqqqqqqqqgggggggghhhhhhgqgggqqqqqqqqqqqqqqgqqqqqqqqqqqqggggggqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqggggqqqqqqgggggqqqqqqqqqqqqqqqqqqq",
+   "qqqqqqqqqqgggggggghhhhggqqqqqqqqqqqqqqqqggggqqqqqqqqqqqgggqggqqqqqqqgqqqqqqqqqqqqqqqqqqqqqqqqqggggqqqqqggggggqqqqqqqqqqqqqqqqqqq",
+   "qqqqqqqqqqggggggggggggggqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqgqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqggghhhhqggggggqqqqqqqqqqqgqqqqqqq",
+   "qqqqqqqqqqgggggqqqqqqqgqqqqqqqggqqqqqqqqqqqqqqqqgqqqqqgqqqqqgqqqggggqqqqqqqqqqqqqqqqqqqqqqqqqqqhhhhhhhhhhhhgggqqqqqqqqqggqqqgqqq",
+   "qqqqqqqqqgggggqqqqqqqqqqqqqqqqggqqqqqqqqqqqqqqggqqqqqqqqqqqqqqqgggggqqqqqqqqqqqqqqqqqqqqqqqqqqqhhhhhhhhhhhhhhgqqqqqqqqqgggqqqqqq",
+   "qqqqqqqqgggggqqqqqqqqqqqqqqqqqggqqqqqqqqqqqqqgggqqqqqqqqqqqqqggggggggqqqqqqggqqqqqqqqqqqqqqqqqqhhhhHHHHhhhhhhhqqqqqqqqgggggqqqgp",
+   "qqqqqqqqqggggggqqqqqqqqqqqqqqqggqqqqqqqqqqqqqgggqqqqqqqqqqqqqqqggggggqqqqqqqgqqqqqqqqqqqqqqqqqqmmmHHHHHHHhhhhhFqqqqqqqqgggggbbbb",
+   "qqqqqqqqqqqqqggggqqqqqqqqqqqqqgqqqqqqqqqqqggggggqqqqqqqqqqgqqqqggggggqqqqqqqgqqqqqqqqqqqqqqqpmmmmmbppHHHHhhhhhFgqqqqqqqggmmmbwww",
+   "qqqqqqqqqqqqqqggggqqqqqqqqqqqqqqqqqqqqqqqqggggggqqqqqqqqqqgqqqqggggggqqqqqqqqqqqqqqqqqgggqqqpwwwwwwwppHHHhhhhhFggqqqqqmmmmwwwwww",
+   "qqqqqggqqqqqqqqgggggggqqqqqqqqqqqqgqqqqqqqggggggqqqqqqqqqqgqqqqggggggqqqqqqqqqqqqqqqqqggpgqwwwwwwwwwwwwppphhhhgggqqbmmmwwwwwwwwb",
+   "qqgqqqgqqqqqqqgggggggggqqqqqqqqqqqggqqqqqqqggggqqqqqqqqqqqgqqqqggggggqqqqqqqqqqqqqqqqggbpwwwwwwmmmwwwwwwwmmbbppbbmmmwwwwwwwwmmmb",
+   "qqgqqqqqqqqqqqggggggggqqqqqqqqqqqqgqqqqqqqqggggqqqqqqqqqqqgqqqqggggggqqqqqqqqqqqqqqqqgmmwwwwwmmmmmbbbwwwwwwmbphpwwwwwwwwwbmmmggg",
+   "qqgqqqgqqqqqqqgggggggqqqqqqqqqqqqqggqqqqqqqgggqqqqqqqqqqqqqqqqqggggggqqqqqqqqqqqqqqqqmmwwwwpbmqqhhhhbbmwwwwwwwwwwwwwwwmbbbgggggg",
+   "qggqqqggqqqqqqqgggggqqqqqqqqqqqqqqggqqgggqqqqqqqqqqqqqqqqqqqgqqqgggggqqqqqqqqqqqqqqqmwwwwwbbggqqhhqqqqmmmwwwwwwwwwmmmmmqgggggggg",
+   "qqqqqqqqqqqqqqqgggggggqqqqqqqqqqqqgqqqggqqqqqqqqqqqqqqqqqqqqggqqqggggqqqqqqqqqqqqqqbwwwwbbqqggqqqhgqqqqhmmmmbppbbmmmqqqqgggggggg",
+   "qqqqqqqqqqqqqqqqgqqqggqqqqqqqqqqqqqqqqggqqqqqqqqqqqqqqqqqqqqgggqqqgggqqqqqqqqqqqqgbbwwwbmqqqgggqqqgqqqqhhhhHbbbgqqqqqqqggggggggq",
+   "qqqqqqqqqqqqqqqqggqqggqqqqqqqqqqqqqqqqggqqqqqqqqqqqqqqqqqqqqqggqqqqqqqqqqqqqqqqqgbpwwwqbqqqqqqqqqqqqqhhhhhhhhhhggqqqqqqggggggggg",
+   "gggggqqqqqqqqqqgggggqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqgggqqqqqqqqqqqqqqqgpwwwqqqqqqqqqqqqqqqqqqqhhhhhhhgggqqqqqqqqggqggg",
+   "gggqqqqqqqqqqqqqggqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqggqqqqqqqqqqqqqqqqqbwwwwqqqqqqqqqqqqqqqqqqghhhhhhgggqqqqqqqqqqqqggg",
+   "gggqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqkk~~uuqqqqqqgggggqqgggqqqqqqqqqqqqqqqqqpwwwgggqqqqqqqqqqqqqqqqggghhgqqqqqqqqqqqqqqqqggq",
+   "qqqqqqqqqqqqgqqqqqqqqqqqqqqqqqqqqqqqqqqqku~~~~uuqqggggggggggggqqqqqqqqqqqqqqqqqppwwppgggqqqqqqqqqqqqqqqqggggqqqqqqqqqqqqqqqqqgqq",
+   "qqqqqqqqqqqggqqqqqqqqqgqqqqqqqqqqqqqqqqqu~~~~~~uqqgggggggggggqqeeeqqqqqqqqqqqqqpwwwpgggggqqqqqqqqqqqqqqqqqgqqqqqqqqqqqqqqqqqgqqq",
+   "qqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqu~~~~~~~uqqgggggggggggqqeeqqqqqqqqqqqqqppwwwpgggggqqqqqqqqqqqqqqqqqgqqqqqqqqqqqqqqqqqqqqq",
+   "qqgqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqu~~~~~~~~qqgggggggqqqqqeeeqqqqqqqqqqqqqpwwwbbgqqqqqqqqqqqqqqqqggqqqgqqqqqqqqqqqqqqqqqqqqq",
+   "qqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqu~~~~~~~uqqgqqggggqqqqgeeqqqqqqqqqqqqqqbwwwbqqqqqgqqqqgggqgggqgggqqgqqqqqqqqqqqqqqqqqqqqq",
+   "qqqqqqqqqqqqqqgggqqqqqqqqqqqqqqqqqqqqqqu~~~~~~~uqqgqqqqggggqqgeeqqqqqqqqqqqqqpbwwwmhhqqqggggggggggggqgggqqqqqqqqqqqqqqqqqqqqqqqq",
+   "qqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqu~~~~~uuqgggqqqgggqqqgeeqqqqqqqqqqqqqpmwwmmhhhqqqgggggggggggqgggqqqqqqqqqqqqqqqqqqqqqqqq",
+   "qqqqqqqqqqqqFFFqqqqqqqqqqqqqqqqqqqqqqqqqquu~~uuqgggggqqqgqqqgeeeqqqqqqqqqqqqqpwwwmhhhhhqqqggggqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqq",
+   "qqqqqqqqqqqFFFFFqqqqqqqqqqqqqqqqqqqqqqqqgquuuqqqggggqqqqqqqqggeeqqqqqqqqqqqqqpwwwmhhhhhqqqqggqqqqqqqqqqqqqgqqqqqqqqqqqqqqqqqqqqq",
+   "bbbmmqqqqqqFFFFFqqqqqqqqqqqqqqqqqqqqgqqggggqqqqqqgggqqqqqqqqqgeeqqqqqqqqqqqqqwwwmmhhhhhqqqqqqqqqqqqqqqqqqggqqqqqqqqqqqqqqqqqgqqq",
+   "wwwwmmmmbpFFFFFFqqggqggqqqqqqqqqqqqqqqgggggqqqqqqgggqqqqqqqqggeeqqqqqqqqqqgggwwwphhhhhhqqqqqqqqqqqqqqqqqqqgqqqqqqqqqqqqqqqqqggqq",
+   "wwwwwwwwbpFFFFFFqqgggggqqqqqqqqqqqqqqqgggggqqqqqqggggqqqqqqgggeeqqqqqqgqqgggwwwhhhhhhhhqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqgggq",
+   "wwwwwwwwwwwwwFFFqpmmgggqqqqqqqqqqqqqqbbppgggqqqqqqggqqqqqqqqggeeqqqqqqgqqggwwwwhhhhhhhhqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqgq",
+   "bbwwwwwwwwwwwwwwwwmmmmmmmqqqqqqgggqbbbwwppppqqqqqqqqqqqqqqqqggeeqqqqqqgqqpgwwwhhhhhhhhqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqq",
+   "qbmmmmmwwwwwwwwwwwwwwwwwmmmbbpgppbbbwwwwwwwbbqqqqqggqqqqqqqqggqeeqqqqqqqbpwwwqqhhhhhhqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqq",
+   "qgggqqmmmmmbwwwwwwwwwwwwwwwwwwppbwwwwwwwwwwwmmmqqgggqqqqqqqqggeeegggqqqppwwwwpqqqqqqqqqqqqgqqqqqqqqqggqqqqqqqqqqqqFFFqqqqqqqqqqq",
+   "qqqqqqqqqqgmmbpppwwwwwwwwwwwwwwwwwwwwwmmwwwwwwmmqqgggggqqqqgggeeqqqqqpggwwwwppqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqFFFFFFFqqqqqqqqq",
+   "qqqqqqqqqqqqqqqqpppbbbbwwwwwwwwwwwwwwbmmmmwwwwwmmmqqgggqqqqgggeeqmmmbqwwwwwbpqqqqqqqqqgqqqqqqqqqqqqqqqqqqqqqqqqqFFFFFFFFqqqqqqqq",
+   "qqqqqqqqqqqqqqqqqqqqqbbbbbbbbbwwwbbbbbqqqmmmwwwwwmmmmmmmmmmmmmeemmmwwwwwwwbbqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqFFFFFFFFFqqqqqqq",
+   "qgqqqqqqqqqqqqgggqqqqqqqqggbbbbbbbpqqqqqqqqmmwwwwwwwmmmmmmmmmwwwwwwwwwwwbbmgggqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqFFFFFFFFggqqqqqq",
+   "qggqqqqqqqqqqqqggqqqqqqqggggqqgqqqqqqqqqqqqqmmmwwwwwwwwwwwwwwwwwwwwwwwmmmqggggggqqqqqgggqqqqqqqqqqqqqqqqqqqqqqqqqFFFFFFFFggqqqqq",
+   "qggqqqqqqqqqqqqgggqqqqqqggggqFFqqqqqqqqqggqqqqmbpwwwwwwwwwwwwwwwwwmmmmmqqqggggggFFFFFFggqqqqgqqqqqqqqggqqqqqqqqqqFFFFFFFFFFFFqqq",
+   "FFFFFFFFFqqFFFFFgFFqqqqqFFFFFFFFFFFFFFFFFFqqqFFFpFFFwwwwwwwbbeemmmmmgFFFFFFFFFFFFFFFFFFFgggqqqqqqqqFFFFFFFFFFFFFFFFFFFFFFFFFFFFF",
+   "FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFpbbbbeTFFFFFFFFFFFFFFFFFFFFFFFFFFgqqqqFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF",
+   "FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFTTTeeTTFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF",
+   "FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFTTeeeTTFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF",
+   "FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFTTeeTTTFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF",
+   "FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFTTeeTTTFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF",
+   "FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFTTeeTTFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF",
+   "FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFTTeeTTFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF",
+   "FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFTTeeTTFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF",
+   "FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFTTeeTTTFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF",
+   "FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFTTeeTTTFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF",
+   "FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFTTeeeTTFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF",
+   "FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFTTTeeTTFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF",
+   "FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFTTeeTTTFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF",
+   "FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFTTTeeTTFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF",
+   "FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFTTTeeTTFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF",
+   "FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFTTeeTTFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF",
+   "FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFTTeeTTFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF",
+   "FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFTTTeeTTFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF",
+   "FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFTTeeeTTFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF",
+   "FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFTTeeTTTFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF",
+   "FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFTTTeeTTFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF",
+   "FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFeeFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF",
+   "FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFeeFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF",
+   "FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFgqqqqFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF",
+   "FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFgFFFgqqqqqqFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF",
+   "FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFqqqggqqqqqqqFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF",
+   "FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFqqqqqgggqqqqqFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF",
+   "FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFqqqqqgggqqqqqqFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF",
+   "FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFqqqqqqqqqqqqqggFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF",
+   "FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFggqqqqqqqqqqqggqFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF",
+   "FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFqqqqqqqqqqqqqqqqFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF",
+   "FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFqqqqqqqqqqqqqqqqFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF",
+   "FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFqqqqqqqqqqqqqqqqFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF",
+   "FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFqqqqqqqqqqqqqqqqFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF",
+   "FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFqqqqqqqqqqqqqqqqqFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF",
+   "FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFqqqqqqqqqqqqqqqqqFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF",
+   "FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFqqqqqqqggqqqqqqqFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF",
+   "FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFqqqqqqqggqqqqqFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF",
+   "FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFqqqqqqqqqqqFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF",
+   "FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFqqqqqqqqqFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF",
+   "FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFqqqFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF",
+   "FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFeeFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF",
+   "FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFeeFFTFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF",
+   "FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFTTeeeFTFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF",
+   "FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFTTTeeTTTFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF",
+   "FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFTTeeTTTFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF",
+   "FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFTTTeeTTFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF",
+   "FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFTTeeTTFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF",
+   "FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFTTeeTTFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF",
+   "FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFTTTeeTTFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF",
+   "FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFTTeeTTTFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF",
+   "FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFTTTeeTTTFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF",
+   "FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFTTTeeTTFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF",
+   "FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFTTeeTTTFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF",
+   "FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFTTeeTTTFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF",
+   "FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFTTeeTTFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF",
+   "FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFTTeeTTTFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF",
+   "FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFTTeeTTTFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF",
+   "FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFTTTeeTTTFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF",
+   "FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFTTTeeTTTFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF",
+   "FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFTTTeeTTTFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF",
+   "FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFTTTeeTTTFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF",
+   "FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFTTTeeTTFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF",
+   "FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFTTTeeTTFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF",
+   "FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFTTeeTTFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF",
+   "FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFTTTeeTTFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF",
+   "FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFTTTeeTTFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF",
+   "FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFTTeeeTTFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF",
+   "FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFTTeeTTTFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF",
+   "FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFTTTeeTTFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF",
+   "FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFTTeeeTTFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF",
+   "FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFTTeeTTTFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF"
+  ]
+ },
+ "structures": [
+  {
+   "kind": "boulder_big",
+   "cell": [
+    17,
+    13
+   ]
+  },
+  {
+   "kind": "reeds",
+   "cell": [
+    97,
+    19
+   ]
+  },
+  {
+   "kind": "reeds",
+   "cell": [
+    123,
+    20
+   ]
+  },
+  {
+   "kind": "reeds",
+   "cell": [
+    116,
+    22
+   ]
+  },
+  {
+   "kind": "reeds",
+   "cell": [
+    118,
+    22
+   ]
+  },
+  {
+   "kind": "reeds",
+   "cell": [
+    96,
+    23
+   ]
+  },
+  {
+   "kind": "reeds",
+   "cell": [
+    105,
+    23
+   ]
+  },
+  {
+   "kind": "reeds",
+   "cell": [
+    106,
+    23
+   ]
+  },
+  {
+   "kind": "reeds",
+   "cell": [
+    115,
+    23
+   ]
+  },
+  {
+   "kind": "reeds",
+   "cell": [
+    94,
+    24
+   ]
+  },
+  {
+   "kind": "reeds",
+   "cell": [
+    102,
+    25
+   ]
+  },
+  {
+   "kind": "reeds",
+   "cell": [
+    102,
+    26
+   ]
+  },
+  {
+   "kind": "reeds",
+   "cell": [
+    116,
+    26
+   ]
+  },
+  {
+   "kind": "reeds",
+   "cell": [
+    114,
+    27
+   ]
+  },
+  {
+   "kind": "reeds",
+   "cell": [
+    81,
+    39
+   ]
+  },
+  {
+   "kind": "reeds",
+   "cell": [
+    4,
+    42
+   ]
+  },
+  {
+   "kind": "reeds",
+   "cell": [
+    22,
+    46
+   ]
+  },
+  {
+   "kind": "reeds",
+   "cell": [
+    23,
+    46
+   ]
+  },
+  {
+   "kind": "reeds",
+   "cell": [
+    4,
+    47
+   ]
+  },
+  {
+   "kind": "reeds",
+   "cell": [
+    5,
+    47
+   ]
+  },
+  {
+   "kind": "reeds",
+   "cell": [
+    7,
+    48
+   ]
+  },
+  {
+   "kind": "reeds",
+   "cell": [
+    41,
+    50
+   ]
+  },
+  {
+   "kind": "reeds",
+   "cell": [
+    47,
+    50
+   ]
+  },
+  {
+   "kind": "reeds",
+   "cell": [
+    49,
+    50
+   ]
+  },
+  {
+   "kind": "reeds",
+   "cell": [
+    67,
+    50
+   ]
+  },
+  {
+   "kind": "reeds",
+   "cell": [
+    42,
+    51
+   ]
+  },
+  {
+   "kind": "reeds",
+   "cell": [
+    49,
+    51
+   ]
+  },
+  {
+   "kind": "reeds",
+   "cell": [
+    50,
+    51
+   ]
+  },
+  {
+   "kind": "reeds",
+   "cell": [
+    51,
+    51
+   ]
+  },
+  {
+   "kind": "reeds",
+   "cell": [
+    53,
+    51
+   ]
+  },
+  {
+   "kind": "reeds",
+   "cell": [
+    60,
+    51
+   ]
+  },
+  {
+   "kind": "reeds",
+   "cell": [
+    44,
+    52
+   ]
+  },
+  {
+   "kind": "reeds",
+   "cell": [
+    53,
+    52
+   ]
+  },
+  {
+   "kind": "reeds",
+   "cell": [
+    74,
+    52
+   ]
+  },
+  {
+   "kind": "reeds",
+   "cell": [
+    44,
+    53
+   ]
+  },
+  {
+   "kind": "reeds",
+   "cell": [
+    66,
+    54
+   ]
+  },
+  {
+   "kind": "reeds",
+   "cell": [
+    68,
+    54
+   ]
+  },
+  {
+   "kind": "reeds",
+   "cell": [
+    69,
+    54
+   ]
+  },
+  {
+   "kind": "reeds",
+   "cell": [
+    70,
+    54
+   ]
+  },
+  {
+   "kind": "reeds",
+   "cell": [
+    65,
+    55
+   ]
+  },
+  {
+   "kind": "stone_bridge",
+   "cell": [
+    62,
+    52
+   ]
+  },
+  {
+   "kind": "stone_bridge",
+   "cell": [
+    62,
+    53
+   ]
+  },
+  {
+   "kind": "stone_bridge",
+   "cell": [
+    62,
+    54
+   ]
+  },
+  {
+   "kind": "yurt",
+   "cell": [
+    58,
+    24
+   ]
+  },
+  {
+   "kind": "yurt",
+   "cell": [
+    62,
+    22
+   ]
+  },
+  {
+   "kind": "yurt",
+   "cell": [
+    66,
+    24
+   ]
+  },
+  {
+   "kind": "yurt",
+   "cell": [
+    70,
+    22
+   ]
+  },
+  {
+   "kind": "yurt",
+   "cell": [
+    60,
+    28
+   ]
+  },
+  {
+   "kind": "yurt",
+   "cell": [
+    68,
+    28
+   ]
+  },
+  {
+   "kind": "yurt",
+   "cell": [
+    56,
+    20
+   ]
+  },
+  {
+   "kind": "yurt",
+   "cell": [
+    72,
+    26
+   ]
+  },
+  {
+   "kind": "campfire",
+   "cell": [
+    64,
+    26
+   ]
+  },
+  {
+   "kind": "campfire",
+   "cell": [
+    63,
+    26
+   ]
+  },
+  {
+   "kind": "horse_rail",
+   "cell": [
+    58,
+    30
+   ]
+  },
+  {
+   "kind": "horse_rail",
+   "cell": [
+    70,
+    30
+   ]
+  },
+  {
+   "kind": "banner_yt",
+   "cell": [
+    61,
+    30
+   ]
+  },
+  {
+   "kind": "banner_yt",
+   "cell": [
+    67,
+    30
+   ]
+  },
+  {
+   "kind": "command_tent",
+   "cell": [
+    64,
+    20
+   ]
+  },
+  {
+   "kind": "supplies",
+   "cell": [
+    66,
+    20
+   ]
+  },
+  {
+   "kind": "war_drum",
+   "cell": [
+    62,
+    20
+   ]
+  },
+  {
+   "kind": "watchtower",
+   "cell": [
+    54,
+    26
+   ]
+  },
+  {
+   "kind": "watchtower",
+   "cell": [
+    75,
+    24
+   ]
+  },
+  {
+   "kind": "supply_cart",
+   "cell": [
+    61,
+    92
+   ]
+  },
+  {
+   "kind": "dead_tree",
+   "cell": [
+    66,
+    86
+   ]
+  },
+  {
+   "kind": "stele",
+   "cell": [
+    59,
+    84
+   ]
+  },
+  {
+   "kind": "burnt_ruin",
+   "cell": [
+    64,
+    81
+   ]
+  }
+ ],
+ "units": [
+  {
+   "id": "caocao",
+   "name": "조조",
+   "side": "player",
+   "glb": "unit_caocao.glb",
+   "tile": [
+    64,
+    126
+   ],
+   "yaw": 3.1416,
+   "move": 5,
+   "hp": 150,
+   "atk": 36,
+   "troop": "cavalry"
+  },
+  {
+   "id": "xiahoudun",
+   "name": "하후돈",
+   "side": "player",
+   "glb": "unit_xiahoudun.glb",
+   "tile": [
+    65,
+    123
+   ],
+   "yaw": 3.1416,
+   "move": 5,
+   "hp": 150,
+   "atk": 40,
+   "troop": "spear"
+  },
+  {
+   "id": "guanyu",
+   "name": "관우",
+   "side": "player",
+   "glb": "unit_guanyu.glb",
+   "tile": [
+    65,
+    119
+   ],
+   "yaw": 3.1416,
+   "move": 5,
+   "hp": 160,
+   "atk": 42,
+   "troop": "halberd",
+   "color": [
+    0.16,
+    0.36,
+    0.22
+   ]
+  },
+  {
+   "id": "xiahouyuan",
+   "name": "하후연",
+   "side": "player",
+   "glb": "unit_xiahoudun.glb",
+   "tile": [
+    65,
+    126
+   ],
+   "yaw": 3.1416,
+   "move": 6,
+   "hp": 120,
+   "atk": 32,
+   "range": 2,
+   "troop": "horse_bow"
+  },
+  {
+   "id": "caoren",
+   "name": "조인",
+   "side": "player",
+   "glb": "unit_caocao.glb",
+   "tile": [
+    65,
+    125
+   ],
+   "yaw": 3.1416,
+   "move": 4,
+   "hp": 160,
+   "atk": 30,
+   "troop": "heavy"
+  },
+  {
+   "id": "dianwei",
+   "name": "전위",
+   "side": "player",
+   "glb": "unit_guanyu.glb",
+   "tile": [
+    65,
+    120
+   ],
+   "yaw": 3.1416,
+   "move": 4,
+   "hp": 170,
+   "atk": 38,
+   "troop": "heavy"
+  },
+  {
+   "id": "guojia",
+   "name": "곽가",
+   "side": "player",
+   "glb": "",
+   "tile": [
+    63,
+    126
+   ],
+   "yaw": 3.1416,
+   "move": 4,
+   "hp": 90,
+   "atk": 30,
+   "range": 2,
+   "troop": "strategist"
+  },
+  {
+   "id": "archers",
+   "name": "궁병대",
+   "side": "player",
+   "glb": "",
+   "tile": [
+    65,
+    121
+   ],
+   "yaw": 3.1416,
+   "move": 4,
+   "hp": 90,
+   "atk": 26,
+   "range": 2,
+   "troop": "bow"
+  },
+  {
+   "id": "infantry",
+   "name": "보병대",
+   "side": "player",
+   "glb": "",
+   "tile": [
+    65,
+    118
+   ],
+   "yaw": 3.1416,
+   "move": 4,
+   "hp": 110,
+   "atk": 24,
+   "troop": "spear"
+  },
+  {
+   "id": "e0",
+   "name": "척후",
+   "side": "enemy",
+   "glb": "unit_yellowturban.glb",
+   "tile": [
+    65,
+    104
+   ],
+   "yaw": 0.0,
+   "move": 4,
+   "hp": 60,
+   "atk": 18,
+   "troop": "peasant"
+  },
+  {
+   "id": "e1",
+   "name": "복병",
+   "side": "enemy",
+   "glb": "unit_yellowturban.glb",
+   "tile": [
+    55,
+    95
+   ],
+   "yaw": 0.0,
+   "move": 4,
+   "hp": 75,
+   "atk": 24,
+   "hidden": true,
+   "troop": "peasant"
+  },
+  {
+   "id": "e2",
+   "name": "복병",
+   "side": "enemy",
+   "glb": "unit_yellowturban.glb",
+   "tile": [
+    56,
+    95
+   ],
+   "yaw": 0.0,
+   "move": 4,
+   "hp": 75,
+   "atk": 24,
+   "hidden": true,
+   "troop": "peasant"
+  },
+  {
+   "id": "e3",
+   "name": "복병",
+   "side": "enemy",
+   "glb": "unit_yellowturban.glb",
+   "tile": [
+    70,
+    94
+   ],
+   "yaw": 0.0,
+   "move": 4,
+   "hp": 75,
+   "atk": 24,
+   "hidden": true,
+   "troop": "peasant"
+  },
+  {
+   "id": "e4",
+   "name": "복병",
+   "side": "enemy",
+   "glb": "unit_yellowturban.glb",
+   "tile": [
+    69,
+    94
+   ],
+   "yaw": 0.0,
+   "move": 4,
+   "hp": 75,
+   "atk": 24,
+   "hidden": true,
+   "troop": "peasant"
+  },
+  {
+   "id": "e5",
+   "name": "복병",
+   "side": "enemy",
+   "glb": "unit_yellowturban.glb",
+   "tile": [
+    52,
+    86
+   ],
+   "yaw": 0.0,
+   "move": 4,
+   "hp": 75,
+   "atk": 24,
+   "hidden": true,
+   "troop": "peasant"
+  },
+  {
+   "id": "e6",
+   "name": "복병",
+   "side": "enemy",
+   "glb": "unit_yellowturban.glb",
+   "tile": [
+    53,
+    86
+   ],
+   "yaw": 0.0,
+   "move": 4,
+   "hp": 75,
+   "atk": 24,
+   "hidden": true,
+   "troop": "peasant"
+  },
+  {
+   "id": "e7",
+   "name": "복병",
+   "side": "enemy",
+   "glb": "unit_yellowturban.glb",
+   "tile": [
+    72,
+    84
+   ],
+   "yaw": 0.0,
+   "move": 4,
+   "hp": 75,
+   "atk": 24,
+   "hidden": true,
+   "troop": "peasant"
+  },
+  {
+   "id": "e8",
+   "name": "복병",
+   "side": "enemy",
+   "glb": "unit_yellowturban.glb",
+   "tile": [
+    71,
+    84
+   ],
+   "yaw": 0.0,
+   "move": 4,
+   "hp": 75,
+   "atk": 24,
+   "hidden": true,
+   "troop": "peasant"
+  },
+  {
+   "id": "e9",
+   "name": "복병",
+   "side": "enemy",
+   "glb": "unit_yellowturban.glb",
+   "tile": [
+    56,
+    79
+   ],
+   "yaw": 0.0,
+   "move": 4,
+   "hp": 75,
+   "atk": 24,
+   "hidden": true,
+   "troop": "peasant"
+  },
+  {
+   "id": "e10",
+   "name": "복병",
+   "side": "enemy",
+   "glb": "unit_yellowturban.glb",
+   "tile": [
+    57,
+    79
+   ],
+   "yaw": 0.0,
+   "move": 4,
+   "hp": 75,
+   "atk": 24,
+   "hidden": true,
+   "troop": "peasant"
+  },
+  {
+   "id": "e11",
+   "name": "복병",
+   "side": "enemy",
+   "glb": "unit_yellowturban.glb",
+   "tile": [
+    69,
+    78
+   ],
+   "yaw": 0.0,
+   "move": 4,
+   "hp": 75,
+   "atk": 24,
+   "hidden": true,
+   "troop": "peasant"
+  },
+  {
+   "id": "e12",
+   "name": "복병",
+   "side": "enemy",
+   "glb": "unit_yellowturban.glb",
+   "tile": [
+    68,
+    78
+   ],
+   "yaw": 0.0,
+   "move": 4,
+   "hp": 75,
+   "atk": 24,
+   "hidden": true,
+   "troop": "peasant"
+  },
+  {
+   "id": "e13",
+   "name": "복병 궁수",
+   "side": "enemy",
+   "glb": "unit_yellowturban.glb",
+   "tile": [
+    58,
+    99
+   ],
+   "yaw": 0.0,
+   "move": 4,
+   "hp": 55,
+   "atk": 20,
+   "range": 2,
+   "hidden": true,
+   "troop": "bow"
+  },
+  {
+   "id": "e14",
+   "name": "복병 궁수",
+   "side": "enemy",
+   "glb": "unit_yellowturban.glb",
+   "tile": [
+    68,
+    99
+   ],
+   "yaw": 0.0,
+   "move": 4,
+   "hp": 55,
+   "atk": 20,
+   "range": 2,
+   "hidden": true,
+   "troop": "bow"
+  },
+  {
+   "id": "e15",
+   "name": "초원 기병",
+   "side": "enemy",
+   "glb": "unit_yellowturban.glb",
+   "tile": [
+    60,
+    34
+   ],
+   "yaw": 0.0,
+   "move": 6,
+   "hp": 85,
+   "atk": 28,
+   "hidden": true,
+   "troop": "cavalry"
+  },
+  {
+   "id": "e16",
+   "name": "초원 기병",
+   "side": "enemy",
+   "glb": "unit_yellowturban.glb",
+   "tile": [
+    64,
+    34
+   ],
+   "yaw": 0.0,
+   "move": 6,
+   "hp": 85,
+   "atk": 28,
+   "hidden": true,
+   "troop": "cavalry"
+  },
+  {
+   "id": "e17",
+   "name": "초원 기병",
+   "side": "enemy",
+   "glb": "unit_yellowturban.glb",
+   "tile": [
+    68,
+    34
+   ],
+   "yaw": 0.0,
+   "move": 6,
+   "hp": 85,
+   "atk": 28,
+   "hidden": true,
+   "troop": "cavalry"
+  },
+  {
+   "id": "e18",
+   "name": "초원 기병",
+   "side": "enemy",
+   "glb": "unit_yellowturban.glb",
+   "tile": [
+    56,
+    32
+   ],
+   "yaw": 0.0,
+   "move": 6,
+   "hp": 85,
+   "atk": 28,
+   "hidden": true,
+   "troop": "cavalry"
+  },
+  {
+   "id": "e19",
+   "name": "초원 기병",
+   "side": "enemy",
+   "glb": "unit_yellowturban.glb",
+   "tile": [
+    72,
+    32
+   ],
+   "yaw": 0.0,
+   "move": 6,
+   "hp": 85,
+   "atk": 28,
+   "hidden": true,
+   "troop": "cavalry"
+  },
+  {
+   "id": "e20",
+   "name": "초원 기병",
+   "side": "enemy",
+   "glb": "unit_yellowturban.glb",
+   "tile": [
+    62,
+    38
+   ],
+   "yaw": 0.0,
+   "move": 6,
+   "hp": 85,
+   "atk": 28,
+   "hidden": true,
+   "troop": "cavalry"
+  },
+  {
+   "id": "e21",
+   "name": "초원 기병",
+   "side": "enemy",
+   "glb": "unit_yellowturban.glb",
+   "tile": [
+    66,
+    38
+   ],
+   "yaw": 0.0,
+   "move": 6,
+   "hp": 85,
+   "atk": 28,
+   "hidden": true,
+   "troop": "cavalry"
+  },
+  {
+   "id": "e22",
+   "name": "초원 기병",
+   "side": "enemy",
+   "glb": "unit_yellowturban.glb",
+   "tile": [
+    58,
+    40
+   ],
+   "yaw": 0.0,
+   "move": 6,
+   "hp": 85,
+   "atk": 28,
+   "hidden": true,
+   "troop": "cavalry"
+  },
+  {
+   "id": "e23",
+   "name": "초원 기병",
+   "side": "enemy",
+   "glb": "unit_yellowturban.glb",
+   "tile": [
+    70,
+    40
+   ],
+   "yaw": 0.0,
+   "move": 6,
+   "hp": 85,
+   "atk": 28,
+   "hidden": true,
+   "troop": "cavalry"
+  },
+  {
+   "id": "e24",
+   "name": "기병 궁수",
+   "side": "enemy",
+   "glb": "unit_yellowturban.glb",
+   "tile": [
+    64,
+    30
+   ],
+   "yaw": 0.0,
+   "move": 6,
+   "hp": 60,
+   "atk": 22,
+   "range": 2,
+   "hidden": true,
+   "troop": "horse_bow"
+  },
+  {
+   "id": "e25",
+   "name": "황건 두목 장보",
+   "side": "enemy",
+   "glb": "unit_yellowturban.glb",
+   "tile": [
+    64,
+    24
+   ],
+   "yaw": 0.0,
+   "move": 4,
+   "hp": 180,
+   "atk": 34,
+   "boss": true,
+   "hidden": true
+  },
+  {
+   "id": "simayi",
+   "name": "사마의",
+   "side": "player",
+   "glb": "",
+   "tile": [
+    64,
+    127
+   ],
+   "yaw": 3.1416,
+   "move": 4,
+   "hp": 100,
+   "atk": 32,
+   "range": 2,
+   "troop": "strategist"
+  },
+  {
+   "id": "xunyu",
+   "name": "순욱",
+   "side": "player",
+   "glb": "",
+   "tile": [
+    64,
+    125
+   ],
+   "yaw": 3.1416,
+   "move": 4,
+   "hp": 90,
+   "atk": 26,
+   "range": 2,
+   "troop": "strategist"
+  }
+ ]
+}

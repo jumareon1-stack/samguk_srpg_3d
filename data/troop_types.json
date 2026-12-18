@@ -1,0 +1,4322 @@
+{
+ "_doc": "병종 정의. stats.atk는 보병=10 척도, def는 병종 피해 감소(0~0.4), range=[최소,최대] 맨해튼 거리. terrain: 지형 id → {cost:이동비용 덮어쓰기, pass:통행 덮어쓰기, atk:그 지형에 선 채 공격할 때 배율, def:방어 가산}. weather: 날씨 → {atk:배율}. vs: 공격자인 이 병종이 상대 병과(class)에게 주는 피해 배율. abilities: _abilities의 id → 파라미터. requires: 편성 조건(aptitude 최소 등급, faction=true면 factions 소속만, generals=이 장수는 조건 무시하고 편성 가능). 공식은 docs/병종_특성.md.",
+ "_classes": {
+  "infantry": {
+   "name": "보병",
+   "model": "spear",
+   "aptitude": "infantry"
+  },
+  "heavy": {
+   "name": "중보병",
+   "model": "heavy",
+   "aptitude": "infantry"
+  },
+  "polearm": {
+   "name": "장병",
+   "model": "halberd",
+   "aptitude": "polearm"
+  },
+  "archer": {
+   "name": "궁병",
+   "model": "bow",
+   "aptitude": "archer"
+  },
+  "crossbow": {
+   "name": "노병",
+   "model": "bow",
+   "aptitude": "crossbow"
+  },
+  "cavalry": {
+   "name": "기병",
+   "model": "cavalry",
+   "aptitude": "cavalry"
+  },
+  "horse_archer": {
+   "name": "기마궁병",
+   "model": "horse_bow",
+   "aptitude": "horse_archer"
+  },
+  "strategist": {
+   "name": "책사",
+   "model": "strategist",
+   "aptitude": "strategist"
+  },
+  "militia": {
+   "name": "민병",
+   "model": "peasant",
+   "aptitude": "infantry"
+  },
+  "naval": {
+   "name": "수군",
+   "model": "spear",
+   "aptitude": "naval"
+  },
+  "beast": {
+   "name": "맹수",
+   "model": "heavy",
+   "aptitude": "cavalry"
+  },
+  "support": {
+   "name": "치중",
+   "model": "peasant",
+   "aptitude": null
+  },
+  "vip": {
+   "name": "어가",
+   "model": "heavy",
+   "aptitude": null
+  }
+ },
+ "_counter_matrix": {
+  "infantry": {
+   "infantry": 1.0,
+   "heavy": 1.0,
+   "polearm": 1.0,
+   "archer": 1.0,
+   "crossbow": 1.0,
+   "cavalry": 1.25,
+   "horse_archer": 1.25,
+   "strategist": 1.0,
+   "militia": 1.0,
+   "naval": 1.0,
+   "beast": 1.0,
+   "support": 1.2,
+   "vip": 1.0
+  },
+  "heavy": {
+   "infantry": 1.0,
+   "heavy": 1.0,
+   "polearm": 1.0,
+   "archer": 1.0,
+   "crossbow": 1.0,
+   "cavalry": 1.1,
+   "horse_archer": 1.1,
+   "strategist": 1.0,
+   "militia": 1.15,
+   "naval": 1.0,
+   "beast": 1.0,
+   "support": 1.2,
+   "vip": 1.0
+  },
+  "polearm": {
+   "infantry": 1.0,
+   "heavy": 1.15,
+   "polearm": 1.0,
+   "archer": 1.0,
+   "crossbow": 1.0,
+   "cavalry": 1.35,
+   "horse_archer": 1.35,
+   "strategist": 1.0,
+   "militia": 1.0,
+   "naval": 1.0,
+   "beast": 1.15,
+   "support": 1.2,
+   "vip": 1.0
+  },
+  "archer": {
+   "infantry": 1.15,
+   "heavy": 0.75,
+   "polearm": 1.15,
+   "archer": 1.0,
+   "crossbow": 1.0,
+   "cavalry": 1.0,
+   "horse_archer": 1.0,
+   "strategist": 1.1,
+   "militia": 1.2,
+   "naval": 1.0,
+   "beast": 0.9,
+   "support": 1.1,
+   "vip": 1.0
+  },
+  "crossbow": {
+   "infantry": 1.15,
+   "heavy": 0.9,
+   "polearm": 1.15,
+   "archer": 1.0,
+   "crossbow": 1.0,
+   "cavalry": 1.15,
+   "horse_archer": 1.15,
+   "strategist": 1.1,
+   "militia": 1.2,
+   "naval": 1.0,
+   "beast": 1.0,
+   "support": 1.1,
+   "vip": 1.0
+  },
+  "cavalry": {
+   "infantry": 0.95,
+   "heavy": 0.85,
+   "polearm": 0.8,
+   "archer": 1.3,
+   "crossbow": 1.25,
+   "cavalry": 1.0,
+   "horse_archer": 1.1,
+   "strategist": 1.3,
+   "militia": 1.25,
+   "naval": 1.0,
+   "beast": 0.7,
+   "support": 1.3,
+   "vip": 1.0
+  },
+  "horse_archer": {
+   "infantry": 1.1,
+   "heavy": 0.75,
+   "polearm": 1.1,
+   "archer": 1.0,
+   "crossbow": 1.0,
+   "cavalry": 1.0,
+   "horse_archer": 1.0,
+   "strategist": 1.1,
+   "militia": 1.2,
+   "naval": 1.0,
+   "beast": 0.85,
+   "support": 1.2,
+   "vip": 1.0
+  },
+  "strategist": {
+   "infantry": 1.0,
+   "heavy": 1.0,
+   "polearm": 1.0,
+   "archer": 1.0,
+   "crossbow": 1.0,
+   "cavalry": 1.0,
+   "horse_archer": 1.0,
+   "strategist": 1.0,
+   "militia": 1.0,
+   "naval": 1.0,
+   "beast": 1.0,
+   "support": 1.0,
+   "vip": 1.0
+  },
+  "militia": {
+   "infantry": 1.0,
+   "heavy": 1.0,
+   "polearm": 1.0,
+   "archer": 1.0,
+   "crossbow": 1.0,
+   "cavalry": 1.0,
+   "horse_archer": 1.0,
+   "strategist": 1.0,
+   "militia": 1.0,
+   "naval": 1.0,
+   "beast": 1.0,
+   "support": 1.0,
+   "vip": 1.0
+  },
+  "naval": {
+   "infantry": 1.0,
+   "heavy": 1.0,
+   "polearm": 1.0,
+   "archer": 1.0,
+   "crossbow": 1.0,
+   "cavalry": 1.0,
+   "horse_archer": 1.0,
+   "strategist": 1.0,
+   "militia": 1.0,
+   "naval": 1.1,
+   "beast": 1.0,
+   "support": 1.1,
+   "vip": 1.0
+  },
+  "beast": {
+   "infantry": 1.15,
+   "heavy": 1.0,
+   "polearm": 0.85,
+   "archer": 1.1,
+   "crossbow": 1.1,
+   "cavalry": 1.4,
+   "horse_archer": 1.4,
+   "strategist": 1.1,
+   "militia": 1.3,
+   "naval": 1.0,
+   "beast": 1.0,
+   "support": 1.0,
+   "vip": 1.0
+  },
+  "support": {
+   "infantry": 1.0,
+   "heavy": 1.0,
+   "polearm": 1.0,
+   "archer": 1.0,
+   "crossbow": 1.0,
+   "cavalry": 1.0,
+   "horse_archer": 1.0,
+   "strategist": 1.0,
+   "militia": 1.0,
+   "naval": 1.0,
+   "beast": 1.0,
+   "support": 1.0,
+   "vip": 1.0
+  },
+  "vip": {
+   "infantry": 1.0,
+   "heavy": 1.0,
+   "polearm": 1.0,
+   "archer": 1.0,
+   "crossbow": 1.0,
+   "cavalry": 1.0,
+   "horse_archer": 1.0,
+   "strategist": 1.0,
+   "militia": 1.0,
+   "naval": 1.0,
+   "beast": 1.0,
+   "support": 1.0,
+   "vip": 1.0
+  }
+ },
+ "_abilities": {
+  "charge": {
+   "name": "돌격",
+   "desc": "이번 턴 min_move칸 이상 이동한 뒤 근접 공격하면 공격력 ×(1+bonus). 공격자가 no_charge_terrain 위에 서 있으면 발동하지 않는다.",
+   "params": {
+    "bonus": "float",
+    "min_move": "int",
+    "no_charge_terrain": [
+     "forest",
+     "snow_forest",
+     "marsh",
+     "paddy",
+     "tidal_flat",
+     "hill_high",
+     "scree",
+     "reed_bank",
+     "dune"
+    ]
+   }
+  },
+  "brace": {
+   "name": "거마",
+   "desc": "classes 병과에게 근접 공격을 받았을 때 반격 배율을 기본 0.5 대신 counter_mult로 한다.",
+   "params": {
+    "classes": "list",
+    "counter_mult": "float"
+   }
+  },
+  "shield_wall": {
+   "name": "방패진",
+   "desc": "이번 턴 이동하지 않았으면(대기·제자리 공격) 다음 자기 턴까지 방어 +def_bonus.",
+   "params": {
+    "def_bonus": "float"
+   }
+  },
+  "close_weak": {
+   "name": "근접 취약",
+   "desc": "거리 1에서 공격하거나 반격할 때 피해 ×mult.",
+   "params": {
+    "mult": "float"
+   }
+  },
+  "volley": {
+   "name": "일제사격",
+   "desc": "같은 라운드에 다른 아군 궁·노 부대가 이미 공격한 대상을 쏘면 피해 ×(1+bonus).",
+   "params": {
+    "bonus": "float"
+   }
+  },
+  "pierce": {
+   "name": "관통",
+   "desc": "대상 병종 방어(def)의 ignore_def 비율을 무시한다(지형 방어는 그대로).",
+   "params": {
+    "ignore_def": "float"
+   }
+  },
+  "multi_shot": {
+   "name": "연사",
+   "desc": "한 번 공격에 hits회 판정, 회당 피해 ×mult(필살은 회마다 따로 굴린다). 반격은 1회만 받는다.",
+   "params": {
+    "hits": "int",
+    "mult": "float"
+   }
+  },
+  "shield_vs_cav": {
+   "name": "대기병 방패",
+   "desc": "classes 병과의 공격을 받을 때 방어 +def_bonus. 계교 전투에서 국의의 선등사가 방패 뒤에 엎드려 백마의종의 돌격을 받아낸 데서.",
+   "params": {
+    "def_bonus": "float",
+    "classes": "list"
+   }
+  },
+  "first_strike": {
+   "name": "선제",
+   "desc": "classes 병과에게 근접 공격을 받으면 반격을 먼저 계산한다(반격으로 공격자가 쓰러지면 공격은 무효).",
+   "params": {
+    "classes": "list"
+   }
+  },
+  "hit_and_run": {
+   "name": "치고 빠지기",
+   "desc": "공격 뒤 move_after칸까지 더 이동할 수 있다(남은 이동력과 무관, 지형 비용 적용).",
+   "params": {
+    "move_after": "int"
+   }
+  },
+  "mountain_walk": {
+   "name": "산악행군",
+   "desc": "terrains 지형의 이동 비용을 cost로 한다.",
+   "params": {
+    "terrains": [
+     "forest",
+     "hill",
+     "hill_high",
+     "scree",
+     "knoll",
+     "knoll_top",
+     "ramp",
+     "snow_forest",
+     "rocky_shore"
+    ],
+    "cost": "int"
+   }
+  },
+  "ambush_mountain": {
+   "name": "산중매복",
+   "desc": "terrains 위에 있고 이번 전투에서 아직 공격하지 않았으면 hidden_range칸 밖의 적에게 보이지 않는다. 숨은 상태에서의 첫 공격 피해 ×(1+first_attack_bonus).",
+   "params": {
+    "terrains": [
+     "forest",
+     "hill",
+     "hill_high",
+     "scree",
+     "knoll",
+     "knoll_top",
+     "ramp",
+     "snow_forest",
+     "rocky_shore",
+     "thicket"
+    ],
+    "first_attack_bonus": "float",
+    "hidden_range": "int"
+   }
+  },
+  "steppe": {
+   "name": "초원기마",
+   "desc": "terrains 지형의 이동 비용을 1로 한다.",
+   "params": {
+    "terrains": [
+     "grass",
+     "meadow",
+     "snow",
+     "snow_plateau",
+     "plateau",
+     "sand",
+     "dune"
+    ]
+   }
+  },
+  "cold_hardy": {
+   "name": "내한",
+   "desc": "눈(날씨)에 의한 이동 감소를 받지 않고 snow 지형 비용이 1이다.",
+   "params": {}
+  },
+  "stubborn": {
+   "name": "끈기",
+   "desc": "HP가 hp_below 비율 미만이면 방어 +def_bonus.",
+   "params": {
+    "hp_below": "float",
+    "def_bonus": "float"
+   }
+  },
+  "unruly": {
+   "name": "군기 문란",
+   "desc": "지휘 장수의 매력이 cha_below 미만이면 공격 ×atk_mult(청주병은 197년 완성에서 약탈로 문제를 일으켰다).",
+   "params": {
+    "cha_below": "int",
+    "atk_mult": "float"
+   }
+  },
+  "breakthrough": {
+   "name": "함진",
+   "desc": "대상의 최종 방어(병종+지형+통솔)가 target_def_min 이상이면 피해 ×(1+bonus). 굳게 지키는 진을 깨는 부대.",
+   "params": {
+    "bonus": "float",
+    "target_def_min": "float"
+   }
+  },
+  "rally_guard": {
+   "name": "친위",
+   "desc": "radius칸 안의 아군 군주(role L) 또는 vip 부대가 받는 피해의 share를 이 부대가 대신 받는다(이 부대의 방어로 다시 계산하지 않고 그대로 나눈다).",
+   "params": {
+    "radius": "int",
+    "share": "float"
+   }
+  },
+  "loyal": {
+   "name": "충성",
+   "desc": "immune에 든 상태 이상에 걸리지 않는다.",
+   "params": {
+    "immune": "list"
+   }
+  },
+  "naval_fight": {
+   "name": "수전",
+   "desc": "자신이 물(water_terrains) 또는 배 칸(타일에 flammable 키)에 있으면 공격 ×(1+water_atk), 그 밖의 땅이면 ×(1+land_atk). 물가(shore_terrains)는 보정 없음.",
+   "params": {
+    "water_atk": "float",
+    "land_atk": "float",
+    "water_terrains": [
+     "river",
+     "sea",
+     "moat"
+    ],
+    "shore_terrains": [
+     "shingle",
+     "tidal_flat",
+     "reed_bank",
+     "marsh",
+     "rocky_shore"
+    ]
+   }
+  },
+  "swim": {
+   "name": "도하",
+   "desc": "통행 불가 물 지형을 costs의 비용으로 지날 수 있다.",
+   "params": {
+    "costs": "dict"
+   }
+  },
+  "hook_spear": {
+   "name": "갈고리창",
+   "desc": "대상이 물·배 칸에 있거나 naval 병과면 피해 ×(1+bonus).",
+   "params": {
+    "bonus": "float"
+   }
+  },
+  "fire_weak": {
+   "name": "화염 취약",
+   "desc": "화계·화룡계·불타는 칸에서 받는 피해 ×mult.",
+   "params": {
+    "mult": "float"
+   }
+  },
+  "water_resist": {
+   "name": "부력",
+   "desc": "수계·홍수·물에 잠김 피해 ×mult.",
+   "params": {
+    "mult": "float"
+   }
+  },
+  "arrow_resist": {
+   "name": "화살 저항",
+   "desc": "classes 병과에게 받는 피해 ×mult(관통은 def에만 작용하므로 이 배율과 따로 곱한다).",
+   "params": {
+    "mult": "float",
+    "classes": "list"
+   }
+  },
+  "terrify": {
+   "name": "공포",
+   "desc": "radius칸 안의 적 classes 부대는 공격 ×atk_mult(말이 코끼리를 두려워한다).",
+   "params": {
+    "radius": "int",
+    "classes": "list",
+    "atk_mult": "float"
+   }
+  },
+  "trample": {
+   "name": "짓밟기",
+   "desc": "근접 공격 시 공격 방향으로 대상 바로 뒤 칸의 적에게도 본 피해의 splash만큼 준다(반격 없음).",
+   "params": {
+    "splash": "float"
+   }
+  },
+  "rampage": {
+   "name": "폭주",
+   "desc": "불 피해를 받으면 chance 확률로 turns 라운드 동안 혼란(행동 불가, 라운드 끝에 인접한 아무 부대나 공격).",
+   "params": {
+    "chance": "float",
+    "turns": "int"
+   }
+  },
+  "tactician": {
+   "name": "책략",
+   "desc": "전술(화계·수계·낙석 등)을 쓸 수 있고, 일반 공격도 지력 공식으로 계산한다(문서 3.3). 지형 방어 무시(기존 규칙).",
+   "params": {}
+  },
+  "rout_prone": {
+   "name": "궤주",
+   "desc": "라운드 시작에 HP가 hp_below 미만이면 chance 확률로 1라운드 혼란.",
+   "params": {
+    "hp_below": "float",
+    "chance": "float"
+   }
+  },
+  "resupply": {
+   "name": "보급",
+   "desc": "라운드 시작에 radius칸 안 아군 각 부대: 최대 HP의 heal 회복, cure 상태 해제. 회복시킨 부대 수만큼 stock이 줄고 0이면 멈춘다(전투당).",
+   "params": {
+    "radius": "int",
+    "heal": "float",
+    "cure": "list",
+    "stock": "int"
+   }
+  },
+  "carry_food": {
+   "name": "군량",
+   "desc": "이 부대가 쓰러지면 쓰러뜨린 쪽 전군 공격 ×(1+morale) turns 라운드, 잃은 쪽 전군 공격 ×(1-morale) turns 라운드. 맵 rules.objective에서 'food' 표식으로 승패 조건에 쓸 수 있다(관도 오소 군량고).",
+   "params": {
+    "morale": "float",
+    "turns": "int",
+    "objective_flag": "str"
+   }
+  },
+  "slow": {
+   "name": "완만",
+   "desc": "이동력 증가 효과(특성·고무 등)를 받지 않고, 날씨에 의한 이동 감소는 2배로 받는다.",
+   "params": {}
+  },
+  "cannot_attack": {
+   "name": "비전투",
+   "desc": "공격·반격을 하지 않는다(공격 대상 목록 비움).",
+   "params": {}
+  },
+  "imperial_presence": {
+   "name": "천자의 위광",
+   "desc": "radius칸 안 아군: 공격 ×(1+ally_atk), 받는 피해 ×(1-ally_def). 이 부대에 인접한 적: '역적' 상태로 공격 ×enemy_adjacent_atk. 천자를 끼고 제후를 호령한다.",
+   "params": {
+    "radius": "int",
+    "ally_atk": "float",
+    "ally_def": "float",
+    "enemy_adjacent_atk": "float"
+   }
+  },
+  "must_protect": {
+   "name": "보호 대상",
+   "desc": "맵이 이 부대를 패배 조건으로 쓸 수 있다(rules.objective.protect). 자동으로 패배를 일으키지는 않고 표식만 한다.",
+   "params": {}
+  },
+  "escort": {
+   "name": "호종",
+   "desc": "인접한 아군 부대가 있으면 받는 피해의 share를 HP가 가장 많은 인접 아군이 대신 받는다.",
+   "params": {
+    "share": "float"
+   }
+  }
+ },
+ "_levels": {
+  "doc": "병종 단계(1·2·3단계). tier(기본/숙련/정예 등급)와 별개다. levels[0] = 1단계 = 병종 기본 수치 그대로. 공식은 docs/병종_특성.md 9장.",
+  "fields": {
+   "name/hanja": "그 단계의 이름",
+   "exp": "그 단계에 오르는 누적 경험치(1단계 0). tier 1: 80/200, tier 2: 100/250, tier 3: 120/300",
+   "hp/atk": "1단계 대비 배율(기본·장수 능력치로 낸 값에 곱한다)",
+   "def/move": "1단계 대비 가산(병종 방어, 이동력)",
+   "abilities": "능력 덮어쓰기. 2단계부터 차례로 겹친다(3단계는 2단계 위에). 같은 능력은 파라미터만 덮고, 없던 능력은 새로 얻고, null이면 잃는다",
+   "desc": "바뀌는 것 한 줄",
+   "look": "모습이 어떻게 달라지나(모델: assets/units/troops/<kind>_lv2.glb, _lv3.glb)"
+  },
+  "exp_gain": "공격해 피해를 주면 8 + 32×피해/상대 최대 HP(반올림), 적을 쓰러뜨리면 +30, 반격·선제 반격은 절반. 상대 단계가 높으면 ×(1+0.2×단계 차, 0.6~1.4). 수송대·목우유마는 보급한 부대마다 6."
+ },
+ "spear": {
+  "name": "보병",
+  "hanja": "步兵",
+  "class": "infantry",
+  "tier": 1,
+  "factions": [],
+  "era": [
+   184,
+   280
+  ],
+  "basis": "history",
+  "note": "창과 방패를 든 한나라 군대의 기본 보병. 장창 대열로 기병을 막는다.",
+  "model": "spear",
+  "model_fallback": "spear",
+  "cost": 100,
+  "stats": {
+   "hp": 100,
+   "atk": 10,
+   "def": 0.1,
+   "move": 4,
+   "range": [
+    1,
+    1
+   ]
+  },
+  "terrain": {},
+  "weather": {},
+  "vs": {
+   "infantry": 1.0,
+   "heavy": 1.0,
+   "polearm": 1.0,
+   "archer": 1.0,
+   "crossbow": 1.0,
+   "cavalry": 1.25,
+   "horse_archer": 1.25,
+   "strategist": 1.0,
+   "militia": 1.0,
+   "naval": 1.0,
+   "beast": 1.0,
+   "support": 1.2,
+   "vip": 1.0
+  },
+  "abilities": {
+   "brace": {
+    "classes": [
+     "cavalry",
+     "horse_archer",
+     "beast"
+    ],
+    "counter_mult": 0.75
+   }
+  },
+  "requires": {},
+  "levels": [
+   {
+    "level": 1,
+    "name": "보병",
+    "hanja": "步兵",
+    "exp": 0,
+    "hp": 1.0,
+    "atk": 1.0,
+    "def": 0.0,
+    "move": 0,
+    "abilities": {},
+    "desc": "기본. 오늘의 병종 수치 그대로.",
+    "look": "기본 모습"
+   },
+   {
+    "level": 2,
+    "name": "장창 정병",
+    "hanja": "長槍精兵",
+    "exp": 80,
+    "hp": 1.12,
+    "atk": 1.1,
+    "def": 0.02,
+    "move": 0,
+    "abilities": {
+     "brace": {
+      "counter_mult": 0.85
+     }
+    },
+    "desc": "체력 ×1.12·공격 ×1.10·방어 +0.02. 거마 반격 0.75→0.85.",
+    "look": "광낸 미늘갑(어깨 갑판)과 붉은 술 투구"
+   },
+   {
+    "level": 3,
+    "name": "호분위",
+    "hanja": "虎賁衛",
+    "exp": 200,
+    "hp": 1.25,
+    "atk": 1.22,
+    "def": 0.04,
+    "move": 0,
+    "abilities": {
+     "brace": {
+      "counter_mult": 0.95
+     },
+     "stubborn": {
+      "hp_below": 0.5,
+      "def_bonus": 0.1
+     }
+    },
+    "desc": "체력 ×1.25·공격 ×1.22·방어 +0.04. 거마 반격 0.95, [대표] 불굴(HP 50% 아래 방어 +0.1).",
+    "look": "금테 미늘갑·큰 어깨 갑판, 금장 투구에 꿩깃, 군색 망토와 등에 꽂은 배기(背旗)"
+   }
+  ]
+ },
+ "heavy": {
+  "name": "중보병",
+  "hanja": "重步兵",
+  "class": "heavy",
+  "tier": 1,
+  "factions": [],
+  "era": [
+   184,
+   280
+  ],
+  "basis": "history",
+  "note": "찰갑과 큰 방패로 몸을 감싼 보병. 화살에 강하나 느리다.",
+  "model": "heavy",
+  "model_fallback": "heavy",
+  "cost": 140,
+  "stats": {
+   "hp": 120,
+   "atk": 10,
+   "def": 0.25,
+   "move": 3,
+   "range": [
+    1,
+    1
+   ]
+  },
+  "terrain": {
+   "marsh": {
+    "cost": 4
+   },
+   "sand": {
+    "cost": 3
+   },
+   "dune": {
+    "cost": 4
+   },
+   "tidal_flat": {
+    "cost": 4
+   },
+   "snow": {
+    "cost": 3
+   }
+  },
+  "weather": {},
+  "vs": {
+   "infantry": 1.0,
+   "heavy": 1.0,
+   "polearm": 1.0,
+   "archer": 1.0,
+   "crossbow": 1.0,
+   "cavalry": 1.1,
+   "horse_archer": 1.1,
+   "strategist": 1.0,
+   "militia": 1.15,
+   "naval": 1.0,
+   "beast": 1.0,
+   "support": 1.2,
+   "vip": 1.0
+  },
+  "abilities": {
+   "shield_wall": {
+    "def_bonus": 0.1
+   }
+  },
+  "requires": {},
+  "levels": [
+   {
+    "level": 1,
+    "name": "중보병",
+    "hanja": "重步兵",
+    "exp": 0,
+    "hp": 1.0,
+    "atk": 1.0,
+    "def": 0.0,
+    "move": 0,
+    "abilities": {},
+    "desc": "기본. 오늘의 병종 수치 그대로.",
+    "look": "기본 모습"
+   },
+   {
+    "level": 2,
+    "name": "철갑병",
+    "hanja": "鐵甲兵",
+    "exp": 80,
+    "hp": 1.12,
+    "atk": 1.1,
+    "def": 0.02,
+    "move": 0,
+    "abilities": {
+     "shield_wall": {
+      "def_bonus": 0.12
+     }
+    },
+    "desc": "체력 ×1.12·공격 ×1.10·방어 +0.02. 방진 +0.12.",
+    "look": "광낸 미늘갑(어깨 갑판)과 붉은 술 투구"
+   },
+   {
+    "level": 3,
+    "name": "철벽위",
+    "hanja": "鐵壁衛",
+    "exp": 200,
+    "hp": 1.25,
+    "atk": 1.22,
+    "def": 0.04,
+    "move": 0,
+    "abilities": {
+     "shield_wall": {
+      "def_bonus": 0.15
+     },
+     "stubborn": {
+      "hp_below": 0.5,
+      "def_bonus": 0.1
+     }
+    },
+    "desc": "체력 ×1.25·공격 ×1.22·방어 +0.04. 방진 +0.15, [대표] 불굴.",
+    "look": "금테 미늘갑·큰 어깨 갑판, 금장 투구에 꿩깃, 군색 망토와 등에 꽂은 배기(背旗)"
+   }
+  ]
+ },
+ "halberd": {
+  "name": "도부수",
+  "hanja": "刀斧手",
+  "class": "polearm",
+  "tier": 1,
+  "factions": [],
+  "era": [
+   184,
+   280
+  ],
+  "basis": "history",
+  "note": "극(戟)·대부(大斧)를 든 장병. 말 다리를 베고 갑옷을 쪼갠다.",
+  "model": "halberd",
+  "model_fallback": "halberd",
+  "cost": 120,
+  "stats": {
+   "hp": 100,
+   "atk": 12,
+   "def": 0.08,
+   "move": 4,
+   "range": [
+    1,
+    1
+   ]
+  },
+  "terrain": {},
+  "weather": {},
+  "vs": {
+   "infantry": 1.0,
+   "heavy": 1.15,
+   "polearm": 1.0,
+   "archer": 1.0,
+   "crossbow": 1.0,
+   "cavalry": 1.35,
+   "horse_archer": 1.35,
+   "strategist": 1.0,
+   "militia": 1.0,
+   "naval": 1.0,
+   "beast": 1.15,
+   "support": 1.2,
+   "vip": 1.0
+  },
+  "abilities": {
+   "brace": {
+    "classes": [
+     "cavalry",
+     "horse_archer",
+     "beast"
+    ],
+    "counter_mult": 1.0
+   }
+  },
+  "requires": {},
+  "levels": [
+   {
+    "level": 1,
+    "name": "도부수",
+    "hanja": "刀斧手",
+    "exp": 0,
+    "hp": 1.0,
+    "atk": 1.0,
+    "def": 0.0,
+    "move": 0,
+    "abilities": {},
+    "desc": "기본. 오늘의 병종 수치 그대로.",
+    "look": "기본 모습"
+   },
+   {
+    "level": 2,
+    "name": "부월수",
+    "hanja": "斧鉞手",
+    "exp": 80,
+    "hp": 1.12,
+    "atk": 1.1,
+    "def": 0.02,
+    "move": 0,
+    "abilities": {
+     "brace": {
+      "counter_mult": 1.05
+     }
+    },
+    "desc": "체력 ×1.12·공격 ×1.10·방어 +0.02. 거마 반격 1.0→1.05.",
+    "look": "광낸 미늘갑(어깨 갑판)과 붉은 술 투구"
+   },
+   {
+    "level": 3,
+    "name": "참마도수",
+    "hanja": "斬馬刀手",
+    "exp": 200,
+    "hp": 1.25,
+    "atk": 1.22,
+    "def": 0.04,
+    "move": 0,
+    "abilities": {
+     "brace": {
+      "counter_mult": 1.1
+     },
+     "breakthrough": {
+      "bonus": 0.15,
+      "target_def_min": 0.25
+     }
+    },
+    "desc": "체력 ×1.25·공격 ×1.22·방어 +0.04. 거마 반격 1.1, [대표] 돌파(방어 0.25 이상 적에게 +15%).",
+    "look": "금테 미늘갑·큰 어깨 갑판, 금장 투구에 꿩깃, 군색 망토와 등에 꽂은 배기(背旗)"
+   }
+  ]
+ },
+ "bow": {
+  "name": "궁병",
+  "hanja": "弓兵",
+  "class": "archer",
+  "tier": 1,
+  "factions": [],
+  "era": [
+   184,
+   280
+  ],
+  "basis": "history",
+  "note": "각궁을 쓰는 사수 부대. 높은 곳에서 쏘면 더 멀리 닿는다.",
+  "model": "bow",
+  "model_fallback": "bow",
+  "cost": 110,
+  "stats": {
+   "hp": 80,
+   "atk": 9,
+   "def": 0.05,
+   "move": 4,
+   "range": [
+    1,
+    2
+   ]
+  },
+  "terrain": {
+   "hill": {
+    "atk": 1.1
+   },
+   "hill_high": {
+    "atk": 1.1
+   },
+   "knoll_top": {
+    "atk": 1.1
+   },
+   "plateau": {
+    "atk": 1.05
+   },
+   "forest": {
+    "atk": 0.9
+   }
+  },
+  "weather": {
+   "rain": {
+    "atk": 0.85
+   },
+   "typhoon": {
+    "atk": 0.7
+   }
+  },
+  "vs": {
+   "infantry": 1.15,
+   "heavy": 0.75,
+   "polearm": 1.15,
+   "archer": 1.0,
+   "crossbow": 1.0,
+   "cavalry": 1.0,
+   "horse_archer": 1.0,
+   "strategist": 1.1,
+   "militia": 1.2,
+   "naval": 1.0,
+   "beast": 0.9,
+   "support": 1.1,
+   "vip": 1.0
+  },
+  "abilities": {
+   "close_weak": {
+    "mult": 0.7
+   },
+   "volley": {
+    "bonus": 0.15
+   }
+  },
+  "requires": {},
+  "levels": [
+   {
+    "level": 1,
+    "name": "궁병",
+    "hanja": "弓兵",
+    "exp": 0,
+    "hp": 1.0,
+    "atk": 1.0,
+    "def": 0.0,
+    "move": 0,
+    "abilities": {},
+    "desc": "기본. 오늘의 병종 수치 그대로.",
+    "look": "기본 모습"
+   },
+   {
+    "level": 2,
+    "name": "강궁수",
+    "hanja": "强弓手",
+    "exp": 80,
+    "hp": 1.12,
+    "atk": 1.1,
+    "def": 0.02,
+    "move": 0,
+    "abilities": {
+     "volley": {
+      "bonus": 0.2
+     }
+    },
+    "desc": "체력 ×1.12·공격 ×1.10·방어 +0.02. 일제사격 +15%→+20%.",
+    "look": "광낸 미늘갑(어깨 갑판)과 붉은 술 투구"
+   },
+   {
+    "level": 3,
+    "name": "신궁대",
+    "hanja": "神弓隊",
+    "exp": 200,
+    "hp": 1.25,
+    "atk": 1.22,
+    "def": 0.04,
+    "move": 0,
+    "abilities": {
+     "volley": {
+      "bonus": 0.25
+     },
+     "close_weak": {
+      "mult": 0.8
+     },
+     "pierce": {
+      "ignore_def": 0.2
+     }
+    },
+    "desc": "체력 ×1.25·공격 ×1.22·방어 +0.04. 일제사격 +25%, 근접 약점 0.7→0.8, [대표] 철촉(방어 20% 무시).",
+    "look": "금테 미늘갑·큰 어깨 갑판, 금장 투구에 꿩깃, 군색 망토와 등에 꽂은 배기(背旗)"
+   }
+  ]
+ },
+ "cavalry": {
+  "name": "기병",
+  "hanja": "騎兵",
+  "class": "cavalry",
+  "tier": 1,
+  "factions": [],
+  "era": [
+   184,
+   280
+  ],
+  "basis": "history",
+  "note": "창·극을 든 돌격 기병. 들판에서 무섭지만 숲·늪에서는 힘을 못 쓴다.",
+  "model": "cavalry",
+  "model_fallback": "cavalry",
+  "cost": 160,
+  "stats": {
+   "hp": 110,
+   "atk": 12,
+   "def": 0.1,
+   "move": 6,
+   "range": [
+    1,
+    1
+   ]
+  },
+  "terrain": {
+   "forest": {
+    "cost": 3,
+    "atk": 0.85
+   },
+   "snow_forest": {
+    "cost": 4,
+    "atk": 0.85
+   },
+   "marsh": {
+    "cost": 5
+   },
+   "paddy": {
+    "cost": 3
+   },
+   "tidal_flat": {
+    "cost": 5
+   },
+   "hill_high": {
+    "cost": 4
+   },
+   "scree": {
+    "cost": 4
+   },
+   "reed_bank": {
+    "cost": 3
+   },
+   "dune": {
+    "cost": 4
+   }
+  },
+  "weather": {},
+  "vs": {
+   "infantry": 0.95,
+   "heavy": 0.85,
+   "polearm": 0.8,
+   "archer": 1.3,
+   "crossbow": 1.25,
+   "cavalry": 1.0,
+   "horse_archer": 1.1,
+   "strategist": 1.3,
+   "militia": 1.25,
+   "naval": 1.0,
+   "beast": 0.7,
+   "support": 1.3,
+   "vip": 1.0
+  },
+  "abilities": {
+   "charge": {
+    "bonus": 0.3,
+    "min_move": 2,
+    "no_charge_terrain": [
+     "forest",
+     "snow_forest",
+     "marsh",
+     "paddy",
+     "tidal_flat",
+     "hill_high",
+     "scree",
+     "reed_bank",
+     "dune"
+    ]
+   }
+  },
+  "requires": {},
+  "levels": [
+   {
+    "level": 1,
+    "name": "기병",
+    "hanja": "騎兵",
+    "exp": 0,
+    "hp": 1.0,
+    "atk": 1.0,
+    "def": 0.0,
+    "move": 0,
+    "abilities": {},
+    "desc": "기본. 오늘의 병종 수치 그대로.",
+    "look": "기본 모습"
+   },
+   {
+    "level": 2,
+    "name": "효기",
+    "hanja": "驍騎",
+    "exp": 80,
+    "hp": 1.12,
+    "atk": 1.1,
+    "def": 0.02,
+    "move": 0,
+    "abilities": {
+     "charge": {
+      "bonus": 0.35
+     }
+    },
+    "desc": "체력 ×1.12·공격 ×1.10·방어 +0.02. 돌격 +30%→+35%.",
+    "look": "광낸 미늘갑(어깨 갑판)과 붉은 술 투구, 말에 가슴 갑판·면갑"
+   },
+   {
+    "level": 3,
+    "name": "표기",
+    "hanja": "驃騎",
+    "exp": 200,
+    "hp": 1.25,
+    "atk": 1.22,
+    "def": 0.04,
+    "move": 0,
+    "abilities": {
+     "charge": {
+      "bonus": 0.4
+     },
+     "breakthrough": {
+      "bonus": 0.15,
+      "target_def_min": 0.3
+     }
+    },
+    "desc": "체력 ×1.25·공격 ×1.22·방어 +0.04. 돌격 +40%, [대표] 돌파(방어 0.3 이상 적에게 +15%).",
+    "look": "금테 미늘갑·큰 어깨 갑판, 금장 투구에 꿩깃, 군색 망토와 등에 꽂은 배기(背旗), 말 온몸에 금테 마갑(馬甲)"
+   }
+  ]
+ },
+ "horse_bow": {
+  "name": "기마궁병",
+  "hanja": "騎射兵",
+  "class": "horse_archer",
+  "tier": 1,
+  "factions": [],
+  "era": [
+   184,
+   280
+  ],
+  "basis": "history",
+  "note": "말 위에서 활을 쏘는 경기병. 북방 유목민의 전법을 받아들였다.",
+  "model": "horse_bow",
+  "model_fallback": "horse_bow",
+  "cost": 170,
+  "stats": {
+   "hp": 95,
+   "atk": 9,
+   "def": 0.05,
+   "move": 6,
+   "range": [
+    1,
+    2
+   ]
+  },
+  "terrain": {
+   "forest": {
+    "cost": 3,
+    "atk": 0.85
+   },
+   "snow_forest": {
+    "cost": 4,
+    "atk": 0.85
+   },
+   "marsh": {
+    "cost": 5
+   },
+   "paddy": {
+    "cost": 3
+   },
+   "tidal_flat": {
+    "cost": 5
+   },
+   "hill_high": {
+    "cost": 4
+   },
+   "scree": {
+    "cost": 4
+   },
+   "reed_bank": {
+    "cost": 3
+   },
+   "dune": {
+    "cost": 4
+   }
+  },
+  "weather": {
+   "rain": {
+    "atk": 0.85
+   },
+   "typhoon": {
+    "atk": 0.7
+   }
+  },
+  "vs": {
+   "infantry": 1.1,
+   "heavy": 0.75,
+   "polearm": 1.1,
+   "archer": 1.0,
+   "crossbow": 1.0,
+   "cavalry": 1.0,
+   "horse_archer": 1.0,
+   "strategist": 1.1,
+   "militia": 1.2,
+   "naval": 1.0,
+   "beast": 0.85,
+   "support": 1.2,
+   "vip": 1.0
+  },
+  "abilities": {},
+  "requires": {},
+  "levels": [
+   {
+    "level": 1,
+    "name": "기마궁병",
+    "hanja": "騎射兵",
+    "exp": 0,
+    "hp": 1.0,
+    "atk": 1.0,
+    "def": 0.0,
+    "move": 0,
+    "abilities": {},
+    "desc": "기본. 오늘의 병종 수치 그대로.",
+    "look": "기본 모습"
+   },
+   {
+    "level": 2,
+    "name": "유기",
+    "hanja": "游騎",
+    "exp": 80,
+    "hp": 1.12,
+    "atk": 1.1,
+    "def": 0.02,
+    "move": 0,
+    "abilities": {
+     "volley": {
+      "bonus": 0.1
+     }
+    },
+    "desc": "체력 ×1.12·공격 ×1.10·방어 +0.02. 일제사격 +10% 얻음.",
+    "look": "광낸 미늘갑(어깨 갑판)과 붉은 술 투구, 말에 가슴 갑판·면갑"
+   },
+   {
+    "level": 3,
+    "name": "월기",
+    "hanja": "越騎",
+    "exp": 200,
+    "hp": 1.25,
+    "atk": 1.22,
+    "def": 0.04,
+    "move": 0,
+    "abilities": {
+     "volley": {
+      "bonus": 0.15
+     },
+     "steppe": {
+      "terrains": [
+       "grass",
+       "meadow",
+       "snow",
+       "snow_plateau",
+       "plateau",
+       "sand",
+       "dune"
+      ]
+     }
+    },
+    "desc": "체력 ×1.25·공격 ×1.22·방어 +0.04. 일제사격 +15%, [대표] 초원 질주(풀·눈·모래 이동 비용 1).",
+    "look": "금테 미늘갑·큰 어깨 갑판, 금장 투구에 꿩깃, 군색 망토와 등에 꽂은 배기(背旗), 말 온몸에 금테 마갑(馬甲)"
+   }
+  ]
+ },
+ "strategist": {
+  "name": "책사",
+  "hanja": "謀士",
+  "class": "strategist",
+  "tier": 1,
+  "factions": [],
+  "era": [
+   184,
+   280
+  ],
+  "basis": "history",
+  "note": "참모와 그를 지키는 소수 호위. 계략으로 싸운다.",
+  "model": "strategist",
+  "model_fallback": "strategist",
+  "cost": 120,
+  "stats": {
+   "hp": 75,
+   "atk": 6,
+   "def": 0.05,
+   "move": 4,
+   "range": [
+    1,
+    2
+   ]
+  },
+  "terrain": {},
+  "weather": {},
+  "vs": {
+   "infantry": 1.0,
+   "heavy": 1.0,
+   "polearm": 1.0,
+   "archer": 1.0,
+   "crossbow": 1.0,
+   "cavalry": 1.0,
+   "horse_archer": 1.0,
+   "strategist": 1.0,
+   "militia": 1.0,
+   "naval": 1.0,
+   "beast": 1.0,
+   "support": 1.0,
+   "vip": 1.0
+  },
+  "abilities": {
+   "tactician": {}
+  },
+  "requires": {},
+  "levels": [
+   {
+    "level": 1,
+    "name": "책사",
+    "hanja": "謀士",
+    "exp": 0,
+    "hp": 1.0,
+    "atk": 1.0,
+    "def": 0.0,
+    "move": 0,
+    "abilities": {},
+    "desc": "기본. 오늘의 병종 수치 그대로.",
+    "look": "기본 모습"
+   },
+   {
+    "level": 2,
+    "name": "참모",
+    "hanja": "參謀",
+    "exp": 80,
+    "hp": 1.12,
+    "atk": 1.1,
+    "def": 0.02,
+    "move": 0,
+    "abilities": {
+     "arrow_resist": {
+      "mult": 0.9,
+      "classes": [
+       "archer",
+       "crossbow",
+       "horse_archer"
+      ]
+     }
+    },
+    "desc": "체력 ×1.12·공격 ×1.10·방어 +0.02. 호위 방패: 화살 피해 ×0.9.",
+    "look": "흰 학창의(鶴氅衣) 덧옷, 붉은 술"
+   },
+   {
+    "level": 3,
+    "name": "군사",
+    "hanja": "軍師",
+    "exp": 200,
+    "hp": 1.25,
+    "atk": 1.22,
+    "def": 0.04,
+    "move": 0,
+    "abilities": {
+     "arrow_resist": {
+      "mult": 0.8,
+      "classes": [
+       "archer",
+       "crossbow",
+       "horse_archer"
+      ]
+     },
+     "stubborn": {
+      "hp_below": 0.5,
+      "def_bonus": 0.1
+     }
+    },
+    "desc": "체력 ×1.25·공격 ×1.22·방어 +0.04. 화살 피해 ×0.8, [대표] 불굴(본진을 지키는 친위).",
+    "look": "금 관, 군색 망토, 등에 군사(軍師) 깃발"
+   }
+  ]
+ },
+ "peasant": {
+  "name": "농민군",
+  "hanja": "農民軍",
+  "class": "militia",
+  "tier": 1,
+  "factions": [],
+  "era": [
+   184,
+   280
+  ],
+  "basis": "history",
+  "note": "급히 모은 농민·유민. 값싸고 많지만 쉽게 무너진다.",
+  "model": "peasant",
+  "model_fallback": "peasant",
+  "cost": 50,
+  "stats": {
+   "hp": 90,
+   "atk": 7,
+   "def": 0.0,
+   "move": 4,
+   "range": [
+    1,
+    1
+   ]
+  },
+  "terrain": {},
+  "weather": {},
+  "vs": {
+   "infantry": 1.0,
+   "heavy": 1.0,
+   "polearm": 1.0,
+   "archer": 1.0,
+   "crossbow": 1.0,
+   "cavalry": 1.0,
+   "horse_archer": 1.0,
+   "strategist": 1.0,
+   "militia": 1.0,
+   "naval": 1.0,
+   "beast": 1.0,
+   "support": 1.0,
+   "vip": 1.0
+  },
+  "abilities": {
+   "rout_prone": {
+    "hp_below": 0.3,
+    "chance": 0.25
+   }
+  },
+  "requires": {},
+  "levels": [
+   {
+    "level": 1,
+    "name": "농민군",
+    "hanja": "農民軍",
+    "exp": 0,
+    "hp": 1.0,
+    "atk": 1.0,
+    "def": 0.0,
+    "move": 0,
+    "abilities": {},
+    "desc": "기본. 오늘의 병종 수치 그대로.",
+    "look": "기본 모습"
+   },
+   {
+    "level": 2,
+    "name": "의용군",
+    "hanja": "義勇軍",
+    "exp": 80,
+    "hp": 1.12,
+    "atk": 1.1,
+    "def": 0.02,
+    "move": 0,
+    "abilities": {
+     "rout_prone": {
+      "chance": 0.15
+     }
+    },
+    "desc": "체력 ×1.12·공격 ×1.10·방어 +0.02. 궤주 확률 25%→15%.",
+    "look": "광낸 미늘갑(어깨 갑판)과 붉은 술 투구"
+   },
+   {
+    "level": 3,
+    "name": "황건역사",
+    "hanja": "黃巾力士",
+    "exp": 200,
+    "hp": 1.25,
+    "atk": 1.22,
+    "def": 0.04,
+    "move": 0,
+    "abilities": {
+     "rout_prone": null,
+     "stubborn": {
+      "hp_below": 0.5,
+      "def_bonus": 0.1
+     }
+    },
+    "desc": "체력 ×1.25·공격 ×1.22·방어 +0.04. [대표] 궤주 없음 + 불굴.",
+    "look": "금테 미늘갑·큰 어깨 갑판, 금장 투구에 꿩깃, 군색 망토와 등에 꽂은 배기(背旗)"
+   }
+  ]
+ },
+ "crossbow": {
+  "name": "노병",
+  "hanja": "弩兵",
+  "class": "crossbow",
+  "tier": 1,
+  "factions": [],
+  "era": [
+   184,
+   280
+  ],
+  "basis": "history",
+  "note": "한나라 군의 주력 원거리 병기 쇠뇌. 갑옷을 꿰뚫지만 장전이 느려 붙으면 쏘지 못한다.",
+  "model": "crossbow",
+  "model_fallback": "bow",
+  "cost": 130,
+  "stats": {
+   "hp": 85,
+   "atk": 11,
+   "def": 0.08,
+   "move": 3,
+   "range": [
+    2,
+    3
+   ]
+  },
+  "terrain": {
+   "hill": {
+    "atk": 1.1
+   },
+   "hill_high": {
+    "atk": 1.1
+   },
+   "knoll_top": {
+    "atk": 1.1
+   },
+   "plateau": {
+    "atk": 1.05
+   },
+   "forest": {
+    "atk": 0.9
+   }
+  },
+  "weather": {
+   "rain": {
+    "atk": 0.9
+   },
+   "typhoon": {
+    "atk": 0.75
+   }
+  },
+  "vs": {
+   "infantry": 1.15,
+   "heavy": 0.9,
+   "polearm": 1.15,
+   "archer": 1.0,
+   "crossbow": 1.0,
+   "cavalry": 1.15,
+   "horse_archer": 1.15,
+   "strategist": 1.1,
+   "militia": 1.2,
+   "naval": 1.0,
+   "beast": 1.0,
+   "support": 1.1,
+   "vip": 1.0
+  },
+  "abilities": {
+   "pierce": {
+    "ignore_def": 0.5
+   },
+   "volley": {
+    "bonus": 0.15
+   }
+  },
+  "requires": {},
+  "levels": [
+   {
+    "level": 1,
+    "name": "노병",
+    "hanja": "弩兵",
+    "exp": 0,
+    "hp": 1.0,
+    "atk": 1.0,
+    "def": 0.0,
+    "move": 0,
+    "abilities": {},
+    "desc": "기본. 오늘의 병종 수치 그대로.",
+    "look": "기본 모습"
+   },
+   {
+    "level": 2,
+    "name": "강노수",
+    "hanja": "强弩手",
+    "exp": 80,
+    "hp": 1.12,
+    "atk": 1.1,
+    "def": 0.02,
+    "move": 0,
+    "abilities": {
+     "pierce": {
+      "ignore_def": 0.55
+     }
+    },
+    "desc": "체력 ×1.12·공격 ×1.10·방어 +0.02. 관통 50%→55%.",
+    "look": "광낸 미늘갑(어깨 갑판)과 붉은 술 투구"
+   },
+   {
+    "level": 3,
+    "name": "궐장사",
+    "hanja": "蹶張士",
+    "exp": 200,
+    "hp": 1.25,
+    "atk": 1.22,
+    "def": 0.04,
+    "move": 0,
+    "abilities": {
+     "pierce": {
+      "ignore_def": 0.6
+     },
+     "volley": {
+      "bonus": 0.25
+     }
+    },
+    "desc": "체력 ×1.25·공격 ×1.22·방어 +0.04. 관통 60%, [대표] 일제사격 +25%(발로 당기는 강노).",
+    "look": "금테 미늘갑·큰 어깨 갑판, 금장 투구에 꿩깃, 군색 망토와 등에 꽂은 배기(背旗)"
+   }
+  ]
+ },
+ "liannu": {
+  "name": "연노병",
+  "hanja": "連弩兵",
+  "class": "crossbow",
+  "tier": 3,
+  "factions": [
+   "shu"
+  ],
+  "era": [
+   231,
+   263
+  ],
+  "basis": "history",
+  "note": "제갈량이 개량한 원융(元戎) 연노. 한 번에 열 발을 잇달아 쏜다. 사거리는 짧고 관통력은 낮다.",
+  "model": "liannu",
+  "model_fallback": "bow",
+  "cost": 190,
+  "stats": {
+   "hp": 85,
+   "atk": 8,
+   "def": 0.08,
+   "move": 3,
+   "range": [
+    1,
+    2
+   ]
+  },
+  "terrain": {
+   "hill": {
+    "atk": 1.1
+   },
+   "hill_high": {
+    "atk": 1.1
+   },
+   "knoll_top": {
+    "atk": 1.1
+   },
+   "plateau": {
+    "atk": 1.05
+   },
+   "forest": {
+    "atk": 0.9
+   }
+  },
+  "weather": {
+   "rain": {
+    "atk": 0.9
+   },
+   "typhoon": {
+    "atk": 0.75
+   }
+  },
+  "vs": {
+   "infantry": 1.15,
+   "heavy": 0.9,
+   "polearm": 1.15,
+   "archer": 1.0,
+   "crossbow": 1.0,
+   "cavalry": 1.15,
+   "horse_archer": 1.15,
+   "strategist": 1.1,
+   "militia": 1.2,
+   "naval": 1.0,
+   "beast": 1.0,
+   "support": 1.1,
+   "vip": 1.0
+  },
+  "abilities": {
+   "multi_shot": {
+    "hits": 2,
+    "mult": 0.65
+   },
+   "volley": {
+    "bonus": 0.15
+   }
+  },
+  "requires": {
+   "aptitude": {
+    "crossbow": "A"
+   },
+   "faction": true
+  },
+  "levels": [
+   {
+    "level": 1,
+    "name": "연노병",
+    "hanja": "連弩兵",
+    "exp": 0,
+    "hp": 1.0,
+    "atk": 1.0,
+    "def": 0.0,
+    "move": 0,
+    "abilities": {},
+    "desc": "기본. 오늘의 병종 수치 그대로.",
+    "look": "기본 모습"
+   },
+   {
+    "level": 2,
+    "name": "원융노수",
+    "hanja": "元戎弩手",
+    "exp": 120,
+    "hp": 1.12,
+    "atk": 1.1,
+    "def": 0.02,
+    "move": 0,
+    "abilities": {
+     "multi_shot": {
+      "mult": 0.7
+     }
+    },
+    "desc": "체력 ×1.12·공격 ×1.10·방어 +0.02. 연사 2발×0.65→×0.7.",
+    "look": "광낸 미늘갑(어깨 갑판)과 붉은 술 투구"
+   },
+   {
+    "level": 3,
+    "name": "십시연노대",
+    "hanja": "十矢連弩隊",
+    "exp": 300,
+    "hp": 1.25,
+    "atk": 1.22,
+    "def": 0.04,
+    "move": 0,
+    "abilities": {
+     "multi_shot": {
+      "hits": 3,
+      "mult": 0.46
+     }
+    },
+    "desc": "체력 ×1.25·공격 ×1.22·방어 +0.04. [대표] 연사 3발×0.46(합 1.38).",
+    "look": "금테 미늘갑·큰 어깨 갑판, 금장 투구에 꿩깃, 군색 망토와 등에 꽂은 배기(背旗)"
+   }
+  ]
+ },
+ "xiandeng": {
+  "name": "선등사",
+  "hanja": "先登士",
+  "class": "crossbow",
+  "tier": 3,
+  "factions": [
+   "yuanshao"
+  ],
+  "era": [
+   191,
+   202
+  ],
+  "basis": "history",
+  "note": "국의가 이끈 선등 800과 강노 1000. 계교에서 방패 뒤에 엎드렸다가 백마의종이 다가오자 일제히 일어나 쏘아 무너뜨렸다.",
+  "model": "xiandeng",
+  "model_fallback": "bow",
+  "cost": 190,
+  "stats": {
+   "hp": 105,
+   "atk": 11,
+   "def": 0.18,
+   "move": 3,
+   "range": [
+    1,
+    2
+   ]
+  },
+  "terrain": {
+   "marsh": {
+    "cost": 4
+   },
+   "sand": {
+    "cost": 3
+   },
+   "dune": {
+    "cost": 4
+   },
+   "tidal_flat": {
+    "cost": 4
+   },
+   "snow": {
+    "cost": 3
+   }
+  },
+  "weather": {
+   "rain": {
+    "atk": 0.9
+   },
+   "typhoon": {
+    "atk": 0.75
+   }
+  },
+  "vs": {
+   "infantry": 1.15,
+   "heavy": 0.9,
+   "polearm": 1.15,
+   "archer": 1.0,
+   "crossbow": 1.0,
+   "cavalry": 1.15,
+   "horse_archer": 1.15,
+   "strategist": 1.1,
+   "militia": 1.2,
+   "naval": 1.0,
+   "beast": 1.0,
+   "support": 1.1,
+   "vip": 1.0
+  },
+  "abilities": {
+   "shield_vs_cav": {
+    "def_bonus": 0.2,
+    "classes": [
+     "cavalry",
+     "horse_archer"
+    ]
+   },
+   "first_strike": {
+    "classes": [
+     "cavalry",
+     "horse_archer"
+    ]
+   },
+   "pierce": {
+    "ignore_def": 0.3
+   }
+  },
+  "requires": {
+   "aptitude": {
+    "crossbow": "A"
+   },
+   "faction": true,
+   "generals": [
+    "r319"
+   ]
+  },
+  "levels": [
+   {
+    "level": 1,
+    "name": "선등사",
+    "hanja": "先登士",
+    "exp": 0,
+    "hp": 1.0,
+    "atk": 1.0,
+    "def": 0.0,
+    "move": 0,
+    "abilities": {},
+    "desc": "기본. 오늘의 병종 수치 그대로.",
+    "look": "기본 모습"
+   },
+   {
+    "level": 2,
+    "name": "선등 노수",
+    "hanja": "先登弩手",
+    "exp": 120,
+    "hp": 1.12,
+    "atk": 1.1,
+    "def": 0.02,
+    "move": 0,
+    "abilities": {
+     "shield_vs_cav": {
+      "def_bonus": 0.22
+     }
+    },
+    "desc": "체력 ×1.12·공격 ×1.10·방어 +0.02. 대기병 방패 +0.2→+0.22.",
+    "look": "광낸 미늘갑(어깨 갑판)과 붉은 술 투구"
+   },
+   {
+    "level": 3,
+    "name": "계교 결사대",
+    "hanja": "界橋決死隊",
+    "exp": 300,
+    "hp": 1.25,
+    "atk": 1.22,
+    "def": 0.04,
+    "move": 0,
+    "abilities": {
+     "shield_vs_cav": {
+      "def_bonus": 0.25
+     },
+     "pierce": {
+      "ignore_def": 0.4
+     }
+    },
+    "desc": "체력 ×1.25·공격 ×1.22·방어 +0.04. 대기병 방패 +0.25, [대표] 관통 30%→40%.",
+    "look": "금테 미늘갑·큰 어깨 갑판, 금장 투구에 꿩깃, 군색 망토와 등에 꽂은 배기(背旗)"
+   }
+  ]
+ },
+ "tiger_cav": {
+  "name": "호표기",
+  "hanja": "虎豹騎",
+  "class": "cavalry",
+  "tier": 3,
+  "factions": [
+   "wei"
+  ],
+  "era": [
+   196,
+   234
+  ],
+  "basis": "history",
+  "note": "조조 직속 정예 기병. 조순·조휴가 이끌었고 '천하의 날랜 자'만 뽑았다. 장판에서 유비를 따라잡고 남피에서 원담을 베었다.",
+  "model": "tiger_cav",
+  "model_fallback": "cavalry",
+  "cost": 260,
+  "stats": {
+   "hp": 120,
+   "atk": 14,
+   "def": 0.15,
+   "move": 6,
+   "range": [
+    1,
+    1
+   ]
+  },
+  "terrain": {
+   "forest": {
+    "cost": 3,
+    "atk": 0.85
+   },
+   "snow_forest": {
+    "cost": 4,
+    "atk": 0.85
+   },
+   "marsh": {
+    "cost": 5
+   },
+   "paddy": {
+    "cost": 3
+   },
+   "tidal_flat": {
+    "cost": 5
+   },
+   "hill_high": {
+    "cost": 4
+   },
+   "scree": {
+    "cost": 4
+   },
+   "reed_bank": {
+    "cost": 3
+   },
+   "dune": {
+    "cost": 4
+   }
+  },
+  "weather": {},
+  "vs": {
+   "infantry": 0.95,
+   "heavy": 0.85,
+   "polearm": 0.8,
+   "archer": 1.3,
+   "crossbow": 1.25,
+   "cavalry": 1.0,
+   "horse_archer": 1.1,
+   "strategist": 1.3,
+   "militia": 1.25,
+   "naval": 1.0,
+   "beast": 0.7,
+   "support": 1.3,
+   "vip": 1.0
+  },
+  "abilities": {
+   "charge": {
+    "bonus": 0.4,
+    "min_move": 2,
+    "no_charge_terrain": [
+     "forest",
+     "snow_forest",
+     "marsh",
+     "paddy",
+     "tidal_flat",
+     "hill_high",
+     "scree",
+     "reed_bank",
+     "dune"
+    ]
+   }
+  },
+  "requires": {
+   "aptitude": {
+    "cavalry": "A"
+   },
+   "faction": true,
+   "generals": [
+    "r011",
+    "r010",
+    "caocao"
+   ]
+  },
+  "levels": [
+   {
+    "level": 1,
+    "name": "호표기",
+    "hanja": "虎豹騎",
+    "exp": 0,
+    "hp": 1.0,
+    "atk": 1.0,
+    "def": 0.0,
+    "move": 0,
+    "abilities": {},
+    "desc": "기본. 오늘의 병종 수치 그대로.",
+    "look": "기본 모습"
+   },
+   {
+    "level": 2,
+    "name": "호표 정기",
+    "hanja": "虎豹精騎",
+    "exp": 120,
+    "hp": 1.12,
+    "atk": 1.1,
+    "def": 0.02,
+    "move": 0,
+    "abilities": {
+     "charge": {
+      "bonus": 0.45
+     }
+    },
+    "desc": "체력 ×1.12·공격 ×1.10·방어 +0.02. 돌격 +40%→+45%.",
+    "look": "광낸 미늘갑(어깨 갑판)과 붉은 술 투구, 말에 가슴 갑판·면갑"
+   },
+   {
+    "level": 3,
+    "name": "호표 친위",
+    "hanja": "虎豹親衛",
+    "exp": 300,
+    "hp": 1.25,
+    "atk": 1.22,
+    "def": 0.04,
+    "move": 0,
+    "abilities": {
+     "charge": {
+      "bonus": 0.5
+     },
+     "breakthrough": {
+      "bonus": 0.2,
+      "target_def_min": 0.25
+     }
+    },
+    "desc": "체력 ×1.25·공격 ×1.22·방어 +0.04. 돌격 +50%, [대표] 돌파(방어 0.25 이상 적에게 +20%).",
+    "look": "금테 미늘갑·큰 어깨 갑판, 금장 투구에 꿩깃, 군색 망토와 등에 꽂은 배기(背旗), 말 온몸에 금테 마갑(馬甲)"
+   }
+  ]
+ },
+ "qingzhou": {
+  "name": "청주병",
+  "hanja": "靑州兵",
+  "class": "infantry",
+  "tier": 2,
+  "factions": [
+   "wei"
+  ],
+  "era": [
+   192,
+   220
+  ],
+  "basis": "history",
+  "note": "192년 조조가 항복받은 청주 황건 30여만 중 정예를 골라 만든 군단. 수가 많고 질기지만 군기가 거칠었다.",
+  "model": "qingzhou",
+  "model_fallback": "spear",
+  "cost": 90,
+  "stats": {
+   "hp": 115,
+   "atk": 11,
+   "def": 0.1,
+   "move": 4,
+   "range": [
+    1,
+    1
+   ]
+  },
+  "terrain": {},
+  "weather": {},
+  "vs": {
+   "infantry": 1.0,
+   "heavy": 1.0,
+   "polearm": 1.0,
+   "archer": 1.0,
+   "crossbow": 1.0,
+   "cavalry": 1.25,
+   "horse_archer": 1.25,
+   "strategist": 1.0,
+   "militia": 1.0,
+   "naval": 1.0,
+   "beast": 1.0,
+   "support": 1.2,
+   "vip": 1.0
+  },
+  "abilities": {
+   "brace": {
+    "classes": [
+     "cavalry",
+     "horse_archer",
+     "beast"
+    ],
+    "counter_mult": 0.75
+   },
+   "stubborn": {
+    "hp_below": 0.5,
+    "def_bonus": 0.1
+   },
+   "unruly": {
+    "cha_below": 60,
+    "atk_mult": 0.9
+   }
+  },
+  "requires": {
+   "aptitude": {
+    "infantry": "B"
+   },
+   "faction": true
+  },
+  "levels": [
+   {
+    "level": 1,
+    "name": "청주병",
+    "hanja": "靑州兵",
+    "exp": 0,
+    "hp": 1.0,
+    "atk": 1.0,
+    "def": 0.0,
+    "move": 0,
+    "abilities": {},
+    "desc": "기본. 오늘의 병종 수치 그대로.",
+    "look": "기본 모습"
+   },
+   {
+    "level": 2,
+    "name": "청주 정병",
+    "hanja": "靑州精兵",
+    "exp": 100,
+    "hp": 1.12,
+    "atk": 1.1,
+    "def": 0.02,
+    "move": 0,
+    "abilities": {
+     "unruly": {
+      "atk_mult": 0.95
+     }
+    },
+    "desc": "체력 ×1.12·공격 ×1.10·방어 +0.02. 기강 문란 ×0.9→×0.95.",
+    "look": "광낸 미늘갑(어깨 갑판)과 붉은 술 투구"
+   },
+   {
+    "level": 3,
+    "name": "청주 호위",
+    "hanja": "靑州護衛",
+    "exp": 250,
+    "hp": 1.25,
+    "atk": 1.22,
+    "def": 0.04,
+    "move": 0,
+    "abilities": {
+     "unruly": null,
+     "stubborn": {
+      "def_bonus": 0.15
+     }
+    },
+    "desc": "체력 ×1.25·공격 ×1.22·방어 +0.04. [대표] 기강 문란 없음, 불굴 +0.15.",
+    "look": "금테 미늘갑·큰 어깨 갑판, 금장 투구에 꿩깃, 군색 망토와 등에 꽂은 배기(背旗)"
+   }
+  ]
+ },
+ "xianzhen": {
+  "name": "함진영",
+  "hanja": "陷陣營",
+  "class": "heavy",
+  "tier": 3,
+  "factions": [
+   "lvbu"
+  ],
+  "era": [
+   194,
+   198
+  ],
+  "basis": "history",
+  "note": "고순이 거느린 700명. 갑옷과 무기가 모두 정련되었고 '치는 곳마다 깨뜨리지 못한 적이 없었다'. 수가 적어 잃으면 메울 수 없다.",
+  "model": "xianzhen",
+  "model_fallback": "heavy",
+  "cost": 240,
+  "stats": {
+   "hp": 110,
+   "atk": 15,
+   "def": 0.28,
+   "move": 3,
+   "range": [
+    1,
+    1
+   ]
+  },
+  "terrain": {
+   "marsh": {
+    "cost": 4
+   },
+   "sand": {
+    "cost": 3
+   },
+   "dune": {
+    "cost": 4
+   },
+   "tidal_flat": {
+    "cost": 4
+   },
+   "snow": {
+    "cost": 3
+   }
+  },
+  "weather": {},
+  "vs": {
+   "infantry": 1.0,
+   "heavy": 1.0,
+   "polearm": 1.0,
+   "archer": 1.0,
+   "crossbow": 1.0,
+   "cavalry": 1.1,
+   "horse_archer": 1.1,
+   "strategist": 1.0,
+   "militia": 1.15,
+   "naval": 1.0,
+   "beast": 1.0,
+   "support": 1.2,
+   "vip": 1.0
+  },
+  "abilities": {
+   "breakthrough": {
+    "bonus": 0.2,
+    "target_def_min": 0.25
+   },
+   "pierce": {
+    "ignore_def": 0.3
+   }
+  },
+  "requires": {
+   "aptitude": {
+    "infantry": "A"
+   },
+   "faction": true,
+   "generals": [
+    "r297"
+   ]
+  },
+  "levels": [
+   {
+    "level": 1,
+    "name": "함진영",
+    "hanja": "陷陣營",
+    "exp": 0,
+    "hp": 1.0,
+    "atk": 1.0,
+    "def": 0.0,
+    "move": 0,
+    "abilities": {},
+    "desc": "기본. 오늘의 병종 수치 그대로.",
+    "look": "기본 모습"
+   },
+   {
+    "level": 2,
+    "name": "함진 선봉",
+    "hanja": "陷陣先鋒",
+    "exp": 120,
+    "hp": 1.12,
+    "atk": 1.1,
+    "def": 0.02,
+    "move": 0,
+    "abilities": {
+     "breakthrough": {
+      "bonus": 0.25
+     }
+    },
+    "desc": "체력 ×1.12·공격 ×1.10·방어 +0.02. 돌파 +20%→+25%.",
+    "look": "광낸 미늘갑(어깨 갑판)과 붉은 술 투구"
+   },
+   {
+    "level": 3,
+    "name": "고순 친영",
+    "hanja": "高順親營",
+    "exp": 300,
+    "hp": 1.25,
+    "atk": 1.22,
+    "def": 0.04,
+    "move": 0,
+    "abilities": {
+     "breakthrough": {
+      "bonus": 0.3
+     },
+     "pierce": {
+      "ignore_def": 0.4
+     },
+     "stubborn": {
+      "hp_below": 0.5,
+      "def_bonus": 0.1
+     }
+    },
+    "desc": "체력 ×1.25·공격 ×1.22·방어 +0.04. 돌파 +30%, 관통 40%, [대표] 불굴(함진은 물러서지 않는다).",
+    "look": "금테 미늘갑·큰 어깨 갑판, 금장 투구에 꿩깃, 군색 망토와 등에 꽂은 배기(背旗)"
+   }
+  ]
+ },
+ "daji": {
+  "name": "대극사",
+  "hanja": "大戟士",
+  "class": "polearm",
+  "tier": 2,
+  "factions": [
+   "yuanshao"
+  ],
+  "era": [
+   190,
+   205
+  ],
+  "basis": "history",
+  "note": "원소군의 장극(長戟) 중보병. 하북 평원에서 기병을 막는 벽 역할을 했다. 무겁고 느리다.",
+  "model": "daji",
+  "model_fallback": "halberd",
+  "cost": 160,
+  "stats": {
+   "hp": 110,
+   "atk": 13,
+   "def": 0.15,
+   "move": 3,
+   "range": [
+    1,
+    1
+   ]
+  },
+  "terrain": {
+   "marsh": {
+    "cost": 4
+   },
+   "sand": {
+    "cost": 3
+   },
+   "dune": {
+    "cost": 4
+   },
+   "tidal_flat": {
+    "cost": 4
+   },
+   "snow": {
+    "cost": 3
+   }
+  },
+  "weather": {},
+  "vs": {
+   "infantry": 1.0,
+   "heavy": 1.15,
+   "polearm": 1.0,
+   "archer": 1.0,
+   "crossbow": 1.0,
+   "cavalry": 1.45,
+   "horse_archer": 1.45,
+   "strategist": 1.0,
+   "militia": 1.0,
+   "naval": 1.0,
+   "beast": 1.15,
+   "support": 1.2,
+   "vip": 1.0
+  },
+  "abilities": {
+   "brace": {
+    "classes": [
+     "cavalry",
+     "horse_archer",
+     "beast"
+    ],
+    "counter_mult": 1.0
+   }
+  },
+  "requires": {
+   "aptitude": {
+    "polearm": "B"
+   },
+   "faction": true
+  },
+  "levels": [
+   {
+    "level": 1,
+    "name": "대극사",
+    "hanja": "大戟士",
+    "exp": 0,
+    "hp": 1.0,
+    "atk": 1.0,
+    "def": 0.0,
+    "move": 0,
+    "abilities": {},
+    "desc": "기본. 오늘의 병종 수치 그대로.",
+    "look": "기본 모습"
+   },
+   {
+    "level": 2,
+    "name": "대극 정예",
+    "hanja": "大戟精銳",
+    "exp": 100,
+    "hp": 1.12,
+    "atk": 1.1,
+    "def": 0.02,
+    "move": 0,
+    "abilities": {
+     "brace": {
+      "counter_mult": 1.05
+     }
+    },
+    "desc": "체력 ×1.12·공격 ×1.10·방어 +0.02. 거마 반격 1.0→1.05.",
+    "look": "광낸 미늘갑(어깨 갑판)과 붉은 술 투구"
+   },
+   {
+    "level": 3,
+    "name": "업성 대극위",
+    "hanja": "鄴城大戟衛",
+    "exp": 250,
+    "hp": 1.25,
+    "atk": 1.22,
+    "def": 0.04,
+    "move": 0,
+    "abilities": {
+     "brace": {
+      "counter_mult": 1.1
+     },
+     "shield_wall": {
+      "def_bonus": 0.1
+     }
+    },
+    "desc": "체력 ×1.25·공격 ×1.22·방어 +0.04. 거마 반격 1.1, [대표] 방진(등의 큰 방패를 내려 세움).",
+    "look": "금테 미늘갑·큰 어깨 갑판, 금장 투구에 꿩깃, 군색 망토와 등에 꽂은 배기(背旗)"
+   }
+  ]
+ },
+ "baima": {
+  "name": "백마의종",
+  "hanja": "白馬義從",
+  "class": "horse_archer",
+  "tier": 3,
+  "factions": [
+   "gongsun"
+  ],
+  "era": [
+   180,
+   199
+  ],
+  "basis": "history",
+  "note": "공손찬이 백마를 탄 활 잘 쏘는 자 수천을 골라 만든 친위. 오환이 '백마를 피하라'고 서로 경계했다. 계교에서 국의의 노병에게 꺾였다.",
+  "model": "baima",
+  "model_fallback": "horse_bow",
+  "cost": 240,
+  "stats": {
+   "hp": 100,
+   "atk": 11,
+   "def": 0.06,
+   "move": 7,
+   "range": [
+    1,
+    2
+   ]
+  },
+  "terrain": {
+   "forest": {
+    "cost": 3,
+    "atk": 0.85
+   },
+   "snow_forest": {
+    "cost": 4,
+    "atk": 0.85
+   },
+   "marsh": {
+    "cost": 5
+   },
+   "paddy": {
+    "cost": 3
+   },
+   "tidal_flat": {
+    "cost": 5
+   },
+   "hill_high": {
+    "cost": 4
+   },
+   "scree": {
+    "cost": 4
+   },
+   "reed_bank": {
+    "cost": 3
+   },
+   "dune": {
+    "cost": 4
+   }
+  },
+  "weather": {
+   "rain": {
+    "atk": 0.85
+   },
+   "typhoon": {
+    "atk": 0.7
+   }
+  },
+  "vs": {
+   "infantry": 1.1,
+   "heavy": 0.75,
+   "polearm": 1.1,
+   "archer": 1.0,
+   "crossbow": 1.0,
+   "cavalry": 1.0,
+   "horse_archer": 1.0,
+   "strategist": 1.1,
+   "militia": 1.2,
+   "naval": 1.0,
+   "beast": 0.85,
+   "support": 1.2,
+   "vip": 1.0
+  },
+  "abilities": {
+   "hit_and_run": {
+    "move_after": 2
+   },
+   "steppe": {
+    "terrains": [
+     "grass",
+     "meadow",
+     "snow",
+     "snow_plateau",
+     "plateau",
+     "sand",
+     "dune"
+    ]
+   }
+  },
+  "requires": {
+   "aptitude": {
+    "horse_archer": "A"
+   },
+   "faction": true,
+   "generals": [
+    "gongsunzan"
+   ]
+  },
+  "levels": [
+   {
+    "level": 1,
+    "name": "백마의종",
+    "hanja": "白馬義從",
+    "exp": 0,
+    "hp": 1.0,
+    "atk": 1.0,
+    "def": 0.0,
+    "move": 0,
+    "abilities": {},
+    "desc": "기본. 오늘의 병종 수치 그대로.",
+    "look": "기본 모습"
+   },
+   {
+    "level": 2,
+    "name": "백마 정기",
+    "hanja": "白馬精騎",
+    "exp": 120,
+    "hp": 1.12,
+    "atk": 1.1,
+    "def": 0.02,
+    "move": 0,
+    "abilities": {
+     "volley": {
+      "bonus": 0.1
+     }
+    },
+    "desc": "체력 ×1.12·공격 ×1.10·방어 +0.02. 일제사격 +10% 얻음.",
+    "look": "광낸 미늘갑(어깨 갑판)과 붉은 술 투구, 말에 가슴 갑판·면갑"
+   },
+   {
+    "level": 3,
+    "name": "의종 친위",
+    "hanja": "義從親衛",
+    "exp": 300,
+    "hp": 1.25,
+    "atk": 1.22,
+    "def": 0.04,
+    "move": 0,
+    "abilities": {
+     "volley": {
+      "bonus": 0.2
+     },
+     "cold_hardy": {}
+    },
+    "desc": "체력 ×1.25·공격 ×1.22·방어 +0.04. 일제사격 +20%, [대표] 내한(눈 칸 이동 비용 1).",
+    "look": "금테 미늘갑·큰 어깨 갑판, 금장 투구에 꿩깃, 군색 망토와 등에 꽂은 배기(背旗), 말 온몸에 금테 마갑(馬甲)"
+   }
+  ]
+ },
+ "xiliang_cav": {
+  "name": "서량철기",
+  "hanja": "西涼鐵騎",
+  "class": "cavalry",
+  "tier": 3,
+  "factions": [
+   "xiliang",
+   "dong"
+  ],
+  "era": [
+   184,
+   222
+  ],
+  "basis": "history",
+  "note": "강·저족과 섞여 살며 말을 탄 서량의 중기병. 동탁 군의 핵심이었고 동관에서 마초가 조조를 몰아붙였다. 무거워 거친 땅에 약하다.",
+  "model": "xiliang_cav",
+  "model_fallback": "cavalry",
+  "cost": 240,
+  "stats": {
+   "hp": 125,
+   "atk": 14,
+   "def": 0.18,
+   "move": 6,
+   "range": [
+    1,
+    1
+   ]
+  },
+  "terrain": {
+   "forest": {
+    "cost": 3,
+    "atk": 0.85
+   },
+   "snow_forest": {
+    "cost": 4,
+    "atk": 0.85
+   },
+   "marsh": {
+    "cost": 6
+   },
+   "paddy": {
+    "cost": 4
+   },
+   "tidal_flat": {
+    "cost": 5
+   },
+   "hill_high": {
+    "cost": 4
+   },
+   "scree": {
+    "cost": 4
+   },
+   "reed_bank": {
+    "cost": 3
+   },
+   "dune": {
+    "cost": 4
+   }
+  },
+  "weather": {
+   "heat": {
+    "atk": 0.9
+   }
+  },
+  "vs": {
+   "infantry": 0.95,
+   "heavy": 0.85,
+   "polearm": 0.8,
+   "archer": 1.3,
+   "crossbow": 1.25,
+   "cavalry": 1.0,
+   "horse_archer": 1.1,
+   "strategist": 1.3,
+   "militia": 1.25,
+   "naval": 1.0,
+   "beast": 0.7,
+   "support": 1.3,
+   "vip": 1.0
+  },
+  "abilities": {
+   "charge": {
+    "bonus": 0.35,
+    "min_move": 2,
+    "no_charge_terrain": [
+     "forest",
+     "snow_forest",
+     "marsh",
+     "paddy",
+     "tidal_flat",
+     "hill_high",
+     "scree",
+     "reed_bank",
+     "dune"
+    ]
+   },
+   "cold_hardy": {}
+  },
+  "requires": {
+   "aptitude": {
+    "cavalry": "A"
+   },
+   "faction": true
+  },
+  "levels": [
+   {
+    "level": 1,
+    "name": "서량철기",
+    "hanja": "西涼鐵騎",
+    "exp": 0,
+    "hp": 1.0,
+    "atk": 1.0,
+    "def": 0.0,
+    "move": 0,
+    "abilities": {},
+    "desc": "기본. 오늘의 병종 수치 그대로.",
+    "look": "기본 모습"
+   },
+   {
+    "level": 2,
+    "name": "서량 효기",
+    "hanja": "西涼驍騎",
+    "exp": 120,
+    "hp": 1.12,
+    "atk": 1.1,
+    "def": 0.02,
+    "move": 0,
+    "abilities": {
+     "charge": {
+      "bonus": 0.4
+     }
+    },
+    "desc": "체력 ×1.12·공격 ×1.10·방어 +0.02. 돌격 +35%→+40%.",
+    "look": "광낸 미늘갑(어깨 갑판)과 붉은 술 투구, 말에 가슴 갑판·면갑"
+   },
+   {
+    "level": 3,
+    "name": "서량 중철기",
+    "hanja": "西涼重鐵騎",
+    "exp": 300,
+    "hp": 1.25,
+    "atk": 1.22,
+    "def": 0.04,
+    "move": 0,
+    "abilities": {
+     "charge": {
+      "bonus": 0.45
+     },
+     "breakthrough": {
+      "bonus": 0.15,
+      "target_def_min": 0.25
+     }
+    },
+    "desc": "체력 ×1.25·공격 ×1.22·방어 +0.04. 돌격 +45%, [대표] 돌파 +15%.",
+    "look": "금테 미늘갑·큰 어깨 갑판, 금장 투구에 꿩깃, 군색 망토와 등에 꽂은 배기(背旗), 말 온몸에 금테 마갑(馬甲)"
+   }
+  ]
+ },
+ "wuhuan_cav": {
+  "name": "오환돌기",
+  "hanja": "烏桓突騎",
+  "class": "horse_archer",
+  "tier": 2,
+  "factions": [
+   "yuanshao",
+   "wei",
+   "gongsun",
+   "liaodong"
+  ],
+  "era": [
+   190,
+   250
+  ],
+  "basis": "history",
+  "note": "유목 오환의 기마궁. 207년 백랑산 이후 조조가 흡수해 '천하명기'로 불렸다. 가볍고 빠르나 갑옷이 얇다.",
+  "model": "wuhuan_cav",
+  "model_fallback": "horse_bow",
+  "cost": 190,
+  "stats": {
+   "hp": 90,
+   "atk": 10,
+   "def": 0.04,
+   "move": 7,
+   "range": [
+    1,
+    2
+   ]
+  },
+  "terrain": {
+   "forest": {
+    "cost": 3,
+    "atk": 0.85
+   },
+   "snow_forest": {
+    "cost": 4,
+    "atk": 0.85
+   },
+   "marsh": {
+    "cost": 5
+   },
+   "paddy": {
+    "cost": 3
+   },
+   "tidal_flat": {
+    "cost": 5
+   },
+   "hill_high": {
+    "cost": 4
+   },
+   "scree": {
+    "cost": 4
+   },
+   "reed_bank": {
+    "cost": 3
+   },
+   "dune": {
+    "cost": 4
+   }
+  },
+  "weather": {
+   "rain": {
+    "atk": 0.85
+   },
+   "typhoon": {
+    "atk": 0.7
+   }
+  },
+  "vs": {
+   "infantry": 1.1,
+   "heavy": 0.75,
+   "polearm": 1.1,
+   "archer": 1.0,
+   "crossbow": 1.0,
+   "cavalry": 1.0,
+   "horse_archer": 1.0,
+   "strategist": 1.1,
+   "militia": 1.2,
+   "naval": 1.0,
+   "beast": 0.85,
+   "support": 1.2,
+   "vip": 1.0
+  },
+  "abilities": {
+   "hit_and_run": {
+    "move_after": 2
+   },
+   "steppe": {
+    "terrains": [
+     "grass",
+     "meadow",
+     "snow",
+     "snow_plateau",
+     "plateau",
+     "sand",
+     "dune"
+    ]
+   },
+   "cold_hardy": {}
+  },
+  "requires": {
+   "aptitude": {
+    "horse_archer": "B"
+   },
+   "faction": true
+  },
+  "levels": [
+   {
+    "level": 1,
+    "name": "오환돌기",
+    "hanja": "烏桓突騎",
+    "exp": 0,
+    "hp": 1.0,
+    "atk": 1.0,
+    "def": 0.0,
+    "move": 0,
+    "abilities": {},
+    "desc": "기본. 오늘의 병종 수치 그대로.",
+    "look": "기본 모습"
+   },
+   {
+    "level": 2,
+    "name": "오환 정기",
+    "hanja": "烏桓精騎",
+    "exp": 100,
+    "hp": 1.12,
+    "atk": 1.1,
+    "def": 0.02,
+    "move": 0,
+    "abilities": {
+     "volley": {
+      "bonus": 0.1
+     }
+    },
+    "desc": "체력 ×1.12·공격 ×1.10·방어 +0.02. 일제사격 +10% 얻음.",
+    "look": "광낸 미늘갑(어깨 갑판)과 붉은 술 투구, 말에 가슴 갑판·면갑"
+   },
+   {
+    "level": 3,
+    "name": "천하명기",
+    "hanja": "天下名騎",
+    "exp": 250,
+    "hp": 1.25,
+    "atk": 1.22,
+    "def": 0.04,
+    "move": 0,
+    "abilities": {
+     "volley": {
+      "bonus": 0.15
+     },
+     "charge": {
+      "bonus": 0.2,
+      "min_move": 3,
+      "no_charge_terrain": [
+       "forest",
+       "snow_forest",
+       "marsh",
+       "paddy",
+       "tidal_flat",
+       "hill_high",
+       "scree",
+       "reed_bank"
+      ]
+     }
+    },
+    "desc": "체력 ×1.25·공격 ×1.22·방어 +0.04. [대표] 돌기(3칸 이상 달려 붙으면 +20%). 조조가 '천하의 이름난 기병'이라 불렀다.",
+    "look": "금테 미늘갑·큰 어깨 갑판, 금장 투구에 꿩깃, 군색 망토와 등에 꽂은 배기(背旗), 말 온몸에 금테 마갑(馬甲)"
+   }
+  ]
+ },
+ "baier": {
+  "name": "백이병",
+  "hanja": "白毦兵",
+  "class": "heavy",
+  "tier": 3,
+  "factions": [
+   "shu"
+  ],
+  "era": [
+   200,
+   223
+  ],
+  "basis": "history",
+  "note": "흰 깃털 장식을 단 유비의 친위. 진도가 이끌었고 충성과 용맹으로 이름났다.",
+  "model": "baier",
+  "model_fallback": "heavy",
+  "cost": 220,
+  "stats": {
+   "hp": 120,
+   "atk": 12,
+   "def": 0.22,
+   "move": 4,
+   "range": [
+    1,
+    1
+   ]
+  },
+  "terrain": {
+   "marsh": {
+    "cost": 4
+   },
+   "sand": {
+    "cost": 3
+   },
+   "dune": {
+    "cost": 4
+   },
+   "tidal_flat": {
+    "cost": 4
+   },
+   "snow": {
+    "cost": 3
+   }
+  },
+  "weather": {},
+  "vs": {
+   "infantry": 1.0,
+   "heavy": 1.0,
+   "polearm": 1.0,
+   "archer": 1.0,
+   "crossbow": 1.0,
+   "cavalry": 1.1,
+   "horse_archer": 1.1,
+   "strategist": 1.0,
+   "militia": 1.15,
+   "naval": 1.0,
+   "beast": 1.0,
+   "support": 1.2,
+   "vip": 1.0
+  },
+  "abilities": {
+   "rally_guard": {
+    "radius": 1,
+    "share": 0.3
+   },
+   "loyal": {
+    "immune": [
+     "confuse",
+     "fear"
+    ]
+   },
+   "shield_wall": {
+    "def_bonus": 0.1
+   }
+  },
+  "requires": {
+   "aptitude": {
+    "infantry": "A"
+   },
+   "faction": true,
+   "generals": [
+    "r153",
+    "liubei"
+   ]
+  },
+  "levels": [
+   {
+    "level": 1,
+    "name": "백이병",
+    "hanja": "白毦兵",
+    "exp": 0,
+    "hp": 1.0,
+    "atk": 1.0,
+    "def": 0.0,
+    "move": 0,
+    "abilities": {},
+    "desc": "기본. 오늘의 병종 수치 그대로.",
+    "look": "기본 모습"
+   },
+   {
+    "level": 2,
+    "name": "백이 정병",
+    "hanja": "白毦精兵",
+    "exp": 120,
+    "hp": 1.12,
+    "atk": 1.1,
+    "def": 0.02,
+    "move": 0,
+    "abilities": {
+     "shield_wall": {
+      "def_bonus": 0.12
+     }
+    },
+    "desc": "체력 ×1.12·공격 ×1.10·방어 +0.02. 방진 +0.1→+0.12.",
+    "look": "광낸 미늘갑(어깨 갑판)과 붉은 술 투구"
+   },
+   {
+    "level": 3,
+    "name": "진도 숙위",
+    "hanja": "陳到宿衛",
+    "exp": 300,
+    "hp": 1.25,
+    "atk": 1.22,
+    "def": 0.04,
+    "move": 0,
+    "abilities": {
+     "shield_wall": {
+      "def_bonus": 0.15
+     },
+     "stubborn": {
+      "hp_below": 0.5,
+      "def_bonus": 0.1
+     }
+    },
+    "desc": "체력 ×1.25·공격 ×1.22·방어 +0.04. 방진 +0.15, [대표] 불굴.",
+    "look": "금테 미늘갑·큰 어깨 갑판, 금장 투구에 꿩깃, 군색 망토와 등에 꽂은 배기(背旗)"
+   }
+  ]
+ },
+ "wudang": {
+  "name": "무당비군",
+  "hanja": "無當飛軍",
+  "class": "archer",
+  "tier": 3,
+  "factions": [
+   "shu"
+  ],
+  "era": [
+   228,
+   263
+  ],
+  "basis": "history",
+  "note": "왕평이 거느린 파서·남중 출신 산악 경보병. 쇠뇌와 활로 험지를 날듯 다녔다. 평지에서는 갑옷이 얇아 약하다.",
+  "model": "wudang",
+  "model_fallback": "bow",
+  "cost": 200,
+  "stats": {
+   "hp": 90,
+   "atk": 10,
+   "def": 0.06,
+   "move": 4,
+   "range": [
+    1,
+    2
+   ]
+  },
+  "terrain": {
+   "hill": {
+    "atk": 1.1
+   },
+   "hill_high": {
+    "atk": 1.1
+   },
+   "knoll_top": {
+    "atk": 1.1
+   },
+   "plateau": {
+    "atk": 1.05
+   },
+   "forest": {
+    "atk": 0.9
+   }
+  },
+  "weather": {
+   "rain": {
+    "atk": 0.85
+   },
+   "typhoon": {
+    "atk": 0.7
+   }
+  },
+  "vs": {
+   "infantry": 1.15,
+   "heavy": 0.75,
+   "polearm": 1.15,
+   "archer": 1.0,
+   "crossbow": 1.0,
+   "cavalry": 1.0,
+   "horse_archer": 1.0,
+   "strategist": 1.1,
+   "militia": 1.2,
+   "naval": 1.0,
+   "beast": 0.9,
+   "support": 1.1,
+   "vip": 1.0
+  },
+  "abilities": {
+   "mountain_walk": {
+    "terrains": [
+     "forest",
+     "hill",
+     "hill_high",
+     "scree",
+     "knoll",
+     "knoll_top",
+     "ramp",
+     "snow_forest",
+     "rocky_shore"
+    ],
+    "cost": 1
+   },
+   "ambush_mountain": {
+    "terrains": [
+     "forest",
+     "hill",
+     "hill_high",
+     "scree",
+     "knoll",
+     "knoll_top",
+     "ramp",
+     "snow_forest",
+     "rocky_shore",
+     "thicket"
+    ],
+    "first_attack_bonus": 0.25,
+    "hidden_range": 2
+   },
+   "volley": {
+    "bonus": 0.15
+   }
+  },
+  "requires": {
+   "aptitude": {
+    "archer": "A"
+   },
+   "faction": true,
+   "generals": [
+    "r137"
+   ]
+  },
+  "levels": [
+   {
+    "level": 1,
+    "name": "무당비군",
+    "hanja": "無當飛軍",
+    "exp": 0,
+    "hp": 1.0,
+    "atk": 1.0,
+    "def": 0.0,
+    "move": 0,
+    "abilities": {},
+    "desc": "기본. 오늘의 병종 수치 그대로.",
+    "look": "기본 모습"
+   },
+   {
+    "level": 2,
+    "name": "비군 정예",
+    "hanja": "飛軍精銳",
+    "exp": 120,
+    "hp": 1.12,
+    "atk": 1.1,
+    "def": 0.02,
+    "move": 0,
+    "abilities": {
+     "ambush_mountain": {
+      "first_attack_bonus": 0.35
+     }
+    },
+    "desc": "체력 ×1.12·공격 ×1.10·방어 +0.02. 산지 첫 공격 +30%→+35%.",
+    "look": "광낸 미늘갑(어깨 갑판)과 붉은 술 투구"
+   },
+   {
+    "level": 3,
+    "name": "무당 친병",
+    "hanja": "無當親兵",
+    "exp": 300,
+    "hp": 1.25,
+    "atk": 1.22,
+    "def": 0.04,
+    "move": 1,
+    "abilities": {
+     "ambush_mountain": {
+      "first_attack_bonus": 0.4
+     },
+     "pierce": {
+      "ignore_def": 0.15
+     }
+    },
+    "desc": "체력 ×1.25·공격 ×1.22·방어 +0.04. 산지 첫 공격 +40%, 관통 15%, [대표] 이동 +1(날랜 비군).",
+    "look": "금테 미늘갑·큰 어깨 갑판, 금장 투구에 꿩깃, 군색 망토와 등에 꽂은 배기(背旗)"
+   }
+  ]
+ },
+ "danyang": {
+  "name": "단양병",
+  "hanja": "丹陽兵",
+  "class": "infantry",
+  "tier": 2,
+  "factions": [
+   "wu",
+   "lords",
+   "shu"
+  ],
+  "era": [
+   188,
+   240
+  ],
+  "basis": "history",
+  "note": "산이 험한 단양 출신의 날랜 보병. 도겸이 거느렸고 유비에게 넘어갔으며, 손오도 산월을 평정해 병사로 삼았다.",
+  "model": "danyang",
+  "model_fallback": "spear",
+  "cost": 140,
+  "stats": {
+   "hp": 110,
+   "atk": 12,
+   "def": 0.12,
+   "move": 4,
+   "range": [
+    1,
+    1
+   ]
+  },
+  "terrain": {},
+  "weather": {},
+  "vs": {
+   "infantry": 1.0,
+   "heavy": 1.0,
+   "polearm": 1.0,
+   "archer": 1.0,
+   "crossbow": 1.0,
+   "cavalry": 1.25,
+   "horse_archer": 1.25,
+   "strategist": 1.0,
+   "militia": 1.0,
+   "naval": 1.0,
+   "beast": 1.0,
+   "support": 1.2,
+   "vip": 1.0
+  },
+  "abilities": {
+   "brace": {
+    "classes": [
+     "cavalry",
+     "horse_archer",
+     "beast"
+    ],
+    "counter_mult": 0.75
+   },
+   "stubborn": {
+    "hp_below": 0.5,
+    "def_bonus": 0.1
+   },
+   "mountain_walk": {
+    "terrains": [
+     "hill",
+     "knoll",
+     "knoll_top",
+     "ramp"
+    ],
+    "cost": 1
+   }
+  },
+  "requires": {
+   "aptitude": {
+    "infantry": "B"
+   },
+   "faction": true
+  },
+  "levels": [
+   {
+    "level": 1,
+    "name": "단양병",
+    "hanja": "丹陽兵",
+    "exp": 0,
+    "hp": 1.0,
+    "atk": 1.0,
+    "def": 0.0,
+    "move": 0,
+    "abilities": {},
+    "desc": "기본. 오늘의 병종 수치 그대로.",
+    "look": "기본 모습"
+   },
+   {
+    "level": 2,
+    "name": "단양 정병",
+    "hanja": "丹陽精兵",
+    "exp": 100,
+    "hp": 1.12,
+    "atk": 1.1,
+    "def": 0.02,
+    "move": 0,
+    "abilities": {
+     "stubborn": {
+      "def_bonus": 0.12
+     }
+    },
+    "desc": "체력 ×1.12·공격 ×1.10·방어 +0.02. 불굴 +0.1→+0.12.",
+    "look": "광낸 미늘갑(어깨 갑판)과 붉은 술 투구"
+   },
+   {
+    "level": 3,
+    "name": "단양 사사",
+    "hanja": "丹陽死士",
+    "exp": 250,
+    "hp": 1.25,
+    "atk": 1.22,
+    "def": 0.04,
+    "move": 0,
+    "abilities": {
+     "stubborn": {
+      "def_bonus": 0.15
+     },
+     "charge": {
+      "bonus": 0.15,
+      "min_move": 2,
+      "no_charge_terrain": [
+       "marsh",
+       "paddy",
+       "tidal_flat",
+       "reed_bank",
+       "dune"
+      ]
+     }
+    },
+    "desc": "체력 ×1.25·공격 ×1.22·방어 +0.04. 불굴 +0.15, [대표] 산월 돌격(2칸 이상 달려 붙으면 +15%).",
+    "look": "금테 미늘갑·큰 어깨 갑판, 금장 투구에 꿩깃, 군색 망토와 등에 꽂은 배기(背旗)"
+   }
+  ]
+ },
+ "naval": {
+  "name": "수군",
+  "hanja": "水軍",
+  "class": "naval",
+  "tier": 2,
+  "factions": [
+   "wu",
+   "liubiao"
+  ],
+  "era": [
+   184,
+   280
+  ],
+  "basis": "history",
+  "note": "몽충·투함에 타는 오의 수병(해번). 갈고리창으로 적선을 끌어당겨 오른다. 뭍에서는 힘이 빠진다.",
+  "model": "naval",
+  "model_fallback": "spear",
+  "cost": 130,
+  "stats": {
+   "hp": 100,
+   "atk": 11,
+   "def": 0.1,
+   "move": 4,
+   "range": [
+    1,
+    1
+   ]
+  },
+  "terrain": {
+   "marsh": {
+    "cost": 2
+   },
+   "reed_bank": {
+    "cost": 1
+   },
+   "tidal_flat": {
+    "cost": 2
+   }
+  },
+  "weather": {},
+  "vs": {
+   "infantry": 1.0,
+   "heavy": 1.0,
+   "polearm": 1.0,
+   "archer": 1.0,
+   "crossbow": 1.0,
+   "cavalry": 1.0,
+   "horse_archer": 1.0,
+   "strategist": 1.0,
+   "militia": 1.0,
+   "naval": 1.1,
+   "beast": 1.0,
+   "support": 1.1,
+   "vip": 1.0
+  },
+  "abilities": {
+   "naval_fight": {
+    "water_atk": 0.25,
+    "land_atk": -0.15,
+    "water_terrains": [
+     "river",
+     "sea",
+     "moat"
+    ],
+    "shore_terrains": [
+     "shingle",
+     "tidal_flat",
+     "reed_bank",
+     "marsh",
+     "rocky_shore"
+    ]
+   },
+   "swim": {
+    "costs": {
+     "river": 2,
+     "sea": 3,
+     "moat": 3
+    }
+   },
+   "hook_spear": {
+    "bonus": 0.2
+   }
+  },
+  "requires": {
+   "aptitude": {
+    "naval": "B"
+   }
+  },
+  "levels": [
+   {
+    "level": 1,
+    "name": "수군",
+    "hanja": "水軍",
+    "exp": 0,
+    "hp": 1.0,
+    "atk": 1.0,
+    "def": 0.0,
+    "move": 0,
+    "abilities": {},
+    "desc": "기본. 오늘의 병종 수치 그대로.",
+    "look": "기본 모습"
+   },
+   {
+    "level": 2,
+    "name": "누선사",
+    "hanja": "樓船士",
+    "exp": 100,
+    "hp": 1.12,
+    "atk": 1.1,
+    "def": 0.02,
+    "move": 0,
+    "abilities": {
+     "naval_fight": {
+      "water_atk": 0.3
+     }
+    },
+    "desc": "체력 ×1.12·공격 ×1.10·방어 +0.02. 물 위 공격 +25%→+30%.",
+    "look": "광낸 미늘갑(어깨 갑판)과 붉은 술 투구"
+   },
+   {
+    "level": 3,
+    "name": "금범적",
+    "hanja": "錦帆賊",
+    "exp": 250,
+    "hp": 1.25,
+    "atk": 1.22,
+    "def": 0.04,
+    "move": 0,
+    "abilities": {
+     "naval_fight": {
+      "water_atk": 0.35,
+      "land_atk": -0.08
+     },
+     "hook_spear": {
+      "bonus": 0.3
+     }
+    },
+    "desc": "체력 ×1.25·공격 ×1.22·방어 +0.04. 물 위 +35%, 뭍 감소 −15%→−8%, [대표] 구겸 +30%(감녕의 비단 돛 무리).",
+    "look": "금테 미늘갑·큰 어깨 갑판, 금장 투구에 꿩깃, 군색 망토와 등에 꽂은 배기(背旗)"
+   }
+  ]
+ },
+ "rattan": {
+  "name": "등갑병",
+  "hanja": "藤甲兵",
+  "class": "heavy",
+  "tier": 3,
+  "factions": [
+   "nanman"
+  ],
+  "era": [
+   225,
+   226
+  ],
+  "basis": "novel",
+  "note": "(연의) 오과국 올돌골의 군. 기름에 절인 등나무 갑옷은 칼과 화살이 들지 않고 물에 뜨지만, 반사곡에서 불에 몰살당했다.",
+  "model": "rattan",
+  "model_fallback": "heavy",
+  "cost": 230,
+  "stats": {
+   "hp": 110,
+   "atk": 12,
+   "def": 0.3,
+   "move": 4,
+   "range": [
+    1,
+    1
+   ]
+  },
+  "terrain": {
+   "forest": {
+    "cost": 1
+   },
+   "marsh": {
+    "cost": 2
+   },
+   "thicket": {
+    "pass": true,
+    "cost": 3
+   }
+  },
+  "weather": {
+   "heat": {
+    "atk": 1.0
+   }
+  },
+  "vs": {
+   "infantry": 1.0,
+   "heavy": 1.0,
+   "polearm": 1.0,
+   "archer": 1.0,
+   "crossbow": 1.0,
+   "cavalry": 1.1,
+   "horse_archer": 1.1,
+   "strategist": 1.0,
+   "militia": 1.15,
+   "naval": 1.0,
+   "beast": 1.0,
+   "support": 1.2,
+   "vip": 1.0
+  },
+  "abilities": {
+   "arrow_resist": {
+    "mult": 0.5,
+    "classes": [
+     "archer",
+     "crossbow",
+     "horse_archer"
+    ]
+   },
+   "water_resist": {
+    "mult": 0.5
+   },
+   "swim": {
+    "costs": {
+     "river": 3
+    }
+   },
+   "fire_weak": {
+    "mult": 2.0
+   }
+  },
+  "requires": {
+   "faction": true,
+   "generals": [
+    "r433"
+   ]
+  },
+  "levels": [
+   {
+    "level": 1,
+    "name": "등갑병",
+    "hanja": "藤甲兵",
+    "exp": 0,
+    "hp": 1.0,
+    "atk": 1.0,
+    "def": 0.0,
+    "move": 0,
+    "abilities": {},
+    "desc": "기본. 오늘의 병종 수치 그대로.",
+    "look": "기본 모습"
+   },
+   {
+    "level": 2,
+    "name": "등갑 정병",
+    "hanja": "藤甲精兵",
+    "exp": 120,
+    "hp": 1.12,
+    "atk": 1.1,
+    "def": 0.02,
+    "move": 0,
+    "abilities": {
+     "arrow_resist": {
+      "mult": 0.45
+     }
+    },
+    "desc": "체력 ×1.12·공격 ×1.10·방어 +0.02. 화살 피해 ×0.5→×0.45.",
+    "look": "광낸 미늘갑(어깨 갑판)과 붉은 술 투구"
+   },
+   {
+    "level": 3,
+    "name": "오과 등갑",
+    "hanja": "烏戈藤甲",
+    "exp": 300,
+    "hp": 1.25,
+    "atk": 1.22,
+    "def": 0.04,
+    "move": 0,
+    "abilities": {
+     "arrow_resist": {
+      "mult": 0.4
+     },
+     "fire_weak": {
+      "mult": 1.6
+     }
+    },
+    "desc": "체력 ×1.25·공격 ×1.22·방어 +0.04. 화살 피해 ×0.4, [대표] 불 약점 ×2.0→×1.6(기름을 덜 먹인 겹등갑).",
+    "look": "금테 미늘갑·큰 어깨 갑판, 금장 투구에 꿩깃, 군색 망토와 등에 꽂은 배기(背旗)"
+   }
+  ]
+ },
+ "elephant": {
+  "name": "상병",
+  "hanja": "象兵",
+  "class": "beast",
+  "tier": 3,
+  "factions": [
+   "nanman"
+  ],
+  "era": [
+   225,
+   226
+  ],
+  "basis": "novel",
+  "note": "(연의) 목록대왕이 몰고 온 코끼리와 맹수. 말이 겁을 먹고 대열이 짓밟히지만 불과 화포에 놀라 날뛴다.",
+  "model": "elephant",
+  "model_fallback": "heavy",
+  "cost": 300,
+  "stats": {
+   "hp": 150,
+   "atk": 15,
+   "def": 0.2,
+   "move": 4,
+   "range": [
+    1,
+    1
+   ]
+  },
+  "terrain": {
+   "forest": {
+    "cost": 3
+   },
+   "snow_forest": {
+    "pass": false
+   },
+   "snow": {
+    "cost": 4
+   },
+   "snow_plateau": {
+    "cost": 3
+   },
+   "marsh": {
+    "cost": 4
+   },
+   "scree": {
+    "pass": false
+   },
+   "hill_high": {
+    "cost": 4
+   },
+   "dune": {
+    "cost": 4
+   }
+  },
+  "weather": {
+   "snow": {
+    "atk": 0.8
+   }
+  },
+  "vs": {
+   "infantry": 1.15,
+   "heavy": 1.0,
+   "polearm": 0.85,
+   "archer": 1.1,
+   "crossbow": 1.1,
+   "cavalry": 1.4,
+   "horse_archer": 1.4,
+   "strategist": 1.1,
+   "militia": 1.3,
+   "naval": 1.0,
+   "beast": 1.0,
+   "support": 1.0,
+   "vip": 1.0
+  },
+  "abilities": {
+   "terrify": {
+    "radius": 1,
+    "classes": [
+     "cavalry",
+     "horse_archer"
+    ],
+    "atk_mult": 0.8
+   },
+   "trample": {
+    "splash": 0.3
+   },
+   "fire_weak": {
+    "mult": 1.5
+   },
+   "rampage": {
+    "chance": 0.5,
+    "turns": 1
+   }
+  },
+  "requires": {
+   "faction": true,
+   "generals": [
+    "r434"
+   ]
+  },
+  "levels": [
+   {
+    "level": 1,
+    "name": "상병",
+    "hanja": "象兵",
+    "exp": 0,
+    "hp": 1.0,
+    "atk": 1.0,
+    "def": 0.0,
+    "move": 0,
+    "abilities": {},
+    "desc": "기본. 오늘의 병종 수치 그대로.",
+    "look": "기본 모습"
+   },
+   {
+    "level": 2,
+    "name": "갑상",
+    "hanja": "甲象",
+    "exp": 120,
+    "hp": 1.12,
+    "atk": 1.1,
+    "def": 0.02,
+    "move": 0,
+    "abilities": {
+     "fire_weak": {
+      "mult": 1.35
+     }
+    },
+    "desc": "체력 ×1.12·공격 ×1.10·방어 +0.02. 불 약점 ×1.5→×1.35(머리·옆구리 철판).",
+    "look": "머리·옆구리 철판, 상아 쇠씌우개"
+   },
+   {
+    "level": 3,
+    "name": "전상 대진",
+    "hanja": "戰象大陣",
+    "exp": 300,
+    "hp": 1.25,
+    "atk": 1.22,
+    "def": 0.04,
+    "move": 0,
+    "abilities": {
+     "fire_weak": {
+      "mult": 1.25
+     },
+     "terrify": {
+      "radius": 2
+     }
+    },
+    "desc": "체력 ×1.25·공격 ×1.22·방어 +0.04. 불 약점 ×1.25, [대표] 위압 반경 1→2칸.",
+    "look": "금장 철판 마갑, 지붕 덮은 망루(누각)와 깃발 네 폭"
+   }
+  ]
+ },
+ "supply": {
+  "name": "수송대",
+  "hanja": "輜重",
+  "class": "support",
+  "tier": 1,
+  "factions": [],
+  "era": [
+   184,
+   280
+  ],
+  "basis": "history",
+  "note": "소달구지 치중대. 군량이 곧 군대의 목숨이다 — 관도에서 조조가 오소의 군량을 불사르자 원소군이 무너졌다.",
+  "model": "supply",
+  "model_fallback": "peasant",
+  "cost": 80,
+  "stats": {
+   "hp": 90,
+   "atk": 3,
+   "def": 0.05,
+   "move": 3,
+   "range": [
+    1,
+    1
+   ]
+  },
+  "terrain": {
+   "forest": {
+    "cost": 3
+   },
+   "hill": {
+    "cost": 3
+   },
+   "hill_high": {
+    "cost": 5
+   },
+   "scree": {
+    "pass": false
+   },
+   "marsh": {
+    "cost": 5
+   },
+   "dune": {
+    "cost": 5
+   },
+   "sand": {
+    "cost": 3
+   },
+   "snow": {
+    "cost": 3
+   },
+   "tidal_flat": {
+    "pass": false
+   },
+   "snow_forest": {
+    "pass": false
+   },
+   "knoll": {
+    "cost": 3
+   }
+  },
+  "weather": {},
+  "vs": {
+   "infantry": 1.0,
+   "heavy": 1.0,
+   "polearm": 1.0,
+   "archer": 1.0,
+   "crossbow": 1.0,
+   "cavalry": 1.0,
+   "horse_archer": 1.0,
+   "strategist": 1.0,
+   "militia": 1.0,
+   "naval": 1.0,
+   "beast": 1.0,
+   "support": 1.0,
+   "vip": 1.0
+  },
+  "abilities": {
+   "resupply": {
+    "radius": 1,
+    "heal": 0.08,
+    "cure": [
+     "confuse",
+     "exhausted"
+    ],
+    "stock": 5
+   },
+   "carry_food": {
+    "morale": 0.1,
+    "turns": 3,
+    "objective_flag": "food"
+   },
+   "slow": {},
+   "fire_weak": {
+    "mult": 1.5
+   }
+  },
+  "requires": {},
+  "levels": [
+   {
+    "level": 1,
+    "name": "수송대",
+    "hanja": "輜重",
+    "exp": 0,
+    "hp": 1.0,
+    "atk": 1.0,
+    "def": 0.0,
+    "move": 0,
+    "abilities": {},
+    "desc": "기본. 오늘의 병종 수치 그대로.",
+    "look": "기본 모습"
+   },
+   {
+    "level": 2,
+    "name": "군량대",
+    "hanja": "軍糧隊",
+    "exp": 80,
+    "hp": 1.12,
+    "atk": 1.1,
+    "def": 0.02,
+    "move": 0,
+    "abilities": {
+     "resupply": {
+      "stock": 6,
+      "heal": 0.09
+     }
+    },
+    "desc": "체력 ×1.12·공격 ×1.10·방어 +0.02. 보급 5→6회, 회복 8%→9%.",
+    "look": "짐 더 실은 수레, 수레 깃발, 수레꾼이 갑옷"
+   },
+   {
+    "level": 3,
+    "name": "운량도위",
+    "hanja": "運糧都尉",
+    "exp": 200,
+    "hp": 1.25,
+    "atk": 1.22,
+    "def": 0.04,
+    "move": 0,
+    "abilities": {
+     "resupply": {
+      "stock": 8,
+      "heal": 0.1
+     },
+     "fire_weak": {
+      "mult": 1.3
+     }
+    },
+    "desc": "체력 ×1.25·공격 ×1.22·방어 +0.04. 보급 8회·10%, [대표] 덮개 수레: 불 약점 ×1.5→×1.3.",
+    "look": "붉은 옻칠 지붕 수레, 깃발 두 폭, 쇠테 바퀴, 갑옷 입은 호위 수레꾼"
+   }
+  ]
+ },
+ "muniu": {
+  "name": "목우유마",
+  "hanja": "木牛流馬",
+  "class": "support",
+  "tier": 3,
+  "factions": [
+   "shu"
+  ],
+  "era": [
+   231,
+   263
+  ],
+  "basis": "history",
+  "note": "제갈량이 북벌 군량 수송을 위해 만든 나무 소·말 수레. 좁은 잔도와 산길을 잘 다녔다. 군량을 나무 몸통에 넣어 불에 덜 탄다(우리 판단: 1.2배).",
+  "model": "muniu",
+  "model_fallback": "peasant",
+  "cost": 160,
+  "stats": {
+   "hp": 95,
+   "atk": 3,
+   "def": 0.1,
+   "move": 4,
+   "range": [
+    1,
+    1
+   ]
+  },
+  "terrain": {
+   "hill": {
+    "cost": 1
+   },
+   "hill_high": {
+    "cost": 2
+   },
+   "scree": {
+    "cost": 2
+   },
+   "ramp": {
+    "cost": 1
+   },
+   "knoll": {
+    "cost": 1
+   },
+   "knoll_top": {
+    "cost": 1
+   },
+   "forest": {
+    "cost": 2
+   },
+   "marsh": {
+    "cost": 4
+   },
+   "tidal_flat": {
+    "pass": false
+   },
+   "dune": {
+    "cost": 4
+   }
+  },
+  "weather": {},
+  "vs": {
+   "infantry": 1.0,
+   "heavy": 1.0,
+   "polearm": 1.0,
+   "archer": 1.0,
+   "crossbow": 1.0,
+   "cavalry": 1.0,
+   "horse_archer": 1.0,
+   "strategist": 1.0,
+   "militia": 1.0,
+   "naval": 1.0,
+   "beast": 1.0,
+   "support": 1.0,
+   "vip": 1.0
+  },
+  "abilities": {
+   "resupply": {
+    "radius": 1,
+    "heal": 0.08,
+    "cure": [
+     "confuse",
+     "exhausted"
+    ],
+    "stock": 7
+   },
+   "carry_food": {
+    "morale": 0.1,
+    "turns": 3,
+    "objective_flag": "food"
+   },
+   "fire_weak": {
+    "mult": 1.2
+   }
+  },
+  "requires": {
+   "faction": true
+  },
+  "levels": [
+   {
+    "level": 1,
+    "name": "목우유마",
+    "hanja": "木牛流馬",
+    "exp": 0,
+    "hp": 1.0,
+    "atk": 1.0,
+    "def": 0.0,
+    "move": 0,
+    "abilities": {},
+    "desc": "기본. 오늘의 병종 수치 그대로.",
+    "look": "기본 모습"
+   },
+   {
+    "level": 2,
+    "name": "목우 정대",
+    "hanja": "木牛精隊",
+    "exp": 120,
+    "hp": 1.12,
+    "atk": 1.1,
+    "def": 0.02,
+    "move": 0,
+    "abilities": {
+     "resupply": {
+      "stock": 8,
+      "heal": 0.09
+     }
+    },
+    "desc": "체력 ×1.12·공격 ×1.10·방어 +0.02. 보급 7→8회, 회복 9%.",
+    "look": "쇠장식 목우, 짐 위 깃발"
+   },
+   {
+    "level": 3,
+    "name": "제갈 운량대",
+    "hanja": "諸葛運糧隊",
+    "exp": 300,
+    "hp": 1.25,
+    "atk": 1.22,
+    "def": 0.04,
+    "move": 0,
+    "abilities": {
+     "resupply": {
+      "stock": 10,
+      "heal": 0.1,
+      "radius": 2
+     }
+    },
+    "desc": "체력 ×1.25·공격 ×1.22·방어 +0.04. 보급 10회·10%, [대표] 보급 반경 1→2칸.",
+    "look": "곡식 상자 두 단, 금장식, 큰 깃발과 갑옷 입은 밀이"
+   }
+  ]
+ },
+ "emperor": {
+  "name": "어가",
+  "hanja": "御駕",
+  "class": "vip",
+  "tier": 3,
+  "factions": [
+   "han"
+  ],
+  "era": [
+   189,
+   220
+  ],
+  "basis": "history",
+  "note": "천자의 수레와 호위. 195~196년 헌제는 이각·곽사의 추격을 뿌리치며 장안에서 낙양으로 돌아왔고, 조조가 이를 맞아 허도로 옮겼다.",
+  "model": "emperor",
+  "model_fallback": "heavy",
+  "cost": 0,
+  "stats": {
+   "hp": 120,
+   "atk": 1,
+   "def": 0.15,
+   "move": 3,
+   "range": [
+    0,
+    0
+   ]
+  },
+  "terrain": {
+   "forest": {
+    "cost": 3
+   },
+   "hill": {
+    "cost": 3
+   },
+   "hill_high": {
+    "cost": 5
+   },
+   "scree": {
+    "pass": false
+   },
+   "marsh": {
+    "cost": 5
+   },
+   "dune": {
+    "cost": 5
+   },
+   "sand": {
+    "cost": 3
+   },
+   "snow": {
+    "cost": 3
+   },
+   "tidal_flat": {
+    "pass": false
+   },
+   "snow_forest": {
+    "pass": false
+   },
+   "knoll": {
+    "cost": 3
+   }
+  },
+  "weather": {},
+  "vs": {
+   "infantry": 1.0,
+   "heavy": 1.0,
+   "polearm": 1.0,
+   "archer": 1.0,
+   "crossbow": 1.0,
+   "cavalry": 1.0,
+   "horse_archer": 1.0,
+   "strategist": 1.0,
+   "militia": 1.0,
+   "naval": 1.0,
+   "beast": 1.0,
+   "support": 1.0,
+   "vip": 1.0
+  },
+  "abilities": {
+   "cannot_attack": {},
+   "imperial_presence": {
+    "radius": 3,
+    "ally_atk": 0.1,
+    "ally_def": 0.1,
+    "enemy_adjacent_atk": 0.9
+   },
+   "must_protect": {},
+   "escort": {
+    "share": 0.5
+   },
+   "slow": {}
+  },
+  "requires": {
+   "generals": [
+    "r267"
+   ]
+  },
+  "levels": [
+   {
+    "level": 1,
+    "name": "어가",
+    "hanja": "御駕",
+    "exp": 0,
+    "hp": 1.0,
+    "atk": 1.0,
+    "def": 0.0,
+    "move": 0,
+    "abilities": {},
+    "desc": "기본. 오늘의 병종 수치 그대로.",
+    "look": "기본 모습"
+   },
+   {
+    "level": 2,
+    "name": "법가",
+    "hanja": "法駕",
+    "exp": 120,
+    "hp": 1.12,
+    "atk": 1.1,
+    "def": 0.02,
+    "move": 0,
+    "abilities": {
+     "imperial_presence": {
+      "ally_atk": 0.12,
+      "ally_def": 0.12
+     }
+    },
+    "desc": "체력 ×1.12·공격 ×1.10·방어 +0.02. 천자 위엄: 아군 공격·방어 +12%.",
+    "look": "금 난간, 작은 깃발 여덟, 말에 가슴 갑판"
+   },
+   {
+    "level": 3,
+    "name": "대가",
+    "hanja": "大駕",
+    "exp": 300,
+    "hp": 1.25,
+    "atk": 1.22,
+    "def": 0.04,
+    "move": 0,
+    "abilities": {
+     "imperial_presence": {
+      "radius": 4,
+      "ally_atk": 0.15,
+      "ally_def": 0.15
+     }
+    },
+    "desc": "체력 ×1.25·공격 ×1.22·방어 +0.04. 아군 +15%, [대표] 위엄 반경 3→4칸(한 천자 최고 의장 대가 노부).",
+    "look": "두 겹 화개(華蓋), 용 깃발 넷, 금테 마갑의 네 마리 말"
+   }
+  ]
+ }
+}

@@ -1,0 +1,552 @@
+{
+ "_doc": "필드 견본: 사막(모래벌·사구·붉은 바위 대지)·풀밭과 늪(x)·설원(눈 덮인 숲)을 한 맵에 모은 시험 맵.",
+ "name": "필드 견본",
+ "cols": 27,
+ "rows": 14,
+ "tile_size": 1.0,
+ "origin": [
+  0,
+  0,
+  0
+ ],
+ "backdrop": "grand_plains_mountains",
+ "objective": "황건 두목 격파",
+ "field": {
+  "legend": {
+   "g": [
+    "grass",
+    0.0
+   ],
+   "s": [
+    "sand",
+    0.0
+   ],
+   "d": [
+    "dune",
+    0.25
+   ],
+   "x": [
+    "marsh",
+    -0.05
+   ],
+   "w": [
+    "river",
+    -0.3
+   ],
+   "n": [
+    "snow",
+    0.0
+   ],
+   "N": [
+    "snow_forest",
+    0.0
+   ],
+   "M": [
+    "mountain",
+    0.7
+   ],
+   "r": [
+    "road",
+    0.0
+   ]
+  },
+  "rows": [
+   "sssssssssgggwwggggnnnnnnnMM",
+   "sdddsssssgggwwggggnnnNNNNMM",
+   "sdddsssssgggwwggggnnnNNNNNn",
+   "sdddsssssgxxxxxxggnnnNNNNNn",
+   "sdddsssssgxxxxxxggnnnNNNNNn",
+   "sssssssssgxxxxxxggnnnnnnnnn",
+   "sssssssssgxxxxxxggnnnnnnnnn",
+   "rrrrrrrrrrrrrrrrrrrrrrrrrrr",
+   "sssssssssgggggggggnnnnnnnnn",
+   "sssssdddsgggwwggggnnnnnnNNN",
+   "sssssdddsgggwwggggnnnnnnNNN",
+   "sssssdddsgggwwggggnnnnnnNNN",
+   "sssssdddsgggwwggggnnnnnnNNN",
+   "sssssssssgggwwggggnnnnnnNNN"
+  ]
+ },
+ "structures": [
+  {
+   "kind": "mesa",
+   "cell": [
+    4,
+    1
+   ]
+  },
+  {
+   "kind": "mesa",
+   "cell": [
+    1,
+    10
+   ]
+  },
+  {
+   "kind": "ruin_wall",
+   "cell": [
+    6,
+    3
+   ]
+  },
+  {
+   "kind": "ruin_wall",
+   "cell": [
+    3,
+    6
+   ]
+  },
+  {
+   "kind": "stele",
+   "cell": [
+    7,
+    5
+   ]
+  },
+  {
+   "kind": "supplies",
+   "cell": [
+    2,
+    8
+   ]
+  },
+  {
+   "kind": "tent_yt",
+   "cell": [
+    5,
+    9
+   ]
+  },
+  {
+   "kind": "banner_yt",
+   "cell": [
+    6,
+    8
+   ]
+  },
+  {
+   "kind": "boat",
+   "cell": [
+    12,
+    11
+   ],
+   "rot": 90
+  },
+  {
+   "kind": "boat",
+   "cell": [
+    13,
+    1
+   ],
+   "rot": 90
+  },
+  {
+   "kind": "bridge",
+   "cell": [
+    12,
+    7
+   ]
+  },
+  {
+   "kind": "bridge",
+   "cell": [
+    13,
+    7
+   ]
+  },
+  {
+   "kind": "pavilion",
+   "cell": [
+    15,
+    9
+   ]
+  },
+  {
+   "kind": "well",
+   "cell": [
+    10,
+    9
+   ]
+  },
+  {
+   "kind": "pagoda",
+   "cell": [
+    16,
+    2
+   ]
+  },
+  {
+   "kind": "lantern",
+   "cell": [
+    11,
+    2
+   ]
+  },
+  {
+   "kind": "watchtower",
+   "cell": [
+    19,
+    5
+   ]
+  },
+  {
+   "kind": "barricade",
+   "cell": [
+    20,
+    8
+   ]
+  },
+  {
+   "kind": "barricade",
+   "cell": [
+    21,
+    8
+   ]
+  },
+  {
+   "kind": "wall_corner",
+   "cell": [
+    23,
+    6
+   ]
+  },
+  {
+   "kind": "wall",
+   "cell": [
+    24,
+    6
+   ]
+  },
+  {
+   "kind": "wall",
+   "cell": [
+    22,
+    6
+   ]
+  },
+  {
+   "kind": "gate",
+   "cell": [
+    20,
+    10
+   ]
+  },
+  {
+   "kind": "granary",
+   "cell": [
+    19,
+    12
+   ]
+  },
+  {
+   "kind": "office",
+   "cell": [
+    22,
+    10
+   ]
+  },
+  {
+   "kind": "hut_thatch",
+   "cell": [
+    10,
+    11
+   ],
+   "rot": 0
+  },
+  {
+   "kind": "hut_thatch",
+   "cell": [
+    14,
+    11
+   ],
+   "rot": 0
+  },
+  {
+   "kind": "watermill",
+   "cell": [
+    11,
+    12
+   ],
+   "rot": 90
+  },
+  {
+   "kind": "scarecrow",
+   "cell": [
+    16,
+    12
+   ],
+   "rot": 0
+  },
+  {
+   "kind": "market_stall",
+   "cell": [
+    10,
+    6
+   ],
+   "rot": 0
+  },
+  {
+   "kind": "dock",
+   "cell": [
+    12,
+    10
+   ],
+   "rot": 0
+  },
+  {
+   "kind": "stone_bridge",
+   "cell": [
+    12,
+    2
+   ],
+   "rot": 90
+  },
+  {
+   "kind": "stone_bridge",
+   "cell": [
+    13,
+    2
+   ],
+   "rot": 90
+  },
+  {
+   "kind": "reeds",
+   "cell": [
+    11,
+    4
+   ],
+   "rot": 0
+  },
+  {
+   "kind": "reeds",
+   "cell": [
+    14,
+    5
+   ],
+   "rot": 0
+  },
+  {
+   "kind": "dead_tree",
+   "cell": [
+    2,
+    2
+   ],
+   "rot": 0
+  },
+  {
+   "kind": "tomb_mound",
+   "cell": [
+    7,
+    12
+   ],
+   "rot": 0
+  },
+  {
+   "kind": "boulder_big",
+   "cell": [
+    8,
+    1
+   ],
+   "rot": 0
+  },
+  {
+   "kind": "burnt_ruin",
+   "cell": [
+    4,
+    4
+   ],
+   "rot": 0
+  },
+  {
+   "kind": "pass_gate",
+   "cell": [
+    19,
+    1
+   ],
+   "rot": 0
+  },
+  {
+   "kind": "beacon_tower",
+   "cell": [
+    23,
+    12
+   ],
+   "rot": 0
+  },
+  {
+   "kind": "catapult",
+   "cell": [
+    17,
+    5
+   ],
+   "rot": 0
+  },
+  {
+   "kind": "supply_cart",
+   "cell": [
+    16,
+    8
+   ],
+   "rot": 0
+  },
+  {
+   "kind": "war_drum",
+   "cell": [
+    21,
+    11
+   ],
+   "rot": 0
+  },
+  {
+   "kind": "command_tent",
+   "cell": [
+    18,
+    11
+   ],
+   "rot": 0
+  },
+  {
+   "kind": "stone_fence",
+   "cell": [
+    10,
+    13
+   ],
+   "edge": "S"
+  },
+  {
+   "kind": "stone_fence",
+   "cell": [
+    11,
+    13
+   ],
+   "edge": "S"
+  },
+  {
+   "kind": "stone_fence",
+   "cell": [
+    12,
+    13
+   ],
+   "edge": "S"
+  },
+  {
+   "kind": "stone_fence",
+   "cell": [
+    13,
+    13
+   ],
+   "edge": "S"
+  },
+  {
+   "kind": "stone_fence",
+   "cell": [
+    14,
+    13
+   ],
+   "edge": "S"
+  },
+  {
+   "kind": "stone_fence",
+   "cell": [
+    15,
+    13
+   ],
+   "edge": "S"
+  },
+  {
+   "kind": "stone_fence",
+   "cell": [
+    16,
+    13
+   ],
+   "edge": "S"
+  }
+ ],
+ "units": [
+  {
+   "id": "caocao",
+   "name": "조조",
+   "side": "player",
+   "glb": "unit_caocao.glb",
+   "tile": [
+    10,
+    7
+   ],
+   "yaw": 1.57,
+   "move": 5,
+   "hp": 140,
+   "atk": 36
+  },
+  {
+   "id": "xiahoudun",
+   "name": "하후돈",
+   "side": "player",
+   "glb": "unit_xiahoudun.glb",
+   "tile": [
+    9,
+    8
+   ],
+   "yaw": 1.57,
+   "move": 5,
+   "hp": 140,
+   "atk": 38
+  },
+  {
+   "id": "guanyu",
+   "name": "관우",
+   "side": "player",
+   "glb": "unit_guanyu.glb",
+   "tile": [
+    15,
+    7
+   ],
+   "yaw": -1.57,
+   "move": 5,
+   "hp": 150,
+   "atk": 40
+  },
+  {
+   "id": "yt_boss",
+   "name": "황건 두목",
+   "side": "enemy",
+   "glb": "unit_yellowturban.glb",
+   "tile": [
+    3,
+    7
+   ],
+   "yaw": 0,
+   "move": 3,
+   "hp": 90,
+   "atk": 22,
+   "boss": true
+  },
+  {
+   "id": "yt1",
+   "name": "황건적",
+   "side": "enemy",
+   "glb": "unit_yellowturban.glb",
+   "tile": [
+    5,
+    6
+   ],
+   "yaw": 0,
+   "move": 3,
+   "hp": 60,
+   "atk": 18
+  },
+  {
+   "id": "yt2",
+   "name": "황건적",
+   "side": "enemy",
+   "glb": "unit_yellowturban.glb",
+   "tile": [
+    22,
+    8
+   ],
+   "yaw": 0,
+   "move": 3,
+   "hp": 60,
+   "atk": 18
+  }
+ ]
+}

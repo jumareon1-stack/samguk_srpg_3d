@@ -1,0 +1,30 @@
+{
+ "_doc": {
+  "": "전투 점수(전공) 가중치와 점수에 따른 적 개인 전술 적응 문턱 (scripts/battle_score.gd, scripts/enemy_ai.gd; 불러오기 AIRules.score; 설명 docs/적AI.md 6장). 빠진 키는 코드의 기본값.",
+  "dealt": "합계에서 준 피해(실제로 깎인 HP) 1당 점수.",
+  "kill": "킬(마지막 타격) 1회 점수.",
+  "assist": "어시스트 1회 점수.",
+  "death": "데스 1회 감점.",
+  "assist_rounds": "어시스트 창: 죽은 부대를 이번 라운드와 이전 몇 라운드 안에 때렸으면 어시스트 (1 = 이번·지난 라운드).",
+  "self_harm": "제 편을 계책·불로 다치게 한 피해 1당 계책 점수 감점.",
+  "tactic_dmg": "계책·불 피해 1당 계책 점수.",
+  "tactic_per_foe": "계책에 걸린 적 부대마다 계책 점수.",
+  "rally_per_ally": "고무로 힘을 북돋운 아군마다 계책 점수.",
+  "objective_dmg": "고정목표 대상(지켜야/쓰러뜨려야 할 장수)에게 준 피해 1당 목표 점수.",
+  "objective_kill": "고정목표 대상을 쓰러뜨린 목표 점수.",
+  "gate_dmg": "성문 피해 1당 목표 점수.",
+  "post_turn": "적 수비·고수·매복 임무 부대가 차례마다 받는 목표 점수.",
+  "block_turn": "봉쇄 부대가 조운이 못 나아간 차례마다 받는 목표 점수.",
+  "runner_step": "조운(도달 목표)이 목적지에 한 칸 다가갈 때마다 받는 목표 점수.",
+  "survive_turn": "버티기 맵에서 살아 있는 아군 부대가 차례마다 받는 목표 점수.",
+  "adapt": "점수 적응 (적 플래너): window 최근 몇 라운드를 보나; cautious_taken 받은 피해가 HP의 이 비율 이상이고 cautious_dealt 준 피해가 받은 피해의 이 비율 미만, 킬 없음 → 신중; spearhead_score 최근 점수 이상이고 spearhead_hp HP 비율 이상 → 선봉; spread_losses 손실 합이 이 이상일 때 spread_share 이상이 계책·불이면 산개; hunt_share 손실의 이 비율 이상을 낸 아군 → 몰아치기; star_score 아군 최고 수훈이 이 점수 이상이면 표적; cautious_care/cautious_goal 신중의 조심성·전진 배수; spearhead_care 선봉의 조심성 배수; hunt_prio/star_prio 표적 중요도 배수; avoid_mult 몰아칠 원거리 부대의 사거리를 꺼리는 배수; spread_penalty 산개 중 옆 아군 하나당 벌점."
+ },
+ "dealt": 0.25, "kill": 25.0, "assist": 10.0, "death": 20.0, "assist_rounds": 1,
+ "self_harm": 0.6, "tactic_dmg": 0.5, "tactic_per_foe": 6.0, "rally_per_ally": 4.0,
+ "objective_dmg": 0.5, "objective_kill": 40.0, "gate_dmg": 0.3,
+ "post_turn": 2.0, "block_turn": 3.0, "runner_step": 2.0, "survive_turn": 2.0,
+ "adapt": {"window": 2, "cautious_taken": 0.35, "cautious_dealt": 0.5, "spearhead_score": 25.0, "spearhead_hp": 0.5,
+  "spread_losses": 40.0, "spread_share": 0.4, "hunt_share": 0.35, "star_score": 40.0,
+  "cautious_care": 1.8, "cautious_goal": 0.7, "spearhead_care": 0.6, "hunt_prio": 1.5, "star_prio": 1.2,
+  "avoid_mult": 2.0, "spread_penalty": 6.0}
+}

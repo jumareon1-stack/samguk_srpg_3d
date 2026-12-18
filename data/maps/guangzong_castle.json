@@ -1,0 +1,1433 @@
+{
+ "_doc": "광종성 공략전: 성벽(각루·성문 3곳)·해자·성 안(궁전·관아·곡창·탑·정자·우물·패방·석등·저잣거리)과 남쪽 조조군 진영. 전기판 오브젝트 분류를 우리 키트로 재구성한 시험 맵. 성벽 위는 걸을 수 있고(높이 0.96, 방어 30%) 성 안쪽 돌계단(8곳)으로 오른다.",
+ "name": "광종성 공략전",
+ "cols": 30,
+ "rows": 22,
+ "tile_size": 1.0,
+ "origin": [
+  0,
+  0,
+  0
+ ],
+ "backdrop": "grand_plains_mountains",
+ "objective": "성 안 궁전 앞의 장각 격파 / 조조 퇴각 시 패배",
+ "field": {
+  "legend": {
+   "g": [
+    "grass",
+    0.0
+   ],
+   "F": [
+    "forest",
+    0.0
+   ],
+   "M": [
+    "mountain",
+    0.7
+   ],
+   "h": [
+    "hill",
+    0.3
+   ],
+   "e": [
+    "road",
+    0.0
+   ],
+   "p": [
+    "plaza",
+    0.0
+   ],
+   "v": [
+    "village",
+    0.0
+   ],
+   "m": [
+    "moat",
+    -0.3
+   ],
+   "r": [
+    "road",
+    0.0
+   ],
+   "s": [
+    "marsh",
+    -0.05
+   ],
+   "f": [
+    "field",
+    0.0
+   ],
+   "c": [
+    "camp",
+    0.0
+   ]
+  },
+  "rows": [
+   "MMMMMFFFFFFFFFFFFFFFFFFFFFMMMM",
+   "MMMMMFFFFFFFFFFFFFFFFFFFFFMMMM",
+   "MMMMMmeeeeeeeeeeeeeeeeeeeemMMM",
+   "MMMMMmeeeeeeepppppeeeeeeeemhhh",
+   "hhhhhmeeeeeeepppppeeeeeeeemhhh",
+   "hhhhhmeeeeeeepppppeeeeeeeemhhh",
+   "hhhhhmeeeeeeeeepeeeeeeeeeemhhh",
+   "hhhhhmeeeeeeeeepeeeeeeeeeemhhh",
+   "rrrrrmeeeppppppppppppppeeemrrr",
+   "FFFFgmeeeeeeeeepeeeeeeeeeemFFF",
+   "FFFFgmeevvvveeepeeevvvvveemFFF",
+   "FFFFgmeevvvveeepeeevvvvveemFFF",
+   "FFFFgmeevvvveeepeeevvvvveemFFF",
+   "FFFFgmeeeeeeeeeeeeeeeeeeeemFFF",
+   "gggggmmmmmmmmmmmmmmmmmmmmmmsss",
+   "FFFFFggggggggggrgggggghhhhgsss",
+   "FFFFFgcccccggggrgggggghhhhgsss",
+   "FFFFFgcccccggggrgggggggggggsss",
+   "FFFFFgcccccggggrggfffffffggggg",
+   "FFFFFggggggccccrggfffffffggggg",
+   "FFFFFggggggccccrggfffffffggggg",
+   "FFFFFggggggccccrggfffffffggggg"
+  ]
+ },
+ "structures": [
+  {
+   "kind": "wall",
+   "cell": [
+    7,
+    2
+   ]
+  },
+  {
+   "kind": "wall",
+   "cell": [
+    7,
+    13
+   ]
+  },
+  {
+   "kind": "wall",
+   "cell": [
+    8,
+    2
+   ]
+  },
+  {
+   "kind": "wall",
+   "cell": [
+    8,
+    13
+   ]
+  },
+  {
+   "kind": "wall",
+   "cell": [
+    9,
+    2
+   ]
+  },
+  {
+   "kind": "wall",
+   "cell": [
+    9,
+    13
+   ]
+  },
+  {
+   "kind": "wall",
+   "cell": [
+    10,
+    2
+   ]
+  },
+  {
+   "kind": "wall",
+   "cell": [
+    10,
+    13
+   ]
+  },
+  {
+   "kind": "wall",
+   "cell": [
+    11,
+    2
+   ]
+  },
+  {
+   "kind": "wall",
+   "cell": [
+    11,
+    13
+   ]
+  },
+  {
+   "kind": "wall",
+   "cell": [
+    12,
+    2
+   ]
+  },
+  {
+   "kind": "wall",
+   "cell": [
+    12,
+    13
+   ]
+  },
+  {
+   "kind": "wall",
+   "cell": [
+    13,
+    2
+   ]
+  },
+  {
+   "kind": "wall",
+   "cell": [
+    13,
+    13
+   ]
+  },
+  {
+   "kind": "wall",
+   "cell": [
+    14,
+    2
+   ]
+  },
+  {
+   "kind": "wall",
+   "cell": [
+    14,
+    13
+   ]
+  },
+  {
+   "kind": "wall",
+   "cell": [
+    16,
+    2
+   ]
+  },
+  {
+   "kind": "wall",
+   "cell": [
+    17,
+    2
+   ]
+  },
+  {
+   "kind": "wall",
+   "cell": [
+    17,
+    13
+   ]
+  },
+  {
+   "kind": "wall",
+   "cell": [
+    18,
+    2
+   ]
+  },
+  {
+   "kind": "wall",
+   "cell": [
+    18,
+    13
+   ]
+  },
+  {
+   "kind": "wall",
+   "cell": [
+    19,
+    2
+   ]
+  },
+  {
+   "kind": "wall",
+   "cell": [
+    19,
+    13
+   ]
+  },
+  {
+   "kind": "wall",
+   "cell": [
+    20,
+    2
+   ]
+  },
+  {
+   "kind": "wall",
+   "cell": [
+    20,
+    13
+   ]
+  },
+  {
+   "kind": "wall",
+   "cell": [
+    21,
+    2
+   ]
+  },
+  {
+   "kind": "wall",
+   "cell": [
+    21,
+    13
+   ]
+  },
+  {
+   "kind": "wall",
+   "cell": [
+    22,
+    2
+   ]
+  },
+  {
+   "kind": "wall",
+   "cell": [
+    22,
+    13
+   ]
+  },
+  {
+   "kind": "wall",
+   "cell": [
+    23,
+    2
+   ]
+  },
+  {
+   "kind": "wall",
+   "cell": [
+    23,
+    13
+   ]
+  },
+  {
+   "kind": "wall",
+   "cell": [
+    24,
+    2
+   ]
+  },
+  {
+   "kind": "wall",
+   "cell": [
+    24,
+    13
+   ]
+  },
+  {
+   "kind": "wall",
+   "cell": [
+    6,
+    3
+   ],
+   "rot": 90
+  },
+  {
+   "kind": "wall",
+   "cell": [
+    25,
+    3
+   ],
+   "rot": 90
+  },
+  {
+   "kind": "wall",
+   "cell": [
+    6,
+    4
+   ],
+   "rot": 90
+  },
+  {
+   "kind": "wall",
+   "cell": [
+    25,
+    4
+   ],
+   "rot": 90
+  },
+  {
+   "kind": "wall",
+   "cell": [
+    6,
+    5
+   ],
+   "rot": 90
+  },
+  {
+   "kind": "wall",
+   "cell": [
+    25,
+    5
+   ],
+   "rot": 90
+  },
+  {
+   "kind": "wall",
+   "cell": [
+    6,
+    6
+   ],
+   "rot": 90
+  },
+  {
+   "kind": "wall",
+   "cell": [
+    25,
+    6
+   ],
+   "rot": 90
+  },
+  {
+   "kind": "wall",
+   "cell": [
+    6,
+    7
+   ],
+   "rot": 90
+  },
+  {
+   "kind": "wall",
+   "cell": [
+    25,
+    7
+   ],
+   "rot": 90
+  },
+  {
+   "kind": "wall",
+   "cell": [
+    6,
+    9
+   ],
+   "rot": 90
+  },
+  {
+   "kind": "wall",
+   "cell": [
+    25,
+    9
+   ],
+   "rot": 90
+  },
+  {
+   "kind": "wall",
+   "cell": [
+    6,
+    10
+   ],
+   "rot": 90
+  },
+  {
+   "kind": "wall",
+   "cell": [
+    25,
+    10
+   ],
+   "rot": 90
+  },
+  {
+   "kind": "wall",
+   "cell": [
+    6,
+    11
+   ],
+   "rot": 90
+  },
+  {
+   "kind": "wall",
+   "cell": [
+    25,
+    11
+   ],
+   "rot": 90
+  },
+  {
+   "kind": "wall",
+   "cell": [
+    6,
+    12
+   ],
+   "rot": 90
+  },
+  {
+   "kind": "wall",
+   "cell": [
+    25,
+    12
+   ],
+   "rot": 90
+  },
+  {
+   "kind": "wall_corner",
+   "cell": [
+    6,
+    2
+   ]
+  },
+  {
+   "kind": "wall_corner",
+   "cell": [
+    25,
+    2
+   ]
+  },
+  {
+   "kind": "wall_corner",
+   "cell": [
+    6,
+    13
+   ]
+  },
+  {
+   "kind": "wall_corner",
+   "cell": [
+    25,
+    13
+   ]
+  },
+  {
+   "kind": "gate2",
+   "cell": [
+    15,
+    13
+   ]
+  },
+  {
+   "kind": "gate",
+   "cell": [
+    6,
+    8
+   ],
+   "rot": 90
+  },
+  {
+   "kind": "gate",
+   "cell": [
+    25,
+    8
+   ],
+   "rot": 90
+  },
+  {
+   "kind": "wall",
+   "cell": [
+    15,
+    2
+   ]
+  },
+  {
+   "kind": "bridge",
+   "cell": [
+    15,
+    14
+   ],
+   "rot": 90
+  },
+  {
+   "kind": "bridge",
+   "cell": [
+    5,
+    8
+   ]
+  },
+  {
+   "kind": "bridge",
+   "cell": [
+    26,
+    8
+   ]
+  },
+  {
+   "kind": "palace",
+   "cell": [
+    14,
+    3
+   ]
+  },
+  {
+   "kind": "wall_low",
+   "cell": [
+    12,
+    6
+   ],
+   "edge": "N"
+  },
+  {
+   "kind": "wall_low",
+   "cell": [
+    13,
+    6
+   ],
+   "edge": "N"
+  },
+  {
+   "kind": "wall_low",
+   "cell": [
+    14,
+    6
+   ],
+   "edge": "N"
+  },
+  {
+   "kind": "wall_low",
+   "cell": [
+    16,
+    6
+   ],
+   "edge": "N"
+  },
+  {
+   "kind": "wall_low",
+   "cell": [
+    17,
+    6
+   ],
+   "edge": "N"
+  },
+  {
+   "kind": "wall_low",
+   "cell": [
+    18,
+    6
+   ],
+   "edge": "N"
+  },
+  {
+   "kind": "paifang",
+   "cell": [
+    15,
+    7
+   ]
+  },
+  {
+   "kind": "lantern",
+   "cell": [
+    14,
+    6
+   ]
+  },
+  {
+   "kind": "lantern",
+   "cell": [
+    16,
+    6
+   ]
+  },
+  {
+   "kind": "lantern",
+   "cell": [
+    14,
+    9
+   ]
+  },
+  {
+   "kind": "lantern",
+   "cell": [
+    16,
+    9
+   ]
+  },
+  {
+   "kind": "pagoda",
+   "cell": [
+    20,
+    4
+   ]
+  },
+  {
+   "kind": "pavilion",
+   "cell": [
+    10,
+    4
+   ]
+  },
+  {
+   "kind": "well",
+   "cell": [
+    11,
+    6
+   ]
+  },
+  {
+   "kind": "office",
+   "cell": [
+    8,
+    4
+   ]
+  },
+  {
+   "kind": "office",
+   "cell": [
+    22,
+    6
+   ]
+  },
+  {
+   "kind": "office",
+   "cell": [
+    9,
+    6
+   ]
+  },
+  {
+   "kind": "house",
+   "cell": [
+    21,
+    10
+   ]
+  },
+  {
+   "kind": "house",
+   "cell": [
+    23,
+    10
+   ]
+  },
+  {
+   "kind": "house",
+   "cell": [
+    19,
+    11
+   ]
+  },
+  {
+   "kind": "house",
+   "cell": [
+    22,
+    12
+   ]
+  },
+  {
+   "kind": "house",
+   "cell": [
+    9,
+    11
+   ]
+  },
+  {
+   "kind": "house",
+   "cell": [
+    11,
+    10
+   ]
+  },
+  {
+   "kind": "granary",
+   "cell": [
+    23,
+    4
+   ]
+  },
+  {
+   "kind": "granary",
+   "cell": [
+    23,
+    3
+   ]
+  },
+  {
+   "kind": "granary",
+   "cell": [
+    18,
+    4
+   ]
+  },
+  {
+   "kind": "stele",
+   "cell": [
+    17,
+    10
+   ]
+  },
+  {
+   "kind": "supplies",
+   "cell": [
+    13,
+    11
+   ]
+  },
+  {
+   "kind": "supplies",
+   "cell": [
+    17,
+    11
+   ]
+  },
+  {
+   "kind": "banner_yt",
+   "cell": [
+    14,
+    12
+   ]
+  },
+  {
+   "kind": "banner_yt",
+   "cell": [
+    16,
+    12
+   ]
+  },
+  {
+   "kind": "banner_yt",
+   "cell": [
+    13,
+    8
+   ]
+  },
+  {
+   "kind": "banner_yt",
+   "cell": [
+    17,
+    8
+   ]
+  },
+  {
+   "kind": "boat",
+   "cell": [
+    5,
+    12
+   ],
+   "rot": 90,
+   "offset": [
+    0,
+    0
+   ]
+  },
+  {
+   "kind": "boat",
+   "cell": [
+    26,
+    4
+   ],
+   "rot": 90
+  },
+  {
+   "kind": "tent_cao",
+   "cell": [
+    7,
+    16
+   ]
+  },
+  {
+   "kind": "tent_cao",
+   "cell": [
+    9,
+    16
+   ]
+  },
+  {
+   "kind": "tent_cao",
+   "cell": [
+    7,
+    18
+   ]
+  },
+  {
+   "kind": "tent_cao",
+   "cell": [
+    12,
+    20
+   ]
+  },
+  {
+   "kind": "tent_cao",
+   "cell": [
+    14,
+    20
+   ]
+  },
+  {
+   "kind": "watchtower",
+   "cell": [
+    10,
+    18
+   ]
+  },
+  {
+   "kind": "watchtower",
+   "cell": [
+    11,
+    15
+   ]
+  },
+  {
+   "kind": "barricade",
+   "cell": [
+    12,
+    16
+   ]
+  },
+  {
+   "kind": "barricade",
+   "cell": [
+    13,
+    16
+   ]
+  },
+  {
+   "kind": "barricade",
+   "cell": [
+    14,
+    16
+   ]
+  },
+  {
+   "kind": "barricade",
+   "cell": [
+    16,
+    16
+   ]
+  },
+  {
+   "kind": "barricade",
+   "cell": [
+    17,
+    16
+   ]
+  },
+  {
+   "kind": "barricade",
+   "cell": [
+    18,
+    16
+   ]
+  },
+  {
+   "kind": "supplies",
+   "cell": [
+    8,
+    17
+   ]
+  },
+  {
+   "kind": "banner_cao",
+   "cell": [
+    13,
+    19
+   ]
+  },
+  {
+   "kind": "banner_cao",
+   "cell": [
+    16,
+    19
+   ]
+  },
+  {
+   "kind": "banner_cao",
+   "cell": [
+    10,
+    16
+   ]
+  },
+  {
+   "kind": "palisade",
+   "cell": [
+    6,
+    19
+   ],
+   "edge": "S"
+  },
+  {
+   "kind": "palisade",
+   "cell": [
+    7,
+    19
+   ],
+   "edge": "S"
+  },
+  {
+   "kind": "palisade",
+   "cell": [
+    8,
+    19
+   ],
+   "edge": "S"
+  },
+  {
+   "kind": "palisade",
+   "cell": [
+    9,
+    19
+   ],
+   "edge": "S"
+  },
+  {
+   "kind": "palisade",
+   "cell": [
+    10,
+    19
+   ],
+   "edge": "S"
+  },
+  {
+   "kind": "ruin_wall",
+   "cell": [
+    21,
+    17
+   ]
+  },
+  {
+   "kind": "ruin_wall",
+   "cell": [
+    24,
+    19
+   ]
+  },
+  {
+   "kind": "stele",
+   "cell": [
+    26,
+    19
+   ]
+  },
+  {
+   "kind": "rock_cluster",
+   "cell": [
+    2,
+    19
+   ]
+  },
+  {
+   "kind": "pagoda",
+   "cell": [
+    28,
+    11
+   ]
+  },
+  {
+   "kind": "stairs",
+   "cell": [
+    10,
+    12
+   ],
+   "rot": 180
+  },
+  {
+   "kind": "stairs",
+   "cell": [
+    20,
+    12
+   ],
+   "rot": 180
+  },
+  {
+   "kind": "stairs",
+   "cell": [
+    9,
+    3
+   ],
+   "rot": 0
+  },
+  {
+   "kind": "stairs",
+   "cell": [
+    21,
+    3
+   ],
+   "rot": 0
+  },
+  {
+   "kind": "stairs",
+   "cell": [
+    7,
+    5
+   ],
+   "rot": 90
+  },
+  {
+   "kind": "stairs",
+   "cell": [
+    7,
+    11
+   ],
+   "rot": 90
+  },
+  {
+   "kind": "stairs",
+   "cell": [
+    24,
+    5
+   ],
+   "rot": -90
+  },
+  {
+   "kind": "stairs",
+   "cell": [
+    24,
+    11
+   ],
+   "rot": -90
+  },
+  {
+   "kind": "siege_ram",
+   "cell": [
+    19,
+    16
+   ],
+   "rot": 0
+  },
+  {
+   "kind": "catapult",
+   "cell": [
+    12,
+    17
+   ],
+   "rot": 0
+  },
+  {
+   "kind": "catapult",
+   "cell": [
+    18,
+    17
+   ],
+   "rot": 0
+  },
+  {
+   "kind": "siege_tower",
+   "cell": [
+    20,
+    15
+   ],
+   "rot": 0
+  },
+  {
+   "kind": "command_tent",
+   "cell": [
+    8,
+    20
+   ],
+   "rot": 0
+  },
+  {
+   "kind": "horse_rail",
+   "cell": [
+    6,
+    18
+   ],
+   "rot": 0
+  },
+  {
+   "kind": "weapon_rack",
+   "cell": [
+    13,
+    18
+   ],
+   "rot": 0
+  },
+  {
+   "kind": "war_drum",
+   "cell": [
+    17,
+    18
+   ],
+   "rot": 0
+  },
+  {
+   "kind": "beacon_tower",
+   "cell": [
+    28,
+    4
+   ],
+   "rot": 0
+  },
+  {
+   "kind": "market_stall",
+   "cell": [
+    20,
+    10
+   ],
+   "rot": 0
+  },
+  {
+   "kind": "market_stall",
+   "cell": [
+    9,
+    10
+   ],
+   "rot": 0
+  },
+  {
+   "kind": "burnt_ruin",
+   "cell": [
+    22,
+    18
+   ],
+   "rot": 0
+  },
+  {
+   "kind": "dead_tree",
+   "cell": [
+    25,
+    18
+   ],
+   "rot": 0
+  },
+  {
+   "kind": "reeds",
+   "cell": [
+    28,
+    14
+   ],
+   "rot": 0
+  },
+  {
+   "kind": "reeds",
+   "cell": [
+    27,
+    16
+   ],
+   "rot": 0
+  },
+  {
+   "kind": "tomb_mound",
+   "cell": [
+    2,
+    5
+   ],
+   "rot": 0
+  },
+  {
+   "kind": "boulder_big",
+   "cell": [
+    1,
+    16
+   ],
+   "rot": 0
+  },
+  {
+   "kind": "bridge",
+   "cell": [
+    16,
+    14
+   ],
+   "rot": 90
+  }
+ ],
+ "units": [
+  {
+   "id": "caocao",
+   "name": "조조",
+   "side": "player",
+   "glb": "unit_caocao.glb",
+   "tile": [
+    15,
+    19
+   ],
+   "yaw": 3.1416,
+   "move": 5,
+   "hp": 140,
+   "atk": 36
+  },
+  {
+   "id": "xiahoudun",
+   "name": "하후돈",
+   "side": "player",
+   "glb": "unit_xiahoudun.glb",
+   "tile": [
+    14,
+    17
+   ],
+   "yaw": 3.1416,
+   "move": 5,
+   "hp": 140,
+   "atk": 38
+  },
+  {
+   "id": "guanyu",
+   "name": "관우",
+   "side": "player",
+   "glb": "unit_guanyu.glb",
+   "tile": [
+    20,
+    17
+   ],
+   "yaw": 3.1416,
+   "move": 5,
+   "hp": 150,
+   "atk": 40
+  },
+  {
+   "id": "yt_boss",
+   "name": "장각",
+   "side": "enemy",
+   "glb": "unit_yellowturban.glb",
+   "tile": [
+    15,
+    6
+   ],
+   "yaw": 0.0,
+   "move": 3,
+   "hp": 120,
+   "atk": 26,
+   "boss": true
+  },
+  {
+   "id": "g1",
+   "name": "황건 친위",
+   "side": "enemy",
+   "glb": "unit_yellowturban.glb",
+   "tile": [
+    14,
+    7
+   ],
+   "yaw": 0.0,
+   "move": 3,
+   "hp": 75,
+   "atk": 22,
+   "hold": true
+  },
+  {
+   "id": "g2",
+   "name": "황건 친위",
+   "side": "enemy",
+   "glb": "unit_yellowturban.glb",
+   "tile": [
+    16,
+    7
+   ],
+   "yaw": 0.0,
+   "move": 3,
+   "hp": 75,
+   "atk": 22,
+   "hold": true
+  },
+  {
+   "id": "gt1",
+   "name": "성문 수비",
+   "side": "enemy",
+   "glb": "unit_yellowturban.glb",
+   "tile": [
+    15,
+    12
+   ],
+   "yaw": 0.0,
+   "move": 3,
+   "hp": 80,
+   "atk": 20,
+   "hold": true
+  },
+  {
+   "id": "gt2",
+   "name": "성문 수비",
+   "side": "enemy",
+   "glb": "unit_yellowturban.glb",
+   "tile": [
+    7,
+    8
+   ],
+   "yaw": 0.0,
+   "move": 3,
+   "hp": 70,
+   "atk": 20,
+   "hold": true
+  },
+  {
+   "id": "gt3",
+   "name": "성문 수비",
+   "side": "enemy",
+   "glb": "unit_yellowturban.glb",
+   "tile": [
+    24,
+    8
+   ],
+   "yaw": 0.0,
+   "move": 3,
+   "hp": 70,
+   "atk": 20,
+   "hold": true
+  },
+  {
+   "id": "yt1",
+   "name": "황건적",
+   "side": "enemy",
+   "glb": "unit_yellowturban.glb",
+   "tile": [
+    12,
+    9
+   ],
+   "yaw": 0.0,
+   "move": 3,
+   "hp": 60,
+   "atk": 18
+  },
+  {
+   "id": "yt2",
+   "name": "황건적",
+   "side": "enemy",
+   "glb": "unit_yellowturban.glb",
+   "tile": [
+    19,
+    9
+   ],
+   "yaw": 0.0,
+   "move": 3,
+   "hp": 60,
+   "atk": 18
+  },
+  {
+   "id": "yt3",
+   "name": "황건적",
+   "side": "enemy",
+   "glb": "unit_yellowturban.glb",
+   "tile": [
+    2,
+    12
+   ],
+   "yaw": 0.0,
+   "move": 3,
+   "hp": 60,
+   "atk": 18
+  },
+  {
+   "id": "yt4",
+   "name": "황건적",
+   "side": "enemy",
+   "glb": "unit_yellowturban.glb",
+   "tile": [
+    28,
+    15
+   ],
+   "yaw": 0.0,
+   "move": 3,
+   "hp": 60,
+   "atk": 18
+  },
+  {
+   "id": "w1",
+   "name": "성벽 궁수",
+   "side": "enemy",
+   "glb": "unit_yellowturban.glb",
+   "tile": [
+    12,
+    13
+   ],
+   "yaw": 3.1416,
+   "move": 3,
+   "hp": 55,
+   "atk": 20,
+   "hold": true
+  },
+  {
+   "id": "w2",
+   "name": "성벽 궁수",
+   "side": "enemy",
+   "glb": "unit_yellowturban.glb",
+   "tile": [
+    19,
+    13
+   ],
+   "yaw": 3.1416,
+   "move": 3,
+   "hp": 55,
+   "atk": 20,
+   "hold": true
+  }
+ ]
+}

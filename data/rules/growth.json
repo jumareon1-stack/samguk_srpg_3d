@@ -1,0 +1,353 @@
+{
+ "_doc": {
+  "rate": "능력치 성장 등급별 레벨당 상승: S/A/B/C/D (소수 누적)",
+  "grade_by_stat": "성장 등급 기본값: 능력치 문턱 → 등급 (높은 능력일수록 높은 등급)",
+  "age_mod": "나이 보정 (generals.json age: Y 젊음 / M / O 노장): 무력·통솔 등급을 이만큼 올리고 내림 (O 는 지력·정치 +1)",
+  "stat_cap": "성장 후 능력치 상한",
+  "hp_lv": "자란 능력치로 다시 계산한 HP 위에 레벨당 더하는 배율 (부대 숙련)",
+  "atk_lv": "자란 능력치로 다시 계산한 공격 위에 레벨당 더하는 배율",
+  "trait_grades": "범용 특성 등급 배율 (하·중·상·극)",
+  "trait_levels": "범용 특성이 한 등급 오르거나(가장 낮은 것부터) 빈 칸에 새 범용 특성을 얻는 레벨",
+  "unique_awaken": "고유 특성이 각성(awaken 효과 추가)하는 레벨",
+  "slots": "범용 특성 칸 수: top 상위 장수(고유 1 + 범용) / other 그 외",
+  "derived": "새 범용 특성 후보: 능력 → [[문턱, 특성 id], …] (장수의 높은 능력치 순)",
+  "mastery": "병종 숙련: 그 병종 계열로 싸운 전투 경험치 × per_exp 만큼 쌓여 steps 문턱마다 적성 +1단계 (상한: 기본 적성 +1, S 는 고유 특성 보유자만)",
+  "skill_slots": "장착할 수 있는 스킬 수",
+  "enemy_level": "적 자동 편성(스킬·장비)에 쓰는 장수 레벨 — 난이도별 (능력치에는 쓰지 않음)",
+  "enemy_gear": "적 범용 장비 등급(0 없음 1 일반 2 양품 3 명품) — 난이도별, 두목 +1",
+  "generals": "장수별 지정 {id: {grow: {lead: 'S', …}, learn: [[레벨, 범용 특성 id], …]}}"
+ },
+ "rate": {
+  "S": 1.6,
+  "A": 1.3,
+  "B": 1.0,
+  "C": 0.7,
+  "D": 0.4
+ },
+ "grade_by_stat": [
+  [
+   90,
+   "S"
+  ],
+  [
+   80,
+   "A"
+  ],
+  [
+   65,
+   "B"
+  ],
+  [
+   50,
+   "C"
+  ],
+  [
+   0,
+   "D"
+  ]
+ ],
+ "age_mod": {
+  "Y": 1,
+  "M": 0,
+  "O": -1
+ },
+ "stat_cap": 120,
+ "hp_lv": 0.025,
+ "atk_lv": 0.018,
+ "trait_grades": {
+  "하": 0.5,
+  "중": 0.75,
+  "상": 1.0,
+  "극": 1.25
+ },
+ "trait_levels": [
+  5,
+  10,
+  15
+ ],
+ "unique_awaken": 15,
+ "slots": {
+  "top": 2,
+  "other": 3
+ },
+ "derived": {
+  "war": [
+   [
+    95,
+    "musang"
+   ],
+   [
+    88,
+    "maengho"
+   ],
+   [
+    80,
+    "dolgyeok"
+   ],
+   [
+    70,
+    "seonbong"
+   ]
+  ],
+  "lead": [
+   [
+    92,
+    "tongryeong"
+   ],
+   [
+    85,
+    "cheolbyeok"
+   ],
+   [
+    75,
+    "suseong"
+   ]
+  ],
+  "int": [
+   [
+    95,
+    "sinsan"
+   ],
+   [
+    88,
+    "gwimo"
+   ],
+   [
+    78,
+    "gangpa"
+   ]
+  ],
+  "cha": [
+   [
+    95,
+    "myeongseong"
+   ],
+   [
+    88,
+    "indeok"
+   ],
+   [
+    80,
+    "gomu"
+   ]
+  ],
+  "pol": [
+   [
+    90,
+    "chise"
+   ],
+   [
+    80,
+    "bogeup"
+   ]
+  ]
+ },
+ "mastery": {
+  "per_exp": 1.0,
+  "steps": [
+   400,
+   1200
+  ]
+ },
+ "skill_slots": 3,
+ "enemy_level": {
+  "easy": 1,
+  "normal": 4,
+  "hard": 8
+ },
+ "enemy_gear": {
+  "easy": 0,
+  "normal": 1,
+  "hard": 2
+ },
+ "generals": {
+  "zhugeliang": {
+   "grow": {
+    "int": "S",
+    "pol": "S",
+    "lead": "A"
+   },
+   "learn": [
+    [
+     5,
+     "gwimo"
+    ],
+    [
+     10,
+     "hwagong"
+    ]
+   ]
+  },
+  "lvmeng": {
+   "grow": {
+    "int": "A",
+    "lead": "A"
+   }
+  },
+  "jiangwei": {
+   "grow": {
+    "int": "A",
+    "war": "A",
+    "lead": "A"
+   },
+   "learn": [
+    [
+     5,
+     "dangi"
+    ],
+    [
+     10,
+     "tongryeong"
+    ]
+   ]
+  },
+  "simayi": {
+   "grow": {
+    "int": "S",
+    "lead": "S"
+   }
+  },
+  "machao": {
+   "grow": {
+    "war": "S"
+   },
+   "learn": [
+    [
+     5,
+     "sinsok"
+    ],
+    [
+     10,
+     "maengho"
+    ]
+   ]
+  },
+  "huangzhong": {
+   "grow": {
+    "war": "A",
+    "lead": "B"
+   },
+   "learn": [
+    [
+     5,
+     "bulgul"
+    ],
+    [
+     10,
+     "geupseup"
+    ]
+   ]
+  },
+  "pangtong": {
+   "learn": [
+    [
+     5,
+     "hwagong"
+    ],
+    [
+     10,
+     "sinsan"
+    ]
+   ]
+  },
+  "liubei": {
+   "grow": {
+    "cha": "S",
+    "lead": "A"
+   },
+   "learn": [
+    [
+     5,
+     "tongryeong"
+    ],
+    [
+     10,
+     "howi"
+    ]
+   ]
+  },
+  "zhaoyun": {
+   "grow": {
+    "war": "S",
+    "lead": "A"
+   },
+   "learn": [
+    [
+     5,
+     "musang"
+    ],
+    [
+     10,
+     "bulgul"
+    ]
+   ]
+  },
+  "weiyan": {
+   "grow": {
+    "war": "A",
+    "lead": "A"
+   },
+   "learn": [
+    [
+     5,
+     "geupseup"
+    ],
+    [
+     10,
+     "maengho"
+    ]
+   ]
+  },
+  "luxun": {
+   "grow": {
+    "int": "S",
+    "lead": "A"
+   }
+  },
+  "zhangfei": {
+   "grow": {
+    "war": "S"
+   },
+   "learn": [
+    [
+     5,
+     "maengho"
+    ],
+    [
+     10,
+     "dolgyeok"
+    ]
+   ]
+  },
+  "lvbu": {
+   "grow": {
+    "war": "S",
+    "int": "D",
+    "pol": "D"
+   }
+  },
+  "caocao": {
+   "grow": {
+    "lead": "S",
+    "int": "A",
+    "pol": "S"
+   }
+  },
+  "guanyu": {
+   "grow": {
+    "war": "S",
+    "lead": "S"
+   },
+   "learn": [
+    [
+     5,
+     "wiap"
+    ],
+    [
+     10,
+     "tongryeong"
+    ]
+   ]
+  }
+ }
+}

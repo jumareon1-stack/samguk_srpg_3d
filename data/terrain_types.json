@@ -1,0 +1,327 @@
+{
+ "_doc": "1단계 필드: 지형 종류별 게임 규칙과 바닥 표현. ground = 수묵 바닥 레이어, dressing = 자동 장식(칸마다 확률·개수). 나무는 숲(통과 가능, 비용 2, 방어 20%)과 산(통과 불가)에만 둔다 — 다른 칸에 나무를 뿌리면 막힌 것처럼 보여 헷갈린다.",
+ "grass": {
+  "name": "풀밭",
+  "pass": true,
+  "cost": 1,
+  "defense": 0.0,
+  "ground": "grass",
+  "dressing": {
+   "rock_small": 0.06
+  },
+  "burn": 0.4
+ },
+ "forest": {
+  "name": "숲",
+  "pass": true,
+  "cost": 2,
+  "defense": 0.2,
+  "ground": "forest",
+  "dressing": {
+   "trees": [
+    1,
+    2
+   ]
+  },
+  "burn": 0.7
+ },
+ "road": {
+  "name": "길",
+  "pass": true,
+  "cost": 1,
+  "defense": 0.0,
+  "ground": "earth"
+ },
+ "river": {
+  "name": "강",
+  "pass": false,
+  "cost": 0,
+  "defense": 0.0,
+  "ground": "river",
+  "ground_h": -0.16
+ },
+ "field": {
+  "name": "밭",
+  "pass": true,
+  "cost": 2,
+  "defense": 0.0,
+  "ground": "field",
+  "burn": 0.55
+ },
+ "camp": {
+  "name": "진영",
+  "pass": true,
+  "cost": 1,
+  "defense": 0.1,
+  "ground": "earth",
+  "burn": 0.5
+ },
+ "village": {
+  "name": "마을",
+  "pass": true,
+  "cost": 1,
+  "defense": 0.1,
+  "ground": "stone",
+  "burn": 0.3
+ },
+ "hill": {
+  "name": "언덕",
+  "pass": true,
+  "cost": 2,
+  "defense": 0.2,
+  "ground": "hill",
+  "dressing": {
+   "rock_small": 0.06
+  },
+  "burn": 0.2
+ },
+ "hill_high": {
+  "name": "높은 언덕",
+  "pass": true,
+  "cost": 3,
+  "defense": 0.25,
+  "ground": "hill",
+  "dressing": {
+   "rock_small": 0.06
+  },
+  "burn": 0.15
+ },
+ "mountain": {
+  "name": "산",
+  "pass": false,
+  "cost": 0,
+  "defense": 0.0,
+  "ground": "rock",
+  "dressing": {
+   "pine": 0.35
+  }
+ },
+ "sand": {
+  "name": "모래벌",
+  "pass": true,
+  "cost": 2,
+  "defense": 0.0,
+  "ground": "sand",
+  "dressing": {
+   "rock_small": 0.08
+  }
+ },
+ "dune": {
+  "name": "사구",
+  "pass": true,
+  "cost": 3,
+  "defense": 0.1,
+  "ground": "sand",
+  "dressing": {}
+ },
+ "snow": {
+  "name": "설원",
+  "pass": true,
+  "cost": 2,
+  "defense": 0.0,
+  "ground": "snow",
+  "dressing": {
+   "rock_small": 0.05
+  }
+ },
+ "snow_forest": {
+  "name": "눈 덮인 숲",
+  "pass": true,
+  "cost": 3,
+  "defense": 0.2,
+  "ground": "snow",
+  "dressing": {
+   "pine": 0.9
+  },
+  "burn": 0.2
+ },
+ "plaza": {
+  "name": "돌바닥",
+  "pass": true,
+  "cost": 1,
+  "defense": 0.0,
+  "ground": "plaza",
+  "dressing": {}
+ },
+ "marsh": {
+  "name": "늪",
+  "pass": true,
+  "cost": 3,
+  "defense": -0.1,
+  "ground": "marsh",
+  "dressing": {},
+  "burn": 0.15
+ },
+ "moat": {
+  "name": "해자",
+  "pass": false,
+  "cost": 99,
+  "defense": 0.0,
+  "ground": "river",
+  "ground_h": -0.16,
+  "dressing": {}
+ },
+ "sea": {
+  "name": "바다",
+  "pass": false,
+  "cost": 0,
+  "defense": 0.0,
+  "ground": "sea",
+  "ground_h": -0.22,
+  "dressing": {}
+ },
+ "tidal_flat": {
+  "name": "갯벌",
+  "pass": true,
+  "cost": 3,
+  "defense": -0.1,
+  "ground": "mud",
+  "ground_h": -0.06,
+  "dressing": {}
+ },
+ "shingle": {
+  "name": "자갈 물가",
+  "pass": true,
+  "cost": 1,
+  "defense": 0.0,
+  "ground": "shingle",
+  "dressing": {
+   "rock_small": 0.12
+  }
+ },
+ "rocky_shore": {
+  "name": "갯바위",
+  "pass": true,
+  "cost": 3,
+  "defense": 0.2,
+  "ground": "rock",
+  "dressing": {
+   "rock_small": 0.3
+  }
+ },
+ "paddy": {
+  "name": "논",
+  "pass": true,
+  "cost": 2,
+  "defense": -0.1,
+  "ground": "paddy",
+  "dressing": {},
+  "burn": 0.1
+ },
+ "reed_bank": {
+  "name": "갈대 강가",
+  "pass": true,
+  "cost": 2,
+  "defense": 0.1,
+  "ground": "marsh",
+  "dressing": {},
+  "burn": 0.65
+ },
+ "meadow": {
+  "name": "풀밭",
+  "pass": true,
+  "cost": 1,
+  "defense": 0.0,
+  "ground": "grass",
+  "dressing": {
+   "rock_small": 0.03
+  },
+  "burn": 0.45
+ },
+ "scree": {
+  "name": "너덜지대",
+  "pass": true,
+  "cost": 3,
+  "defense": 0.1,
+  "ground": "shingle",
+  "ground_h": 0.2,
+  "dressing": {
+   "rock_small": 0.25
+  }
+ },
+ "thicket": {
+  "name": "덤불숲",
+  "pass": false,
+  "cost": 0,
+  "defense": 0.0,
+  "ground": "forest",
+  "dressing": {
+   "trees": [
+    2,
+    3
+   ]
+  },
+  "burn": 0.8
+ },
+ "knoll": {
+  "name": "동산",
+  "pass": true,
+  "cost": 2,
+  "defense": 0.15,
+  "ground": "grass",
+  "dressing": {
+   "tree": 0.08,
+   "pine": 0.06
+  },
+  "burn": 0.35
+ },
+ "knoll_top": {
+  "name": "동산 마루",
+  "pass": true,
+  "cost": 2,
+  "defense": 0.25,
+  "ground": "grass",
+  "dressing": {
+   "pine": 0.12,
+   "rock_small": 0.04
+  },
+  "range_bonus": 1,
+  "burn": 0.3
+ },
+ "plateau": {
+  "name": "대지",
+  "pass": true,
+  "cost": 1,
+  "defense": 0.2,
+  "ground": "grass",
+  "dressing": {
+   "tree": 0.04,
+   "rock_small": 0.05
+  },
+  "range_bonus": 1,
+  "burn": 0.35
+ },
+ "ramp": {
+  "name": "비탈길",
+  "pass": true,
+  "cost": 2,
+  "defense": 0.0,
+  "ground": "earth",
+  "dressing": {}
+ },
+ "ash": {
+  "name": "잿더미",
+  "pass": true,
+  "cost": 1,
+  "defense": 0.0,
+  "ground": "earth",
+  "dressing": {}
+ },
+ "snow_road": {
+  "name": "다져진 눈길",
+  "pass": true,
+  "cost": 1,
+  "defense": 0.0,
+  "ground": "snow",
+  "dressing": {}
+ },
+ "snow_plateau": {
+  "name": "눈 덮인 대지",
+  "pass": true,
+  "cost": 1,
+  "defense": 0.2,
+  "range_bonus": 1,
+  "ground": "snow",
+  "dressing": {}
+ }
+}

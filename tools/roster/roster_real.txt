@@ -1,0 +1,474 @@
+# 세력 | 이름 | 역할 | 나이 | 특징(영문, 선택)
+# 역할 W 무장 C 기병장 A 궁장 S 책사 P 문관 L 군주 F 여성 N 수군 T 도사·은자 B 남만 E 환관   나이 Y 청년 M 중년 O 노년
+wei|조비|L|Y|cold ambitious prince, thin mustache, black imperial robe with blue trim
+wei|조식|P|Y|romantic poet prince, holding a brush and wine cup, dreamy eyes
+wei|조창|W|Y|yellow-bearded fierce young warrior, muscular
+wei|조웅|P|Y|frail sickly prince, pale
+wei|조예|L|Y|young emperor, long hair, imperial crown, haughty
+wei|조방|L|Y|weak young emperor, timid
+wei|조모|L|Y|brave young emperor with sword, defiant
+wei|조환|L|Y|last puppet emperor of wei, meek
+wei|조진|W|M|grand general, stout, heavy armor
+wei|조휴|C|M|cavalry general
+wei|조순|C|M|commander of the tiger and leopard cavalry, black armor
+wei|조홍|W|M|loyal general, broad face, short beard
+wei|조상|L|M|arrogant regent, fat, luxurious robe
+wei|조희|W|M|
+wei|조훈|W|Y|
+wei|조우|P|M|
+wei|조앙|W|Y|cao cao's eldest son, noble young warrior
+wei|조충|P|Y|young prodigy, gentle clever face
+wei|조숭|P|O|wealthy old man, cao cao's father
+wei|하후패|W|M|tough general, spear
+wei|하후위|W|Y|
+wei|하후혜|P|Y|
+wei|하후화|P|Y|
+wei|하후무|W|Y|pampered son-in-law general, soft face
+wei|하후상|W|M|
+wei|하후덕|W|M|
+wei|하후은|W|Y|sword bearer, holding a famous long sword
+wei|순유|S|M|quiet strategist, neat beard, black hat
+wei|가후|S|O|sly old strategist, thin face, wispy beard
+wei|정욱|S|O|tall stern old strategist
+wei|유엽|S|M|
+wei|만총|P|M|strict magistrate, square face
+wei|진군|P|M|
+wei|화흠|P|M|
+wei|왕랑|P|O|old minister, white beard
+wei|종요|P|O|old calligrapher, holding a brush
+wei|사마사|W|M|stern general with scar near left eye
+wei|사마소|L|M|ambitious regent, sharp eyes
+wei|사마염|L|Y|founder of jin, young emperor in purple
+wei|사마부|P|O|
+wei|사마망|W|M|
+wei|사마주|W|M|
+wei|사마유|L|Y|
+wei|사마량|L|M|
+wei|가충|S|M|scheming minister, thin mustache
+wei|종회|S|Y|brilliant ambitious young strategist
+wei|등애|W|M|rugged general, mountain map in hand
+wei|등충|W|Y|
+wei|왕기|W|M|
+wei|제갈탄|W|M|
+wei|문흠|W|M|
+wei|문앙|C|Y|lone young cavalry hero, steel whip
+wei|관구검|W|M|
+wei|진태|W|M|
+wei|곽회|W|M|archer general
+wei|악진|W|M|short fearless general
+wei|우금|W|M|strict disciplined general
+wei|이전|W|M|scholarly general
+wei|방덕|W|M|grim loyal general, coffin bearer, big axe
+wei|방회|W|Y|
+wei|문빙|W|M|
+wei|장패|W|M|
+wei|손례|W|M|
+wei|전만|W|Y|son of dian wei, halberd
+wei|허의|W|Y|
+wei|이통|W|M|
+wei|여건|W|M|
+wei|학소|W|M|defender of chencang, steadfast
+wei|왕쌍|W|M|giant warrior with meteor hammer
+wei|장호|W|Y|
+wei|악침|W|Y|
+wei|주령|W|M|
+wei|사환|W|M|
+wei|한호|W|M|
+wei|신비|S|M|
+wei|진림|P|M|writer, holding a scroll
+wei|최염|P|M|tall dignified minister, long beard
+wei|모개|P|M|
+wei|사마랑|P|M|
+wei|왕찬|P|Y|short ugly poet
+wei|양수|S|Y|witty clever young advisor
+wei|정의|P|Y|
+wei|위풍|P|Y|
+wei|전예|W|M|
+wei|대릉|W|M|
+wei|왕릉|W|O|
+wei|유복|P|M|
+wei|장기|P|M|
+wei|두기|P|M|
+wei|고유|P|M|
+wei|국연|P|M|
+wei|왕창|W|M|
+wei|진교|P|M|
+wei|왕숙|P|M|
+wei|환범|S|M|
+wei|하안|P|Y|pale handsome dandy, powdered face
+wei|등양|P|M|
+wei|정밀|P|M|
+wei|이풍|P|M|
+wei|허윤|P|M|
+wei|하후현|P|M|
+wei|전속|W|M|
+wei|사찬|W|M|
+wei|견홍|W|M|
+wei|위관|P|M|
+wei|비요|W|M|
+wei|곽혁|W|Y|
+wei|왕경|W|M|
+wei|진건|W|M|
+wei|구본|W|M|
+wei|소칙|W|M|
+wei|마준|W|M|
+wei|양부|S|M|
+wei|강서|W|M|
+wei|윤봉|W|M|
+wei|조앙(조씨)|W|M|
+wei|장특|W|M|
+wei|견황후|F|Y|beautiful empress, melancholy, elegant silk
+wei|변부인|F|M|dignified lady, cao cao's wife
+wei|왕원희|F|Y|scholarly young lady
+wei|채문희|F|Y|poetess holding a guqin zither, sorrowful
+wei|장춘화|F|M|stern noblewoman, sima yi's wife
+shu|법정|S|M|sharp vengeful strategist
+shu|서서|S|M|wandering swordsman strategist, sword and scroll
+shu|마량|P|M|scholar with white eyebrows
+shu|마속|S|Y|overconfident young strategist
+shu|장완|P|M|
+shu|비의|P|M|
+shu|동윤|P|M|
+shu|관평|W|Y|guan yu's son, green armor, blade
+shu|관흥|W|Y|guan yu's son, dragon blade, green headscarf
+shu|관색|W|Y|
+shu|장포|W|Y|zhang fei's son, serpent spear, fierce
+shu|조통|W|Y|
+shu|조광|W|Y|
+shu|마대|W|M|
+shu|왕평|W|M|illiterate but wise general
+shu|요화|W|M|former yellow turban, loyal
+shu|마충(촉)|A|M|
+shu|장익|W|M|
+shu|장의|W|M|
+shu|오의|W|M|
+shu|오반|W|M|
+shu|엄안|W|O|proud old general, white beard, big blade
+shu|이엄|W|M|
+shu|유봉|W|Y|adopted son, strong
+shu|맹달|W|M|treacherous general
+shu|미축|P|M|wealthy merchant official, kind
+shu|미방|W|M|
+shu|손건|P|M|
+shu|간옹|P|M|laid back joking official
+shu|이적|P|M|
+shu|진도|W|M|
+shu|장송|S|M|ugly short man with big forehead, sharp eyes
+shu|황권|S|M|
+shu|이회|P|M|
+shu|유파|P|M|
+shu|허정|P|O|
+shu|진밀|P|M|
+shu|초주|P|M|
+shu|극정|P|M|
+shu|부첨|W|M|
+shu|부동|W|M|
+shu|상총|W|M|
+shu|상랑|P|M|
+shu|등지|P|M|
+shu|양의|P|M|
+shu|장예|P|M|
+shu|호제|W|M|
+shu|마막|W|M|
+shu|제갈첨|W|Y|zhuge liang's son
+shu|제갈상|W|Y|
+shu|유선|L|Y|plump easygoing young emperor
+shu|유심|L|Y|tragic loyal prince
+shu|황호|E|M|scheming court eunuch
+shu|염우|W|M|
+shu|장남|W|M|
+shu|풍습|W|M|
+shu|진식|W|M|
+shu|뇌동|W|M|
+shu|오란|W|M|
+shu|고상|W|M|
+shu|왕함|W|M|
+shu|장서|W|M|
+shu|이흠|W|M|
+shu|관통|W|Y|
+shu|장준|W|Y|
+shu|여의|P|M|
+shu|비시|P|M|
+shu|여개|P|M|
+shu|왕항|P|M|
+shu|곽준|W|M|
+shu|곽유지|P|M|
+shu|황월영|F|Y|clever inventor lady, holding a wooden mechanical device
+shu|마운록|F|Y|ma chao's sister, young woman warrior, spear
+shu|관은병|F|Y|guan yu's daughter, young woman warrior, green
+shu|포삼낭|F|Y|young woman warrior, sword
+shu|감부인|F|Y|gentle lady, jade-like skin
+shu|미부인|F|Y|graceful noble lady
+wu|정보|W|O|veteran general, iron spear, grey beard
+wu|한당|W|O|veteran general, broad blade
+wu|조무|W|M|red helmet
+wu|장소|P|O|stern old chief minister, long white beard
+wu|장굉|P|O|
+wu|우번|P|M|blunt outspoken scholar
+wu|고옹|P|M|calm prime minister
+wu|보즐|P|M|
+wu|제갈근|P|M|long face, gentle
+wu|제갈각|S|Y|arrogant brilliant young strategist
+wu|감택|S|M|
+wu|엄준|P|M|
+wu|정병|P|M|
+wu|육적|P|Y|
+wu|여범|P|M|
+wu|주치|W|M|
+wu|주연|W|M|
+wu|주환|W|M|
+wu|서성|W|M|defensive general
+wu|정봉|W|M|veteran with short blade
+wu|반장|W|M|greedy brave general
+wu|장흠|W|M|
+wu|진무|W|M|
+wu|동습|W|M|
+wu|능조|W|M|
+wu|하제|W|M|flamboyant general with gaudy armor
+wu|전종|W|M|
+wu|주방|S|M|
+wu|손화|L|Y|
+wu|손량|L|Y|
+wu|손휴|L|Y|
+wu|손호|L|Y|cruel tyrant emperor
+wu|손등|L|Y|kind crown prince
+wu|손소|W|M|
+wu|손익|W|Y|hot tempered young warrior
+wu|손정|W|M|
+wu|손유|W|M|
+wu|손환|W|Y|
+wu|손교|W|M|
+wu|손준|W|M|
+wu|손침|W|M|
+wu|등윤|W|M|
+wu|여거|W|M|
+wu|육항|W|M|
+wu|육개|P|M|
+wu|보천|W|M|
+wu|장승|W|M|
+wu|반준|P|M|
+wu|위소|P|M|
+wu|설종|P|M|
+wu|낙통|P|M|
+wu|오찬|W|M|
+wu|주거|W|M|
+wu|장온|P|M|
+wu|마충(오)|A|M|
+wu|송겸|W|M|
+wu|가화|W|M|
+wu|진표|W|M|
+wu|고담|P|M|
+wu|고승|W|M|
+wu|제갈정|W|M|
+wu|오경|W|M|
+wu|대교|F|Y|elegant beauty, fan, red silk
+wu|소교|F|Y|lively beauty, red and gold silk
+wu|오국태|F|O|dignified old dowager
+wu|손노반|F|Y|scheming princess
+wu|서씨|F|Y|resolute young widow
+han|헌제|L|Y|young powerless emperor, yellow imperial robe
+han|영제|L|M|decadent emperor
+han|유변|L|Y|frightened young emperor
+han|하진|L|M|former butcher turned grand general, burly
+han|하태후|F|M|empress dowager, cold
+han|장양|E|O|powerful eunuch
+han|조충(환관)|E|O|
+han|건석|E|M|
+han|단규|E|M|
+han|노식|W|O|scholar general
+han|황보숭|W|O|loyal imperial general
+han|주준|W|O|
+han|왕윤|P|O|loyal old minister, white beard
+han|양표|P|O|
+han|동승|W|M|imperial in-law general
+han|마일제|P|O|
+han|복완|P|O|
+han|정원|W|M|
+han|공융|P|M|witty scholar
+han|교현|P|O|
+han|예형|P|Y|arrogant scholar beating a drum
+dong|이유|S|M|cunning advisor
+dong|장제|W|M|
+dong|번조|W|M|
+dong|우보|W|M|
+dong|동민|W|M|
+dong|서영|W|M|
+dong|호진|W|M|
+dong|이숙|P|M|
+lvbu|진궁|S|M|upright strategist
+lvbu|고순|W|M|stoic commander of the trap-breaking unit
+lvbu|위속|W|M|
+lvbu|후성|W|M|
+lvbu|송헌|W|M|
+lvbu|조성|W|M|
+lvbu|학맹|W|M|
+lvbu|진등|S|M|
+lvbu|진규|P|O|
+lvbu|엄씨|F|M|lu bu's wife
+lvbu|여령기|F|Y|lu bu's daughter, young woman warrior, halberd, feathered crown
+yuanshao|원담|L|Y|
+yuanshao|원희|L|Y|
+yuanshao|원상|L|Y|handsome young lord
+yuanshao|전풍|S|O|stern loyal old strategist
+yuanshao|저수|S|M|
+yuanshao|심배|S|M|
+yuanshao|봉기|S|M|
+yuanshao|곽도|S|M|
+yuanshao|허유|S|M|greedy defector, sly grin
+yuanshao|신평|P|M|
+yuanshao|고람|W|M|
+yuanshao|순우경|W|M|drunken general holding a wine jar
+yuanshao|국의|A|M|crossbow commander
+yuanshao|고간|W|M|
+yuanshao|여광|W|M|
+yuanshao|여상|W|M|
+yuanshu|기령|W|M|giant general with a three-pointed blade
+yuanshu|장훈|W|M|
+yuanshu|교유|W|M|
+yuanshu|양홍|S|M|
+yuanshu|염상|P|M|
+yuanshu|진기|W|M|
+yuanshu|뇌박|W|M|
+yuanshu|진란|W|M|
+yuanshu|금상|W|M|
+yuanshu|원윤|L|Y|
+liubiao|유표|L|O|elegant old scholar lord
+liubiao|유기|L|Y|sickly gentle prince
+liubiao|유종|L|Y|timid young lord
+liubiao|괴량|S|M|
+liubiao|괴월|S|M|
+liubiao|황조|W|M|
+liubiao|한숭|P|M|
+liubiao|왕위|S|M|
+liubiao|채부인|F|M|scheming noblewoman
+liubiao|진생|W|M|
+liubiao|소비|W|M|
+liubiao|이규|P|M|
+liuzhang|유언|L|O|
+liuzhang|유장|L|M|soft weak lord
+liuzhang|장임|A|M|loyal archer general
+liuzhang|왕루|P|M|
+liuzhang|냉포|W|M|
+liuzhang|유괴|W|M|
+liuzhang|등현|W|M|
+liuzhang|양회|W|M|
+liuzhang|고패|W|M|
+liuzhang|비관|W|M|
+liuzhang|유순|W|Y|
+liuzhang|장숙|P|M|
+xiliang|마등|L|O|western warlord, fur trimmed armor, grey beard
+xiliang|마휴|C|Y|
+xiliang|마철|C|Y|
+xiliang|한수|L|O|cunning old western warlord
+xiliang|성의|C|M|
+xiliang|염행|C|M|
+xiliang|양추|C|M|
+xiliang|후선|C|M|
+xiliang|정은|C|M|
+xiliang|마완|C|M|
+xiliang|장횡|C|M|
+xiliang|왕이|F|M|resolute woman, defender of the walls, bow
+zhanglu|장로|T|M|taoist ruler, five pecks of rice, white taoist robes
+zhanglu|장위|W|M|
+zhanglu|양송|P|M|corrupt greedy official
+zhanglu|양앙|W|M|
+zhanglu|양임|W|M|
+zhanglu|염포|S|M|
+gongsun|공손속|W|Y|
+gongsun|공손월|W|M|
+gongsun|엄강|C|M|
+gongsun|전해|W|M|
+gongsun|단경|W|M|
+gongsun|관정|P|M|
+gongsun|추단|W|M|
+gongsun|유우|L|O|benevolent old governor
+gongsun|선우보|W|M|
+liaodong|공손도|L|O|
+liaodong|공손강|L|M|
+liaodong|공손연|L|M|
+liaodong|공손공|L|M|
+liaodong|비연|W|M|
+lords|도겸|L|O|kind old governor
+lords|조표|W|M|
+lords|장개|W|M|
+lords|무안국|W|M|warrior with a huge iron hammer
+lords|유요|L|M|
+lords|착융|T|M|buddhist warlord monk
+lords|설례|W|M|
+lords|장영|W|M|
+lords|번능|W|M|
+lords|엄백호|W|M|bandit king of wu territory, tiger skin
+lords|엄여|W|M|
+lords|장수|W|M|spear general of wancheng
+lords|호거아|W|M|giant strongman
+lords|사섭|L|O|governor of the far south, scholarly
+lords|사휘|W|M|
+lords|사일|P|M|
+lords|한복|L|M|timid governor
+lords|경무|P|M|
+lords|관순|W|M|
+lords|반봉|W|M|
+lords|교모|L|M|
+lords|유대|L|M|
+lords|포신|L|M|
+lords|장막|L|M|
+lords|장초|L|M|
+lords|왕광|L|M|
+lords|장양(하내)|L|M|
+lords|목순|W|M|
+lords|유훈|L|M|
+lords|한현|L|M|cruel governor
+lords|김선|L|M|
+lords|조범|L|M|
+lords|유도|L|M|
+lords|형도영|W|M|giant axe
+lords|진응|W|M|
+lords|포륭|W|M|
+lords|양령|W|M|
+lords|공지|P|M|
+lords|장연|W|M|leader of the black mountain bandits
+lords|우독|W|M|
+nanman|축융|F|M|fierce fire goddess queen, flying knives, red tribal garb
+nanman|맹우|B|M|
+nanman|맹절|T|M|reclusive hermit brother, peaceful
+nanman|대래동주|B|M|
+nanman|올돌골|B|M|giant in rattan armor
+nanman|목록대왕|B|M|beast tamer king riding a white elephant, bells
+nanman|타사대왕|B|M|poison spring king
+nanman|금환삼결|B|M|
+nanman|동도나|B|M|
+nanman|아회남|B|M|
+nanman|망아장|B|M|
+nanman|화만|F|Y|young tribal princess warrior
+nanman|양봉(남만)|B|M|
+yellow|마원의|W|M|
+yellow|정원지|W|M|
+yellow|등무|W|M|
+yellow|한충|W|M|
+yellow|손중|W|M|
+yellow|하의|W|M|
+yellow|황소|W|M|
+yellow|유벽|W|M|
+yellow|공도|W|M|
+yellow|배원소|W|M|
+yellow|주창|W|M|loyal bearded blade bearer of guan yu, dark skin
+yellow|관해|W|M|
+yellow|하만|W|M|
+jin|양호|W|M|gentle general, light fur coat
+jin|두예|S|M|scholar general with book
+jin|왕준|N|M|admiral of the river fleet
+jin|석포|W|M|
+jin|왕혼|W|M|
+jin|호분|W|M|
+hermit|사마휘|T|O|water mirror hermit, kind old sage
+hermit|황승언|P|O|
+hermit|최주평|P|M|
+hermit|방덕공|P|O|
+hermit|제갈현|P|O|
+hermit|화타|T|O|legendary physician, herb basket
+hermit|좌자|T|O|mysterious sorcerer, one eye blind, lame
+hermit|관로|T|M|diviner with bamboo slips
+hermit|우길|T|O|taoist immortal
+hermit|남화노선|T|O|ancient immortal with heavenly book
+hermit|허소|P|O|famous critic of men
+hermit|길평|T|O|court physician

@@ -1,0 +1,699 @@
+{
+ "_doc": "2단계 구조물: 칸 위에 놓는 단품. blocks = 칸 막음, bridge = 통과 불가 지형 위를 지나게 함(cost, stand_h), deck = 배 갑판: 열린 물(구조물 없는 물 칸)에서 높이와 상관없이 오르내린다(도하 능력이 있는 병종만 해당: 수군·등갑병), span = 다리 모델이 rot 0 에서 놓이는 방향(EW 동서/NS 남북), edge = 칸 가장자리용(N/E/S/W). y_abs = 칸 높이 무시. card = 노블 수묵 그림 판(카메라를 향함), card_width = 칸 단위 폭, fx = glb에서 함께 남길 3D 효과(이름 접두어). size = 차지하는 칸 [가로, 세로](rot 90이면 바뀜, cell은 왼쪽 위 칸). passage = 막힌 지형/구조물 위로도 통과(성문·패방). defense = 그 칸 방어 보정 덮어쓰기. painted/ = 노블 그림을 게임 시점에서 3D 모델에 투영해 입힌 것. scale = 모델 배율. stand_h = 그 칸에 서는 높이(다리·성벽·계단). 이웃 칸과 높이 차이가 0.65를 넘으면 못 오른다(BattleGrid.CLIMB). gate_hp = 닫힌 성문(부술 수 있음, 내구), open_glb = 부서진 뒤 모델. 배치에 hp·label로 성문마다 바꿀 수 있음. range_bonus = 그 칸에 선 유닛 사거리 +N(궁수탑). oneway + 배치 exit(N/E/S/W) = 그 방향으로만 드나드는 샛길(성 안→밖). 지역 양식: 맵 region 또는 배치 style(xiliang 서량/shu 서촉/jingzhou 형주/jiangdong 강동)이면 painted/<지역>/ 변형을 쓴다(없으면 기본=강북). wall_half = 바닥(0)에서도 기어오를 수 있는 반파 성벽(0.5) → 성벽 위로 이어짐. wall_breach = 성벽이 끊긴 잔해 통로. ladder_assault = 성벽 바깥에 걸친 사다리(0.48)로 바깥에서 성벽 위로 오름. 성문은 1칸(gate, gate_closed)과 2칸(gate2, gate2_closed) 두 가지. 2칸 성문은 두 칸이 내구를 함께 쓴다. 적벽(킷6): doujian/mengchong(2x1)·louchuan(3x2)·chain_plank = 물 위 걸을 수 있는 배(flammable). fire_ship = 동남풍(rules.wind_turn)에 떠내려가 주변 배에 불을 붙임. 불은 매 턴 이어진 배로 번지고, 불붙은 칸 위 유닛은 피해. fire 유닛(화공)은 바람이 분 뒤 이웃 배에 불을 지를 수 있음. light = [r, g, b, 세기, 반경, 높이]: 불·등불 빛(점광원). 밤·비·안개엔 더 밝게.",
+ "house": {
+  "name": "기와집",
+  "glb": "house.glb",
+  "blocks": true,
+  "card": "res://assets/structures/cards/house.png",
+  "card_width": 1.7
+ },
+ "house_burning": {
+  "name": "불타는 집",
+  "glb": "house_burning.glb",
+  "blocks": true,
+  "card": "res://assets/structures/cards/house_burning.png",
+  "card_width": 1.7,
+  "fx": [
+   "smoke"
+  ],
+  "light": [
+   1.0,
+   0.45,
+   0.12,
+   2.2,
+   4.5,
+   1.2
+  ]
+ },
+ "tent_yt": {
+  "name": "황건 천막",
+  "glb": "tent_yt.glb",
+  "blocks": true,
+  "card": "res://assets/structures/cards/tent_yt.png",
+  "card_width": 1.15
+ },
+ "tent_cao": {
+  "name": "조조군 천막",
+  "glb": "tent_cao.glb",
+  "blocks": true,
+  "card": "res://assets/structures/cards/tent_cao.png",
+  "card_width": 1.1
+ },
+ "rock_cluster": {
+  "name": "바위",
+  "glb": "rock_cluster.glb",
+  "blocks": true
+ },
+ "bridge": {
+  "name": "나무다리",
+  "glb": "painted/bridge.glb",
+  "span": "EW",
+  "bridge": true,
+  "cost": 1,
+  "stand_h": 0.05,
+  "y_abs": 0.0
+ },
+ "palisade": {
+  "name": "목책",
+  "glb": "painted/palisade_edge.glb",
+  "edge": true
+ },
+ "fence": {
+  "name": "울타리",
+  "glb": "painted/fence_edge.glb",
+  "edge": true
+ },
+ "banner_cao": {
+  "name": "曹 군기",
+  "glb": "painted/banner_cao.glb"
+ },
+ "banner_yt": {
+  "name": "黃 군기",
+  "glb": "painted/banner_yt.glb"
+ },
+ "banner_dong": {
+  "name": "董 군기",
+  "glyph": "董",
+  "cloth": [
+   0.22,
+   0.2,
+   0.2
+  ],
+  "ink": [
+   0.9,
+   0.86,
+   0.76
+  ]
+ },
+ "banner_yuan": {
+  "name": "袁 군기",
+  "glyph": "袁",
+  "cloth": [
+   0.88,
+   0.78,
+   0.45
+  ],
+  "ink": [
+   0.15,
+   0.1,
+   0.06
+  ]
+ },
+ "banner_sun": {
+  "name": "孫 군기",
+  "glyph": "孫",
+  "cloth": [
+   0.72,
+   0.18,
+   0.12
+  ],
+  "ink": [
+   0.95,
+   0.9,
+   0.8
+  ]
+ },
+ "banner_liu": {
+  "name": "劉 군기",
+  "glyph": "劉",
+  "cloth": [
+   0.25,
+   0.45,
+   0.3
+  ],
+  "ink": [
+   0.95,
+   0.92,
+   0.82
+  ]
+ },
+ "banner_ma": {
+  "name": "馬 군기",
+  "glyph": "馬",
+  "cloth": [
+   0.85,
+   0.82,
+   0.72
+  ],
+  "ink": [
+   0.12,
+   0.1,
+   0.08
+  ]
+ },
+ "banner_han": {
+  "name": "漢 군기",
+  "glyph": "漢",
+  "cloth": [
+   0.6,
+   0.15,
+   0.1
+  ],
+  "ink": [
+   0.95,
+   0.85,
+   0.5
+  ]
+ },
+ "banner_wuhuan": {
+  "name": "烏桓 군기",
+  "glyph": "烏",
+  "cloth": [
+   0.55,
+   0.42,
+   0.3
+  ],
+  "ink": [
+   0.95,
+   0.9,
+   0.8
+  ]
+ },
+ "banner_faction": {
+  "name": "군기(글자 지정)",
+  "glyph": "軍",
+  "cloth": [
+   0.85,
+   0.8,
+   0.68
+  ],
+  "ink": [
+   0.12,
+   0.1,
+   0.08
+  ]
+ },
+ "campfire": {
+  "name": "모닥불",
+  "glb": "campfire.glb",
+  "light": [
+   1.0,
+   0.55,
+   0.2,
+   1.4,
+   3.0,
+   0.5
+  ]
+ },
+ "hay": {
+  "name": "건초더미",
+  "glb": "hay.glb"
+ },
+ "wall": {
+  "name": "성벽",
+  "glb": "painted/wall.glb",
+  "passage": true,
+  "cost": 1,
+  "stand_h": 0.96,
+  "defense": 0.3
+ },
+ "wall_corner": {
+  "name": "성벽 각루",
+  "glb": "painted/wall_corner.glb",
+  "blocks": true
+ },
+ "gate": {
+  "name": "성문",
+  "glb": "painted/gate.glb",
+  "passage": true,
+  "cost": 1,
+  "defense": 0.3
+ },
+ "palace": {
+  "name": "궁전",
+  "glb": "painted/palace.glb",
+  "blocks": true,
+  "size": [
+   3,
+   2
+  ]
+ },
+ "office": {
+  "name": "관아",
+  "glb": "painted/office.glb",
+  "blocks": true
+ },
+ "granary": {
+  "name": "곡창",
+  "glb": "painted/granary.glb",
+  "blocks": true
+ },
+ "watchtower": {
+  "name": "망루",
+  "glb": "painted/watchtower.glb",
+  "blocks": true,
+  "scale": 0.72
+ },
+ "lantern": {
+  "name": "석등",
+  "glb": "painted/lantern.glb",
+  "light": [
+   1.0,
+   0.75,
+   0.4,
+   0.8,
+   2.2,
+   0.9
+  ]
+ },
+ "paifang": {
+  "name": "패방",
+  "glb": "painted/paifang.glb",
+  "passage": true,
+  "cost": 1
+ },
+ "wall_low": {
+  "name": "안뜰 담장",
+  "glb": "painted/wall_low_edge.glb",
+  "edge": true
+ },
+ "barricade": {
+  "name": "거마 방책",
+  "glb": "painted/barricade.glb",
+  "blocks": true
+ },
+ "supplies": {
+  "name": "보급 더미",
+  "glb": "painted/supplies.glb",
+  "blocks": true
+ },
+ "stele": {
+  "name": "비석",
+  "glb": "painted/stele.glb",
+  "blocks": true
+ },
+ "ruin_wall": {
+  "name": "무너진 벽",
+  "glb": "painted/ruin_wall.glb",
+  "defense": 0.2
+ },
+ "pavilion": {
+  "name": "정자",
+  "glb": "painted/pavilion.glb",
+  "blocks": true
+ },
+ "well": {
+  "name": "우물",
+  "glb": "painted/well.glb",
+  "blocks": true
+ },
+ "mesa": {
+  "name": "붉은 바위 대지",
+  "glb": "painted/mesa.glb",
+  "blocks": true,
+  "size": [
+   2,
+   2
+  ]
+ },
+ "pagoda": {
+  "name": "탑",
+  "glb": "painted/pagoda.glb",
+  "blocks": true,
+  "scale": 0.9
+ },
+ "boat": {
+  "name": "배",
+  "glb": "painted/boat.glb",
+  "y_abs": -0.12
+ },
+ "stairs": {
+  "name": "성벽 계단",
+  "glb": "painted/stairs.glb",
+  "passage": true,
+  "cost": 1,
+  "stand_h": 0.48
+ },
+ "siege_ram": {
+  "name": "충차",
+  "glb": "painted/siege_ram.glb",
+  "blocks": true
+ },
+ "catapult": {
+  "name": "투석기",
+  "glb": "painted/catapult.glb",
+  "blocks": true
+ },
+ "siege_tower": {
+  "name": "공성탑",
+  "glb": "painted/siege_tower.glb",
+  "blocks": true,
+  "scale": 0.85
+ },
+ "siege_ladder": {
+  "name": "공성 사다리",
+  "glb": "painted/siege_ladder.glb"
+ },
+ "command_tent": {
+  "name": "지휘 막사",
+  "glb": "painted/command_tent.glb",
+  "blocks": true
+ },
+ "supply_cart": {
+  "name": "보급 수레",
+  "glb": "painted/supply_cart.glb",
+  "blocks": true
+ },
+ "horse_rail": {
+  "name": "말뚝·여물통",
+  "glb": "painted/horse_rail.glb",
+  "blocks": true
+ },
+ "weapon_rack": {
+  "name": "무기대",
+  "glb": "painted/weapon_rack.glb"
+ },
+ "war_drum": {
+  "name": "전고",
+  "glb": "painted/war_drum.glb",
+  "blocks": true
+ },
+ "beacon_tower": {
+  "name": "봉수대",
+  "glb": "painted/beacon_tower.glb",
+  "blocks": true,
+  "light": [
+   1.0,
+   0.5,
+   0.15,
+   1.6,
+   4.0,
+   2.2
+  ]
+ },
+ "hut_thatch": {
+  "name": "초가",
+  "glb": "painted/hut_thatch.glb",
+  "blocks": true
+ },
+ "watermill": {
+  "name": "물레방아",
+  "glb": "painted/watermill.glb",
+  "blocks": true
+ },
+ "market_stall": {
+  "name": "노점",
+  "glb": "painted/market_stall.glb",
+  "blocks": true
+ },
+ "stone_fence": {
+  "name": "돌담",
+  "glb": "painted/stone_fence_edge.glb",
+  "edge": true
+ },
+ "scarecrow": {
+  "name": "허수아비",
+  "glb": "painted/scarecrow.glb"
+ },
+ "dead_tree": {
+  "name": "고목",
+  "glb": "painted/dead_tree.glb"
+ },
+ "reeds": {
+  "name": "갈대",
+  "glb": "painted/reeds.glb",
+  "cost": 2
+ },
+ "tomb_mound": {
+  "name": "고분",
+  "glb": "painted/tomb_mound.glb",
+  "blocks": true
+ },
+ "stone_bridge": {
+  "name": "돌다리",
+  "glb": "painted/stone_bridge.glb",
+  "span": "NS",
+  "bridge": true,
+  "cost": 1,
+  "stand_h": 0.3,
+  "y_abs": 0.0
+ },
+ "dock": {
+  "name": "나루",
+  "glb": "painted/dock.glb",
+  "bridge": true,
+  "cost": 1,
+  "stand_h": 0.12,
+  "y_abs": 0.0
+ },
+ "burnt_ruin": {
+  "name": "불탄 터",
+  "glb": "painted/burnt_ruin.glb",
+  "defense": 0.1,
+  "light": [
+   0.9,
+   0.35,
+   0.1,
+   0.5,
+   2.0,
+   0.4
+  ]
+ },
+ "boulder_big": {
+  "name": "큰 바위",
+  "glb": "painted/boulder_big.glb",
+  "blocks": true
+ },
+ "pass_gate": {
+  "name": "관문",
+  "glb": "painted/pass_gate.glb",
+  "passage": true,
+  "cost": 1,
+  "defense": 0.35,
+  "size": [
+   3,
+   1
+  ]
+ },
+ "gate_closed": {
+  "name": "닫힌 성문",
+  "glb": "painted/gate_closed.glb",
+  "blocks": true,
+  "gate_hp": 150,
+  "open_glb": "painted/gate.glb"
+ },
+ "archer_tower": {
+  "name": "궁수탑",
+  "glb": "painted/archer_tower.glb",
+  "passage": true,
+  "cost": 1,
+  "stand_h": 1.6,
+  "defense": 0.4,
+  "range_bonus": 1
+ },
+ "postern": {
+  "name": "샛길(안→밖)",
+  "glb": "painted/postern.glb",
+  "passage": true,
+  "cost": 1,
+  "oneway": true
+ },
+ "training_dummy": {
+  "name": "훈련장 허수아비",
+  "glb": "painted/training_dummy.glb",
+  "cost": 1
+ },
+ "archery_target": {
+  "name": "과녁",
+  "glb": "painted/archery_target.glb",
+  "blocks": true,
+  "scale": 0.75
+ },
+ "library": {
+  "name": "서고",
+  "glb": "painted/library.glb",
+  "blocks": true
+ },
+ "govt_hall": {
+  "name": "정무소",
+  "glb": "painted/govt_hall.glb",
+  "blocks": true,
+  "size": [
+   2,
+   1
+  ]
+ },
+ "barracks": {
+  "name": "병영",
+  "glb": "painted/barracks.glb",
+  "blocks": true,
+  "size": [
+   2,
+   1
+  ]
+ },
+ "minga": {
+  "name": "민가",
+  "glb": "painted/minga.glb",
+  "blocks": true
+ },
+ "shophouse": {
+  "name": "상가",
+  "glb": "painted/shophouse.glb",
+  "blocks": true
+ },
+ "inn": {
+  "name": "객잔",
+  "glb": "painted/inn.glb",
+  "blocks": true
+ },
+ "shrine": {
+  "name": "사당",
+  "glb": "painted/shrine.glb",
+  "blocks": true
+ },
+ "yurt": {
+  "name": "게르(서량)",
+  "glb": "painted/xiliang/yurt.glb",
+  "blocks": true
+ },
+ "stilt_house": {
+  "name": "고상가옥(서촉)",
+  "glb": "painted/shu/stilt_house.glb",
+  "blocks": true
+ },
+ "horsehead_house": {
+  "name": "마두벽 가옥(형주)",
+  "glb": "painted/jingzhou/horsehead_house.glb",
+  "blocks": true
+ },
+ "warship": {
+  "name": "누선(강동)",
+  "glb": "painted/jiangdong/warship.glb",
+  "y_abs": -0.12
+ },
+ "wall_half": {
+  "name": "반쯤 무너진 성벽",
+  "glb": "painted/wall_half.glb",
+  "passage": true,
+  "cost": 2,
+  "stand_h": 0.5,
+  "defense": 0.2
+ },
+ "wall_breach": {
+  "name": "끊어진 성벽",
+  "glb": "painted/wall_breach.glb",
+  "passage": true,
+  "cost": 2,
+  "stand_h": 0.12,
+  "defense": 0.1
+ },
+ "ladder_assault": {
+  "name": "공성 사다리(오를 수 있음)",
+  "glb": "painted/siege_ladder.glb",
+  "passage": true,
+  "cost": 2,
+  "stand_h": 0.48
+ },
+ "gate2": {
+  "name": "큰 성문(2칸)",
+  "glb": "painted/gate2.glb",
+  "passage": true,
+  "cost": 1,
+  "defense": 0.3,
+  "size": [
+   2,
+   1
+  ]
+ },
+ "gate2_closed": {
+  "name": "닫힌 큰 성문(2칸)",
+  "glb": "painted/gate2_closed.glb",
+  "blocks": true,
+  "gate_hp": 200,
+  "size": [
+   2,
+   1
+  ],
+  "open_glb": "painted/gate2.glb"
+ },
+ "doujian": {
+  "name": "투함",
+  "glb": "painted/doujian.glb",
+  "deck": true,
+  "size": [
+   2,
+   1
+  ],
+  "bridge": true,
+  "cost": 1,
+  "stand_h": 0.3,
+  "defense": 0.15,
+  "y_abs": 0.0,
+  "flammable": true
+ },
+ "mengchong": {
+  "name": "몽충",
+  "glb": "painted/mengchong.glb",
+  "deck": true,
+  "size": [
+   2,
+   1
+  ],
+  "bridge": true,
+  "cost": 1,
+  "stand_h": 0.45,
+  "defense": 0.25,
+  "y_abs": 0.0,
+  "flammable": true
+ },
+ "louchuan": {
+  "name": "누선(기함)",
+  "glb": "painted/louchuan.glb",
+  "deck": true,
+  "size": [
+   3,
+   2
+  ],
+  "bridge": true,
+  "cost": 1,
+  "stand_h": 0.4,
+  "defense": 0.3,
+  "range_bonus": 1,
+  "y_abs": 0.0,
+  "flammable": true
+ },
+ "chain_plank": {
+  "name": "연환 쇠사슬",
+  "glb": "painted/chain_plank.glb",
+  "span": "EW",
+  "bridge": true,
+  "cost": 1,
+  "stand_h": 0.15,
+  "y_abs": 0.0,
+  "flammable": true
+ },
+ "fire_ship": {
+  "name": "화선",
+  "glb": "painted/fire_ship.glb",
+  "y_abs": 0.0,
+  "fire_ship": true
+ },
+ "water_palisade": {
+  "name": "수채 목책",
+  "glb": "painted/water_palisade.glb",
+  "blocks": true,
+  "y_abs": 0.0
+ },
+ "seven_star_altar": {
+  "name": "칠성단",
+  "glb": "painted/seven_star_altar.glb",
+  "size": [
+   2,
+   2
+  ],
+  "passage": true,
+  "cost": 1,
+  "stand_h": 0.48,
+  "defense": 0.2
+ },
+ "red_cliff": {
+  "name": "적벽",
+  "glb": "painted/red_cliff.glb",
+  "size": [
+   2,
+   1
+  ],
+  "blocks": true
+ }
+}

@@ -1,0 +1,27 @@
+{
+ "_doc": {
+  "": "지휘관 성향 (적군 AI, scripts/enemy_ai.gd; 불러오기 AIRules.personality; 설명 docs/적AI.md 8장). 맵 유닛의 ai.style / ai.risk 가 가장 앞서고, 그다음 generals, 둘 다 없으면 능력·특성에서 추정한다.",
+  "styles": "성향 id -> {name: 화면·로그 이름, risk: 위험 감수 기본값 -1(몸을 사림)~1(무모함)}. 행동(코드): balanced 균형, cautious 신중(일찍 물러나고 대열을 오래 맞춤), ambush 매복(조용한 수비를 매복으로), raider 기습(대열 없이 돌입·궁병/책사 노림), stalwart 사수(늦게 물러나고 출격하지 않음), reckless 맹진(적이 다가오면 성급히 출격), fire 화공(화계 선호). 새 id 를 더해도 행동은 balanced 와 같다.",
+  "generals": "장수 id -> {style: 성향 id 또는 [성향…] (첫째가 주 성향, 그룹·군단을 물들이는 것도 주 성향), risk?: -1~1 (생략하면 주 성향의 risk)}."
+ },
+ "styles": {
+  "balanced": {"name": "균형", "risk": 0.0},
+  "cautious": {"name": "신중", "risk": -0.4},
+  "ambush": {"name": "매복", "risk": -0.1},
+  "raider": {"name": "기습", "risk": 0.2},
+  "stalwart": {"name": "사수", "risk": 0.0},
+  "reckless": {"name": "맹진", "risk": 0.5},
+  "fire": {"name": "화공", "risk": -0.1}
+ },
+ "generals": {
+  "simayi": {"style": ["cautious", "ambush"], "risk": -0.5},
+  "zhangliao": {"style": ["raider"], "risk": 0.35},
+  "xuchu": {"style": ["stalwart"], "risk": 0.1},
+  "zhangfei": {"style": ["reckless"], "risk": 0.6},
+  "lvbu": {"style": ["reckless"], "risk": 0.7},
+  "caoren": {"style": ["stalwart"], "risk": -0.1},
+  "luxun": {"style": ["ambush", "fire"], "risk": -0.2},
+  "zhouyu": {"style": ["fire"], "risk": 0.0},
+  "xiahoudun": {"style": ["reckless"], "risk": 0.5}
+ }
+}

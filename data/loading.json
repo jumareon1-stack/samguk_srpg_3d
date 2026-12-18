@@ -1,0 +1,23 @@
+{
+ "_doc": "로딩 화면: art = 전투맵마다 까는 그림 (assets/ui/loading/<이름>.png, 왼쪽은 글 자리라 비워 둔다), tips = 병법 한 줄.",
+ "default": "plain",
+ "world": "map",
+ "art": {
+  "chibi": "river", "jianye_final": "river", "fancheng_flood": "river", "bowang_fire": "plain", "changban": "plain",
+  "hulao_liubei": "siege", "hulao_pass": "siege", "xiapi_defense": "siege", "changsha": "siege", "luocheng": "siege", "xuchang_siege": "siege",
+  "ye_final": "siege", "julu_fortress": "siege", "guangzong_castle": "siege", "wancheng_night": "siege",
+  "dingjun_mountain": "mountain", "tongguan": "mountain", "bailang_snow": "mountain", "forest_ambush": "mountain"
+ },
+ "tips": [
+  "창병은 기병에 강하다. 기병의 돌격은 창병으로 막는다.",
+  "높은 곳에 선 궁병은 한 칸 더 멀리 쏜다.",
+  "행동하기 전이라면 Z 로 이동을 무를 수 있다.",
+  "I 를 누르면 적이 누구를 노리는지 보인다.",
+  "사기가 바닥난 부대는 흩어져 달아난다.",
+  "불은 바람 부는 쪽으로 번진다. 왼쪽 위 화살표를 살피자.",
+  "언덕이나 성벽 위의 적을 아래로 밀면 떨어져 더 다친다.",
+  "수군은 물을 건너 적선에 바로 오를 수 있다.",
+  "정비 화면의 전황 탭에서 적장의 특성을 미리 볼 수 있다.",
+  "장수마다 스킬 셋을 골라 낄 수 있다. 전투마다 바꿔 보자."
+ ]
+}

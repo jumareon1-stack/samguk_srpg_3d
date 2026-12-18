@@ -1,0 +1,4468 @@
+{
+ "_doc": "거록성 공략전: 옹성·외성·중성·내성·궁성의 다중 성곽 도시. 정면 성문 5개(옹성문→외성 남문→중성문→내성문→궁문)를 차례로 부숴야 하며, 성문 하나를 부술 때마다 제한 턴 +3. 성루 궁수탑(사거리 +1), 성 안→밖으로만 열리는 샛길, 훈련장·병영·서고·정무소·관청·민가·상가·객잔 등 시가전 구역.",
+ "name": "거록성 공략전",
+ "cols": 40,
+ "rows": 50,
+ "tile_size": 1.0,
+ "origin": [
+  0,
+  0,
+  0
+ ],
+ "backdrop": "grand_plains_mountains",
+ "objective": "궁성의 장각 격파 (성문을 부숴 길을 연다) / 제한 턴 초과·조조 퇴각 시 패배",
+ "rules": {
+  "turn_limit": 16,
+  "gate_bonus": 3
+ },
+ "camera": {
+  "focus": [
+   19,
+   44
+  ],
+  "zoom": 24
+ },
+ "field": {
+  "legend": {
+   "g": [
+    "grass",
+    0.0
+   ],
+   "F": [
+    "forest",
+    0.0
+   ],
+   "M": [
+    "mountain",
+    0.7
+   ],
+   "e": [
+    "road",
+    0.0
+   ],
+   "p": [
+    "plaza",
+    0.0
+   ],
+   "y": [
+    "sand",
+    0.0
+   ],
+   "m": [
+    "moat",
+    -0.3
+   ],
+   "c": [
+    "camp",
+    0.0
+   ],
+   "f": [
+    "field",
+    0.0
+   ],
+   "r": [
+    "road",
+    0.0
+   ]
+  },
+  "rows": [
+   "MMMMMMFFFFFFFFFFFFFFFFFFFFFFFFFFFFMMMMMM",
+   "MMMMMMFFFFFFFFFFFFFFFFFFFFFFFFFFFFMMMMMM",
+   "MMMMMMFFFFFFFFFFFFFFFFFFFFFFFFFFFFMMMMMM",
+   "FFmFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFmFF",
+   "FFmeeeeeeeeeeeeeeeeppeeeeeeeeeeeeeeeemFF",
+   "FFmeeeeeeeeeeeeeeeeppeeeeeeeeeeeeeeeemFF",
+   "FFmeeeeeeeeeeeeeeeeppeeeeeeeeeeeeeeeemFF",
+   "FFmeeeeeeeeeeeeeeeeppeeeeeeeeeeeeeeeemFF",
+   "FFmeeeeeeeeeeeeeeeeppeeeeeeeeeeeeeeeemFF",
+   "FFmeeeeeeeeeeeeeeeeppeeeeeeeeeeeeeeeemFF",
+   "FFmeeeeeeeeeeeeeeeeppeeeeeeeeeeeeeeeemFF",
+   "FFmeeeeeeeeeeeeeeeeppeeeeeeeeeeeeeeeemFF",
+   "FFmeeeeeeeeeeeeeeeeppeeeeeeeeeeeeeeeemFF",
+   "FFmeeeeeeppppppppppppppppppppppeeeeeemFF",
+   "FFmeeeeeeeeeeeeeeeeppeeeeeeeeeeeeeeeemFF",
+   "FFmeeeeeeeeeeeeeeeeppeeeeeeeeeeeeeeeemFF",
+   "FFmeeeeeeeeeeeeeeeeppeeeeeeeeeeeeeeeemFF",
+   "FFmeeeeeeeeeeeeeeeeppeeeeeeeeeeeeeeeemFF",
+   "FFmeeeeeeeeeeeeepppppppeeeeeeeeeeeeeemFF",
+   "FFmeeeeeeeeeeeeepppppppeeeeeeeeeeeeeemFF",
+   "FFmeeeeeeeeeeeeepppppppeeeeeeeeeeeeeemFF",
+   "FFmeppppppppppppppppppppppppppppppppemFF",
+   "FFmeeeeeeeeeeeeepppppppeeeeeeeeeeeeeemFF",
+   "FFmeyyyyeeeeeeeeeeeppeeeeeeeeeeeeeeeemFF",
+   "FFmeyyyyeeeeeeeeeeeppeeeeeeeeeeeeeeeemFF",
+   "FFmeyyyyeeeeeeeeeeeppeeeeeeeeeeeeeeeemFF",
+   "FFmeyyyyeeeeeeeeeeeppeeeeeeeeeeeeeeeemFF",
+   "FFmeyyyyeeeeeeeeeeeppeeeeeeeeeeeeeeeemFF",
+   "FFmeyyyyeeeeeeeeeeeppeeeeeeeeeeeeeeeemFF",
+   "FFmeyyyyeeeeeeeeeeeppeeeeeeeeeeeeeeeemFF",
+   "FFmeyyyyeeeeeeeeeeeppeeeeeeeeeeeeeeeemFF",
+   "FFmeeeeeeeeeeeeeeeeppeeeeeeeeeeeeeeeemFF",
+   "FFmeeeeeeeeeeeeeeeeppeeeeeeeeeeeeeeeemFF",
+   "FFmeeeeeeeeeeeeeeeeppeeeeeeeeeeeeeeeemFF",
+   "FFmeppppppppppppppppppppppppppppppppemFF",
+   "FFmeeeeeeeeeeeeeeeeppeeeeeeeeeeeeeeeemFF",
+   "FFmeeeeeeeeeeeeeeeeppeeeeeeeeeeeeeeeemFF",
+   "FFmeeeeeeeeeeeeeeeeppeeeeeeeeeeeeeeeemFF",
+   "FFmeeeeeeeeeeeeeeeeppeeeeeeeeeeeeeeeemFF",
+   "FFmgggggggggggggeeeeeeeggggggggggggggmFF",
+   "FFmgggggggggggggeeeeeeeggggggggggggggmFF",
+   "FFmgggggggggggggeeeeeeeggggggggggggggmFF",
+   "FFmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmFF",
+   "FFgcccccccccccccgggrrggffffffffffffffgFF",
+   "FFgcccccccccccccgggrrggffffffffffffffgFF",
+   "FFgcccccccccccccgggrrggffffffffffffffgFF",
+   "FFgcccccccccccccgggrrggffffffffffffffgFF",
+   "FFgcccccccccccccgggrrgggggggggggggggggFF",
+   "FFgcccccccccccccgggrrgggggggggggggggggFF",
+   "FFgcccccccccccccgggrrgggggggggggggggggFF"
+  ]
+ },
+ "structures": [
+  {
+   "kind": "wall_corner",
+   "cell": [
+    3,
+    4
+   ]
+  },
+  {
+   "kind": "wall_corner",
+   "cell": [
+    3,
+    38
+   ]
+  },
+  {
+   "kind": "wall",
+   "cell": [
+    4,
+    4
+   ]
+  },
+  {
+   "kind": "wall",
+   "cell": [
+    4,
+    38
+   ]
+  },
+  {
+   "kind": "wall",
+   "cell": [
+    5,
+    4
+   ]
+  },
+  {
+   "kind": "wall",
+   "cell": [
+    5,
+    38
+   ]
+  },
+  {
+   "kind": "wall",
+   "cell": [
+    6,
+    4
+   ]
+  },
+  {
+   "kind": "wall",
+   "cell": [
+    6,
+    38
+   ]
+  },
+  {
+   "kind": "wall",
+   "cell": [
+    7,
+    4
+   ]
+  },
+  {
+   "kind": "wall",
+   "cell": [
+    7,
+    38
+   ]
+  },
+  {
+   "kind": "wall",
+   "cell": [
+    8,
+    4
+   ]
+  },
+  {
+   "kind": "wall",
+   "cell": [
+    8,
+    38
+   ]
+  },
+  {
+   "kind": "wall",
+   "cell": [
+    9,
+    4
+   ]
+  },
+  {
+   "kind": "wall_half",
+   "cell": [
+    9,
+    38
+   ]
+  },
+  {
+   "kind": "wall",
+   "cell": [
+    10,
+    4
+   ]
+  },
+  {
+   "kind": "wall",
+   "cell": [
+    10,
+    38
+   ]
+  },
+  {
+   "kind": "wall",
+   "cell": [
+    11,
+    4
+   ]
+  },
+  {
+   "kind": "wall",
+   "cell": [
+    11,
+    38
+   ]
+  },
+  {
+   "kind": "wall",
+   "cell": [
+    12,
+    4
+   ]
+  },
+  {
+   "kind": "wall",
+   "cell": [
+    12,
+    38
+   ]
+  },
+  {
+   "kind": "wall",
+   "cell": [
+    13,
+    4
+   ]
+  },
+  {
+   "kind": "wall",
+   "cell": [
+    13,
+    38
+   ]
+  },
+  {
+   "kind": "wall",
+   "cell": [
+    14,
+    4
+   ]
+  },
+  {
+   "kind": "wall",
+   "cell": [
+    14,
+    38
+   ]
+  },
+  {
+   "kind": "wall",
+   "cell": [
+    15,
+    4
+   ]
+  },
+  {
+   "kind": "wall",
+   "cell": [
+    15,
+    38
+   ]
+  },
+  {
+   "kind": "wall",
+   "cell": [
+    16,
+    4
+   ]
+  },
+  {
+   "kind": "wall",
+   "cell": [
+    16,
+    38
+   ]
+  },
+  {
+   "kind": "wall",
+   "cell": [
+    17,
+    4
+   ]
+  },
+  {
+   "kind": "archer_tower",
+   "cell": [
+    17,
+    38
+   ]
+  },
+  {
+   "kind": "wall",
+   "cell": [
+    18,
+    4
+   ]
+  },
+  {
+   "kind": "wall",
+   "cell": [
+    18,
+    38
+   ]
+  },
+  {
+   "kind": "wall",
+   "cell": [
+    19,
+    4
+   ]
+  },
+  {
+   "kind": "gate2_closed",
+   "cell": [
+    19,
+    38
+   ],
+   "label": "외성 남문",
+   "hp": 200
+  },
+  {
+   "kind": "wall",
+   "cell": [
+    20,
+    4
+   ]
+  },
+  {
+   "kind": "wall",
+   "cell": [
+    21,
+    4
+   ]
+  },
+  {
+   "kind": "archer_tower",
+   "cell": [
+    21,
+    38
+   ]
+  },
+  {
+   "kind": "wall",
+   "cell": [
+    22,
+    4
+   ]
+  },
+  {
+   "kind": "wall",
+   "cell": [
+    22,
+    38
+   ]
+  },
+  {
+   "kind": "wall",
+   "cell": [
+    23,
+    4
+   ]
+  },
+  {
+   "kind": "wall",
+   "cell": [
+    23,
+    38
+   ]
+  },
+  {
+   "kind": "wall",
+   "cell": [
+    24,
+    4
+   ]
+  },
+  {
+   "kind": "wall",
+   "cell": [
+    24,
+    38
+   ]
+  },
+  {
+   "kind": "wall",
+   "cell": [
+    25,
+    4
+   ]
+  },
+  {
+   "kind": "wall",
+   "cell": [
+    25,
+    38
+   ]
+  },
+  {
+   "kind": "wall",
+   "cell": [
+    26,
+    4
+   ]
+  },
+  {
+   "kind": "wall",
+   "cell": [
+    26,
+    38
+   ]
+  },
+  {
+   "kind": "wall",
+   "cell": [
+    27,
+    4
+   ]
+  },
+  {
+   "kind": "wall",
+   "cell": [
+    27,
+    38
+   ]
+  },
+  {
+   "kind": "wall",
+   "cell": [
+    28,
+    4
+   ]
+  },
+  {
+   "kind": "wall",
+   "cell": [
+    28,
+    38
+   ]
+  },
+  {
+   "kind": "wall",
+   "cell": [
+    29,
+    4
+   ]
+  },
+  {
+   "kind": "wall_breach",
+   "cell": [
+    29,
+    38
+   ]
+  },
+  {
+   "kind": "wall",
+   "cell": [
+    30,
+    4
+   ]
+  },
+  {
+   "kind": "wall",
+   "cell": [
+    30,
+    38
+   ]
+  },
+  {
+   "kind": "wall",
+   "cell": [
+    31,
+    4
+   ]
+  },
+  {
+   "kind": "wall",
+   "cell": [
+    31,
+    38
+   ]
+  },
+  {
+   "kind": "wall",
+   "cell": [
+    32,
+    4
+   ]
+  },
+  {
+   "kind": "wall",
+   "cell": [
+    32,
+    38
+   ]
+  },
+  {
+   "kind": "wall",
+   "cell": [
+    33,
+    4
+   ]
+  },
+  {
+   "kind": "wall",
+   "cell": [
+    33,
+    38
+   ]
+  },
+  {
+   "kind": "wall",
+   "cell": [
+    34,
+    4
+   ]
+  },
+  {
+   "kind": "wall",
+   "cell": [
+    34,
+    38
+   ]
+  },
+  {
+   "kind": "wall",
+   "cell": [
+    35,
+    4
+   ]
+  },
+  {
+   "kind": "wall",
+   "cell": [
+    35,
+    38
+   ]
+  },
+  {
+   "kind": "wall_corner",
+   "cell": [
+    36,
+    4
+   ]
+  },
+  {
+   "kind": "wall_corner",
+   "cell": [
+    36,
+    38
+   ]
+  },
+  {
+   "kind": "wall",
+   "cell": [
+    3,
+    5
+   ],
+   "rot": 90
+  },
+  {
+   "kind": "wall",
+   "cell": [
+    36,
+    5
+   ],
+   "rot": 90
+  },
+  {
+   "kind": "wall",
+   "cell": [
+    3,
+    6
+   ],
+   "rot": 90
+  },
+  {
+   "kind": "wall",
+   "cell": [
+    36,
+    6
+   ],
+   "rot": 90
+  },
+  {
+   "kind": "wall",
+   "cell": [
+    3,
+    7
+   ],
+   "rot": 90
+  },
+  {
+   "kind": "wall",
+   "cell": [
+    36,
+    7
+   ],
+   "rot": 90
+  },
+  {
+   "kind": "wall",
+   "cell": [
+    3,
+    8
+   ],
+   "rot": 90
+  },
+  {
+   "kind": "wall",
+   "cell": [
+    36,
+    8
+   ],
+   "rot": 90
+  },
+  {
+   "kind": "wall",
+   "cell": [
+    3,
+    9
+   ],
+   "rot": 90
+  },
+  {
+   "kind": "wall",
+   "cell": [
+    36,
+    9
+   ],
+   "rot": 90
+  },
+  {
+   "kind": "wall",
+   "cell": [
+    3,
+    10
+   ],
+   "rot": 90
+  },
+  {
+   "kind": "wall",
+   "cell": [
+    36,
+    10
+   ],
+   "rot": 90
+  },
+  {
+   "kind": "wall",
+   "cell": [
+    3,
+    11
+   ],
+   "rot": 90
+  },
+  {
+   "kind": "wall",
+   "cell": [
+    36,
+    11
+   ],
+   "rot": 90
+  },
+  {
+   "kind": "wall",
+   "cell": [
+    3,
+    12
+   ],
+   "rot": 90
+  },
+  {
+   "kind": "postern",
+   "cell": [
+    36,
+    12
+   ],
+   "rot": 90,
+   "exit": "E"
+  },
+  {
+   "kind": "wall",
+   "cell": [
+    3,
+    13
+   ],
+   "rot": 90
+  },
+  {
+   "kind": "wall",
+   "cell": [
+    36,
+    13
+   ],
+   "rot": 90
+  },
+  {
+   "kind": "wall",
+   "cell": [
+    3,
+    14
+   ],
+   "rot": 90
+  },
+  {
+   "kind": "wall",
+   "cell": [
+    36,
+    14
+   ],
+   "rot": 90
+  },
+  {
+   "kind": "wall",
+   "cell": [
+    3,
+    15
+   ],
+   "rot": 90
+  },
+  {
+   "kind": "wall",
+   "cell": [
+    36,
+    15
+   ],
+   "rot": 90
+  },
+  {
+   "kind": "wall",
+   "cell": [
+    3,
+    16
+   ],
+   "rot": 90
+  },
+  {
+   "kind": "wall",
+   "cell": [
+    36,
+    16
+   ],
+   "rot": 90
+  },
+  {
+   "kind": "wall",
+   "cell": [
+    3,
+    17
+   ],
+   "rot": 90
+  },
+  {
+   "kind": "wall",
+   "cell": [
+    36,
+    17
+   ],
+   "rot": 90
+  },
+  {
+   "kind": "wall",
+   "cell": [
+    3,
+    18
+   ],
+   "rot": 90
+  },
+  {
+   "kind": "wall",
+   "cell": [
+    36,
+    18
+   ],
+   "rot": 90
+  },
+  {
+   "kind": "wall",
+   "cell": [
+    3,
+    19
+   ],
+   "rot": 90
+  },
+  {
+   "kind": "wall",
+   "cell": [
+    36,
+    19
+   ],
+   "rot": 90
+  },
+  {
+   "kind": "wall",
+   "cell": [
+    3,
+    20
+   ],
+   "rot": 90
+  },
+  {
+   "kind": "wall",
+   "cell": [
+    36,
+    20
+   ],
+   "rot": 90
+  },
+  {
+   "kind": "gate_closed",
+   "cell": [
+    3,
+    21
+   ],
+   "rot": 90,
+   "label": "외성 서문",
+   "hp": 140
+  },
+  {
+   "kind": "gate_closed",
+   "cell": [
+    36,
+    21
+   ],
+   "rot": 90,
+   "label": "외성 동문",
+   "hp": 140
+  },
+  {
+   "kind": "wall",
+   "cell": [
+    3,
+    22
+   ],
+   "rot": 90
+  },
+  {
+   "kind": "wall",
+   "cell": [
+    36,
+    22
+   ],
+   "rot": 90
+  },
+  {
+   "kind": "wall",
+   "cell": [
+    3,
+    23
+   ],
+   "rot": 90
+  },
+  {
+   "kind": "wall",
+   "cell": [
+    36,
+    23
+   ],
+   "rot": 90
+  },
+  {
+   "kind": "wall",
+   "cell": [
+    3,
+    24
+   ],
+   "rot": 90
+  },
+  {
+   "kind": "wall",
+   "cell": [
+    36,
+    24
+   ],
+   "rot": 90
+  },
+  {
+   "kind": "wall",
+   "cell": [
+    3,
+    25
+   ],
+   "rot": 90
+  },
+  {
+   "kind": "wall",
+   "cell": [
+    36,
+    25
+   ],
+   "rot": 90
+  },
+  {
+   "kind": "wall",
+   "cell": [
+    3,
+    26
+   ],
+   "rot": 90
+  },
+  {
+   "kind": "wall",
+   "cell": [
+    36,
+    26
+   ],
+   "rot": 90
+  },
+  {
+   "kind": "wall",
+   "cell": [
+    3,
+    27
+   ],
+   "rot": 90
+  },
+  {
+   "kind": "wall",
+   "cell": [
+    36,
+    27
+   ],
+   "rot": 90
+  },
+  {
+   "kind": "wall",
+   "cell": [
+    3,
+    28
+   ],
+   "rot": 90
+  },
+  {
+   "kind": "wall",
+   "cell": [
+    36,
+    28
+   ],
+   "rot": 90
+  },
+  {
+   "kind": "wall",
+   "cell": [
+    3,
+    29
+   ],
+   "rot": 90
+  },
+  {
+   "kind": "wall",
+   "cell": [
+    36,
+    29
+   ],
+   "rot": 90
+  },
+  {
+   "kind": "postern",
+   "cell": [
+    3,
+    30
+   ],
+   "rot": 90,
+   "exit": "W"
+  },
+  {
+   "kind": "wall",
+   "cell": [
+    36,
+    30
+   ],
+   "rot": 90
+  },
+  {
+   "kind": "wall",
+   "cell": [
+    3,
+    31
+   ],
+   "rot": 90
+  },
+  {
+   "kind": "wall",
+   "cell": [
+    36,
+    31
+   ],
+   "rot": 90
+  },
+  {
+   "kind": "wall",
+   "cell": [
+    3,
+    32
+   ],
+   "rot": 90
+  },
+  {
+   "kind": "wall",
+   "cell": [
+    36,
+    32
+   ],
+   "rot": 90
+  },
+  {
+   "kind": "wall",
+   "cell": [
+    3,
+    33
+   ],
+   "rot": 90
+  },
+  {
+   "kind": "wall",
+   "cell": [
+    36,
+    33
+   ],
+   "rot": 90
+  },
+  {
+   "kind": "wall",
+   "cell": [
+    3,
+    34
+   ],
+   "rot": 90
+  },
+  {
+   "kind": "wall",
+   "cell": [
+    36,
+    34
+   ],
+   "rot": 90
+  },
+  {
+   "kind": "wall",
+   "cell": [
+    3,
+    35
+   ],
+   "rot": 90
+  },
+  {
+   "kind": "wall",
+   "cell": [
+    36,
+    35
+   ],
+   "rot": 90
+  },
+  {
+   "kind": "wall",
+   "cell": [
+    3,
+    36
+   ],
+   "rot": 90
+  },
+  {
+   "kind": "wall",
+   "cell": [
+    36,
+    36
+   ],
+   "rot": 90
+  },
+  {
+   "kind": "wall",
+   "cell": [
+    3,
+    37
+   ],
+   "rot": 90
+  },
+  {
+   "kind": "wall",
+   "cell": [
+    36,
+    37
+   ],
+   "rot": 90
+  },
+  {
+   "kind": "wall_corner",
+   "cell": [
+    16,
+    41
+   ]
+  },
+  {
+   "kind": "wall",
+   "cell": [
+    17,
+    41
+   ]
+  },
+  {
+   "kind": "wall",
+   "cell": [
+    18,
+    41
+   ]
+  },
+  {
+   "kind": "gate2_closed",
+   "cell": [
+    19,
+    41
+   ],
+   "label": "옹성문",
+   "hp": 160
+  },
+  {
+   "kind": "wall",
+   "cell": [
+    21,
+    41
+   ]
+  },
+  {
+   "kind": "wall_corner",
+   "cell": [
+    22,
+    41
+   ]
+  },
+  {
+   "kind": "wall",
+   "cell": [
+    16,
+    39
+   ],
+   "rot": 90
+  },
+  {
+   "kind": "wall",
+   "cell": [
+    22,
+    39
+   ],
+   "rot": 90
+  },
+  {
+   "kind": "wall",
+   "cell": [
+    16,
+    40
+   ],
+   "rot": 90
+  },
+  {
+   "kind": "wall",
+   "cell": [
+    22,
+    40
+   ],
+   "rot": 90
+  },
+  {
+   "kind": "wall_corner",
+   "cell": [
+    8,
+    10
+   ]
+  },
+  {
+   "kind": "wall_corner",
+   "cell": [
+    8,
+    31
+   ]
+  },
+  {
+   "kind": "wall",
+   "cell": [
+    9,
+    10
+   ]
+  },
+  {
+   "kind": "wall",
+   "cell": [
+    9,
+    31
+   ]
+  },
+  {
+   "kind": "wall",
+   "cell": [
+    10,
+    10
+   ]
+  },
+  {
+   "kind": "wall",
+   "cell": [
+    10,
+    31
+   ]
+  },
+  {
+   "kind": "wall",
+   "cell": [
+    11,
+    10
+   ]
+  },
+  {
+   "kind": "wall",
+   "cell": [
+    11,
+    31
+   ]
+  },
+  {
+   "kind": "wall",
+   "cell": [
+    12,
+    10
+   ]
+  },
+  {
+   "kind": "wall",
+   "cell": [
+    12,
+    31
+   ]
+  },
+  {
+   "kind": "wall",
+   "cell": [
+    13,
+    10
+   ]
+  },
+  {
+   "kind": "wall",
+   "cell": [
+    13,
+    31
+   ]
+  },
+  {
+   "kind": "wall_half",
+   "cell": [
+    14,
+    10
+   ]
+  },
+  {
+   "kind": "wall",
+   "cell": [
+    14,
+    31
+   ]
+  },
+  {
+   "kind": "wall",
+   "cell": [
+    15,
+    10
+   ]
+  },
+  {
+   "kind": "wall",
+   "cell": [
+    15,
+    31
+   ]
+  },
+  {
+   "kind": "wall",
+   "cell": [
+    16,
+    10
+   ]
+  },
+  {
+   "kind": "wall",
+   "cell": [
+    16,
+    31
+   ]
+  },
+  {
+   "kind": "wall",
+   "cell": [
+    17,
+    10
+   ]
+  },
+  {
+   "kind": "archer_tower",
+   "cell": [
+    17,
+    31
+   ]
+  },
+  {
+   "kind": "wall",
+   "cell": [
+    18,
+    10
+   ]
+  },
+  {
+   "kind": "wall",
+   "cell": [
+    18,
+    31
+   ]
+  },
+  {
+   "kind": "wall",
+   "cell": [
+    19,
+    10
+   ]
+  },
+  {
+   "kind": "gate2_closed",
+   "cell": [
+    19,
+    31
+   ],
+   "label": "중성문",
+   "hp": 220
+  },
+  {
+   "kind": "wall",
+   "cell": [
+    20,
+    10
+   ]
+  },
+  {
+   "kind": "wall",
+   "cell": [
+    21,
+    10
+   ]
+  },
+  {
+   "kind": "archer_tower",
+   "cell": [
+    21,
+    31
+   ]
+  },
+  {
+   "kind": "wall",
+   "cell": [
+    22,
+    10
+   ]
+  },
+  {
+   "kind": "wall",
+   "cell": [
+    22,
+    31
+   ]
+  },
+  {
+   "kind": "wall",
+   "cell": [
+    23,
+    10
+   ]
+  },
+  {
+   "kind": "wall",
+   "cell": [
+    23,
+    31
+   ]
+  },
+  {
+   "kind": "wall",
+   "cell": [
+    24,
+    10
+   ]
+  },
+  {
+   "kind": "wall",
+   "cell": [
+    24,
+    31
+   ]
+  },
+  {
+   "kind": "wall",
+   "cell": [
+    25,
+    10
+   ]
+  },
+  {
+   "kind": "wall",
+   "cell": [
+    25,
+    31
+   ]
+  },
+  {
+   "kind": "wall",
+   "cell": [
+    26,
+    10
+   ]
+  },
+  {
+   "kind": "wall",
+   "cell": [
+    26,
+    31
+   ]
+  },
+  {
+   "kind": "wall",
+   "cell": [
+    27,
+    10
+   ]
+  },
+  {
+   "kind": "wall",
+   "cell": [
+    27,
+    31
+   ]
+  },
+  {
+   "kind": "wall",
+   "cell": [
+    28,
+    10
+   ]
+  },
+  {
+   "kind": "wall",
+   "cell": [
+    28,
+    31
+   ]
+  },
+  {
+   "kind": "wall",
+   "cell": [
+    29,
+    10
+   ]
+  },
+  {
+   "kind": "wall",
+   "cell": [
+    29,
+    31
+   ]
+  },
+  {
+   "kind": "wall",
+   "cell": [
+    30,
+    10
+   ]
+  },
+  {
+   "kind": "wall",
+   "cell": [
+    30,
+    31
+   ]
+  },
+  {
+   "kind": "wall_corner",
+   "cell": [
+    31,
+    10
+   ]
+  },
+  {
+   "kind": "wall_corner",
+   "cell": [
+    31,
+    31
+   ]
+  },
+  {
+   "kind": "wall",
+   "cell": [
+    8,
+    11
+   ],
+   "rot": 90
+  },
+  {
+   "kind": "wall",
+   "cell": [
+    31,
+    11
+   ],
+   "rot": 90
+  },
+  {
+   "kind": "wall",
+   "cell": [
+    8,
+    12
+   ],
+   "rot": 90
+  },
+  {
+   "kind": "wall",
+   "cell": [
+    31,
+    12
+   ],
+   "rot": 90
+  },
+  {
+   "kind": "wall",
+   "cell": [
+    8,
+    13
+   ],
+   "rot": 90
+  },
+  {
+   "kind": "wall",
+   "cell": [
+    31,
+    13
+   ],
+   "rot": 90
+  },
+  {
+   "kind": "wall",
+   "cell": [
+    8,
+    14
+   ],
+   "rot": 90
+  },
+  {
+   "kind": "wall",
+   "cell": [
+    31,
+    14
+   ],
+   "rot": 90
+  },
+  {
+   "kind": "wall",
+   "cell": [
+    8,
+    15
+   ],
+   "rot": 90
+  },
+  {
+   "kind": "wall",
+   "cell": [
+    31,
+    15
+   ],
+   "rot": 90
+  },
+  {
+   "kind": "wall",
+   "cell": [
+    8,
+    16
+   ],
+   "rot": 90
+  },
+  {
+   "kind": "postern",
+   "cell": [
+    31,
+    16
+   ],
+   "rot": 90,
+   "exit": "E"
+  },
+  {
+   "kind": "wall",
+   "cell": [
+    8,
+    17
+   ],
+   "rot": 90
+  },
+  {
+   "kind": "wall",
+   "cell": [
+    31,
+    17
+   ],
+   "rot": 90
+  },
+  {
+   "kind": "wall",
+   "cell": [
+    8,
+    18
+   ],
+   "rot": 90
+  },
+  {
+   "kind": "wall",
+   "cell": [
+    31,
+    18
+   ],
+   "rot": 90
+  },
+  {
+   "kind": "wall_breach",
+   "cell": [
+    8,
+    19
+   ],
+   "rot": 90
+  },
+  {
+   "kind": "wall",
+   "cell": [
+    31,
+    19
+   ],
+   "rot": 90
+  },
+  {
+   "kind": "wall",
+   "cell": [
+    8,
+    20
+   ],
+   "rot": 90
+  },
+  {
+   "kind": "wall",
+   "cell": [
+    31,
+    20
+   ],
+   "rot": 90
+  },
+  {
+   "kind": "wall",
+   "cell": [
+    8,
+    21
+   ],
+   "rot": 90
+  },
+  {
+   "kind": "wall",
+   "cell": [
+    31,
+    21
+   ],
+   "rot": 90
+  },
+  {
+   "kind": "wall",
+   "cell": [
+    8,
+    22
+   ],
+   "rot": 90
+  },
+  {
+   "kind": "wall",
+   "cell": [
+    31,
+    22
+   ],
+   "rot": 90
+  },
+  {
+   "kind": "wall",
+   "cell": [
+    8,
+    23
+   ],
+   "rot": 90
+  },
+  {
+   "kind": "wall",
+   "cell": [
+    31,
+    23
+   ],
+   "rot": 90
+  },
+  {
+   "kind": "wall",
+   "cell": [
+    8,
+    24
+   ],
+   "rot": 90
+  },
+  {
+   "kind": "wall",
+   "cell": [
+    31,
+    24
+   ],
+   "rot": 90
+  },
+  {
+   "kind": "wall",
+   "cell": [
+    8,
+    25
+   ],
+   "rot": 90
+  },
+  {
+   "kind": "wall",
+   "cell": [
+    31,
+    25
+   ],
+   "rot": 90
+  },
+  {
+   "kind": "postern",
+   "cell": [
+    8,
+    26
+   ],
+   "rot": 90,
+   "exit": "W"
+  },
+  {
+   "kind": "wall",
+   "cell": [
+    31,
+    26
+   ],
+   "rot": 90
+  },
+  {
+   "kind": "wall",
+   "cell": [
+    8,
+    27
+   ],
+   "rot": 90
+  },
+  {
+   "kind": "wall",
+   "cell": [
+    31,
+    27
+   ],
+   "rot": 90
+  },
+  {
+   "kind": "wall",
+   "cell": [
+    8,
+    28
+   ],
+   "rot": 90
+  },
+  {
+   "kind": "wall",
+   "cell": [
+    31,
+    28
+   ],
+   "rot": 90
+  },
+  {
+   "kind": "wall",
+   "cell": [
+    8,
+    29
+   ],
+   "rot": 90
+  },
+  {
+   "kind": "wall",
+   "cell": [
+    31,
+    29
+   ],
+   "rot": 90
+  },
+  {
+   "kind": "wall",
+   "cell": [
+    8,
+    30
+   ],
+   "rot": 90
+  },
+  {
+   "kind": "wall",
+   "cell": [
+    31,
+    30
+   ],
+   "rot": 90
+  },
+  {
+   "kind": "wall_corner",
+   "cell": [
+    12,
+    15
+   ]
+  },
+  {
+   "kind": "wall_corner",
+   "cell": [
+    12,
+    27
+   ]
+  },
+  {
+   "kind": "wall",
+   "cell": [
+    13,
+    15
+   ]
+  },
+  {
+   "kind": "wall",
+   "cell": [
+    13,
+    27
+   ]
+  },
+  {
+   "kind": "wall",
+   "cell": [
+    14,
+    15
+   ]
+  },
+  {
+   "kind": "wall",
+   "cell": [
+    14,
+    27
+   ]
+  },
+  {
+   "kind": "wall",
+   "cell": [
+    15,
+    15
+   ]
+  },
+  {
+   "kind": "wall",
+   "cell": [
+    15,
+    27
+   ]
+  },
+  {
+   "kind": "wall",
+   "cell": [
+    16,
+    15
+   ]
+  },
+  {
+   "kind": "wall",
+   "cell": [
+    16,
+    27
+   ]
+  },
+  {
+   "kind": "wall",
+   "cell": [
+    17,
+    15
+   ]
+  },
+  {
+   "kind": "archer_tower",
+   "cell": [
+    17,
+    27
+   ]
+  },
+  {
+   "kind": "wall",
+   "cell": [
+    18,
+    15
+   ]
+  },
+  {
+   "kind": "wall",
+   "cell": [
+    18,
+    27
+   ]
+  },
+  {
+   "kind": "wall",
+   "cell": [
+    19,
+    15
+   ]
+  },
+  {
+   "kind": "gate2_closed",
+   "cell": [
+    19,
+    27
+   ],
+   "label": "내성문",
+   "hp": 240
+  },
+  {
+   "kind": "wall",
+   "cell": [
+    20,
+    15
+   ]
+  },
+  {
+   "kind": "wall",
+   "cell": [
+    21,
+    15
+   ]
+  },
+  {
+   "kind": "archer_tower",
+   "cell": [
+    21,
+    27
+   ]
+  },
+  {
+   "kind": "wall",
+   "cell": [
+    22,
+    15
+   ]
+  },
+  {
+   "kind": "wall",
+   "cell": [
+    22,
+    27
+   ]
+  },
+  {
+   "kind": "wall",
+   "cell": [
+    23,
+    15
+   ]
+  },
+  {
+   "kind": "wall",
+   "cell": [
+    23,
+    27
+   ]
+  },
+  {
+   "kind": "wall",
+   "cell": [
+    24,
+    15
+   ]
+  },
+  {
+   "kind": "wall",
+   "cell": [
+    24,
+    27
+   ]
+  },
+  {
+   "kind": "wall",
+   "cell": [
+    25,
+    15
+   ]
+  },
+  {
+   "kind": "wall",
+   "cell": [
+    25,
+    27
+   ]
+  },
+  {
+   "kind": "wall",
+   "cell": [
+    26,
+    15
+   ]
+  },
+  {
+   "kind": "wall",
+   "cell": [
+    26,
+    27
+   ]
+  },
+  {
+   "kind": "wall_corner",
+   "cell": [
+    27,
+    15
+   ]
+  },
+  {
+   "kind": "wall_corner",
+   "cell": [
+    27,
+    27
+   ]
+  },
+  {
+   "kind": "wall",
+   "cell": [
+    12,
+    16
+   ],
+   "rot": 90
+  },
+  {
+   "kind": "wall",
+   "cell": [
+    27,
+    16
+   ],
+   "rot": 90
+  },
+  {
+   "kind": "wall",
+   "cell": [
+    12,
+    17
+   ],
+   "rot": 90
+  },
+  {
+   "kind": "wall",
+   "cell": [
+    27,
+    17
+   ],
+   "rot": 90
+  },
+  {
+   "kind": "wall",
+   "cell": [
+    12,
+    18
+   ],
+   "rot": 90
+  },
+  {
+   "kind": "wall",
+   "cell": [
+    27,
+    18
+   ],
+   "rot": 90
+  },
+  {
+   "kind": "wall",
+   "cell": [
+    12,
+    19
+   ],
+   "rot": 90
+  },
+  {
+   "kind": "wall",
+   "cell": [
+    27,
+    19
+   ],
+   "rot": 90
+  },
+  {
+   "kind": "wall",
+   "cell": [
+    12,
+    20
+   ],
+   "rot": 90
+  },
+  {
+   "kind": "wall",
+   "cell": [
+    27,
+    20
+   ],
+   "rot": 90
+  },
+  {
+   "kind": "gate_closed",
+   "cell": [
+    12,
+    21
+   ],
+   "rot": 90,
+   "label": "내성 서문",
+   "hp": 170
+  },
+  {
+   "kind": "wall",
+   "cell": [
+    27,
+    21
+   ],
+   "rot": 90
+  },
+  {
+   "kind": "wall",
+   "cell": [
+    12,
+    22
+   ],
+   "rot": 90
+  },
+  {
+   "kind": "wall",
+   "cell": [
+    27,
+    22
+   ],
+   "rot": 90
+  },
+  {
+   "kind": "wall",
+   "cell": [
+    12,
+    23
+   ],
+   "rot": 90
+  },
+  {
+   "kind": "wall_half",
+   "cell": [
+    27,
+    23
+   ],
+   "rot": 90
+  },
+  {
+   "kind": "wall",
+   "cell": [
+    12,
+    24
+   ],
+   "rot": 90
+  },
+  {
+   "kind": "wall",
+   "cell": [
+    27,
+    24
+   ],
+   "rot": 90
+  },
+  {
+   "kind": "wall",
+   "cell": [
+    12,
+    25
+   ],
+   "rot": 90
+  },
+  {
+   "kind": "wall",
+   "cell": [
+    27,
+    25
+   ],
+   "rot": 90
+  },
+  {
+   "kind": "wall",
+   "cell": [
+    12,
+    26
+   ],
+   "rot": 90
+  },
+  {
+   "kind": "wall",
+   "cell": [
+    27,
+    26
+   ],
+   "rot": 90
+  },
+  {
+   "kind": "wall_corner",
+   "cell": [
+    15,
+    17
+   ]
+  },
+  {
+   "kind": "wall_corner",
+   "cell": [
+    15,
+    24
+   ]
+  },
+  {
+   "kind": "wall",
+   "cell": [
+    16,
+    17
+   ]
+  },
+  {
+   "kind": "wall",
+   "cell": [
+    16,
+    24
+   ]
+  },
+  {
+   "kind": "wall",
+   "cell": [
+    17,
+    17
+   ]
+  },
+  {
+   "kind": "wall",
+   "cell": [
+    17,
+    24
+   ]
+  },
+  {
+   "kind": "wall",
+   "cell": [
+    18,
+    17
+   ]
+  },
+  {
+   "kind": "wall",
+   "cell": [
+    18,
+    24
+   ]
+  },
+  {
+   "kind": "wall",
+   "cell": [
+    19,
+    17
+   ]
+  },
+  {
+   "kind": "gate2_closed",
+   "cell": [
+    19,
+    24
+   ],
+   "label": "궁문",
+   "hp": 260
+  },
+  {
+   "kind": "wall",
+   "cell": [
+    20,
+    17
+   ]
+  },
+  {
+   "kind": "wall",
+   "cell": [
+    21,
+    17
+   ]
+  },
+  {
+   "kind": "wall",
+   "cell": [
+    21,
+    24
+   ]
+  },
+  {
+   "kind": "wall",
+   "cell": [
+    22,
+    17
+   ]
+  },
+  {
+   "kind": "wall",
+   "cell": [
+    22,
+    24
+   ]
+  },
+  {
+   "kind": "wall",
+   "cell": [
+    23,
+    17
+   ]
+  },
+  {
+   "kind": "wall",
+   "cell": [
+    23,
+    24
+   ]
+  },
+  {
+   "kind": "wall_corner",
+   "cell": [
+    24,
+    17
+   ]
+  },
+  {
+   "kind": "wall_corner",
+   "cell": [
+    24,
+    24
+   ]
+  },
+  {
+   "kind": "wall",
+   "cell": [
+    15,
+    18
+   ],
+   "rot": 90
+  },
+  {
+   "kind": "wall",
+   "cell": [
+    24,
+    18
+   ],
+   "rot": 90
+  },
+  {
+   "kind": "wall",
+   "cell": [
+    15,
+    19
+   ],
+   "rot": 90
+  },
+  {
+   "kind": "wall",
+   "cell": [
+    24,
+    19
+   ],
+   "rot": 90
+  },
+  {
+   "kind": "wall",
+   "cell": [
+    15,
+    20
+   ],
+   "rot": 90
+  },
+  {
+   "kind": "wall",
+   "cell": [
+    24,
+    20
+   ],
+   "rot": 90
+  },
+  {
+   "kind": "wall",
+   "cell": [
+    15,
+    21
+   ],
+   "rot": 90
+  },
+  {
+   "kind": "wall",
+   "cell": [
+    24,
+    21
+   ],
+   "rot": 90
+  },
+  {
+   "kind": "wall",
+   "cell": [
+    15,
+    22
+   ],
+   "rot": 90
+  },
+  {
+   "kind": "wall",
+   "cell": [
+    24,
+    22
+   ],
+   "rot": 90
+  },
+  {
+   "kind": "wall",
+   "cell": [
+    15,
+    23
+   ],
+   "rot": 90
+  },
+  {
+   "kind": "wall",
+   "cell": [
+    24,
+    23
+   ],
+   "rot": 90
+  },
+  {
+   "kind": "bridge",
+   "cell": [
+    19,
+    42
+   ],
+   "rot": 90
+  },
+  {
+   "kind": "bridge",
+   "cell": [
+    20,
+    42
+   ],
+   "rot": 90
+  },
+  {
+   "kind": "bridge",
+   "cell": [
+    2,
+    21
+   ]
+  },
+  {
+   "kind": "bridge",
+   "cell": [
+    37,
+    21
+   ]
+  },
+  {
+   "kind": "stairs",
+   "cell": [
+    16,
+    37
+   ],
+   "rot": 180
+  },
+  {
+   "kind": "stairs",
+   "cell": [
+    16,
+    30
+   ],
+   "rot": 180
+  },
+  {
+   "kind": "stairs",
+   "cell": [
+    16,
+    26
+   ],
+   "rot": 180
+  },
+  {
+   "kind": "stairs",
+   "cell": [
+    22,
+    37
+   ],
+   "rot": 180
+  },
+  {
+   "kind": "stairs",
+   "cell": [
+    22,
+    30
+   ],
+   "rot": 180
+  },
+  {
+   "kind": "stairs",
+   "cell": [
+    22,
+    26
+   ],
+   "rot": 180
+  },
+  {
+   "kind": "stairs",
+   "cell": [
+    10,
+    5
+   ],
+   "rot": 0
+  },
+  {
+   "kind": "stairs",
+   "cell": [
+    28,
+    5
+   ],
+   "rot": 0
+  },
+  {
+   "kind": "stairs",
+   "cell": [
+    4,
+    10
+   ],
+   "rot": 90
+  },
+  {
+   "kind": "stairs",
+   "cell": [
+    35,
+    30
+   ],
+   "rot": -90
+  },
+  {
+   "kind": "stairs",
+   "cell": [
+    12,
+    11
+   ],
+   "rot": 0
+  },
+  {
+   "kind": "stairs",
+   "cell": [
+    25,
+    11
+   ],
+   "rot": 0
+  },
+  {
+   "kind": "stairs",
+   "cell": [
+    9,
+    21
+   ],
+   "rot": 90
+  },
+  {
+   "kind": "stairs",
+   "cell": [
+    30,
+    21
+   ],
+   "rot": -90
+  },
+  {
+   "kind": "stairs",
+   "cell": [
+    16,
+    16
+   ],
+   "rot": 0
+  },
+  {
+   "kind": "stairs",
+   "cell": [
+    23,
+    16
+   ],
+   "rot": 0
+  },
+  {
+   "kind": "stairs",
+   "cell": [
+    13,
+    23
+   ],
+   "rot": 90
+  },
+  {
+   "kind": "stairs",
+   "cell": [
+    26,
+    21
+   ],
+   "rot": -90
+  },
+  {
+   "kind": "stairs",
+   "cell": [
+    16,
+    23
+   ],
+   "rot": 180
+  },
+  {
+   "kind": "stairs",
+   "cell": [
+    22,
+    23
+   ],
+   "rot": 180
+  },
+  {
+   "kind": "bridge",
+   "cell": [
+    9,
+    42
+   ],
+   "rot": 90
+  },
+  {
+   "kind": "bridge",
+   "cell": [
+    29,
+    42
+   ],
+   "rot": 90
+  },
+  {
+   "kind": "ladder_assault",
+   "cell": [
+    12,
+    39
+   ]
+  },
+  {
+   "kind": "palace",
+   "cell": [
+    18,
+    18
+   ]
+  },
+  {
+   "kind": "lantern",
+   "cell": [
+    17,
+    21
+   ]
+  },
+  {
+   "kind": "lantern",
+   "cell": [
+    21,
+    21
+   ]
+  },
+  {
+   "kind": "lantern",
+   "cell": [
+    17,
+    23
+   ]
+  },
+  {
+   "kind": "lantern",
+   "cell": [
+    21,
+    23
+   ]
+  },
+  {
+   "kind": "paifang",
+   "cell": [
+    19,
+    22
+   ]
+  },
+  {
+   "kind": "pagoda",
+   "cell": [
+    16,
+    18
+   ]
+  },
+  {
+   "kind": "pagoda",
+   "cell": [
+    23,
+    18
+   ]
+  },
+  {
+   "kind": "pavilion",
+   "cell": [
+    22,
+    22
+   ]
+  },
+  {
+   "kind": "well",
+   "cell": [
+    16,
+    22
+   ]
+  },
+  {
+   "kind": "office",
+   "cell": [
+    13,
+    16
+   ]
+  },
+  {
+   "kind": "office",
+   "cell": [
+    13,
+    18
+   ]
+  },
+  {
+   "kind": "office",
+   "cell": [
+    26,
+    16
+   ]
+  },
+  {
+   "kind": "office",
+   "cell": [
+    26,
+    18
+   ]
+  },
+  {
+   "kind": "library",
+   "cell": [
+    13,
+    24
+   ]
+  },
+  {
+   "kind": "library",
+   "cell": [
+    26,
+    24
+   ]
+  },
+  {
+   "kind": "stele",
+   "cell": [
+    17,
+    25
+   ]
+  },
+  {
+   "kind": "stele",
+   "cell": [
+    21,
+    25
+   ]
+  },
+  {
+   "kind": "shrine",
+   "cell": [
+    14,
+    26
+   ]
+  },
+  {
+   "kind": "granary",
+   "cell": [
+    25,
+    26
+   ]
+  },
+  {
+   "kind": "lantern",
+   "cell": [
+    18,
+    26
+   ]
+  },
+  {
+   "kind": "lantern",
+   "cell": [
+    20,
+    26
+   ]
+  },
+  {
+   "kind": "govt_hall",
+   "cell": [
+    10,
+    11
+   ]
+  },
+  {
+   "kind": "govt_hall",
+   "cell": [
+    27,
+    11
+   ]
+  },
+  {
+   "kind": "office",
+   "cell": [
+    14,
+    11
+   ]
+  },
+  {
+   "kind": "office",
+   "cell": [
+    24,
+    11
+   ]
+  },
+  {
+   "kind": "library",
+   "cell": [
+    16,
+    12
+   ]
+  },
+  {
+   "kind": "library",
+   "cell": [
+    22,
+    12
+   ]
+  },
+  {
+   "kind": "paifang",
+   "cell": [
+    19,
+    14
+   ]
+  },
+  {
+   "kind": "barracks",
+   "cell": [
+    9,
+    16
+   ],
+   "rot": 90
+  },
+  {
+   "kind": "barracks",
+   "cell": [
+    29,
+    18
+   ],
+   "rot": 90
+  },
+  {
+   "kind": "supplies",
+   "cell": [
+    10,
+    23
+   ]
+  },
+  {
+   "kind": "supplies",
+   "cell": [
+    29,
+    24
+   ]
+  },
+  {
+   "kind": "war_drum",
+   "cell": [
+    10,
+    28
+   ]
+  },
+  {
+   "kind": "granary",
+   "cell": [
+    29,
+    28
+   ]
+  },
+  {
+   "kind": "shophouse",
+   "cell": [
+    14,
+    29
+   ]
+  },
+  {
+   "kind": "inn",
+   "cell": [
+    24,
+    29
+   ]
+  },
+  {
+   "kind": "minga",
+   "cell": [
+    11,
+    29
+   ]
+  },
+  {
+   "kind": "minga",
+   "cell": [
+    27,
+    29
+   ]
+  },
+  {
+   "kind": "barricade",
+   "cell": [
+    18,
+    29
+   ]
+  },
+  {
+   "kind": "barricade",
+   "cell": [
+    20,
+    29
+   ]
+  },
+  {
+   "kind": "granary",
+   "cell": [
+    6,
+    6
+   ]
+  },
+  {
+   "kind": "granary",
+   "cell": [
+    8,
+    6
+   ]
+  },
+  {
+   "kind": "granary",
+   "cell": [
+    10,
+    6
+   ]
+  },
+  {
+   "kind": "supplies",
+   "cell": [
+    13,
+    6
+   ]
+  },
+  {
+   "kind": "supply_cart",
+   "cell": [
+    15,
+    7
+   ]
+  },
+  {
+   "kind": "beacon_tower",
+   "cell": [
+    33,
+    6
+   ]
+  },
+  {
+   "kind": "horse_rail",
+   "cell": [
+    24,
+    7
+   ]
+  },
+  {
+   "kind": "barracks",
+   "cell": [
+    27,
+    6
+   ]
+  },
+  {
+   "kind": "weapon_rack",
+   "cell": [
+    30,
+    7
+   ]
+  },
+  {
+   "kind": "training_dummy",
+   "cell": [
+    5,
+    24
+   ]
+  },
+  {
+   "kind": "training_dummy",
+   "cell": [
+    5,
+    26
+   ]
+  },
+  {
+   "kind": "training_dummy",
+   "cell": [
+    6,
+    28
+   ]
+  },
+  {
+   "kind": "archery_target",
+   "cell": [
+    4,
+    23
+   ]
+  },
+  {
+   "kind": "archery_target",
+   "cell": [
+    4,
+    25
+   ]
+  },
+  {
+   "kind": "weapon_rack",
+   "cell": [
+    7,
+    24
+   ]
+  },
+  {
+   "kind": "barracks",
+   "cell": [
+    4,
+    14
+   ],
+   "rot": 90
+  },
+  {
+   "kind": "horse_rail",
+   "cell": [
+    6,
+    18
+   ]
+  },
+  {
+   "kind": "war_drum",
+   "cell": [
+    7,
+    29
+   ]
+  },
+  {
+   "kind": "minga",
+   "cell": [
+    33,
+    9
+   ]
+  },
+  {
+   "kind": "minga",
+   "cell": [
+    35,
+    9
+   ]
+  },
+  {
+   "kind": "minga",
+   "cell": [
+    33,
+    15
+   ]
+  },
+  {
+   "kind": "minga",
+   "cell": [
+    35,
+    17
+   ]
+  },
+  {
+   "kind": "minga",
+   "cell": [
+    33,
+    24
+   ]
+  },
+  {
+   "kind": "minga",
+   "cell": [
+    35,
+    26
+   ]
+  },
+  {
+   "kind": "minga",
+   "cell": [
+    33,
+    28
+   ]
+  },
+  {
+   "kind": "well",
+   "cell": [
+    34,
+    19
+   ]
+  },
+  {
+   "kind": "shrine",
+   "cell": [
+    35,
+    23
+   ]
+  },
+  {
+   "kind": "hut_thatch",
+   "cell": [
+    35,
+    31
+   ]
+  },
+  {
+   "kind": "scarecrow",
+   "cell": [
+    34,
+    30
+   ]
+  },
+  {
+   "kind": "shophouse",
+   "cell": [
+    5,
+    33
+   ]
+  },
+  {
+   "kind": "minga",
+   "cell": [
+    7,
+    33
+   ]
+  },
+  {
+   "kind": "inn",
+   "cell": [
+    9,
+    33
+   ]
+  },
+  {
+   "kind": "house",
+   "cell": [
+    11,
+    33
+   ]
+  },
+  {
+   "kind": "shophouse",
+   "cell": [
+    13,
+    33
+   ]
+  },
+  {
+   "kind": "market_stall",
+   "cell": [
+    15,
+    33
+   ]
+  },
+  {
+   "kind": "market_stall",
+   "cell": [
+    23,
+    33
+   ]
+  },
+  {
+   "kind": "shophouse",
+   "cell": [
+    25,
+    33
+   ]
+  },
+  {
+   "kind": "house_burning",
+   "cell": [
+    27,
+    33
+   ]
+  },
+  {
+   "kind": "inn",
+   "cell": [
+    29,
+    33
+   ]
+  },
+  {
+   "kind": "minga",
+   "cell": [
+    31,
+    33
+   ]
+  },
+  {
+   "kind": "shophouse",
+   "cell": [
+    33,
+    33
+   ]
+  },
+  {
+   "kind": "minga",
+   "cell": [
+    5,
+    36
+   ]
+  },
+  {
+   "kind": "house",
+   "cell": [
+    8,
+    36
+   ]
+  },
+  {
+   "kind": "shophouse",
+   "cell": [
+    11,
+    36
+   ]
+  },
+  {
+   "kind": "house_burning",
+   "cell": [
+    14,
+    36
+   ]
+  },
+  {
+   "kind": "minga",
+   "cell": [
+    24,
+    36
+   ]
+  },
+  {
+   "kind": "shophouse",
+   "cell": [
+    27,
+    36
+   ]
+  },
+  {
+   "kind": "house",
+   "cell": [
+    30,
+    36
+   ]
+  },
+  {
+   "kind": "inn",
+   "cell": [
+    33,
+    36
+   ]
+  },
+  {
+   "kind": "library",
+   "cell": [
+    6,
+    32
+   ]
+  },
+  {
+   "kind": "minga",
+   "cell": [
+    12,
+    32
+   ]
+  },
+  {
+   "kind": "minga",
+   "cell": [
+    27,
+    32
+   ]
+  },
+  {
+   "kind": "govt_hall",
+   "cell": [
+    32,
+    32
+   ]
+  },
+  {
+   "kind": "barricade",
+   "cell": [
+    18,
+    35
+   ]
+  },
+  {
+   "kind": "barricade",
+   "cell": [
+    20,
+    33
+   ]
+  },
+  {
+   "kind": "barricade",
+   "cell": [
+    10,
+    34
+   ]
+  },
+  {
+   "kind": "barricade",
+   "cell": [
+    28,
+    34
+   ]
+  },
+  {
+   "kind": "barricade",
+   "cell": [
+    6,
+    37
+   ]
+  },
+  {
+   "kind": "barricade",
+   "cell": [
+    33,
+    37
+   ]
+  },
+  {
+   "kind": "burnt_ruin",
+   "cell": [
+    22,
+    35
+   ]
+  },
+  {
+   "kind": "burnt_ruin",
+   "cell": [
+    16,
+    34
+   ]
+  },
+  {
+   "kind": "burnt_ruin",
+   "cell": [
+    24,
+    32
+   ]
+  },
+  {
+   "kind": "supplies",
+   "cell": [
+    17,
+    36
+   ]
+  },
+  {
+   "kind": "well",
+   "cell": [
+    21,
+    36
+   ]
+  },
+  {
+   "kind": "lantern",
+   "cell": [
+    17,
+    39
+   ]
+  },
+  {
+   "kind": "lantern",
+   "cell": [
+    21,
+    39
+   ]
+  },
+  {
+   "kind": "tent_cao",
+   "cell": [
+    5,
+    45
+   ]
+  },
+  {
+   "kind": "tent_cao",
+   "cell": [
+    8,
+    45
+   ]
+  },
+  {
+   "kind": "tent_cao",
+   "cell": [
+    5,
+    48
+   ]
+  },
+  {
+   "kind": "tent_cao",
+   "cell": [
+    11,
+    48
+   ]
+  },
+  {
+   "kind": "tent_cao",
+   "cell": [
+    14,
+    46
+   ]
+  },
+  {
+   "kind": "command_tent",
+   "cell": [
+    9,
+    47
+   ]
+  },
+  {
+   "kind": "siege_ram",
+   "cell": [
+    17,
+    44
+   ]
+  },
+  {
+   "kind": "catapult",
+   "cell": [
+    14,
+    43
+   ]
+  },
+  {
+   "kind": "catapult",
+   "cell": [
+    24,
+    43
+   ]
+  },
+  {
+   "kind": "siege_tower",
+   "cell": [
+    22,
+    45
+   ]
+  },
+  {
+   "kind": "siege_ladder",
+   "cell": [
+    12,
+    44
+   ]
+  },
+  {
+   "kind": "supply_cart",
+   "cell": [
+    7,
+    47
+   ]
+  },
+  {
+   "kind": "war_drum",
+   "cell": [
+    16,
+    47
+   ]
+  },
+  {
+   "kind": "watchtower",
+   "cell": [
+    4,
+    43
+   ]
+  },
+  {
+   "kind": "watchtower",
+   "cell": [
+    34,
+    44
+   ]
+  },
+  {
+   "kind": "weapon_rack",
+   "cell": [
+    13,
+    48
+   ]
+  },
+  {
+   "kind": "barricade",
+   "cell": [
+    15,
+    46
+   ]
+  },
+  {
+   "kind": "barricade",
+   "cell": [
+    16,
+    46
+   ]
+  },
+  {
+   "kind": "barricade",
+   "cell": [
+    17,
+    46
+   ]
+  },
+  {
+   "kind": "palisade",
+   "cell": [
+    4,
+    49
+   ],
+   "edge": "S"
+  },
+  {
+   "kind": "palisade",
+   "cell": [
+    5,
+    49
+   ],
+   "edge": "S"
+  },
+  {
+   "kind": "palisade",
+   "cell": [
+    6,
+    49
+   ],
+   "edge": "S"
+  },
+  {
+   "kind": "palisade",
+   "cell": [
+    7,
+    49
+   ],
+   "edge": "S"
+  },
+  {
+   "kind": "palisade",
+   "cell": [
+    8,
+    49
+   ],
+   "edge": "S"
+  },
+  {
+   "kind": "palisade",
+   "cell": [
+    9,
+    49
+   ],
+   "edge": "S"
+  },
+  {
+   "kind": "palisade",
+   "cell": [
+    10,
+    49
+   ],
+   "edge": "S"
+  },
+  {
+   "kind": "palisade",
+   "cell": [
+    11,
+    49
+   ],
+   "edge": "S"
+  },
+  {
+   "kind": "palisade",
+   "cell": [
+    12,
+    49
+   ],
+   "edge": "S"
+  },
+  {
+   "kind": "palisade",
+   "cell": [
+    13,
+    49
+   ],
+   "edge": "S"
+  },
+  {
+   "kind": "palisade",
+   "cell": [
+    14,
+    49
+   ],
+   "edge": "S"
+  },
+  {
+   "kind": "banner_cao",
+   "cell": [
+    18,
+    45
+   ]
+  },
+  {
+   "kind": "banner_cao",
+   "cell": [
+    20,
+    45
+   ]
+  },
+  {
+   "kind": "banner_cao",
+   "cell": [
+    10,
+    44
+   ]
+  },
+  {
+   "kind": "tomb_mound",
+   "cell": [
+    30,
+    48
+   ]
+  },
+  {
+   "kind": "dead_tree",
+   "cell": [
+    27,
+    47
+   ]
+  },
+  {
+   "kind": "boulder_big",
+   "cell": [
+    36,
+    48
+   ]
+  }
+ ],
+ "units": [
+  {
+   "id": "caocao",
+   "name": "조조",
+   "side": "player",
+   "glb": "unit_caocao.glb",
+   "tile": [
+    19,
+    47
+   ],
+   "yaw": 3.1416,
+   "move": 5,
+   "hp": 150,
+   "atk": 36
+  },
+  {
+   "id": "xiahoudun",
+   "name": "하후돈",
+   "side": "player",
+   "glb": "unit_xiahoudun.glb",
+   "tile": [
+    18,
+    44
+   ],
+   "yaw": 3.1416,
+   "move": 5,
+   "hp": 150,
+   "atk": 40
+  },
+  {
+   "id": "guanyu",
+   "name": "관우",
+   "side": "player",
+   "glb": "unit_guanyu.glb",
+   "tile": [
+    21,
+    44
+   ],
+   "yaw": 3.1416,
+   "move": 5,
+   "hp": 160,
+   "atk": 42
+  },
+  {
+   "id": "xiahouyuan",
+   "name": "하후연",
+   "side": "player",
+   "glb": "unit_xiahoudun.glb",
+   "tile": [
+    20,
+    47
+   ],
+   "yaw": 3.1416,
+   "move": 5,
+   "hp": 120,
+   "atk": 32,
+   "range": 2
+  },
+  {
+   "id": "caoren",
+   "name": "조인",
+   "side": "player",
+   "glb": "unit_caocao.glb",
+   "tile": [
+    18,
+    48
+   ],
+   "yaw": 3.1416,
+   "move": 5,
+   "hp": 160,
+   "atk": 30
+  },
+  {
+   "id": "ram",
+   "name": "충차대",
+   "side": "player",
+   "glb": "unit_caocao.glb",
+   "tile": [
+    19,
+    45
+   ],
+   "yaw": 3.1416,
+   "move": 4,
+   "hp": 110,
+   "atk": 22,
+   "siege": 3.0
+  },
+  {
+   "id": "e0",
+   "name": "성루 궁수",
+   "side": "enemy",
+   "glb": "unit_yellowturban.glb",
+   "tile": [
+    17,
+    38
+   ],
+   "yaw": 0.0,
+   "move": 4,
+   "hp": 55,
+   "atk": 18,
+   "range": 2,
+   "hold": true
+  },
+  {
+   "id": "e1",
+   "name": "성루 궁수",
+   "side": "enemy",
+   "glb": "unit_yellowturban.glb",
+   "tile": [
+    21,
+    38
+   ],
+   "yaw": 0.0,
+   "move": 4,
+   "hp": 55,
+   "atk": 18,
+   "range": 2,
+   "hold": true
+  },
+  {
+   "id": "e2",
+   "name": "성루 궁수",
+   "side": "enemy",
+   "glb": "unit_yellowturban.glb",
+   "tile": [
+    17,
+    31
+   ],
+   "yaw": 0.0,
+   "move": 4,
+   "hp": 60,
+   "atk": 20,
+   "range": 2,
+   "hold": true
+  },
+  {
+   "id": "e3",
+   "name": "성루 궁수",
+   "side": "enemy",
+   "glb": "unit_yellowturban.glb",
+   "tile": [
+    21,
+    31
+   ],
+   "yaw": 0.0,
+   "move": 4,
+   "hp": 60,
+   "atk": 20,
+   "range": 2,
+   "hold": true
+  },
+  {
+   "id": "e4",
+   "name": "성루 궁수",
+   "side": "enemy",
+   "glb": "unit_yellowturban.glb",
+   "tile": [
+    17,
+    27
+   ],
+   "yaw": 0.0,
+   "move": 4,
+   "hp": 65,
+   "atk": 22,
+   "range": 2,
+   "hold": true
+  },
+  {
+   "id": "e5",
+   "name": "성루 궁수",
+   "side": "enemy",
+   "glb": "unit_yellowturban.glb",
+   "tile": [
+    21,
+    27
+   ],
+   "yaw": 0.0,
+   "move": 4,
+   "hp": 65,
+   "atk": 22,
+   "range": 2,
+   "hold": true
+  },
+  {
+   "id": "e6",
+   "name": "옹성 수비",
+   "side": "enemy",
+   "glb": "unit_yellowturban.glb",
+   "tile": [
+    18,
+    40
+   ],
+   "yaw": 0.0,
+   "move": 4,
+   "hp": 70,
+   "atk": 20,
+   "hold": true
+  },
+  {
+   "id": "e7",
+   "name": "옹성 수비",
+   "side": "enemy",
+   "glb": "unit_yellowturban.glb",
+   "tile": [
+    20,
+    40
+   ],
+   "yaw": 0.0,
+   "move": 4,
+   "hp": 70,
+   "atk": 20,
+   "hold": true
+  },
+  {
+   "id": "e8",
+   "name": "성벽 수비",
+   "side": "enemy",
+   "glb": "unit_yellowturban.glb",
+   "tile": [
+    13,
+    38
+   ],
+   "yaw": 0.0,
+   "move": 4,
+   "hp": 65,
+   "atk": 20,
+   "hold": true
+  },
+  {
+   "id": "e9",
+   "name": "성벽 수비",
+   "side": "enemy",
+   "glb": "unit_yellowturban.glb",
+   "tile": [
+    25,
+    38
+   ],
+   "yaw": 0.0,
+   "move": 4,
+   "hp": 65,
+   "atk": 20,
+   "hold": true
+  },
+  {
+   "id": "e10",
+   "name": "성벽 수비",
+   "side": "enemy",
+   "glb": "unit_yellowturban.glb",
+   "tile": [
+    12,
+    31
+   ],
+   "yaw": 0.0,
+   "move": 4,
+   "hp": 65,
+   "atk": 20,
+   "hold": true
+  },
+  {
+   "id": "e11",
+   "name": "성벽 수비",
+   "side": "enemy",
+   "glb": "unit_yellowturban.glb",
+   "tile": [
+    26,
+    31
+   ],
+   "yaw": 0.0,
+   "move": 4,
+   "hp": 65,
+   "atk": 20,
+   "hold": true
+  },
+  {
+   "id": "e12",
+   "name": "성벽 수비",
+   "side": "enemy",
+   "glb": "unit_yellowturban.glb",
+   "tile": [
+    15,
+    27
+   ],
+   "yaw": 0.0,
+   "move": 4,
+   "hp": 65,
+   "atk": 20,
+   "hold": true
+  },
+  {
+   "id": "e13",
+   "name": "성벽 수비",
+   "side": "enemy",
+   "glb": "unit_yellowturban.glb",
+   "tile": [
+    24,
+    27
+   ],
+   "yaw": 0.0,
+   "move": 4,
+   "hp": 65,
+   "atk": 20,
+   "hold": true
+  },
+  {
+   "id": "e14",
+   "name": "성벽 수비",
+   "side": "enemy",
+   "glb": "unit_yellowturban.glb",
+   "tile": [
+    3,
+    25
+   ],
+   "yaw": 0.0,
+   "move": 4,
+   "hp": 65,
+   "atk": 20,
+   "hold": true
+  },
+  {
+   "id": "e15",
+   "name": "성벽 수비",
+   "side": "enemy",
+   "glb": "unit_yellowturban.glb",
+   "tile": [
+    36,
+    16
+   ],
+   "yaw": 0.0,
+   "move": 4,
+   "hp": 65,
+   "atk": 20,
+   "hold": true
+  },
+  {
+   "id": "e16",
+   "name": "황건적",
+   "side": "enemy",
+   "glb": "unit_yellowturban.glb",
+   "tile": [
+    19,
+    36
+   ],
+   "yaw": 0.0,
+   "move": 4,
+   "hp": 65,
+   "atk": 20
+  },
+  {
+   "id": "e17",
+   "name": "황건적",
+   "side": "enemy",
+   "glb": "unit_yellowturban.glb",
+   "tile": [
+    12,
+    35
+   ],
+   "yaw": 0.0,
+   "move": 4,
+   "hp": 65,
+   "atk": 20
+  },
+  {
+   "id": "e18",
+   "name": "황건적",
+   "side": "enemy",
+   "glb": "unit_yellowturban.glb",
+   "tile": [
+    26,
+    35
+   ],
+   "yaw": 0.0,
+   "move": 4,
+   "hp": 65,
+   "atk": 20
+  },
+  {
+   "id": "e19",
+   "name": "황건적",
+   "side": "enemy",
+   "glb": "unit_yellowturban.glb",
+   "tile": [
+    9,
+    32
+   ],
+   "yaw": 0.0,
+   "move": 4,
+   "hp": 65,
+   "atk": 20
+  },
+  {
+   "id": "e20",
+   "name": "황건적",
+   "side": "enemy",
+   "glb": "unit_yellowturban.glb",
+   "tile": [
+    30,
+    32
+   ],
+   "yaw": 0.0,
+   "move": 4,
+   "hp": 65,
+   "atk": 20
+  },
+  {
+   "id": "e21",
+   "name": "황건적",
+   "side": "enemy",
+   "glb": "unit_yellowturban.glb",
+   "tile": [
+    22,
+    34
+   ],
+   "yaw": 0.0,
+   "move": 4,
+   "hp": 65,
+   "atk": 20
+  },
+  {
+   "id": "e22",
+   "name": "황건 궁수",
+   "side": "enemy",
+   "glb": "unit_yellowturban.glb",
+   "tile": [
+    15,
+    35
+   ],
+   "yaw": 0.0,
+   "move": 4,
+   "hp": 50,
+   "atk": 18,
+   "range": 2
+  },
+  {
+   "id": "e23",
+   "name": "황건 궁수",
+   "side": "enemy",
+   "glb": "unit_yellowturban.glb",
+   "tile": [
+    25,
+    34
+   ],
+   "yaw": 0.0,
+   "move": 4,
+   "hp": 50,
+   "atk": 18,
+   "range": 2
+  },
+  {
+   "id": "e24",
+   "name": "돌격대",
+   "side": "enemy",
+   "glb": "unit_yellowturban.glb",
+   "tile": [
+    4,
+    31
+   ],
+   "yaw": 0.0,
+   "move": 4,
+   "hp": 70,
+   "atk": 22
+  },
+  {
+   "id": "e25",
+   "name": "돌격대",
+   "side": "enemy",
+   "glb": "unit_yellowturban.glb",
+   "tile": [
+    35,
+    13
+   ],
+   "yaw": 0.0,
+   "move": 4,
+   "hp": 70,
+   "atk": 22
+  },
+  {
+   "id": "e26",
+   "name": "교관",
+   "side": "enemy",
+   "glb": "unit_yellowturban.glb",
+   "tile": [
+    6,
+    25
+   ],
+   "yaw": 0.0,
+   "move": 4,
+   "hp": 80,
+   "atk": 24
+  },
+  {
+   "id": "e27",
+   "name": "돌격대",
+   "side": "enemy",
+   "glb": "unit_yellowturban.glb",
+   "tile": [
+    9,
+    27
+   ],
+   "yaw": 0.0,
+   "move": 4,
+   "hp": 70,
+   "atk": 22
+  },
+  {
+   "id": "e28",
+   "name": "황건 정병",
+   "side": "enemy",
+   "glb": "unit_yellowturban.glb",
+   "tile": [
+    19,
+    30
+   ],
+   "yaw": 0.0,
+   "move": 4,
+   "hp": 80,
+   "atk": 24
+  },
+  {
+   "id": "e29",
+   "name": "황건 정병",
+   "side": "enemy",
+   "glb": "unit_yellowturban.glb",
+   "tile": [
+    15,
+    28
+   ],
+   "yaw": 0.0,
+   "move": 4,
+   "hp": 80,
+   "atk": 24
+  },
+  {
+   "id": "e30",
+   "name": "황건 정병",
+   "side": "enemy",
+   "glb": "unit_yellowturban.glb",
+   "tile": [
+    23,
+    28
+   ],
+   "yaw": 0.0,
+   "move": 4,
+   "hp": 80,
+   "atk": 24
+  },
+  {
+   "id": "e31",
+   "name": "황건 정병",
+   "side": "enemy",
+   "glb": "unit_yellowturban.glb",
+   "tile": [
+    19,
+    12
+   ],
+   "yaw": 0.0,
+   "move": 4,
+   "hp": 80,
+   "atk": 24
+  },
+  {
+   "id": "e32",
+   "name": "황건 정병",
+   "side": "enemy",
+   "glb": "unit_yellowturban.glb",
+   "tile": [
+    11,
+    14
+   ],
+   "yaw": 0.0,
+   "move": 4,
+   "hp": 80,
+   "atk": 24
+  },
+  {
+   "id": "e33",
+   "name": "황건 정병",
+   "side": "enemy",
+   "glb": "unit_yellowturban.glb",
+   "tile": [
+    28,
+    15
+   ],
+   "yaw": 0.0,
+   "move": 4,
+   "hp": 80,
+   "atk": 24
+  },
+  {
+   "id": "e34",
+   "name": "황건 궁수",
+   "side": "enemy",
+   "glb": "unit_yellowturban.glb",
+   "tile": [
+    13,
+    28
+   ],
+   "yaw": 0.0,
+   "move": 4,
+   "hp": 55,
+   "atk": 20,
+   "range": 2
+  },
+  {
+   "id": "e35",
+   "name": "황건 궁수",
+   "side": "enemy",
+   "glb": "unit_yellowturban.glb",
+   "tile": [
+    25,
+    28
+   ],
+   "yaw": 0.0,
+   "move": 4,
+   "hp": 55,
+   "atk": 20,
+   "range": 2
+  },
+  {
+   "id": "e36",
+   "name": "황건 친위",
+   "side": "enemy",
+   "glb": "unit_yellowturban.glb",
+   "tile": [
+    19,
+    26
+   ],
+   "yaw": 0.0,
+   "move": 4,
+   "hp": 90,
+   "atk": 26,
+   "hold": true
+  },
+  {
+   "id": "e37",
+   "name": "황건 친위",
+   "side": "enemy",
+   "glb": "unit_yellowturban.glb",
+   "tile": [
+    14,
+    20
+   ],
+   "yaw": 0.0,
+   "move": 4,
+   "hp": 90,
+   "atk": 26,
+   "hold": true
+  },
+  {
+   "id": "e38",
+   "name": "황건 친위",
+   "side": "enemy",
+   "glb": "unit_yellowturban.glb",
+   "tile": [
+    25,
+    20
+   ],
+   "yaw": 0.0,
+   "move": 4,
+   "hp": 90,
+   "atk": 26,
+   "hold": true
+  },
+  {
+   "id": "e39",
+   "name": "장각",
+   "side": "enemy",
+   "glb": "unit_yellowturban.glb",
+   "tile": [
+    19,
+    20
+   ],
+   "yaw": 0.0,
+   "move": 3,
+   "hp": 160,
+   "atk": 30,
+   "boss": true,
+   "hold": true
+  },
+  {
+   "id": "e40",
+   "name": "장보",
+   "side": "enemy",
+   "glb": "unit_yellowturban.glb",
+   "tile": [
+    17,
+    20
+   ],
+   "yaw": 0.0,
+   "move": 4,
+   "hp": 110,
+   "atk": 26,
+   "hold": true
+  },
+  {
+   "id": "e41",
+   "name": "장량",
+   "side": "enemy",
+   "glb": "unit_yellowturban.glb",
+   "tile": [
+    21,
+    20
+   ],
+   "yaw": 0.0,
+   "move": 4,
+   "hp": 110,
+   "atk": 26,
+   "hold": true
+  },
+  {
+   "id": "sunce",
+   "name": "손책",
+   "side": "player",
+   "glb": "unit_caocao.glb",
+   "tile": [
+    21,
+    47
+   ],
+   "yaw": 3.1416,
+   "move": 6,
+   "hp": 160,
+   "atk": 44,
+   "troop": "cavalry"
+  },
+  {
+   "id": "sunquan",
+   "name": "손권",
+   "side": "player",
+   "glb": "unit_xiahoudun.glb",
+   "tile": [
+    22,
+    48
+   ],
+   "yaw": 3.1416,
+   "move": 5,
+   "hp": 150,
+   "atk": 34,
+   "troop": "spear"
+  },
+  {
+   "id": "sunshangxiang",
+   "name": "손상향",
+   "side": "player",
+   "glb": "unit_guanyu.glb",
+   "tile": [
+    17,
+    47
+   ],
+   "yaw": 3.1416,
+   "move": 5,
+   "hp": 130,
+   "atk": 34,
+   "range": 2,
+   "troop": "bow"
+  }
+ ]
+}

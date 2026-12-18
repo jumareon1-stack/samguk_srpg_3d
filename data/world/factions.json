@@ -1,0 +1,98 @@
+{
+ "han": {
+  "name": "한 조정",
+  "hanja": "漢",
+  "color": [122, 40, 70],
+  "leader": "헌제"
+ },
+ "yt": {
+  "name": "황건적",
+  "hanja": "黃",
+  "color": [204, 168, 48],
+  "leader": "장각"
+ },
+ "cao": {
+  "name": "조조",
+  "hanja": "曹",
+  "color": [52, 64, 104],
+  "leader": "조조"
+ },
+ "liu": {
+  "name": "유비",
+  "hanja": "劉",
+  "color": [62, 112, 70],
+  "leader": "유비"
+ },
+ "sun": {
+  "name": "손씨",
+  "hanja": "孫",
+  "color": [170, 52, 40],
+  "leader": "손권"
+ },
+ "yuanshao": {
+  "name": "원소",
+  "hanja": "袁",
+  "color": [128, 92, 44],
+  "leader": "원소"
+ },
+ "yuanshu": {
+  "name": "원술",
+  "hanja": "袁",
+  "color": [118, 70, 120],
+  "leader": "원술"
+ },
+ "dong": {
+  "name": "동탁",
+  "hanja": "董",
+  "color": [70, 48, 42],
+  "leader": "동탁"
+ },
+ "lu": {
+  "name": "여포",
+  "hanja": "呂",
+  "color": [190, 92, 44],
+  "leader": "여포"
+ },
+ "liubiao": {
+  "name": "유표",
+  "hanja": "劉",
+  "color": [62, 118, 128],
+  "leader": "유표"
+ },
+ "liuzhang": {
+  "name": "유장",
+  "hanja": "劉",
+  "color": [140, 150, 60],
+  "leader": "유장"
+ },
+ "ma": {
+  "name": "마등·마초",
+  "hanja": "馬",
+  "color": [160, 92, 112],
+  "leader": "마등"
+ },
+ "zhanglu": {
+  "name": "장로",
+  "hanja": "張",
+  "color": [96, 110, 160],
+  "leader": "장로"
+ },
+ "gongsun": {
+  "name": "공손찬",
+  "hanja": "公孫",
+  "color": [176, 176, 168],
+  "leader": "공손찬"
+ },
+ "wuhuan": {
+  "name": "오환",
+  "hanja": "烏桓",
+  "color": [132, 140, 150],
+  "leader": "답돈"
+ },
+ "nanman": {
+  "name": "남만",
+  "hanja": "南蠻",
+  "color": [170, 124, 86],
+  "leader": "맹획"
+ }
+}

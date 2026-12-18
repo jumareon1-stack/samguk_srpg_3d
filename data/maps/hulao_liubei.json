@@ -1,0 +1,1052 @@
+{
+ "_doc": "유비전 2장 호뢰관 삼영전(190): hulao_pass 의 지형·관문 그대로(gen_hulao.py), 남쪽은 반동탁 연합군 진영. 외관은 이미 연합군이 빼앗아 관문이 열려 있다. 유비·관우·장비와 공손찬의 백마의종, 연합군이 외관을 지나 개울이 흐르는 살상지대의 화웅을 벤다. 화웅이 쓰러지면 호뢰관의 문이 열리고 여포가 이각·곽사와 함께 나온다.",
+ "name": "호뢰관 삼영전",
+ "cols": 30,
+ "rows": 38,
+ "tile_size": 1.0,
+ "origin": [
+  0,
+  0,
+  0
+ ],
+ "backdrop": "grand_plains_mountains",
+ "objective": "관 앞을 막은 화웅을 베어라 / 유비 퇴각·제한 턴 초과 시 패배",
+ "rules": {
+  "turn_limit": 18,
+  "gate_bonus": 2,
+  "win": [
+   {
+    "type": "defeat",
+    "ids": [
+     "lvbu"
+    ],
+    "text": "승리! 삼형제의 협공에 여포가 호뢰관을 버리고 물러났다"
+   }
+  ],
+  "lose": [
+   {
+    "type": "dead",
+    "ids": [
+     "liubei"
+    ],
+    "text": "패배 — 유비가 쓰러졌다"
+   }
+  ],
+  "timeout_text": "시간 초과 — 연합군의 군량이 떨어져 호뢰관 공략이 무산되었다",
+  "ai": {
+   "army": {
+    "stance": "attack",
+    "when": [
+     {
+      "if": {
+       "unit_dead": "huaxiong"
+      },
+      "then": {
+       "groups": {
+        "inner": "advance"
+       }
+      }
+     }
+    ]
+   },
+   "groups": [
+    {
+     "id": "van",
+     "name": "화웅 선봉",
+     "units": [
+      "huaxiong",
+      "e1",
+      "e2",
+      "e3"
+     ],
+     "order": "guard",
+     "target": [
+      10,
+      16,
+      19,
+      23
+     ],
+     "trigger": [
+      {
+       "attacked": true
+      },
+      {
+       "player_in_rect": [
+        8,
+        15,
+        21,
+        25
+       ]
+      }
+     ],
+     "then": "advance"
+    },
+    {
+     "id": "wall",
+     "name": "관루 궁수",
+     "units": [
+      "e4"
+     ],
+     "order": "hold"
+    },
+    {
+     "id": "inner",
+     "name": "관문 수비",
+     "units": [
+      "e8"
+     ],
+     "order": "guard",
+     "target": [
+      12,
+      9,
+      17,
+      13
+     ]
+    },
+    {
+     "id": "lvbu",
+     "name": "여포 본대",
+     "units": [
+      "lvbu",
+      "lijue",
+      "guosi"
+     ],
+     "order": "guard",
+     "target": [
+      11,
+      4,
+      18,
+      10
+     ],
+     "trigger": {
+      "unit_dead": "huaxiong"
+     },
+     "then": "advance"
+    }
+   ]
+  }
+ },
+ "camera": {
+  "focus": [
+   14,
+   22
+  ],
+  "zoom": 25
+ },
+ "field": {
+  "legend": {
+   "g": [
+    "grass",
+    0.0
+   ],
+   "M": [
+    "mountain",
+    0.9
+   ],
+   "h": [
+    "hill",
+    0.3
+   ],
+   "H": [
+    "hill_high",
+    0.6
+   ],
+   "e": [
+    "road",
+    0.0
+   ],
+   "r": [
+    "road",
+    0.0
+   ],
+   "w": [
+    "river",
+    -0.3
+   ],
+   "F": [
+    "forest",
+    0.0
+   ],
+   "c": [
+    "camp",
+    0.0
+   ],
+   "f": [
+    "field",
+    0.0
+   ]
+  },
+  "rows": [
+   "MMMMMMMMMheeeerreeeehMMMMMMMMM",
+   "MMMMMMMMMheeeerreeeehMMMMMMMMM",
+   "MMMMMMMMMheeeerreeeehMMMMMMMMM",
+   "MMMMMMMMMheeeerreeeeehMMMMMMMM",
+   "MMMMMMMMheeeeerreeeeehMMMMMMMM",
+   "MMMMMMMMheeeeerreeeeehMMMMMMMM",
+   "MMMMMMMMheeeeerreeeeehMMMMMMMM",
+   "MMMMMMMMMheeeerreeeehMMMMMMMMM",
+   "MMMMMMMMMheeeerreeeehMMMMMMMMM",
+   "MMMMMMMMMheeeerreeeehMMMMMMMMM",
+   "MMMMMMMMMheeeerreeeehMMMMMMMMM",
+   "MMMMMMMMheeeeerreeeehMMMMMMMMM",
+   "MMMMMMMMheeeeerreeeeehMMMMMMMM",
+   "MMMMMMMMheeeeerreeeeehMMMMMMMM",
+   "MMMMMMMMMgggggrrgggggMMMMMMMMM",
+   "MMMMMMMMMhggggrrggggghMMMMMMMM",
+   "MMMMMMMMMhggggrrgggghMMMMMMMMM",
+   "MMMMMMMMMhgHHgrrgggghMMMMMMMMM",
+   "MMMMMMMMhgggggrrgggghMMMMMMMMM",
+   "MMMMMMMMhgwwwwwwwwwwhMMMMMMMMM",
+   "MMMMMMMMhgggggrrgggghMMMMMMMMM",
+   "MMMMMMMMMhggggrrgHHgghMMMMMMMM",
+   "MMMMMMMMMhggggrrggHgghMMMMMMMM",
+   "MMMMMMMMMhggggrrggggghMMMMMMMM",
+   "MMMMMMMMMgggggrrgggggMMMMMMMMM",
+   "MMMMMMMMhgggggrrgggghMMMMMMMMM",
+   "MMMMMMMMhFFFggrrgggghMMMMMMMMM",
+   "MMMMMMMMhFFFggrrgggghMMMMMMMMM",
+   "MMMMMMMMhFFFggrrgggghMMMMMMMMM",
+   "MMMMMMMMhFFFggrrggggghMMMMMMMM",
+   "MMMMMMMMhFFFggrrgggggghMMMMMMM",
+   "MMMMMMMhcccccgrrggfffffhMMMMMM",
+   "MMMMMMhccccccgrrggffffffhMMMMM",
+   "MMMMMhcccccccgrrggffffffhMMMMM",
+   "MMMMMhcccccccgrrggffffffhMMMMM",
+   "MMMMMhcccccccgrrggfffffhMMMMMM",
+   "MMMMMhcccccccgrrggffffffhMMMMM",
+   "MMMMMhcccccccgrrggffffffhMMMMM"
+  ]
+ },
+ "structures": [
+  {
+   "kind": "wall_corner",
+   "cell": [
+    9,
+    14
+   ]
+  },
+  {
+   "kind": "wall",
+   "cell": [
+    10,
+    14
+   ]
+  },
+  {
+   "kind": "wall",
+   "cell": [
+    11,
+    14
+   ]
+  },
+  {
+   "kind": "wall",
+   "cell": [
+    12,
+    14
+   ]
+  },
+  {
+   "kind": "archer_tower",
+   "cell": [
+    13,
+    14
+   ]
+  },
+  {
+   "kind": "gate2_closed",
+   "cell": [
+    14,
+    14
+   ],
+   "label": "호뢰관문",
+   "hp": 260
+  },
+  {
+   "kind": "archer_tower",
+   "cell": [
+    16,
+    14
+   ]
+  },
+  {
+   "kind": "wall",
+   "cell": [
+    17,
+    14
+   ]
+  },
+  {
+   "kind": "wall",
+   "cell": [
+    18,
+    14
+   ]
+  },
+  {
+   "kind": "wall_breach",
+   "cell": [
+    19,
+    14
+   ]
+  },
+  {
+   "kind": "wall_corner",
+   "cell": [
+    20,
+    14
+   ]
+  },
+  {
+   "kind": "wall_corner",
+   "cell": [
+    9,
+    24
+   ]
+  },
+  {
+   "kind": "wall_half",
+   "cell": [
+    10,
+    24
+   ]
+  },
+  {
+   "kind": "wall",
+   "cell": [
+    11,
+    24
+   ]
+  },
+  {
+   "kind": "archer_tower",
+   "cell": [
+    12,
+    24
+   ]
+  },
+  {
+   "kind": "wall",
+   "cell": [
+    13,
+    24
+   ]
+  },
+  {
+   "kind": "gate2",
+   "cell": [
+    14,
+    24
+   ],
+   "label": "외관문"
+  },
+  {
+   "kind": "wall",
+   "cell": [
+    16,
+    24
+   ]
+  },
+  {
+   "kind": "archer_tower",
+   "cell": [
+    17,
+    24
+   ]
+  },
+  {
+   "kind": "wall",
+   "cell": [
+    18,
+    24
+   ]
+  },
+  {
+   "kind": "wall",
+   "cell": [
+    19,
+    24
+   ]
+  },
+  {
+   "kind": "wall_corner",
+   "cell": [
+    20,
+    24
+   ]
+  },
+  {
+   "kind": "stairs",
+   "cell": [
+    11,
+    13
+   ],
+   "rot": 180
+  },
+  {
+   "kind": "stairs",
+   "cell": [
+    17,
+    13
+   ],
+   "rot": 180
+  },
+  {
+   "kind": "stairs",
+   "cell": [
+    11,
+    23
+   ],
+   "rot": 180
+  },
+  {
+   "kind": "stairs",
+   "cell": [
+    18,
+    23
+   ],
+   "rot": 180
+  },
+  {
+   "kind": "ladder_assault",
+   "cell": [
+    16,
+    25
+   ]
+  },
+  {
+   "kind": "stone_bridge",
+   "cell": [
+    14,
+    19
+   ]
+  },
+  {
+   "kind": "stone_bridge",
+   "cell": [
+    15,
+    19
+   ]
+  },
+  {
+   "kind": "bridge",
+   "cell": [
+    11,
+    19
+   ],
+   "rot": 90
+  },
+  {
+   "kind": "govt_hall",
+   "cell": [
+    12,
+    5
+   ]
+  },
+  {
+   "kind": "barracks",
+   "cell": [
+    16,
+    5
+   ]
+  },
+  {
+   "kind": "command_tent",
+   "cell": [
+    14,
+    8
+   ]
+  },
+  {
+   "kind": "beacon_tower",
+   "cell": [
+    10,
+    4
+   ]
+  },
+  {
+   "kind": "beacon_tower",
+   "cell": [
+    19,
+    4
+   ]
+  },
+  {
+   "kind": "granary",
+   "cell": [
+    11,
+    8
+   ]
+  },
+  {
+   "kind": "supplies",
+   "cell": [
+    12,
+    10
+   ]
+  },
+  {
+   "kind": "war_drum",
+   "cell": [
+    17,
+    10
+   ]
+  },
+  {
+   "kind": "weapon_rack",
+   "cell": [
+    18,
+    8
+   ]
+  },
+  {
+   "kind": "horse_rail",
+   "cell": [
+    16,
+    11
+   ]
+  },
+  {
+   "kind": "training_dummy",
+   "cell": [
+    11,
+    11
+   ]
+  },
+  {
+   "kind": "banner_dong",
+   "cell": [
+    13,
+    12
+   ]
+  },
+  {
+   "kind": "banner_dong",
+   "cell": [
+    16,
+    12
+   ]
+  },
+  {
+   "kind": "watchtower",
+   "cell": [
+    18,
+    11
+   ]
+  },
+  {
+   "kind": "well",
+   "cell": [
+    13,
+    3
+   ]
+  },
+  {
+   "kind": "barricade",
+   "cell": [
+    12,
+    16
+   ]
+  },
+  {
+   "kind": "barricade",
+   "cell": [
+    17,
+    16
+   ]
+  },
+  {
+   "kind": "barricade",
+   "cell": [
+    13,
+    21
+   ]
+  },
+  {
+   "kind": "barricade",
+   "cell": [
+    16,
+    22
+   ]
+  },
+  {
+   "kind": "burnt_ruin",
+   "cell": [
+    18,
+    17
+   ]
+  },
+  {
+   "kind": "boulder_big",
+   "cell": [
+    10,
+    21
+   ]
+  },
+  {
+   "kind": "dead_tree",
+   "cell": [
+    19,
+    21
+   ]
+  },
+  {
+   "kind": "rock_cluster",
+   "cell": [
+    11,
+    16
+   ]
+  },
+  {
+   "kind": "stele",
+   "cell": [
+    15,
+    17
+   ]
+  },
+  {
+   "kind": "tent_cao",
+   "cell": [
+    9,
+    33
+   ]
+  },
+  {
+   "kind": "tent_cao",
+   "cell": [
+    11,
+    35
+   ]
+  },
+  {
+   "kind": "tent_cao",
+   "cell": [
+    8,
+    36
+   ]
+  },
+  {
+   "kind": "tent_cao",
+   "cell": [
+    20,
+    34
+   ]
+  },
+  {
+   "kind": "command_tent",
+   "cell": [
+    12,
+    36
+   ]
+  },
+  {
+   "kind": "catapult",
+   "cell": [
+    11,
+    31
+   ]
+  },
+  {
+   "kind": "catapult",
+   "cell": [
+    18,
+    31
+   ]
+  },
+  {
+   "kind": "siege_ram",
+   "cell": [
+    16,
+    32
+   ]
+  },
+  {
+   "kind": "siege_tower",
+   "cell": [
+    19,
+    30
+   ]
+  },
+  {
+   "kind": "supply_cart",
+   "cell": [
+    10,
+    34
+   ]
+  },
+  {
+   "kind": "banner_yuan",
+   "cell": [
+    13,
+    33
+   ]
+  },
+  {
+   "kind": "banner_yuan",
+   "cell": [
+    16,
+    33
+   ]
+  },
+  {
+   "kind": "watchtower",
+   "cell": [
+    21,
+    36
+   ]
+  },
+  {
+   "kind": "dead_tree",
+   "cell": [
+    20,
+    27
+   ]
+  },
+  {
+   "kind": "boulder_big",
+   "cell": [
+    18,
+    28
+   ]
+  },
+  {
+   "kind": "banner_liu",
+   "cell": [
+    17,
+    35
+   ]
+  }
+ ],
+ "units": [
+  {
+   "id": "liubei",
+   "name": "유비",
+   "side": "player",
+   "glb": "unit_xiahoudun.glb",
+   "tile": [
+    14,
+    30
+   ],
+   "yaw": 3.1416,
+   "move": 4,
+   "hp": 184,
+   "atk": 34,
+   "troop": "spear"
+  },
+  {
+   "id": "guanyu",
+   "name": "관우",
+   "side": "player",
+   "glb": "unit_xiahoudun.glb",
+   "tile": [
+    13,
+    27
+   ],
+   "yaw": 3.1416,
+   "move": 4,
+   "hp": 193,
+   "atk": 49,
+   "troop": "halberd"
+  },
+  {
+   "id": "zhangfei",
+   "name": "장비",
+   "side": "player",
+   "glb": "unit_xiahoudun.glb",
+   "tile": [
+    16,
+    27
+   ],
+   "yaw": 3.1416,
+   "move": 4,
+   "hp": 185,
+   "atk": 40,
+   "troop": "spear"
+  },
+  {
+   "id": "gongsunzan",
+   "name": "공손찬",
+   "side": "player",
+   "glb": "unit_xiahoudun.glb",
+   "tile": [
+    15,
+    26
+   ],
+   "yaw": 3.1416,
+   "move": 7,
+   "hp": 182,
+   "atk": 42,
+   "troop": "baima",
+   "range": 2
+  },
+  {
+   "id": "coal_inf",
+   "name": "연합군 보병",
+   "side": "player",
+   "glb": "unit_xiahoudun.glb",
+   "tile": [
+    12,
+    28
+   ],
+   "yaw": 3.1416,
+   "move": 4,
+   "hp": 100,
+   "atk": 27,
+   "troop": "spear"
+  },
+  {
+   "id": "coal_bow",
+   "name": "연합군 궁병",
+   "side": "player",
+   "glb": "unit_guanyu.glb",
+   "tile": [
+    17,
+    29
+   ],
+   "yaw": 3.1416,
+   "move": 4,
+   "hp": 80,
+   "atk": 24,
+   "troop": "bow",
+   "range": 2
+  },
+  {
+   "id": "coal_guard",
+   "name": "연합군 방패병",
+   "side": "player",
+   "glb": "unit_xiahoudun.glb",
+   "tile": [
+    13,
+    30
+   ],
+   "yaw": 3.1416,
+   "move": 3,
+   "hp": 120,
+   "atk": 27,
+   "troop": "heavy"
+  },
+  {
+   "id": "ram",
+   "name": "충차대",
+   "side": "player",
+   "glb": "unit_xiahoudun.glb",
+   "tile": [
+    15,
+    29
+   ],
+   "yaw": 3.1416,
+   "move": 3,
+   "hp": 120,
+   "atk": 27,
+   "troop": "heavy",
+   "siege": 3.0
+  },
+  {
+   "id": "huaxiong",
+   "name": "화웅",
+   "side": "enemy",
+   "glb": "unit_xiahoudun.glb",
+   "tile": [
+    14,
+    21
+   ],
+   "yaw": 0.0,
+   "move": 3,
+   "hp": 199,
+   "atk": 34,
+   "troop": "heavy",
+   "level": 2,
+   "hold": true,
+   "withdraw": {
+    "duel_with": [
+     "guanyu"
+    ],
+    "duel_min": 1,
+    "duel_radius": 1,
+    "fatal": true,
+    "duel_text": "일기토! 관우가 화웅에게 달려든다",
+    "text": "관우가 화웅을 베었다. 술은 아직 따뜻하다",
+    "story": "res://assets/story/huaxiong_duel"
+   }
+  },
+  {
+   "id": "e1",
+   "name": "동탁군",
+   "side": "enemy",
+   "glb": "unit_xiahoudun.glb",
+   "tile": [
+    12,
+    18
+   ],
+   "yaw": 0.0,
+   "move": 4,
+   "hp": 100,
+   "atk": 27,
+   "troop": "spear"
+  },
+  {
+   "id": "e2",
+   "name": "동탁군",
+   "side": "enemy",
+   "glb": "unit_xiahoudun.glb",
+   "tile": [
+    17,
+    22
+   ],
+   "yaw": 0.0,
+   "move": 4,
+   "hp": 100,
+   "atk": 27,
+   "troop": "spear"
+  },
+  {
+   "id": "e3",
+   "name": "동탁군 궁수",
+   "side": "enemy",
+   "glb": "unit_guanyu.glb",
+   "tile": [
+    16,
+    16
+   ],
+   "yaw": 0.0,
+   "move": 4,
+   "hp": 80,
+   "atk": 24,
+   "troop": "bow",
+   "range": 2
+  },
+  {
+   "id": "e4",
+   "name": "관루 궁수",
+   "side": "enemy",
+   "glb": "unit_guanyu.glb",
+   "tile": [
+    13,
+    14
+   ],
+   "yaw": 0.0,
+   "move": 3,
+   "hp": 85,
+   "atk": 30,
+   "troop": "crossbow",
+   "range": 3,
+   "hold": true
+  },
+  {
+   "id": "lvbu",
+   "name": "여포",
+   "side": "enemy",
+   "glb": "unit_caocao.glb",
+   "tile": [
+    14,
+    12
+   ],
+   "yaw": 0.0,
+   "move": 6,
+   "hp": 236,
+   "atk": 57,
+   "troop": "xiliang_cav",
+   "level": 2,
+   "boss": true,
+   "hidden": true,
+   "withdraw": {
+    "hp_below": 0.5,
+    "duel_with": [
+     "liubei",
+     "guanyu",
+     "zhangfei"
+    ],
+    "duel_min": 2,
+    "duel_radius": 2,
+    "duel_text": "삼영전! 유비·관우·장비가 여포를 에워싸고 맞붙는다",
+    "text": "여포가 방천화극을 거두고 호뢰관 안으로 물러났다",
+    "story": "res://assets/story/hulao_duel"
+   },
+   "ai": {
+    "focus": "zhangfei"
+   }
+  },
+  {
+   "id": "lijue",
+   "name": "이각",
+   "side": "enemy",
+   "glb": "unit_caocao.glb",
+   "tile": [
+    13,
+    11
+   ],
+   "yaw": 0.0,
+   "move": 6,
+   "hp": 187,
+   "atk": 39,
+   "troop": "cavalry",
+   "hidden": true,
+   "ai": {
+    "role": "bodyguard",
+    "of": "lvbu"
+   }
+  },
+  {
+   "id": "guosi",
+   "name": "곽사",
+   "side": "enemy",
+   "glb": "unit_caocao.glb",
+   "tile": [
+    15,
+    11
+   ],
+   "yaw": 0.0,
+   "move": 6,
+   "hp": 183,
+   "atk": 39,
+   "troop": "cavalry",
+   "hidden": true,
+   "ai": {
+    "role": "bodyguard",
+    "of": "lvbu"
+   }
+  },
+  {
+   "id": "e8",
+   "name": "동탁군 정병",
+   "side": "enemy",
+   "glb": "unit_xiahoudun.glb",
+   "tile": [
+    14,
+    11
+   ],
+   "yaw": 0.0,
+   "move": 4,
+   "hp": 100,
+   "atk": 32,
+   "troop": "halberd",
+   "level": 2,
+   "hold": true
+  }
+ ],
+ "events": [
+  {
+   "unit_dead": "huaxiong",
+   "comics": [
+    "res://assets/story/huaxiong_duel",
+    "res://assets/story/liubei/ch02_lvbu"
+   ],
+   "open_gate": [
+    14,
+    14
+   ],
+   "spawn": [
+    "lvbu",
+    "lijue",
+    "guosi"
+   ],
+   "look": [
+    14,
+    14
+   ],
+   "zoom": 20,
+   "objective": "관에서 나온 여포를 물리쳐라 / 유비 퇴각·제한 턴 초과 시 패배",
+   "message": "호뢰관의 문이 열렸다 — 여포가 나온다!"
+  }
+ ]
+}

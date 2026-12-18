@@ -1,0 +1,430 @@
+{
+ "_doc": "영천(1장) 전투맵. 1단계 field(지형 문자) / 2단계 structures(칸 위 단품) / 3단계 backdrop(격자 밖 배경 프리셋). row 0 = 북쪽(먼 쪽).",
+ "name": "영천",
+ "cols": 14,
+ "rows": 10,
+ "tile_size": 1.0,
+ "origin": [
+  0,
+  0,
+  0
+ ],
+ "field": {
+  "legend": {
+   "g": [
+    "grass",
+    0.0
+   ],
+   "F": [
+    "forest",
+    0.0
+   ],
+   "r": [
+    "road",
+    0.0
+   ],
+   "w": [
+    "river",
+    -0.3
+   ],
+   "f": [
+    "field",
+    0.0
+   ],
+   "c": [
+    "camp",
+    0.0
+   ],
+   "v": [
+    "village",
+    0.0
+   ],
+   "h": [
+    "hill",
+    0.3
+   ],
+   "H": [
+    "hill_high",
+    0.6
+   ]
+  },
+  "rows": [
+   "FFFgggwggggFFF",
+   "FcccggwwgvvvgF",
+   "gcccfggwfvvvgF",
+   "ggfffggwffrggg",
+   "rrrrrrrwrrrggF",
+   "gggfffgwfffhhg",
+   "grrrrrwwgggHHh",
+   "gccccgwggghHhF",
+   "gccccwwgggghFF",
+   "FFFFFwFFFFFFFF"
+  ]
+ },
+ "structures": [
+  {
+   "kind": "house_burning",
+   "cell": [
+    10,
+    1
+   ]
+  },
+  {
+   "kind": "house",
+   "cell": [
+    9,
+    2
+   ],
+   "rot": 90
+  },
+  {
+   "kind": "house_burning",
+   "cell": [
+    11,
+    2
+   ]
+  },
+  {
+   "kind": "hay",
+   "cell": [
+    9,
+    1
+   ]
+  },
+  {
+   "kind": "fence",
+   "cell": [
+    9,
+    1
+   ],
+   "edge": "W"
+  },
+  {
+   "kind": "fence",
+   "cell": [
+    9,
+    2
+   ],
+   "edge": "W"
+  },
+  {
+   "kind": "fence",
+   "cell": [
+    9,
+    2
+   ],
+   "edge": "S"
+  },
+  {
+   "kind": "fence",
+   "cell": [
+    11,
+    2
+   ],
+   "edge": "S"
+  },
+  {
+   "kind": "tent_yt",
+   "cell": [
+    2,
+    1
+   ]
+  },
+  {
+   "kind": "tent_yt",
+   "cell": [
+    1,
+    2
+   ]
+  },
+  {
+   "kind": "tent_yt",
+   "cell": [
+    3,
+    2
+   ]
+  },
+  {
+   "kind": "tent_cao",
+   "cell": [
+    2,
+    7
+   ]
+  },
+  {
+   "kind": "tent_cao",
+   "cell": [
+    4,
+    7
+   ]
+  },
+  {
+   "kind": "tent_cao",
+   "cell": [
+    1,
+    8
+   ]
+  },
+  {
+   "kind": "tent_cao",
+   "cell": [
+    3,
+    8
+   ]
+  },
+  {
+   "kind": "campfire",
+   "cell": [
+    1,
+    1
+   ]
+  },
+  {
+   "kind": "palisade",
+   "cell": [
+    1,
+    1
+   ],
+   "edge": "N"
+  },
+  {
+   "kind": "palisade",
+   "cell": [
+    1,
+    1
+   ],
+   "edge": "W"
+  },
+  {
+   "kind": "palisade",
+   "cell": [
+    2,
+    1
+   ],
+   "edge": "N"
+  },
+  {
+   "kind": "palisade",
+   "cell": [
+    3,
+    1
+   ],
+   "edge": "N"
+  },
+  {
+   "kind": "palisade",
+   "cell": [
+    3,
+    1
+   ],
+   "edge": "E"
+  },
+  {
+   "kind": "palisade",
+   "cell": [
+    1,
+    2
+   ],
+   "edge": "S"
+  },
+  {
+   "kind": "palisade",
+   "cell": [
+    1,
+    2
+   ],
+   "edge": "W"
+  },
+  {
+   "kind": "palisade",
+   "cell": [
+    3,
+    2
+   ],
+   "edge": "S"
+  },
+  {
+   "kind": "palisade",
+   "cell": [
+    3,
+    2
+   ],
+   "edge": "E"
+  },
+  {
+   "kind": "bridge",
+   "cell": [
+    7,
+    4
+   ]
+  },
+  {
+   "kind": "rock_cluster",
+   "cell": [
+    8,
+    8
+   ]
+  },
+  {
+   "kind": "banner_cao",
+   "cell": [
+    1,
+    7
+   ],
+   "offset": [
+    -0.35,
+    -0.3
+   ]
+  },
+  {
+   "kind": "banner_cao",
+   "cell": [
+    3,
+    8
+   ],
+   "offset": [
+    -0.35,
+    -0.3
+   ]
+  },
+  {
+   "kind": "banner_cao",
+   "cell": [
+    5,
+    7
+   ],
+   "offset": [
+    -0.35,
+    -0.3
+   ]
+  },
+  {
+   "kind": "banner_yt",
+   "cell": [
+    1,
+    2
+   ],
+   "offset": [
+    -0.35,
+    -0.3
+   ]
+  },
+  {
+   "kind": "banner_yt",
+   "cell": [
+    3,
+    1
+   ],
+   "offset": [
+    -0.35,
+    -0.3
+   ]
+  },
+  {
+   "kind": "banner_yt",
+   "cell": [
+    6,
+    4
+   ],
+   "offset": [
+    -0.35,
+    -0.3
+   ]
+  }
+ ],
+ "backdrop": "plains_river_mountains",
+ "units": [
+  {
+   "id": "caocao",
+   "name": "조조",
+   "side": "player",
+   "glb": "unit_caocao.glb",
+   "tile": [
+    3,
+    6
+   ],
+   "facing": "north",
+   "yaw": 3.141592653589793,
+   "move": 5,
+   "hp": 100,
+   "atk": 34
+  },
+  {
+   "id": "xiahoudun",
+   "name": "하후돈",
+   "side": "player",
+   "glb": "unit_xiahoudun.glb",
+   "tile": [
+    4,
+    6
+   ],
+   "facing": "north",
+   "yaw": 3.141592653589793,
+   "move": 5,
+   "hp": 100,
+   "atk": 34
+  },
+  {
+   "id": "yt1",
+   "name": "황건적",
+   "side": "enemy",
+   "glb": "unit_yellowturban.glb",
+   "tile": [
+    4,
+    4
+   ],
+   "facing": "south",
+   "yaw": 0.0,
+   "move": 3,
+   "hp": 60,
+   "atk": 18
+  },
+  {
+   "id": "yt2",
+   "name": "황건적",
+   "side": "enemy",
+   "glb": "unit_yellowturban.glb",
+   "tile": [
+    2,
+    3
+   ],
+   "facing": "south",
+   "yaw": 0.0,
+   "move": 3,
+   "hp": 60,
+   "atk": 18
+  },
+  {
+   "id": "yt3",
+   "name": "황건적",
+   "side": "enemy",
+   "glb": "unit_yellowturban.glb",
+   "tile": [
+    5,
+    3
+   ],
+   "facing": "south",
+   "yaw": 0.0,
+   "move": 3,
+   "hp": 60,
+   "atk": 18
+  },
+  {
+   "id": "yt4",
+   "name": "황건적 두목",
+   "side": "enemy",
+   "glb": "unit_yellowturban.glb",
+   "tile": [
+    2,
+    2
+   ],
+   "facing": "south",
+   "yaw": 0.0,
+   "move": 3,
+   "hp": 60,
+   "atk": 18,
+   "boss": true
+  }
+ ],
+ "objective": "황건 두목 격파 / 조조 퇴각 시 패배"
+}

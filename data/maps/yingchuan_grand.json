@@ -1,0 +1,807 @@
+{
+ "_doc": "영천 대평원(1장 확장판). 28x18. 북서 고지대 황건 본채(목책·정문), 동쪽 불타는 마을, 두 다리가 놓인 큰 강, 북동 산맥, 남서 조조군 진영.",
+ "name": "영천 대평원",
+ "cols": 28,
+ "rows": 18,
+ "tile_size": 1.0,
+ "origin": [
+  0,
+  0,
+  0
+ ],
+ "field": {
+  "legend": {
+   "g": [
+    "grass",
+    0.0
+   ],
+   "F": [
+    "forest",
+    0.0
+   ],
+   "r": [
+    "road",
+    0.0
+   ],
+   "w": [
+    "river",
+    -0.3
+   ],
+   "f": [
+    "field",
+    0.0
+   ],
+   "c": [
+    "camp",
+    0.0
+   ],
+   "C": [
+    "camp",
+    0.45
+   ],
+   "v": [
+    "village",
+    0.0
+   ],
+   "h": [
+    "hill",
+    0.3
+   ],
+   "H": [
+    "hill_high",
+    0.6
+   ],
+   "M": [
+    "mountain",
+    0.7
+   ]
+  },
+  "rows": [
+   "MMMFFFggggggwwggggFFFFMMMMMM",
+   "MMFFggHHHHHggwwgggfffFFFMMMM",
+   "MFFgHHHCCCHHgwwggffffgFFFMMM",
+   "FFggHCCCCCHggwwggvvvvggFFFMM",
+   "FggHHCCCCCHhwwggvvvvvvggFFMM",
+   "ggghHHHCHHhgwwgfvvvvvfggghFM",
+   "gggghhhrhhggwwgffffffgggghHF",
+   "rrrrrrrrrrrrwwrrrrrrrrrrhHHF",
+   "gggffffggggwwggggfffgggghHHM",
+   "ggffffffgggwwgggFFFgggghHHMM",
+   "ggfffffggggwwgggFFFFggggghHM",
+   "FgggggggggwwggggFFFgggggggHF",
+   "FFgggrrrrrwwrrrrgggggffffggF",
+   "FgggrgggggwwgggggggffffggggF",
+   "FgccccccgwwggggggggggggggFFF",
+   "FgccccccgwwgggggFFgggggggFFF",
+   "FFccccccwwgggggFFFFggggFFFFF",
+   "FFFFFFFwwFFFFFFFFFFFFFFFFFFF"
+  ]
+ },
+ "structures": [
+  {
+   "kind": "bridge",
+   "cell": [
+    12,
+    7
+   ]
+  },
+  {
+   "kind": "bridge",
+   "cell": [
+    13,
+    7
+   ]
+  },
+  {
+   "kind": "bridge",
+   "cell": [
+    10,
+    12
+   ]
+  },
+  {
+   "kind": "bridge",
+   "cell": [
+    11,
+    12
+   ]
+  },
+  {
+   "kind": "palisade",
+   "cell": [
+    5,
+    3
+   ],
+   "edge": "N"
+  },
+  {
+   "kind": "palisade",
+   "cell": [
+    5,
+    3
+   ],
+   "edge": "W"
+  },
+  {
+   "kind": "palisade",
+   "cell": [
+    5,
+    4
+   ],
+   "edge": "S"
+  },
+  {
+   "kind": "palisade",
+   "cell": [
+    5,
+    4
+   ],
+   "edge": "W"
+  },
+  {
+   "kind": "palisade",
+   "cell": [
+    6,
+    3
+   ],
+   "edge": "N"
+  },
+  {
+   "kind": "palisade",
+   "cell": [
+    6,
+    4
+   ],
+   "edge": "S"
+  },
+  {
+   "kind": "palisade",
+   "cell": [
+    7,
+    2
+   ],
+   "edge": "N"
+  },
+  {
+   "kind": "palisade",
+   "cell": [
+    7,
+    2
+   ],
+   "edge": "W"
+  },
+  {
+   "kind": "palisade",
+   "cell": [
+    7,
+    5
+   ],
+   "edge": "W"
+  },
+  {
+   "kind": "palisade",
+   "cell": [
+    7,
+    5
+   ],
+   "edge": "E"
+  },
+  {
+   "kind": "palisade",
+   "cell": [
+    8,
+    2
+   ],
+   "edge": "N"
+  },
+  {
+   "kind": "palisade",
+   "cell": [
+    8,
+    4
+   ],
+   "edge": "S"
+  },
+  {
+   "kind": "palisade",
+   "cell": [
+    9,
+    2
+   ],
+   "edge": "N"
+  },
+  {
+   "kind": "palisade",
+   "cell": [
+    9,
+    2
+   ],
+   "edge": "E"
+  },
+  {
+   "kind": "palisade",
+   "cell": [
+    9,
+    3
+   ],
+   "edge": "E"
+  },
+  {
+   "kind": "palisade",
+   "cell": [
+    9,
+    4
+   ],
+   "edge": "S"
+  },
+  {
+   "kind": "palisade",
+   "cell": [
+    9,
+    4
+   ],
+   "edge": "E"
+  },
+  {
+   "kind": "tent_yt",
+   "cell": [
+    6,
+    3
+   ]
+  },
+  {
+   "kind": "tent_yt",
+   "cell": [
+    8,
+    3
+   ]
+  },
+  {
+   "kind": "tent_yt",
+   "cell": [
+    6,
+    4
+   ]
+  },
+  {
+   "kind": "tent_yt",
+   "cell": [
+    9,
+    4
+   ]
+  },
+  {
+   "kind": "tent_yt",
+   "cell": [
+    8,
+    2
+   ]
+  },
+  {
+   "kind": "campfire",
+   "cell": [
+    7,
+    3
+   ]
+  },
+  {
+   "kind": "banner_yt",
+   "cell": [
+    5,
+    3
+   ],
+   "offset": [
+    -0.35,
+    -0.3
+   ]
+  },
+  {
+   "kind": "banner_yt",
+   "cell": [
+    9,
+    3
+   ],
+   "offset": [
+    -0.35,
+    -0.3
+   ]
+  },
+  {
+   "kind": "banner_yt",
+   "cell": [
+    7,
+    5
+   ],
+   "offset": [
+    -0.35,
+    -0.3
+   ]
+  },
+  {
+   "kind": "house_burning",
+   "cell": [
+    17,
+    3
+   ],
+   "rot": 0
+  },
+  {
+   "kind": "house",
+   "cell": [
+    19,
+    3
+   ],
+   "rot": 90
+  },
+  {
+   "kind": "house_burning",
+   "cell": [
+    21,
+    4
+   ],
+   "rot": 0
+  },
+  {
+   "kind": "house",
+   "cell": [
+    16,
+    4
+   ],
+   "rot": 90
+  },
+  {
+   "kind": "house",
+   "cell": [
+    18,
+    5
+   ],
+   "rot": 0
+  },
+  {
+   "kind": "house_burning",
+   "cell": [
+    20,
+    5
+   ],
+   "rot": 90
+  },
+  {
+   "kind": "fence",
+   "cell": [
+    16,
+    3
+   ],
+   "edge": "W"
+  },
+  {
+   "kind": "fence",
+   "cell": [
+    16,
+    4
+   ],
+   "edge": "W"
+  },
+  {
+   "kind": "fence",
+   "cell": [
+    16,
+    5
+   ],
+   "edge": "W"
+  },
+  {
+   "kind": "fence",
+   "cell": [
+    17,
+    3
+   ],
+   "edge": "N"
+  },
+  {
+   "kind": "fence",
+   "cell": [
+    19,
+    3
+   ],
+   "edge": "N"
+  },
+  {
+   "kind": "fence",
+   "cell": [
+    20,
+    3
+   ],
+   "edge": "N"
+  },
+  {
+   "kind": "fence",
+   "cell": [
+    21,
+    5
+   ],
+   "edge": "S"
+  },
+  {
+   "kind": "fence",
+   "cell": [
+    19,
+    5
+   ],
+   "edge": "S"
+  },
+  {
+   "kind": "hay",
+   "cell": [
+    18,
+    4
+   ]
+  },
+  {
+   "kind": "hay",
+   "cell": [
+    20,
+    4
+   ]
+  },
+  {
+   "kind": "banner_yt",
+   "cell": [
+    15,
+    6
+   ],
+   "offset": [
+    -0.35,
+    -0.3
+   ]
+  },
+  {
+   "kind": "tent_cao",
+   "cell": [
+    2,
+    14
+   ]
+  },
+  {
+   "kind": "tent_cao",
+   "cell": [
+    4,
+    14
+   ]
+  },
+  {
+   "kind": "tent_cao",
+   "cell": [
+    6,
+    14
+   ]
+  },
+  {
+   "kind": "tent_cao",
+   "cell": [
+    3,
+    16
+   ]
+  },
+  {
+   "kind": "tent_cao",
+   "cell": [
+    5,
+    16
+   ]
+  },
+  {
+   "kind": "campfire",
+   "cell": [
+    4,
+    15
+   ]
+  },
+  {
+   "kind": "banner_cao",
+   "cell": [
+    2,
+    15
+   ],
+   "offset": [
+    -0.35,
+    -0.3
+   ]
+  },
+  {
+   "kind": "banner_cao",
+   "cell": [
+    6,
+    15
+   ],
+   "offset": [
+    -0.35,
+    -0.3
+   ]
+  },
+  {
+   "kind": "banner_cao",
+   "cell": [
+    7,
+    13
+   ],
+   "offset": [
+    -0.35,
+    -0.3
+   ]
+  },
+  {
+   "kind": "palisade",
+   "cell": [
+    2,
+    14
+   ],
+   "edge": "N"
+  },
+  {
+   "kind": "palisade",
+   "cell": [
+    3,
+    14
+   ],
+   "edge": "N"
+  },
+  {
+   "kind": "palisade",
+   "cell": [
+    4,
+    14
+   ],
+   "edge": "N"
+  },
+  {
+   "kind": "palisade",
+   "cell": [
+    5,
+    14
+   ],
+   "edge": "N"
+  },
+  {
+   "kind": "palisade",
+   "cell": [
+    6,
+    14
+   ],
+   "edge": "N"
+  },
+  {
+   "kind": "palisade",
+   "cell": [
+    7,
+    14
+   ],
+   "edge": "N"
+  },
+  {
+   "kind": "palisade",
+   "cell": [
+    2,
+    14
+   ],
+   "edge": "W"
+  },
+  {
+   "kind": "palisade",
+   "cell": [
+    2,
+    15
+   ],
+   "edge": "W"
+  },
+  {
+   "kind": "palisade",
+   "cell": [
+    2,
+    16
+   ],
+   "edge": "W"
+  },
+  {
+   "kind": "rock_cluster",
+   "cell": [
+    9,
+    9
+   ]
+  },
+  {
+   "kind": "rock_cluster",
+   "cell": [
+    23,
+    11
+   ]
+  },
+  {
+   "kind": "rock_cluster",
+   "cell": [
+    1,
+    6
+   ]
+  }
+ ],
+ "backdrop": "grand_plains_mountains",
+ "units": [
+  {
+   "id": "caocao",
+   "name": "조조",
+   "side": "player",
+   "glb": "unit_caocao.glb",
+   "tile": [
+    5,
+    13
+   ],
+   "yaw": 3.141592653589793,
+   "move": 5,
+   "hp": 140,
+   "atk": 36
+  },
+  {
+   "id": "xiahoudun",
+   "name": "하후돈",
+   "side": "player",
+   "glb": "unit_xiahoudun.glb",
+   "tile": [
+    6,
+    12
+   ],
+   "yaw": 3.141592653589793,
+   "move": 5,
+   "hp": 140,
+   "atk": 38
+  },
+  {
+   "id": "guanyu",
+   "name": "관우",
+   "side": "player",
+   "glb": "unit_guanyu.glb",
+   "tile": [
+    16,
+    13
+   ],
+   "yaw": 3.141592653589793,
+   "move": 5,
+   "hp": 150,
+   "atk": 40
+  },
+  {
+   "id": "yt_boss",
+   "name": "황건적 두목",
+   "side": "enemy",
+   "glb": "unit_yellowturban.glb",
+   "tile": [
+    7,
+    4
+   ],
+   "yaw": 0.0,
+   "move": 3,
+   "hp": 90,
+   "atk": 22,
+   "boss": true
+  },
+  {
+   "id": "yt_g1",
+   "name": "황건 친위",
+   "side": "enemy",
+   "glb": "unit_yellowturban.glb",
+   "tile": [
+    7,
+    3
+   ],
+   "yaw": 0.0,
+   "move": 3,
+   "hp": 70,
+   "atk": 20,
+   "hold": true
+  },
+  {
+   "id": "yt_g2",
+   "name": "황건 친위",
+   "side": "enemy",
+   "glb": "unit_yellowturban.glb",
+   "tile": [
+    5,
+    4
+   ],
+   "yaw": 0.0,
+   "move": 3,
+   "hp": 70,
+   "atk": 20,
+   "hold": true
+  },
+  {
+   "id": "yt1",
+   "name": "황건적",
+   "side": "enemy",
+   "glb": "unit_yellowturban.glb",
+   "tile": [
+    7,
+    8
+   ],
+   "yaw": 0.0,
+   "move": 3,
+   "hp": 60,
+   "atk": 18
+  },
+  {
+   "id": "yt2",
+   "name": "황건적",
+   "side": "enemy",
+   "glb": "unit_yellowturban.glb",
+   "tile": [
+    4,
+    9
+   ],
+   "yaw": 0.0,
+   "move": 3,
+   "hp": 60,
+   "atk": 18
+  },
+  {
+   "id": "yt3",
+   "name": "황건적",
+   "side": "enemy",
+   "glb": "unit_yellowturban.glb",
+   "tile": [
+    17,
+    6
+   ],
+   "yaw": 0.0,
+   "move": 3,
+   "hp": 60,
+   "atk": 18
+  },
+  {
+   "id": "yt4",
+   "name": "황건적",
+   "side": "enemy",
+   "glb": "unit_yellowturban.glb",
+   "tile": [
+    19,
+    7
+   ],
+   "yaw": 0.0,
+   "move": 3,
+   "hp": 60,
+   "atk": 18
+  },
+  {
+   "id": "yt5",
+   "name": "황건적",
+   "side": "enemy",
+   "glb": "unit_yellowturban.glb",
+   "tile": [
+    14,
+    9
+   ],
+   "yaw": 0.0,
+   "move": 3,
+   "hp": 60,
+   "atk": 18
+  }
+ ],
+ "objective": "황건 본채의 두목 격파 / 조조 퇴각 시 패배",
+ "rules": {
+  "disasters": [
+   {
+    "type": "locust",
+    "turn": 3,
+    "from": [
+     0,
+     9
+    ],
+    "dir": [
+     1,
+     0.1
+    ],
+    "speed": 3,
+    "radius": 2.2,
+    "turns": 9
+   }
+  ],
+  "weather": "heat"
+ }
+}

@@ -1,0 +1,1024 @@
+{
+ "_doc": "호뢰관 공략전: 양쪽 산지 사이 골짜기를 가로막은 이중 관문. 외관(반파 성벽으로 기어오르기·공성 사다리·궁수탑) → 개울이 흐르는 살상지대 → 호뢰관(궁수탑 사이 관문, 동쪽 절벽 옆 끊어진 성벽) → 관 안 요새. 성벽 안쪽 계단으로 성벽 위 이동.",
+ "name": "호뢰관 공략전",
+ "cols": 30,
+ "rows": 38,
+ "tile_size": 1.0,
+ "origin": [
+  0,
+  0,
+  0
+ ],
+ "backdrop": "grand_plains_mountains",
+ "objective": "관 안의 화웅 격파 / 제한 턴 초과·조조 퇴각 시 패배",
+ "rules": {
+  "turn_limit": 14,
+  "gate_bonus": 3,
+  "disasters": [
+   {
+    "type": "earthquake",
+    "chance": 0.08,
+    "from_turn": 5
+   }
+  ]
+ },
+ "camera": {
+  "focus": [
+   14,
+   27
+  ],
+  "zoom": 24
+ },
+ "field": {
+  "legend": {
+   "g": [
+    "grass",
+    0.0
+   ],
+   "M": [
+    "mountain",
+    0.9
+   ],
+   "h": [
+    "hill",
+    0.3
+   ],
+   "H": [
+    "hill_high",
+    0.6
+   ],
+   "e": [
+    "road",
+    0.0
+   ],
+   "r": [
+    "road",
+    0.0
+   ],
+   "w": [
+    "river",
+    -0.3
+   ],
+   "F": [
+    "forest",
+    0.0
+   ],
+   "c": [
+    "camp",
+    0.0
+   ],
+   "f": [
+    "field",
+    0.0
+   ]
+  },
+  "rows": [
+   "MMMMMMMMMheeeerreeeehMMMMMMMMM",
+   "MMMMMMMMMheeeerreeeehMMMMMMMMM",
+   "MMMMMMMMMheeeerreeeehMMMMMMMMM",
+   "MMMMMMMMMheeeerreeeeehMMMMMMMM",
+   "MMMMMMMMheeeeerreeeeehMMMMMMMM",
+   "MMMMMMMMheeeeerreeeeehMMMMMMMM",
+   "MMMMMMMMheeeeerreeeeehMMMMMMMM",
+   "MMMMMMMMMheeeerreeeehMMMMMMMMM",
+   "MMMMMMMMMheeeerreeeehMMMMMMMMM",
+   "MMMMMMMMMheeeerreeeehMMMMMMMMM",
+   "MMMMMMMMMheeeerreeeehMMMMMMMMM",
+   "MMMMMMMMheeeeerreeeehMMMMMMMMM",
+   "MMMMMMMMheeeeerreeeeehMMMMMMMM",
+   "MMMMMMMMheeeeerreeeeehMMMMMMMM",
+   "MMMMMMMMMgggggrrgggggMMMMMMMMM",
+   "MMMMMMMMMhggggrrggggghMMMMMMMM",
+   "MMMMMMMMMhggggrrgggghMMMMMMMMM",
+   "MMMMMMMMMhgHHgrrgggghMMMMMMMMM",
+   "MMMMMMMMhgggggrrgggghMMMMMMMMM",
+   "MMMMMMMMhgwwwwwwwwwwhMMMMMMMMM",
+   "MMMMMMMMhgggggrrgggghMMMMMMMMM",
+   "MMMMMMMMMhggggrrgHHgghMMMMMMMM",
+   "MMMMMMMMMhggggrrggHgghMMMMMMMM",
+   "MMMMMMMMMhggggrrggggghMMMMMMMM",
+   "MMMMMMMMMgggggrrgggggMMMMMMMMM",
+   "MMMMMMMMhgggggrrgggghMMMMMMMMM",
+   "MMMMMMMMhFFFggrrgggghMMMMMMMMM",
+   "MMMMMMMMhFFFggrrgggghMMMMMMMMM",
+   "MMMMMMMMhFFFggrrgggghMMMMMMMMM",
+   "MMMMMMMMhFFFggrrggggghMMMMMMMM",
+   "MMMMMMMMhFFFggrrgggggghMMMMMMM",
+   "MMMMMMMhcccccgrrggfffffhMMMMMM",
+   "MMMMMMhccccccgrrggffffffhMMMMM",
+   "MMMMMhcccccccgrrggffffffhMMMMM",
+   "MMMMMhcccccccgrrggffffffhMMMMM",
+   "MMMMMhcccccccgrrggfffffhMMMMMM",
+   "MMMMMhcccccccgrrggffffffhMMMMM",
+   "MMMMMhcccccccgrrggffffffhMMMMM"
+  ]
+ },
+ "structures": [
+  {
+   "kind": "wall_corner",
+   "cell": [
+    9,
+    14
+   ]
+  },
+  {
+   "kind": "wall",
+   "cell": [
+    10,
+    14
+   ]
+  },
+  {
+   "kind": "wall",
+   "cell": [
+    11,
+    14
+   ]
+  },
+  {
+   "kind": "wall",
+   "cell": [
+    12,
+    14
+   ]
+  },
+  {
+   "kind": "archer_tower",
+   "cell": [
+    13,
+    14
+   ]
+  },
+  {
+   "kind": "gate2_closed",
+   "cell": [
+    14,
+    14
+   ],
+   "label": "호뢰관문",
+   "hp": 260
+  },
+  {
+   "kind": "archer_tower",
+   "cell": [
+    16,
+    14
+   ]
+  },
+  {
+   "kind": "wall",
+   "cell": [
+    17,
+    14
+   ]
+  },
+  {
+   "kind": "wall",
+   "cell": [
+    18,
+    14
+   ]
+  },
+  {
+   "kind": "wall_breach",
+   "cell": [
+    19,
+    14
+   ]
+  },
+  {
+   "kind": "wall_corner",
+   "cell": [
+    20,
+    14
+   ]
+  },
+  {
+   "kind": "wall_corner",
+   "cell": [
+    9,
+    24
+   ]
+  },
+  {
+   "kind": "wall_half",
+   "cell": [
+    10,
+    24
+   ]
+  },
+  {
+   "kind": "wall",
+   "cell": [
+    11,
+    24
+   ]
+  },
+  {
+   "kind": "archer_tower",
+   "cell": [
+    12,
+    24
+   ]
+  },
+  {
+   "kind": "wall",
+   "cell": [
+    13,
+    24
+   ]
+  },
+  {
+   "kind": "gate2_closed",
+   "cell": [
+    14,
+    24
+   ],
+   "label": "외관문",
+   "hp": 200
+  },
+  {
+   "kind": "wall",
+   "cell": [
+    16,
+    24
+   ]
+  },
+  {
+   "kind": "archer_tower",
+   "cell": [
+    17,
+    24
+   ]
+  },
+  {
+   "kind": "wall",
+   "cell": [
+    18,
+    24
+   ]
+  },
+  {
+   "kind": "wall",
+   "cell": [
+    19,
+    24
+   ]
+  },
+  {
+   "kind": "wall_corner",
+   "cell": [
+    20,
+    24
+   ]
+  },
+  {
+   "kind": "stairs",
+   "cell": [
+    11,
+    13
+   ],
+   "rot": 180
+  },
+  {
+   "kind": "stairs",
+   "cell": [
+    17,
+    13
+   ],
+   "rot": 180
+  },
+  {
+   "kind": "stairs",
+   "cell": [
+    11,
+    23
+   ],
+   "rot": 180
+  },
+  {
+   "kind": "stairs",
+   "cell": [
+    18,
+    23
+   ],
+   "rot": 180
+  },
+  {
+   "kind": "ladder_assault",
+   "cell": [
+    16,
+    25
+   ]
+  },
+  {
+   "kind": "stone_bridge",
+   "cell": [
+    14,
+    19
+   ]
+  },
+  {
+   "kind": "stone_bridge",
+   "cell": [
+    15,
+    19
+   ]
+  },
+  {
+   "kind": "bridge",
+   "cell": [
+    11,
+    19
+   ],
+   "rot": 90
+  },
+  {
+   "kind": "govt_hall",
+   "cell": [
+    12,
+    5
+   ]
+  },
+  {
+   "kind": "barracks",
+   "cell": [
+    16,
+    5
+   ]
+  },
+  {
+   "kind": "command_tent",
+   "cell": [
+    14,
+    8
+   ]
+  },
+  {
+   "kind": "beacon_tower",
+   "cell": [
+    10,
+    4
+   ]
+  },
+  {
+   "kind": "beacon_tower",
+   "cell": [
+    19,
+    4
+   ]
+  },
+  {
+   "kind": "granary",
+   "cell": [
+    11,
+    8
+   ]
+  },
+  {
+   "kind": "supplies",
+   "cell": [
+    12,
+    10
+   ]
+  },
+  {
+   "kind": "war_drum",
+   "cell": [
+    17,
+    10
+   ]
+  },
+  {
+   "kind": "weapon_rack",
+   "cell": [
+    18,
+    8
+   ]
+  },
+  {
+   "kind": "horse_rail",
+   "cell": [
+    16,
+    11
+   ]
+  },
+  {
+   "kind": "training_dummy",
+   "cell": [
+    11,
+    11
+   ]
+  },
+  {
+   "kind": "banner_dong",
+   "cell": [
+    13,
+    12
+   ]
+  },
+  {
+   "kind": "banner_dong",
+   "cell": [
+    16,
+    12
+   ]
+  },
+  {
+   "kind": "watchtower",
+   "cell": [
+    18,
+    11
+   ]
+  },
+  {
+   "kind": "well",
+   "cell": [
+    13,
+    3
+   ]
+  },
+  {
+   "kind": "barricade",
+   "cell": [
+    12,
+    16
+   ]
+  },
+  {
+   "kind": "barricade",
+   "cell": [
+    17,
+    16
+   ]
+  },
+  {
+   "kind": "barricade",
+   "cell": [
+    13,
+    21
+   ]
+  },
+  {
+   "kind": "barricade",
+   "cell": [
+    16,
+    22
+   ]
+  },
+  {
+   "kind": "burnt_ruin",
+   "cell": [
+    18,
+    17
+   ]
+  },
+  {
+   "kind": "boulder_big",
+   "cell": [
+    10,
+    21
+   ]
+  },
+  {
+   "kind": "dead_tree",
+   "cell": [
+    19,
+    21
+   ]
+  },
+  {
+   "kind": "rock_cluster",
+   "cell": [
+    11,
+    16
+   ]
+  },
+  {
+   "kind": "stele",
+   "cell": [
+    15,
+    17
+   ]
+  },
+  {
+   "kind": "tent_cao",
+   "cell": [
+    9,
+    33
+   ]
+  },
+  {
+   "kind": "tent_cao",
+   "cell": [
+    11,
+    35
+   ]
+  },
+  {
+   "kind": "tent_cao",
+   "cell": [
+    8,
+    36
+   ]
+  },
+  {
+   "kind": "tent_cao",
+   "cell": [
+    20,
+    34
+   ]
+  },
+  {
+   "kind": "command_tent",
+   "cell": [
+    12,
+    36
+   ]
+  },
+  {
+   "kind": "catapult",
+   "cell": [
+    11,
+    31
+   ]
+  },
+  {
+   "kind": "catapult",
+   "cell": [
+    18,
+    31
+   ]
+  },
+  {
+   "kind": "siege_ram",
+   "cell": [
+    16,
+    32
+   ]
+  },
+  {
+   "kind": "siege_tower",
+   "cell": [
+    19,
+    30
+   ]
+  },
+  {
+   "kind": "supply_cart",
+   "cell": [
+    10,
+    34
+   ]
+  },
+  {
+   "kind": "banner_cao",
+   "cell": [
+    13,
+    33
+   ]
+  },
+  {
+   "kind": "banner_cao",
+   "cell": [
+    16,
+    33
+   ]
+  },
+  {
+   "kind": "watchtower",
+   "cell": [
+    21,
+    36
+   ]
+  },
+  {
+   "kind": "dead_tree",
+   "cell": [
+    20,
+    27
+   ]
+  },
+  {
+   "kind": "boulder_big",
+   "cell": [
+    18,
+    28
+   ]
+  }
+ ],
+ "units": [
+  {
+   "id": "caocao",
+   "name": "조조",
+   "side": "player",
+   "glb": "unit_caocao.glb",
+   "tile": [
+    14,
+    34
+   ],
+   "yaw": 3.1416,
+   "move": 5,
+   "hp": 150,
+   "atk": 36
+  },
+  {
+   "id": "xiahoudun",
+   "name": "하후돈",
+   "side": "player",
+   "glb": "unit_xiahoudun.glb",
+   "tile": [
+    13,
+    31
+   ],
+   "yaw": 3.1416,
+   "move": 5,
+   "hp": 150,
+   "atk": 40
+  },
+  {
+   "id": "guanyu",
+   "name": "관우",
+   "side": "player",
+   "glb": "unit_guanyu.glb",
+   "tile": [
+    15,
+    30
+   ],
+   "yaw": 3.1416,
+   "move": 5,
+   "hp": 160,
+   "atk": 42
+  },
+  {
+   "id": "xiahouyuan",
+   "name": "하후연",
+   "side": "player",
+   "glb": "unit_xiahoudun.glb",
+   "tile": [
+    17,
+    33
+   ],
+   "yaw": 3.1416,
+   "move": 5,
+   "hp": 120,
+   "atk": 32,
+   "range": 2
+  },
+  {
+   "id": "caoren",
+   "name": "조인",
+   "side": "player",
+   "glb": "unit_caocao.glb",
+   "tile": [
+    12,
+    32
+   ],
+   "yaw": 3.1416,
+   "move": 5,
+   "hp": 160,
+   "atk": 30
+  },
+  {
+   "id": "ram",
+   "name": "충차대",
+   "side": "player",
+   "glb": "unit_caocao.glb",
+   "tile": [
+    15,
+    33
+   ],
+   "yaw": 3.1416,
+   "move": 4,
+   "hp": 110,
+   "atk": 22,
+   "siege": 3.0
+  },
+  {
+   "id": "e0",
+   "name": "관루 궁수",
+   "side": "enemy",
+   "glb": "unit_yellowturban.glb",
+   "tile": [
+    12,
+    24
+   ],
+   "yaw": 0.0,
+   "move": 4,
+   "hp": 60,
+   "atk": 20,
+   "range": 2,
+   "hold": true,
+   "troop": "crossbow"
+  },
+  {
+   "id": "e1",
+   "name": "관루 궁수",
+   "side": "enemy",
+   "glb": "unit_yellowturban.glb",
+   "tile": [
+    17,
+    24
+   ],
+   "yaw": 0.0,
+   "move": 4,
+   "hp": 60,
+   "atk": 20,
+   "range": 2,
+   "hold": true,
+   "troop": "crossbow"
+  },
+  {
+   "id": "e2",
+   "name": "관루 궁수",
+   "side": "enemy",
+   "glb": "unit_yellowturban.glb",
+   "tile": [
+    13,
+    14
+   ],
+   "yaw": 0.0,
+   "move": 4,
+   "hp": 60,
+   "atk": 20,
+   "range": 2,
+   "hold": true,
+   "troop": "crossbow"
+  },
+  {
+   "id": "e3",
+   "name": "관루 궁수",
+   "side": "enemy",
+   "glb": "unit_yellowturban.glb",
+   "tile": [
+    16,
+    14
+   ],
+   "yaw": 0.0,
+   "move": 4,
+   "hp": 60,
+   "atk": 20,
+   "range": 2,
+   "hold": true,
+   "troop": "crossbow"
+  },
+  {
+   "id": "e4",
+   "name": "성벽 수비",
+   "side": "enemy",
+   "glb": "unit_yellowturban.glb",
+   "tile": [
+    11,
+    24
+   ],
+   "yaw": 0.0,
+   "move": 4,
+   "hp": 70,
+   "atk": 22,
+   "hold": true,
+   "troop": "heavy"
+  },
+  {
+   "id": "e5",
+   "name": "성벽 수비",
+   "side": "enemy",
+   "glb": "unit_yellowturban.glb",
+   "tile": [
+    16,
+    24
+   ],
+   "yaw": 0.0,
+   "move": 4,
+   "hp": 70,
+   "atk": 22,
+   "hold": true,
+   "troop": "heavy"
+  },
+  {
+   "id": "e6",
+   "name": "성벽 수비",
+   "side": "enemy",
+   "glb": "unit_yellowturban.glb",
+   "tile": [
+    12,
+    14
+   ],
+   "yaw": 0.0,
+   "move": 4,
+   "hp": 70,
+   "atk": 22,
+   "hold": true,
+   "troop": "heavy"
+  },
+  {
+   "id": "e7",
+   "name": "성벽 수비",
+   "side": "enemy",
+   "glb": "unit_yellowturban.glb",
+   "tile": [
+    18,
+    14
+   ],
+   "yaw": 0.0,
+   "move": 4,
+   "hp": 70,
+   "atk": 22,
+   "hold": true,
+   "troop": "heavy"
+  },
+  {
+   "id": "e8",
+   "name": "동탁군",
+   "side": "enemy",
+   "glb": "unit_yellowturban.glb",
+   "tile": [
+    14,
+    22
+   ],
+   "yaw": 0.0,
+   "move": 4,
+   "hp": 75,
+   "atk": 24,
+   "troop": "spear"
+  },
+  {
+   "id": "e9",
+   "name": "동탁군",
+   "side": "enemy",
+   "glb": "unit_yellowturban.glb",
+   "tile": [
+    12,
+    18
+   ],
+   "yaw": 0.0,
+   "move": 4,
+   "hp": 75,
+   "atk": 24,
+   "troop": "spear"
+  },
+  {
+   "id": "e10",
+   "name": "동탁군",
+   "side": "enemy",
+   "glb": "unit_yellowturban.glb",
+   "tile": [
+    17,
+    18
+   ],
+   "yaw": 0.0,
+   "move": 4,
+   "hp": 75,
+   "atk": 24,
+   "troop": "spear"
+  },
+  {
+   "id": "e11",
+   "name": "동탁군",
+   "side": "enemy",
+   "glb": "unit_yellowturban.glb",
+   "tile": [
+    14,
+    16
+   ],
+   "yaw": 0.0,
+   "move": 4,
+   "hp": 75,
+   "atk": 24,
+   "troop": "spear"
+  },
+  {
+   "id": "e12",
+   "name": "동탁군",
+   "side": "enemy",
+   "glb": "unit_yellowturban.glb",
+   "tile": [
+    18,
+    20
+   ],
+   "yaw": 0.0,
+   "move": 4,
+   "hp": 75,
+   "atk": 24,
+   "troop": "spear"
+  },
+  {
+   "id": "e13",
+   "name": "동탁군 궁수",
+   "side": "enemy",
+   "glb": "unit_yellowturban.glb",
+   "tile": [
+    16,
+    16
+   ],
+   "yaw": 0.0,
+   "move": 4,
+   "hp": 55,
+   "atk": 20,
+   "range": 2,
+   "troop": "bow"
+  },
+  {
+   "id": "e14",
+   "name": "동탁군 정병",
+   "side": "enemy",
+   "glb": "unit_yellowturban.glb",
+   "tile": [
+    14,
+    12
+   ],
+   "yaw": 0.0,
+   "move": 4,
+   "hp": 90,
+   "atk": 26,
+   "hold": true,
+   "troop": "halberd",
+   "level": 2
+  },
+  {
+   "id": "e15",
+   "name": "동탁군 정병",
+   "side": "enemy",
+   "glb": "unit_yellowturban.glb",
+   "tile": [
+    12,
+    9
+   ],
+   "yaw": 0.0,
+   "move": 4,
+   "hp": 90,
+   "atk": 26,
+   "hold": true,
+   "troop": "halberd",
+   "level": 2
+  },
+  {
+   "id": "e16",
+   "name": "동탁군 정병",
+   "side": "enemy",
+   "glb": "unit_yellowturban.glb",
+   "tile": [
+    17,
+    9
+   ],
+   "yaw": 0.0,
+   "move": 4,
+   "hp": 90,
+   "atk": 26,
+   "hold": true,
+   "troop": "halberd",
+   "level": 2
+  },
+  {
+   "id": "e17",
+   "name": "화웅",
+   "side": "enemy",
+   "glb": "unit_yellowturban.glb",
+   "tile": [
+    14,
+    6
+   ],
+   "yaw": 0.0,
+   "move": 3,
+   "hp": 170,
+   "atk": 32,
+   "boss": true,
+   "hold": true,
+   "troop": "heavy",
+   "level": 3
+  },
+  {
+   "id": "e18",
+   "name": "이각",
+   "side": "enemy",
+   "glb": "unit_yellowturban.glb",
+   "tile": [
+    13,
+    7
+   ],
+   "yaw": 0.0,
+   "move": 4,
+   "hp": 110,
+   "atk": 26,
+   "hold": true,
+   "troop": "xiliang_cav",
+   "level": 2
+  },
+  {
+   "id": "e19",
+   "name": "곽사",
+   "side": "enemy",
+   "glb": "unit_yellowturban.glb",
+   "tile": [
+    15,
+    7
+   ],
+   "yaw": 0.0,
+   "move": 4,
+   "hp": 110,
+   "atk": 26,
+   "hold": true,
+   "troop": "xiliang_cav",
+   "level": 2
+  }
+ ]
+}

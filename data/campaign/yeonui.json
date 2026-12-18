@@ -1,0 +1,186 @@
+{
+ "id": "yeonui",
+ "title": "연의 — 난세의 영웅들",
+ "_doc": "시나리오 진행형 캠페인. 장마다 intro → (출진 → 전투) → win/lose. 단계 형식은 docs/월드맵_구조.md.",
+ "start_control": {
+  "luoyang": "han", "changan": "han", "xuchang": "han", "chenliu": "han", "puyang": "han", "ye": "han", "nanpi": "han",
+  "ji": "han", "beiping": "han", "jinyang": "han", "wancheng": "han", "xiangyang": "han", "jiangling": "han",
+  "chengdu": "han", "hanzhong": "han", "wu": "han", "kuaiji": "han", "shouchun": "han", "xiapi": "han", "pengcheng": "han",
+  "linzi": "han", "changsha": "han", "tianshui": "han", "wuwei": "han", "runan": "han", "qiao": "han",
+  "yingchuan": "yt", "guangzong": "yt", "julu": "yt", "pingyuan": "yt", "beihai": "yt"
+ },
+ "chapters": [
+  {"id": "ch01", "title": "영천 전투", "year": 184, "season": "spring", "battle": "yingchuan_grand",
+   "intro": [
+    {"focus": [112.0, 33.0], "zoom": 1.0, "dur": 0.1},
+    {"narrate": "한나라 말, 조정은 썩고 백성은 굶주렸다. 거록의 장각이 '창천은 이미 죽었다'며 누런 두건을 둘렀다."},
+    {"focus": "julu", "zoom": 2.2},
+    {"control": {"pingyuan": "yt", "beihai": "yt", "runan": "yt"}},
+    {"narrate": "황건의 불길이 여덟 주를 휩쓸었다."},
+    {"focus": "yingchuan", "zoom": 3.0},
+    {"mark": {"place": "yingchuan", "icon": "battle"}},
+    {"march": {"faction": "han", "label": "조조군", "path": ["luoyang", "yingchuan"]}},
+    {"say": "기도위 조조, 영천의 황건을 치러 왔다. 적은 많으나 들판에 흩어져 있다 — 하나씩 꺾어라.", "who": "조조"},
+    {"say": "형님, 바람이 마릅니다. 놈들 진영은 풀숲에 붙어 있소.", "who": "하후돈"}
+   ],
+   "win": [
+    {"control": {"yingchuan": "han"}},
+    {"narrate": "영천의 황건이 무너졌다. 조조의 이름이 처음으로 조정에 알려졌다."}
+   ],
+   "lose": [{"narrate": "조조군이 물러났다… 다시 진을 가다듬는다."}]
+  },
+  {"id": "ch02", "title": "광종성 공략", "year": 184, "season": "summer", "battle": "guangzong_castle",
+   "intro": [
+    {"focus": "guangzong", "zoom": 3.0},
+    {"march": {"faction": "han", "label": "관군", "path": ["yingchuan", "guangzong"]}},
+    {"narrate": "장각의 아우 장량이 광종성에 틀어박혔다."},
+    {"say": "성벽이 높다고 겁먹지 마라. 성문을 부수면 안은 오합지졸이다.", "who": "조조"}
+   ],
+   "win": [{"control": {"guangzong": "han"}}, {"narrate": "광종이 떨어졌다. 남은 것은 거록이다."}],
+   "lose": [{"narrate": "성은 굳건했다. 다시 공성 준비를 한다."}]
+  },
+  {"id": "ch03", "title": "거록성 공략", "year": 184, "season": "autumn", "battle": "julu_fortress",
+   "intro": [
+    {"focus": "julu", "zoom": 3.2},
+    {"march": {"faction": "han", "label": "관군", "path": ["guangzong", "julu"]}},
+    {"say": "여기가 황건의 뿌리다. 이 성을 뽑으면 난은 끝난다.", "who": "조조"}
+   ],
+   "win": [
+    {"control": {"julu": "han", "pingyuan": "han", "beihai": "han", "runan": "han"}},
+    {"narrate": "장각은 병들어 죽고 황건은 흩어졌다. 그러나 조정의 썩음은 그대로였다."}
+   ],
+   "lose": [{"narrate": "거록은 아직 버틴다."}]
+  },
+  {"id": "ch04", "title": "호뢰관", "year": 190, "season": "spring", "battle": "hulao_pass",
+   "intro": [
+    {"focus": "luoyang", "zoom": 2.0},
+    {"narrate": "황제가 죽고, 서량의 동탁이 군사를 끌고 낙양에 들어와 어린 황제를 세우고 권세를 휘둘렀다."},
+    {"control": {"luoyang": "dong", "changan": "dong", "wancheng": "dong"}},
+    {"focus": "chenliu", "zoom": 2.6},
+    {"say": "천하의 제후들이여, 역적 동탁을 치자! 진류에서 의병을 일으킨다.", "who": "조조"},
+    {"control": {"chenliu": "cao", "ye": "yuanshao", "nanpi": "yuanshao", "shouchun": "yuanshu", "changsha": "sun"}},
+    {"march": {"faction": "yuanshao", "label": "연합군", "path": ["nanpi", "hulao"]}},
+    {"march": {"faction": "cao", "label": "조조군", "path": ["chenliu", "hulao"]}},
+    {"mark": {"place": "hulao", "icon": "battle"}},
+    {"focus": "hulao", "zoom": 3.4},
+    {"say": "관문 앞에 여포가 섰다 하오. 정면으로 붙지 말고 성벽을 무너뜨리시오.", "who": "하후돈"}
+   ],
+   "win": [
+    {"narrate": "호뢰관이 무너지자 동탁은 낙양을 불태우고 장안으로 달아났다."},
+    {"mark": {"place": "luoyang", "icon": "fire"}},
+    {"control": {"luoyang": "han"}}
+   ],
+   "lose": [{"narrate": "연합군은 관문 앞에서 발이 묶였다."}]
+  },
+  {"id": "ch05", "title": "완성 야습", "year": 197, "season": "spring", "battle": "wancheng_night",
+   "intro": [
+    {"year": 196, "season": "autumn"},
+    {"focus": "xuchang", "zoom": 2.6},
+    {"narrate": "조조는 떠돌던 황제를 허창으로 맞아들여 천자를 끼고 제후를 호령하게 되었다."},
+    {"control": {"xuchang": "cao", "luoyang": "cao", "puyang": "cao", "chenliu": "cao", "yingchuan": "cao", "xiapi": "lu", "pengcheng": "lu"}},
+    {"march": {"faction": "cao", "label": "조조군", "path": ["xuchang", "wancheng"]}},
+    {"narrate": "완성의 장수가 항복했다. 그런데 그날 밤 —"},
+    {"mark": {"place": "wancheng", "icon": "fire"}},
+    {"say": "주공! 장수가 배반했습니다! 진영에 불이 붙었소!", "who": "전위"},
+    {"say": "…남쪽 들로 빠져나간다. 조앙, 말을 몰아라!", "who": "조조"}
+   ],
+   "win": [{"narrate": "조조는 살아 나왔다. 그러나 전위와 맏아들 조앙을 잃었다."}],
+   "lose": [{"narrate": "어둠 속에서 길을 잃었다… 다시."}]
+  },
+  {"id": "ch06", "title": "관도", "year": 200, "season": "autumn",
+   "intro": [
+    {"control": {"xiapi": "cao", "pengcheng": "cao", "wancheng": "cao", "ji": "yuanshao", "beiping": "yuanshao", "jinyang": "yuanshao", "linzi": "yuanshao"}},
+    {"focus": "guandu", "zoom": 2.4},
+    {"narrate": "하북을 아우른 원소가 칠십만 대군으로 남하했다. 조조는 관도에서 버텼다."},
+    {"march": {"faction": "yuanshao", "label": "원소군", "path": ["ye", "baima", "guandu"]}},
+    {"mark": {"place": "wuchao", "icon": "fire"}},
+    {"narrate": "조조는 몸소 오소의 군량고를 불태웠고, 원소의 대군은 하룻밤에 무너졌다."},
+    {"control": {"ye": "cao", "nanpi": "cao", "ji": "cao", "jinyang": "cao", "linzi": "cao", "pingyuan": "cao", "beihai": "cao", "julu": "cao", "guangzong": "cao"}},
+    {"wait": 0.8}
+   ]
+  },
+  {"id": "ch07", "title": "백랑산", "year": 207, "season": "winter", "battle": "bailang_snow",
+   "intro": [
+    {"focus": "liucheng", "zoom": 2.6},
+    {"narrate": "원소의 아들들이 오환으로 달아나 답돈에게 몸을 의탁했다."},
+    {"march": {"faction": "cao", "label": "조조군", "path": ["ji", "beiping", "bailangshan"]}},
+    {"mark": {"place": "bailangshan", "icon": "battle"}},
+    {"say": "눈길이 험하나 적은 우리가 올 줄 모른다. 장료, 선봉을 맡아라.", "who": "조조"}
+   ],
+   "win": [{"control": {"liucheng": "cao"}}, {"narrate": "답돈이 죽고 북방이 평정되었다."}],
+   "lose": [{"narrate": "눈보라 속에 군이 흩어졌다."}]
+  },
+  {"id": "ch08", "title": "장판파", "year": 208, "season": "autumn", "battle": "changban",
+   "intro": [
+    {"focus": "xiangyang", "zoom": 2.6},
+    {"narrate": "유표가 죽고 형주가 조조에게 항복했다. 신야의 유비는 백성을 이끌고 남으로 피난했다."},
+    {"control": {"xiangyang": "cao", "fancheng": "cao", "xinye": "cao"}},
+    {"march": {"faction": "liu", "label": "유비와 백성", "path": ["xinye", "xiangyang", "changban"], "dur": 4.0}},
+    {"march": {"faction": "cao", "label": "호표기", "path": ["xiangyang", "changban"], "dur": 1.8}},
+    {"mark": {"place": "changban", "icon": "battle"}},
+    {"say": "아두 도련님을 찾아 반드시 돌아오겠습니다.", "who": "조운"},
+    {"say": "다리는 내가 막는다. 자룡, 뒤돌아보지 말고 달려라!", "who": "장비"}
+   ],
+   "win": [{"narrate": "조운이 아두를 품고 적진을 뚫었다. 유비는 강하로 물러났다."}, {"control": {"jiangling": "cao"}}],
+   "lose": [{"narrate": "포위가 좁혀졌다… 다시."}]
+  },
+  {"id": "ch09", "title": "적벽대전", "year": 208, "season": "winter", "battle": "chibi",
+   "intro": [
+    {"focus": "chibi", "zoom": 2.6},
+    {"march": {"faction": "cao", "label": "조조 수군", "path": ["jiangling", "wulin"]}},
+    {"march": {"faction": "sun", "label": "주유 수군", "path": ["chaisang", "chibi"]}},
+    {"narrate": "조조의 대군이 장강을 덮었다. 손권과 유비는 손을 잡았다."},
+    {"say": "동남풍만 불면 된다. 황개의 배에 마른 섶을 실어라.", "who": "주유"}
+   ],
+   "win": [
+    {"mark": {"place": "wulin", "icon": "fire"}},
+    {"narrate": "강 위가 불바다가 되었다. 조조는 화용도로 달아났고 천하는 셋으로 갈라지기 시작했다."},
+    {"control": {"jiangling": "sun", "changsha": "liu", "lingling": "liu", "guiyang": "liu", "wuling": "liu"}}
+   ],
+   "lose": [{"narrate": "바람이 돌지 않았다… 다시."}]
+  },
+  {"id": "ch10", "title": "동관", "year": 211, "season": "autumn", "battle": "tongguan",
+   "intro": [
+    {"focus": "tongguan", "zoom": 2.8},
+    {"control": {"changan": "ma", "tianshui": "ma", "wuwei": "ma"}},
+    {"narrate": "아버지 마등이 죽임을 당하자 서량의 마초가 군을 일으켜 동관으로 몰려왔다."},
+    {"march": {"faction": "ma", "label": "서량 철기", "path": ["tianshui", "changan", "tongguan"]}},
+    {"march": {"faction": "cao", "label": "조조군", "path": ["luoyang", "tongguan"]}},
+    {"say": "조조를 잡아라! 붉은 전포를 입은 자가 조조다!", "who": "마초"},
+    {"say": "…전포를 벗어라. 허저, 배를 대라.", "who": "조조"}
+   ],
+   "win": [{"control": {"changan": "cao", "tianshui": "cao"}}, {"narrate": "이간계로 마초와 한수가 갈라졌고, 관중은 조조의 것이 되었다."}],
+   "lose": [{"narrate": "서량 철기를 막지 못했다… 다시."}]
+  },
+  {"id": "ch11", "title": "정군산", "year": 219, "season": "spring", "battle": "dingjun_mountain",
+   "intro": [
+    {"year": 214, "season": "summer"},
+    {"control": {"chengdu": "liu", "jiangzhou": "liu", "zitong": "liu", "jiameng": "liu"}},
+    {"focus": "chengdu", "zoom": 2.4},
+    {"narrate": "유비는 익주를 얻었다. 이제 한중이다."},
+    {"year": 219, "season": "spring"},
+    {"control": {"hanzhong": "cao", "yangping": "cao"}},
+    {"march": {"faction": "liu", "label": "유비군", "path": ["chengdu", "jiameng", "dingjunshan"]}},
+    {"mark": {"place": "dingjunshan", "icon": "battle"}},
+    {"say": "저 산마루를 잡으면 하후연의 진영이 발밑에 보입니다. 황 장군께 맡기시지요.", "who": "법정"},
+    {"say": "늙었다고 얕보지 마시오. 이 칼로 하후연의 목을 바치리다.", "who": "황충"}
+   ],
+   "win": [{"control": {"hanzhong": "liu", "yangping": "liu", "dingjunshan": "liu"}}, {"narrate": "하후연이 쓰러지고 유비는 한중왕에 올랐다."}],
+   "lose": [{"narrate": "산을 빼앗지 못했다… 다시."}]
+  },
+  {"id": "ch12", "title": "번성 수몰", "year": 219, "season": "autumn", "battle": "fancheng_flood",
+   "intro": [
+    {"focus": "fancheng", "zoom": 3.0},
+    {"march": {"faction": "liu", "label": "관우군", "path": ["jiangling", "xiangyang"]}},
+    {"march": {"faction": "cao", "label": "칠군(우금)", "path": ["xuchang", "wancheng", "fancheng"]}},
+    {"narrate": "가을 장마가 한수를 불렸다. 우금의 칠군은 낮은 들에 진을 쳤다."},
+    {"say": "물이 오를 것이다. 배를 준비하고 높은 둑으로 올라라.", "who": "관우"}
+   ],
+   "win": [
+    {"narrate": "칠군이 물에 잠겼다. 관우의 위세가 중원을 떨게 했다 — 그러나 뒤에서 여몽이 강릉을 노리고 있었다."},
+    {"control": {"jiangling": "sun"}}
+   ],
+   "lose": [{"narrate": "물길이 뜻대로 되지 않았다… 다시."}]
+  }
+ ]
+}
