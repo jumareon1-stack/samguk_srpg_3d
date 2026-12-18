@@ -4,7 +4,7 @@
 
 **수묵화풍 3D 삼국지 턴제 전략 RPG**
 
-![버전](https://img.shields.io/badge/버전-0.2.6_시제품-b3261e)
+![버전](https://img.shields.io/badge/버전-0.2.6-b3261e)
 ![Godot](https://img.shields.io/badge/Godot-4.7.2-478cbf?logo=godotengine&logoColor=white)
 ![플랫폼](https://img.shields.io/badge/Windows-10%2F11_64bit-0078d4)
 ![코드 라이선스](https://img.shields.io/badge/코드-MIT-3c7a4b)
@@ -24,7 +24,7 @@
 | **연의: 난세의 영웅들** | 12장 | 영천에서 번성까지, 연의의 이름난 싸움 |
 
 > [!NOTE]
-> 아직 시제품입니다. 유비전 13장의 이야기와 만화, 전투를 모두 할 수 있습니다.
+> 유비전 13장의 이야기와 만화, 전투를 모두 할 수 있습니다. 난이도와 완성도는 계속 다듬는 중입니다.
 
 ## 화면
 

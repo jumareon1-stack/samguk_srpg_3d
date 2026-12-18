@@ -191,7 +191,7 @@ void fragment(){
 		items.remove_at(1)
 	for e in items:
 		tools.add_child(_tool(e[0], e[1], e[2]))
-	var ver := InkUI.label("시제품 %s" % ProjectSettings.get_setting("application/config/version", ""), 15, InkUI.INK_SOFT)
+	var ver := InkUI.label("버전 %s" % ProjectSettings.get_setting("application/config/version", ""), 15, InkUI.INK_SOFT)
 	ver.set_anchors_preset(Control.PRESET_TOP_RIGHT)
 	ver.grow_horizontal = Control.GROW_DIRECTION_BEGIN
 	ver.offset_right = -24
