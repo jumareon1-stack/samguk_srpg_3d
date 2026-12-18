@@ -443,7 +443,7 @@ func _step(st: Dictionary) -> void:
 			if String(st["comic"]).ends_with("_intro") and int(st.get("pages", [1])[0]) == 1:        # 아직 그리지 않은 장: 한 번만 알린다 (승리 만화는 조용히 넘어간다)
 				await _say_caption("이 장의 만화는 준비중입니다", 2.0)
 		elif String(st.get("mode", "book")) == "scroll":
-			await WebtoonViewer.play(self, String(st["comic"]))
+			await WebtoonViewer.play(self, String(st["comic"]), "", st.get("pages", []))
 		else:
 			await ComicBookViewer.play(self, String(st["comic"]), "", st.get("pages", []))
 	if st.has("narrate") and not _skip_story:
