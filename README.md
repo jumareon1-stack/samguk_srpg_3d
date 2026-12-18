@@ -7,7 +7,7 @@
 ![버전](https://img.shields.io/badge/버전-0.2.6-b3261e)
 ![Godot](https://img.shields.io/badge/Godot-4.7.2-478cbf?logo=godotengine&logoColor=white)
 ![플랫폼](https://img.shields.io/badge/Windows-10%2F11_64bit-0078d4)
-![코드 라이선스](https://img.shields.io/badge/코드-MIT-3c7a4b)
+![코드 라이선스](https://img.shields.io/badge/라이선스-비영리_전용-3c7a4b)
 
 <img src="docs/images/title.jpg" alt="삼국지 수묵전 타이틀 화면" width="100%">
 
@@ -35,7 +35,7 @@
 | | |
 |:---:|:---:|
 | <img src="docs/images/hulao_pass.jpg" alt="호뢰관 전투"><br>호뢰관 | <img src="docs/images/xuchang_siege.jpg" alt="허창 공성전"><br>허창 공성 |
-| <img src="docs/images/world_map.jpg" alt="세계 지도와 이야기"><br>세계 지도와 이야기 | <img src="docs/images/comic.jpg" alt="만화로 보는 도원결의"><br>만화 |
+| <img src="docs/images/world_map.jpg" alt="세계 지도와 이야기"><br>세계 지도와 이야기 | <img src="docs/images/comic.jpg" alt="펼친 만화책으로 보는 이야기"><br>만화 |
 | <img src="docs/images/prep.jpg" alt="장수 정비 화면"><br>정비 | <img src="docs/images/forecast.jpg" alt="이동 범위와 전투 예측"><br>이동 범위와 전투 예측 |
 
 ## 특징
@@ -45,6 +45,8 @@
 - **흐름에 따라 바뀌는 목표**: 적벽에서는 동남풍을 기다리고, 선단을 태우고, 화용도로 달아나는 조조를 쫓습니다
 - **목표를 세우는 적 AI**: 군단·부대·개인이 저마다 판단해 지키고, 반격하고, 물러납니다
 - **장수 1,001명**: 특성 190가지, 스킬 83가지, 장비 95가지, 계책 8가지
+- **보물도감**: 얻은 명품을 두루마리 연출로 보여 주고 도감에 모읍니다 (44종)
+- **전역도와 계책**: 큰 싸움 앞에서 군대의 움직임을 보고 작전을 고르면 전투의 시작이 달라집니다
 - **게임 안의 편집기와 모드**: 이야기·맵·장수·만화를 고쳐 zip 하나로 나눕니다 ([모드 안내](docs/모드.md))
 
 ## 내려받기
@@ -146,9 +148,14 @@ tools/     맵 생성기 · 그림·모델·소리 만들기 · 전투 시뮬레
 
 ## 라이선스
 
+> [!IMPORTANT]
+> **마음대로 고치고 나눠도 되지만, 영리 목적의 사용은 금지합니다.**
+> 판매, 유료 배포, 광고나 후원으로 수익을 내는 배포, 상업 제품에 넣는 것이 모두 해당합니다.
+> 고친 것을 나눌 때는 `LICENSE` 와 맨 위의 `Required Notice` 줄을 함께 넣어 주세요. 정확한 조건은 LICENSE 원문을 따릅니다.
+
 | 대상 | 조건 |
 |---|---|
-| 코드·데이터·문서·소리·직접 만든 3D 모형 | [MIT](LICENSE) |
+| 코드·데이터·문서·소리·직접 만든 3D 모형 | [PolyForm Noncommercial 1.0.0](LICENSE) (비영리 전용) |
 | 글꼴 Noto Serif KR | SIL OFL 1.1 |
 | AI 이미지와 그것을 입힌 모형 | [NOTICE](NOTICE.md) 의 「AI 이미지」 |
 
