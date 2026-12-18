@@ -12,7 +12,7 @@
  "backdrop": "yangtze_river",
  "region": "jingzhou",
  "objective": "우금·방덕 격파 / 관우 퇴각·제한 턴 초과 시 패배 (비: 수계·낙뢰 강화)",
- "rules": {
+ "rules": { "enemy_gear": 2,
   "disasters": [
    {
     "type": "flood",
@@ -26,7 +26,7 @@
     "turns": 2
    }
   ],
-  "turn_limit": 14,
+  "turn_limit": 18,
   "smooth_ground": true,
   "weather": "rain",
   "win": [

@@ -33,6 +33,7 @@ var _gold: Label
 var _tab_btns := {}
 var _equip_box: VBoxContainer        # 장비 탭: 창고 + 장비 설명
 var _item_info: RichTextLabel
+var _item_pic: Control               # 이름난 보물의 그림 (Treasures.picture)
 var _hint: Label
 var _extra_lbl: Label
 var _skills_box: VBoxContainer
@@ -50,6 +51,8 @@ func setup(campaign: Node, go := false) -> void:
 	var map_id := String(ch.get("battle", ""))
 	var m: Variant = BattleGrid.read_json("res://data/maps/%s.json" % map_id) if map_id != "" and \
 		FileAccess.file_exists("res://data/maps/%s.json" % map_id) else null
+	if m is Dictionary:                        # 전역도에서 고른 계책이 입혀진 맵
+		m = BattlePlan.patched("res://data/maps/%s.json" % map_id, cpn.plans.get(map_id, []) if "plans" in cpn else [])
 	map_data = m if m is Dictionary else {}
 	if m is Dictionary:
 		for d in m.get("units", []):
@@ -147,6 +150,15 @@ func _ready() -> void:
 		b.pressed.connect(show_tab.bind(String(t[0])))
 		tabs.add_child(b)
 		_tab_btns[t[0]] = b
+	if not read_only:                        # 보물도감은 화면 전체로 열린다
+		var cb := Button.new()
+		cb.name = "Codex"
+		cb.text = "도감"
+		cb.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		cb.add_theme_font_size_override("font_size", 19)
+		cb.tooltip_text = "보물도감"
+		cb.pressed.connect(open_codex)
+		tabs.add_child(cb)
 	_equip_box = VBoxContainer.new()
 	_equip_box.add_theme_constant_override("separation", 6)
 	_store_panel = PanelContainer.new()
@@ -162,7 +174,15 @@ func _ready() -> void:
 	_item_info.scroll_active = true
 	_item_info.mouse_filter = Control.MOUSE_FILTER_STOP
 	_item_info.custom_minimum_size = Vector2(0, 118)
-	_equip_box.add_child(_item_info)
+	var ih := HBoxContainer.new()
+	ih.add_theme_constant_override("separation", 10)
+	_item_pic = Control.new()
+	_item_pic.custom_minimum_size = Vector2(104, 104)
+	_item_pic.visible = false
+	ih.add_child(_item_pic)
+	_item_info.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	ih.add_child(_item_info)
+	_equip_box.add_child(ih)
 	var ssc := ScrollContainer.new()
 	ssc.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
 	ssc.mouse_filter = Control.MOUSE_FILTER_PASS
@@ -561,19 +581,19 @@ func _show_item(id: String) -> void:
 		if id in Growth.items_of(cpn.roster[g]):
 			who = InkUI.gen_name(g)
 	var col: Color = InkUI.RARITY_COL.get(String(e.get("rarity", "common")), InkUI.INK)
-	var fits: Array = e.get("fits", [])
-	var tr := ""
-	for t in e.get("traits", []):
-		var td: Dictionary = TroopRules.traits.get(String(t), {})
-		tr += "\n[color=#a3271c]%s[/color] — %s" % [String(td.get("name", t)), String(td.get("description", ""))]
+	for c in _item_pic.get_children():
+		c.queue_free()
+	_item_pic.visible = Growth.is_named(id)
+	if _item_pic.visible:
+		_item_pic.add_child(Treasures.picture(id, 104))
 	_item_info.text = "[b][color=#%s]%s[/color][/b]  %s\n[color=#6b5a4a]%s · %s%s%s[/color]\n%s%s\n\n[color=#4a3c30]%s[/color]%s" % [
 		col.to_html(false), String(e.get("name", id)), String(e.get("hanja", "")),
-		String(Growth.SLOT_NAME.get(Growth.slot_of(id), "보물")) + " · " + String(InkUI.KIND_NAME.get(String(e.get("kind", "")), "")),
+		String(InkUI.KIND_NAME.get(String(e.get("kind", "")), Growth.SLOT_NAME.get(Growth.slot_of(id), "보물"))),
 		String(e.get("grade", InkUI.RARITY_NAME.get(String(e.get("rarity", "")), ""))),
 		(" · 지닌 이: " + who) if who != "" else (" · 창고" if id in cpn.storehouse else ""),
 		(" · 값 %d" % int(e.get("price", 0))) if int(e.get("price", 0)) > 0 else "",
-		InkUI.bonus_text(id), tr, String(e.get("description", "")),
-		("\n[color=#8a7a6a]맞는 계열: %s (아니면 효과 절반)[/color]" % ", ".join(fits.map(func(f): return String(TroopRules.APT_FAMILY_NAME.get(f, f))))) if not fits.is_empty() else ""]
+		InkUI.bonus_text(id), Treasures.trait_lines(id), String(e.get("description", "")),
+		("\n[color=#8a7a6a]%s[/color]" % Treasures.fits_line(id)) if Treasures.fits_line(id) != "" else ""]
 
 
 func _cls_of(gid: String) -> String:
@@ -612,6 +632,10 @@ func show_gen(gid: String) -> void:
 	if not tab in ["gen", "equip", "skill"]:
 		tab = "gen"
 	_refresh.call_deferred()
+
+
+func open_codex() -> TreasureCodex:
+	return TreasureCodex.open(self, cpn)
 
 
 func show_shop() -> void:
@@ -809,6 +833,9 @@ func _tab_battle() -> void:
 		return
 	var rules: Dictionary = map_data.get("rules", {})
 	var lines: Array[String] = ["[b]%s[/b]" % String(map_data.get("name", "")), String(map_data.get("objective", ""))]
+	var map_id := String(cpn.current().get("battle", ""))
+	if "plans" in cpn and cpn.plans.has(map_id):
+		lines.append("[color=#a3271c]계책[/color]  " + BattlePlan.summary(map_id, cpn.plans[map_id]))
 	var info: Array[String] = []
 	if int(rules.get("turn_limit", 0)) > 0:
 		info.append("제한 %d턴" % int(rules["turn_limit"]))

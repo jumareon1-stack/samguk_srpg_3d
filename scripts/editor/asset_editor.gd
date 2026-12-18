@@ -460,7 +460,7 @@ func refresh_who() -> void:
 		var n := String(g.get("name", ""))
 		if q == "" or q in n or q == String(g.get("id", "")):
 			var id := String(g.get("id", ""))
-			_who_list.add_item(("%s" if ResourceLoader.exists(EdAssets.PORTRAITS + id + ".png") else "%s (초상 없음)") % n)
+			_who_list.add_item(("%s" if Portraits.path_of(id) != "" else "%s (초상 없음)") % n)
 			_who_list.set_item_metadata(_who_list.item_count - 1, id)
 
 
@@ -468,8 +468,8 @@ func show_who(id: String) -> void:
 	_who = id
 	_new_img = null
 	_face_row.visible = false
-	_who_view.texture = EdAssets.texture(EdAssets.PORTRAITS + id + ".png")
-	_face_view.texture = EdAssets.texture(EdAssets.PORTRAITS + "face/" + id + ".png")
+	_who_view.texture = EdAssets.texture(Portraits.path_of(id))
+	_face_view.texture = EdAssets.texture(Portraits.path_of(id, "face/"))
 	_who_info.text = "지금 게임에 쓰이는 그림" if _who_view.texture else "초상이 없습니다 (전투에서는 이름 글자로 보입니다)"
 
 

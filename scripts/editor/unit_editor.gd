@@ -169,10 +169,10 @@ func _build_general(id: String) -> void:
 	# 그림 띠: 초상 + 얼굴 + 미리보기
 	var strip := art_strip()
 	pic(strip, portrait(id), Vector2(176, 220))
-	var face_p := "res://assets/portraits/face/%s.png" % id
+	var face_p := Portraits.path_of(id, "face/")
 	var fv := VBoxContainer.new()
 	strip.add_child(fv)
-	pic(fv, load(face_p) as Texture2D if ResourceLoader.exists(face_p) else null, Vector2(72, 72), "얼굴\n없음")
+	pic(fv, load(face_p) as Texture2D if face_p != "" else null, Vector2(72, 72), "얼굴\n없음")
 	var pv := VBoxContainer.new()
 	pv.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	strip.add_child(pv)

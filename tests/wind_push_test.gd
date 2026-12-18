@@ -135,7 +135,7 @@ func _fuel() -> void:
 	for t in ["grass", "meadow", "hill"]:
 		l.fire[seen[t]] = l.first_age(seen[t])
 		check(not l.is_big(seen[t]) and BattleLand.FIRE_LIFE - int(l.fire[seen[t]]) == 1, "%s: 작은 불, 1턴" % t)
-	for t in ["forest", "reed_bank"]:
+	for t in ["forest", "dry_reeds"]:
 		l.fire[seen[t]] = l.first_age(seen[t])
 		check(l.is_big(seen[t]) and int(l.fire[seen[t]]) == 0, "%s: 큰불" % t)
 

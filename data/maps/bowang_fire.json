@@ -11,7 +11,7 @@
  "name": "박망파 화공",
  "backdrop": "grand_plains_mountains",
  "objective": "화계로 적 선봉을 태우고 하후돈·우금을 격파하라 / 유비 퇴각·11턴 초과 시 패배",
- "rules": {
+ "rules": { "enemy_gear": 1,
   "wind": {
    "from": "SE",
    "strength": 1,
@@ -139,7 +139,7 @@
     0.3
    ],
    "i": [
-    "reed_bank",
+    "dry_reeds",
     0.0
    ],
    "j": [
@@ -980,7 +980,7 @@
    "side": "player",
    "glb": "unit_xiahoudun.glb",
    "tile": [
-    8,
+    6,
     21
    ],
    "yaw": 3.1416,
@@ -991,7 +991,7 @@
   },
   {
    "id": "xiahoudun",
-   "name": "하후돈",
+   "name": "하후돈", "treasures": ["huangbiao_ma"],
    "side": "enemy",
    "glb": "unit_caocao.glb",
    "tile": [
@@ -1178,7 +1178,7 @@
   },
   {
    "id": "lidian",
-   "name": "이전",
+   "name": "이전", "treasures": ["wuzi_bingfa"],
    "side": "enemy",
    "glb": "unit_guanyu.glb",
    "tile": [

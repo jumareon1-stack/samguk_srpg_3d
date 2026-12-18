@@ -337,6 +337,6 @@ m.write("jianye_final", {
               "timeout_text": "시간 초과 — 강동의 구원군이 몰려와 도하가 꺾였다",
               "win": [{"type": "defeat", "ids": ["sunquan"], "text": "승리! 손권이 항복했다 — 천하가 하나가 되었다"}],
               "lose": [{"type": "dead", "ids": ["liubei"], "text": "패배 — 유비가 장강에서 쓰러졌다"}]},
-    "events": [{"trigger": [0, 2, 49, RT - 1], "spawn": amb, "look": [9, 11], "zoom": 30,
+    "events": [{"id": "ambush", "trigger": [0, 2, 49, RT - 1], "spawn": amb, "look": [9, 11], "zoom": 30,
                 "message": "강남에 오르자 서쪽 숲에서 반장의 복병이 일어난다!"}],
     "camera": {"focus": [25, 30], "zoom": 36}})

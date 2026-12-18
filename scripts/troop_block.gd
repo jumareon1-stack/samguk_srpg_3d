@@ -156,6 +156,8 @@ static func is_general(d: Dictionary) -> bool:
 	var n := String(d.get("name", "")).get_slice("(", 0).strip_edges()   # 채모(수군도독): 괄호는 직함
 	if TroopRules.is_troop_name(n):                                           # "호표기" 같은 병종 이름 = 일반 부대
 		return false
+	if TroopRules.by_name.has(n):                                             # 명단의 이름 그대로면 장수: 정병·마대·진군
+		return true
 	for w in ["병", "척후", "궁수", "군", "대", "졸", "적", "수비", "친위", "교관"]:
 		if n.contains(w):
 			return false

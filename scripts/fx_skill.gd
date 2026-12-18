@@ -710,11 +710,11 @@ static func rout(parent: Node, pos: Vector3) -> void:
 static func cell_fire(stage: int) -> Node3D:
 	var root := Node3D.new()
 	root.set_meta("stage", stage)
-	var glow_col := Color(1.0, 0.45, 0.1, 0.55) if stage == 2 else Color(0.9, 0.2, 0.05, 0.4)
+	var glow_col := Color(1.0, 0.45, 0.1, 0.55) if stage >= 2 else Color(0.9, 0.2, 0.05, 0.4)
 	if stage > 0:
 		var g := MeshInstance3D.new()
 		var pm := PlaneMesh.new()
-		pm.size = Vector2(1.6, 1.6) if stage == 2 else Vector2(1.1, 1.1)
+		pm.size = Vector2(1.6, 1.6) if stage >= 2 else Vector2(1.1, 1.1)
 		g.mesh = pm
 		var gm := StandardMaterial3D.new()
 		gm.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
@@ -727,8 +727,8 @@ static func cell_fire(stage: int) -> Node3D:
 		g.name = "heat"
 		root.add_child(g)
 	match stage:
-		2:
-			var f := emitter("flame_sheet", 0.75, true, 4)
+		2, 3:                                        # 3 = 마른 갈대밭: 더 크고 높은 불기둥
+			var f := emitter("flame_sheet", 0.75 if stage == 2 else 1.15, true, 4)
 			f.local_coords = false
 			f.amount = 16
 			f.lifetime = 0.9
@@ -737,8 +737,8 @@ static func cell_fire(stage: int) -> Node3D:
 			f.emission_box_extents = Vector3(0.4, 0.05, 0.4)
 			f.direction = Vector3.UP
 			f.spread = 10.0
-			f.initial_velocity_min = 0.8
-			f.initial_velocity_max = 1.4
+			f.initial_velocity_min = 0.8 if stage == 2 else 1.2
+			f.initial_velocity_max = 1.4 if stage == 2 else 2.1
 			f.gravity = Vector3(0, 0.5, 0)
 			f.scale_amount_min = 0.8
 			f.scale_amount_max = 1.5

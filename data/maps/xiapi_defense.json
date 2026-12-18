@@ -11,7 +11,7 @@
  "name": "하비성 수비",
  "backdrop": "grand_plains_mountains",
  "objective": "7턴 동안 하비성을 지켜라 (적을 모두 물리쳐도 승리) / 유비 퇴각 시 패배",
- "rules": {
+ "rules": { "enemy_gear": 1,
   "time": {
    "start": "day",
    "cycle": true,
@@ -1495,7 +1495,7 @@
   },
   {
    "id": "xuchu",
-   "name": "허저",
+   "name": "허저", "treasures": ["lianhuan_jia"],
    "side": "enemy",
    "glb": "unit_xiahoudun.glb",
    "tile": [
@@ -1510,7 +1510,7 @@
   },
   {
    "id": "xiahoudun",
-   "name": "하후돈",
+   "name": "하후돈", "treasures": ["huangbiao_ma"],
    "side": "enemy",
    "glb": "unit_xiahoudun.glb",
    "tile": [

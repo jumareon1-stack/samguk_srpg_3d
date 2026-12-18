@@ -17,10 +17,13 @@ var view := "2d"                   # last world view the player used
 var roster: Dictionary = {}        # gid -> {tier, exp, total, glv, equip{weapon,armor,accessory}, mastery, skills_learned, skills_equipped}
 var storehouse: Array = []         # 아무도 지니지 않은 장비 id (범용 장비는 여러 개일 수 있다)
 var gold := 0
+var found: Dictionary = {}         # 보물도감: 한 번이라도 얻은 명품 id -> 얻은 장 (0부터). 남에게 주거나 벗겨도 남는다
+var fresh: Array = []              # 방금 얻어 아직 보여 주지 않은 명품 id (월드맵 획득 연출 — take_fresh)
 var last_growth: Array = []        # 지난 전투의 성장 기록 (월드맵 결과 표시용)
 var last_rewards: Array[String] = []   # 지난 장 보상 줄 (advance 가 남긴다, 월드맵 결과 표시용)
 var difficulty := "normal"         # 난이도 easy|normal|hard (입문/보통/명장, scripts/difficulty.gd) — 새로 시작할 때 고르고 저장된다
 var seen_stories: Array = []       # 이미 본 웹툰 연출 id (scripts/webtoon_viewer.gd — 같은 이야기는 한 번만)
+var plans: Dictionary = {}         # 전투 id -> 전역도에서 고른 계책 [option id, …] (scripts/battle_plan.gd)
 var pending_captures: Array = []   # 이긴 전투에서 사로잡은 적장 [{gid, name, …}] — advance 가 등용·석방을 정한다 (scripts/capture.gd)
 static var SAVE_DIR := _save_dir()
 
@@ -50,11 +53,30 @@ func start(id: String) -> bool:
 	roster = {}
 	storehouse = []
 	gold = 0
+	found = {}
 	pending_captures = []
 	seen_stories = []
+	plans = {}
 	for g in data.get("roster_start", []):
 		join(String(g))
+	fresh = []
 	return true
+
+
+## 지금 지닌 명품 가운데 도감에 없는 것을 적는다. ci = 얻은 장.
+func note_found(ci: int) -> void:
+	for i in Growth.held_items(roster) + storehouse:
+		var id := String(i)
+		if not found.has(id) and TroopRules.items.has(id) and Growth.is_named(id):
+			found[id] = ci
+			fresh.append(id)
+
+
+## 새로 얻은 명품들 (보여 줄 차례). 부르면 비워진다.
+func take_fresh() -> Array:
+	var out := fresh
+	fresh = []
+	return out
 
 
 ## A general joins the party (catching up to the party's level; brings his own unclaimed treasures).
@@ -70,17 +92,12 @@ func join(gid: String) -> void:
 	for i in Growth.owner_items(gid, reserved):       # 칸이 겹치는 자기 보물은 창고로
 		if not i in Growth.items_of(roster[gid]):
 			storehouse.append(i)
+	note_found(chapter)
 
 
 ## 장이 주는 것들: 이야기 중의 합류 단계 {"join": […], "items": […]} 와 승리 보상.
 func _gifts(ch: Dictionary) -> Array:
-	var out: Array = []
-	for part in ["intro", "win"]:
-		for st in ch.get(part, []):
-			if st.has("join"):
-				out.append(st)
-	out.append(ch.get("rewards", {}))
-	return out
+	return Treasures.gifts(ch)
 
 
 ## Chapter rewards (after its win steps): new members, treasures (to a general or the storehouse), gold.
@@ -111,6 +128,7 @@ func grant(rw: Dictionary) -> Array[String]:
 		else:
 			lines.append("%s → 창고" % nm)
 	gold += int(rw.get("gold", 0))
+	note_found(chapter)
 	return lines
 
 
@@ -198,7 +216,7 @@ func save(slot := "auto") -> void:
 	var f := FileAccess.open(SAVE_DIR + "%s_%s.json" % [String(data.get("id", "")), slot], FileAccess.WRITE)
 	if f:
 		f.store_string(JSON.stringify({"campaign": data.get("id", ""), "chapter": chapter, "control": control,
-			"roster": roster, "storehouse": storehouse, "gold": gold, "view": view, "difficulty": difficulty, "seen_stories": seen_stories}, " "))
+			"roster": roster, "storehouse": storehouse, "gold": gold, "found": found, "view": view, "difficulty": difficulty, "seen_stories": seen_stories, "plans": plans}, " "))
 
 
 func has_save(id: String, slot := "auto") -> bool:
@@ -228,8 +246,16 @@ func load_save(id: String, slot := "auto") -> bool:
 	for g in roster:
 		storehouse.append_array(Growth.migrate(g, roster[g]))
 	gold = int(s.get("gold", 0))
+	found = {}
+	for k in s.get("found", {}):
+		found[String(k)] = int(s["found"][k])
+	for i in Growth.held_items(roster) + storehouse:      # 도감이 없던 저장: 지닌 것은 본래 얻는 장으로 적는다
+		if not found.has(String(i)) and Growth.is_named(String(i)):
+			found[String(i)] = clampi(Treasures.source(data, String(i)), 0, chapter)
+	fresh = []
 	view = String(s.get("view", view))
 	seen_stories = (s.get("seen_stories", []) as Array).duplicate()
+	plans = (s.get("plans", {}) as Dictionary).duplicate()
 	var dv := Difficulty.normalize(String(s.get("difficulty", "normal")))
 	difficulty = dv if dv != "" else "normal"
 	return true

@@ -19,7 +19,7 @@
     {"narrate": "황건의 불길이 여덟 주를 휩쓸었다."},
     {"focus": "yingchuan", "zoom": 3.0},
     {"mark": {"place": "yingchuan", "icon": "battle"}},
-    {"march": {"faction": "han", "label": "조조군", "path": ["luoyang", "yingchuan"]}},
+    {"march": {"faction": "han", "label": "조조군", "path": ["luoyang", "yingchuan"], "who": ["조조"], "troop": "spear", "size": "m"}},
     {"say": "기도위 조조, 영천의 황건을 치러 왔다. 적은 많으나 들판에 흩어져 있다 — 하나씩 꺾어라.", "who": "조조"},
     {"say": "형님, 바람이 마릅니다. 놈들 진영은 풀숲에 붙어 있소.", "who": "하후돈"}
    ],
@@ -32,7 +32,7 @@
   {"id": "ch02", "title": "광종성 공략", "year": 184, "season": "summer", "battle": "guangzong_castle",
    "intro": [
     {"focus": "guangzong", "zoom": 3.0},
-    {"march": {"faction": "han", "label": "관군", "path": ["yingchuan", "guangzong"]}},
+    {"march": {"faction": "han", "label": "관군", "path": ["yingchuan", "guangzong"], "troop": "spear", "size": "m"}},
     {"narrate": "장각의 아우 장량이 광종성에 틀어박혔다."},
     {"say": "성벽이 높다고 겁먹지 마라. 성문을 부수면 안은 오합지졸이다.", "who": "조조"}
    ],
@@ -42,7 +42,7 @@
   {"id": "ch03", "title": "거록성 공략", "year": 184, "season": "autumn", "battle": "julu_fortress",
    "intro": [
     {"focus": "julu", "zoom": 3.2},
-    {"march": {"faction": "han", "label": "관군", "path": ["guangzong", "julu"]}},
+    {"march": {"faction": "han", "label": "관군", "path": ["guangzong", "julu"], "troop": "spear", "size": "m"}},
     {"say": "여기가 황건의 뿌리다. 이 성을 뽑으면 난은 끝난다.", "who": "조조"}
    ],
    "win": [
@@ -59,8 +59,8 @@
     {"focus": "chenliu", "zoom": 2.6},
     {"say": "천하의 제후들이여, 역적 동탁을 치자! 진류에서 의병을 일으킨다.", "who": "조조"},
     {"control": {"chenliu": "cao", "ye": "yuanshao", "nanpi": "yuanshao", "shouchun": "yuanshu", "changsha": "sun"}},
-    {"march": {"faction": "yuanshao", "label": "연합군", "path": ["nanpi", "hulao"]}},
-    {"march": {"faction": "cao", "label": "조조군", "path": ["chenliu", "hulao"]}},
+    {"march": {"faction": "yuanshao", "label": "연합군", "path": ["nanpi", "hulao"], "who": ["원소"], "troop": "spear", "size": "l"}},
+    {"march": {"faction": "cao", "label": "조조군", "path": ["chenliu", "hulao"], "who": ["조조"], "troop": "spear", "size": "m"}},
     {"mark": {"place": "hulao", "icon": "battle"}},
     {"focus": "hulao", "zoom": 3.4},
     {"say": "관문 앞에 여포가 섰다 하오. 정면으로 붙지 말고 성벽을 무너뜨리시오.", "who": "하후돈"}
@@ -78,7 +78,7 @@
     {"focus": "xuchang", "zoom": 2.6},
     {"narrate": "조조는 떠돌던 황제를 허창으로 맞아들여 천자를 끼고 제후를 호령하게 되었다."},
     {"control": {"xuchang": "cao", "luoyang": "cao", "puyang": "cao", "chenliu": "cao", "yingchuan": "cao", "xiapi": "lu", "pengcheng": "lu"}},
-    {"march": {"faction": "cao", "label": "조조군", "path": ["xuchang", "wancheng"]}},
+    {"march": {"faction": "cao", "label": "조조군", "path": ["xuchang", "wancheng"], "who": ["조조"], "troop": "spear", "size": "m"}},
     {"narrate": "완성의 장수가 항복했다. 그런데 그날 밤 —"},
     {"mark": {"place": "wancheng", "icon": "fire"}},
     {"say": "주공! 장수가 배반했습니다! 진영에 불이 붙었소!", "who": "전위"},
@@ -92,7 +92,7 @@
     {"control": {"xiapi": "cao", "pengcheng": "cao", "wancheng": "cao", "ji": "yuanshao", "beiping": "yuanshao", "jinyang": "yuanshao", "linzi": "yuanshao"}},
     {"focus": "guandu", "zoom": 2.4},
     {"narrate": "하북을 아우른 원소가 칠십만 대군으로 남하했다. 조조는 관도에서 버텼다."},
-    {"march": {"faction": "yuanshao", "label": "원소군", "path": ["ye", "baima", "guandu"]}},
+    {"march": {"faction": "yuanshao", "label": "원소군", "path": ["ye", "baima", "guandu"], "who": ["원소"], "troop": "spear", "size": "l", "carts": true}},
     {"mark": {"place": "wuchao", "icon": "fire"}},
     {"narrate": "조조는 몸소 오소의 군량고를 불태웠고, 원소의 대군은 하룻밤에 무너졌다."},
     {"control": {"ye": "cao", "nanpi": "cao", "ji": "cao", "jinyang": "cao", "linzi": "cao", "pingyuan": "cao", "beihai": "cao", "julu": "cao", "guangzong": "cao"}},
@@ -103,7 +103,7 @@
    "intro": [
     {"focus": "liucheng", "zoom": 2.6},
     {"narrate": "원소의 아들들이 오환으로 달아나 답돈에게 몸을 의탁했다."},
-    {"march": {"faction": "cao", "label": "조조군", "path": ["ji", "beiping", "bailangshan"]}},
+    {"march": {"faction": "cao", "label": "조조군", "path": ["ji", "beiping", "bailangshan"], "who": ["조조"], "troop": "spear", "size": "m"}},
     {"mark": {"place": "bailangshan", "icon": "battle"}},
     {"say": "눈길이 험하나 적은 우리가 올 줄 모른다. 장료, 선봉을 맡아라.", "who": "조조"}
    ],
@@ -115,8 +115,8 @@
     {"focus": "xiangyang", "zoom": 2.6},
     {"narrate": "유표가 죽고 형주가 조조에게 항복했다. 신야의 유비는 백성을 이끌고 남으로 피난했다."},
     {"control": {"xiangyang": "cao", "fancheng": "cao", "xinye": "cao"}},
-    {"march": {"faction": "liu", "label": "유비와 백성", "path": ["xinye", "xiangyang", "changban"], "dur": 4.0}},
-    {"march": {"faction": "cao", "label": "호표기", "path": ["xiangyang", "changban"], "dur": 1.8}},
+    {"march": {"faction": "liu", "label": "유비와 백성", "path": ["xinye", "xiangyang", "changban"], "dur": 4.0, "who": ["유비"], "troop": "civilian", "size": "l", "carts": true}},
+    {"march": {"faction": "cao", "label": "호표기", "path": ["xiangyang", "changban"], "dur": 1.8, "who": ["조순"], "troop": "tiger_cav", "size": "l"}},
     {"mark": {"place": "changban", "icon": "battle"}},
     {"say": "아두 도련님을 찾아 반드시 돌아오겠습니다.", "who": "조운"},
     {"say": "다리는 내가 막는다. 자룡, 뒤돌아보지 말고 달려라!", "who": "장비"}
@@ -127,8 +127,9 @@
   {"id": "ch09", "title": "적벽대전", "year": 208, "season": "winter", "battle": "chibi",
    "intro": [
     {"focus": "chibi", "zoom": 2.6},
-    {"march": {"faction": "cao", "label": "조조 수군", "path": ["jiangling", "wulin"]}},
-    {"march": {"faction": "sun", "label": "주유 수군", "path": ["chaisang", "chibi"]}},
+    {"march": {"faction": "cao", "label": "조조 수군", "path": ["jiangling", "wulin"], "who": ["조조"], "troop": "spear", "size": "l"}},
+    {"march": {"faction": "sun", "label": "주유 수군", "path": ["chaisang", "chibi"], "who": ["주유"], "troop": "spear", "size": "l"}},
+    {"theater": "chibi"},
     {"narrate": "조조의 대군이 장강을 덮었다. 손권과 유비는 손을 잡았다."},
     {"say": "동남풍만 불면 된다. 황개의 배에 마른 섶을 실어라.", "who": "주유"}
    ],
@@ -144,8 +145,8 @@
     {"focus": "tongguan", "zoom": 2.8},
     {"control": {"changan": "ma", "tianshui": "ma", "wuwei": "ma"}},
     {"narrate": "아버지 마등이 죽임을 당하자 서량의 마초가 군을 일으켜 동관으로 몰려왔다."},
-    {"march": {"faction": "ma", "label": "서량 철기", "path": ["tianshui", "changan", "tongguan"]}},
-    {"march": {"faction": "cao", "label": "조조군", "path": ["luoyang", "tongguan"]}},
+    {"march": {"faction": "ma", "label": "서량 철기", "path": ["tianshui", "changan", "tongguan"], "who": ["마초"], "troop": "xiliang_cav", "size": "l"}},
+    {"march": {"faction": "cao", "label": "조조군", "path": ["luoyang", "tongguan"], "who": ["조조"], "troop": "spear", "size": "m"}},
     {"say": "조조를 잡아라! 붉은 전포를 입은 자가 조조다!", "who": "마초"},
     {"say": "…전포를 벗어라. 허저, 배를 대라.", "who": "조조"}
    ],
@@ -160,7 +161,7 @@
     {"narrate": "유비는 익주를 얻었다. 이제 한중이다."},
     {"year": 219, "season": "spring"},
     {"control": {"hanzhong": "cao", "yangping": "cao"}},
-    {"march": {"faction": "liu", "label": "유비군", "path": ["chengdu", "jiameng", "dingjunshan"]}},
+    {"march": {"faction": "liu", "label": "유비군", "path": ["chengdu", "jiameng", "dingjunshan"], "who": ["유비"], "troop": "spear", "size": "l", "carts": true}},
     {"mark": {"place": "dingjunshan", "icon": "battle"}},
     {"say": "저 산마루를 잡으면 하후연의 진영이 발밑에 보입니다. 황 장군께 맡기시지요.", "who": "법정"},
     {"say": "늙었다고 얕보지 마시오. 이 칼로 하후연의 목을 바치리다.", "who": "황충"}
@@ -171,8 +172,8 @@
   {"id": "ch12", "title": "번성 수몰", "year": 219, "season": "autumn", "battle": "fancheng_flood",
    "intro": [
     {"focus": "fancheng", "zoom": 3.0},
-    {"march": {"faction": "liu", "label": "관우군", "path": ["jiangling", "xiangyang"]}},
-    {"march": {"faction": "cao", "label": "칠군(우금)", "path": ["xuchang", "wancheng", "fancheng"]}},
+    {"march": {"faction": "liu", "label": "관우군", "path": ["jiangling", "xiangyang"], "who": ["관우"], "troop": "halberd", "size": "m", "lead": "hero_halberd"}},
+    {"march": {"faction": "cao", "label": "칠군(우금)", "path": ["xuchang", "wancheng", "fancheng"], "who": ["우금", "방덕"], "troop": "spear", "size": "l", "carts": true}},
     {"narrate": "가을 장마가 한수를 불렸다. 우금의 칠군은 낮은 들에 진을 쳤다."},
     {"say": "물이 오를 것이다. 배를 준비하고 높은 둑으로 올라라.", "who": "관우"}
    ],

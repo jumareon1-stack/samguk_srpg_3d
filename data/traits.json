@@ -961,6 +961,7 @@
       "terrain": [
        "grass",
        "meadow",
+       "dry_reeds",
        "field",
        "road",
        "plateau",
@@ -1158,6 +1159,7 @@
       "terrain": [
        "grass",
        "meadow",
+       "dry_reeds",
        "field",
        "road",
        "plateau",
@@ -4733,7 +4735,7 @@
    "owner": "r027",
    "category": "고유",
    "basis": "fiction",
-   "description": "하후은의 무위. 근접 공격 +18%, 공격 시 20% 공포(1라운드). 청강검을 지닌 조조의 배검장 무력 ×1.08.",
+   "description": "하후은의 무위. 근접 공격 +18%, 공격 시 20% 공포(1라운드). 청공검을 지닌 조조의 배검장 무력 ×1.08.",
    "effect": [
     {
      "stat": "atk",
@@ -8030,6 +8032,46 @@
    ],
    "awaken_desc": "연격 15%",
    "template": "war"
+  },
+  {
+   "id": "u_r473",
+   "name": "백기수진",
+   "hanja": "白旗水陣",
+   "kind": "unique",
+   "owner": "r473",
+   "category": "고유",
+   "basis": "fiction",
+   "description": "흰 깃발의 우군 선단. 물·배 위에서 공격 +6%·방어 +0.08.",
+   "effect": [
+    {
+     "stat": "atk",
+     "op": "mul",
+     "value": 1.06,
+     "when": {
+      "on_water": true
+     }
+    },
+    {
+     "stat": "def",
+     "op": "add",
+     "value": 0.08,
+     "when": {
+      "on_water": true
+     }
+    }
+   ],
+   "awaken": [
+    {
+     "stat": "aura_def",
+     "op": "add",
+     "value": 0.05,
+     "when": {
+      "radius": 2
+     }
+    }
+   ],
+   "awaken_desc": "2칸 아군 방어 +0.05",
+   "hand": true
   },
   {
    "id": "it_chamjang",

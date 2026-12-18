@@ -12,7 +12,7 @@
  "backdrop": "yangtze_river",
  "region": "jiangdong",
  "objective": "4턴의 동남풍을 기다리며 강을 건널 채비를 하라 / 주유 퇴각·20턴 초과 시 패배 — 조조를 쓰러뜨리면 언제든 이긴다",
- "rules": {
+ "rules": { "enemy_gear": 2,
   "turn_limit": 20,
   "wind_turn": 4,
   "wind": {
@@ -2777,7 +2777,7 @@
   },
   {
    "id": "e41",
-   "name": "허저",
+   "name": "허저", "treasures": ["lianhuan_jia"],
    "side": "enemy",
    "glb": "unit_xiahoudun.glb",
    "tile": [
@@ -2857,6 +2857,7 @@
  "events": [
   {
    "turn": 4,
+   "id": "wind",
    "message": "동남풍이다! 황개의 화선이 나아간다 — 문빙이 막으러 나온다",
    "objective": "연환선에 불을 놓아 조조의 선단을 무너뜨려라 / 주유 퇴각·20턴 초과 시 패배 — 조조를 쓰러뜨리면 언제든 이긴다"
   },
@@ -2874,6 +2875,7 @@
      "group_hp_below": 0.4
     }
    ],
+   "id": "flight",
    "message": "선단을 잃은 조조가 화용도로 달아난다! 서쪽 숲에서 조운이 길을 막는다",
    "spawn": [
     "zhaoyun",

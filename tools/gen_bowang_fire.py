@@ -2,8 +2,8 @@
 """Generates data/maps/bowang_fire.json — 유비전 4장 박망파 화공 (202), 난이도 4.
 
 A long north→south valley (박망파). 하후돈·우금's vanguard marches in from the north along the road. In the
-middle the valley pinches between wooded slopes and the floor is thick with dry reeds (갈대 강가 burns at
-0.65, forest 0.7) on both sides of the road — the fire trap. 관우 waits on the west slope, 장비 on the east
+middle the valley pinches between wooded slopes and the floor is thick with dry reeds (마른 갈대밭: walks like
+grass, goes up like tinder) on both sides of the road — the fire trap. 관우 waits on the west slope, 장비 on the east
 slope, 조운 and 유비 (the bait) stand on the road south of the reeds, 제갈량 watches from a knoll (동산 마루,
 range +1) at the south end. 화계 into the reed bed burns the column as it comes through; big fires are walls
 nobody can cross. Dusk, turning to night. Win: 하후돈 and 우금 both fall. Lose: 유비 falls / 11 turns.
@@ -44,7 +44,7 @@ for r in range(R):
         if c in (12, 13):
             F.set(c, r, "road")
         elif 10 <= r <= 22:
-            F.set(c, r, "reed_bank")
+            F.set(c, r, "dry_reeds")
         elif r < 6 or r > 26:
             F.set(c, r, "meadow" if (c + r) % 4 else "grass")
 # a dry stream bed crossing the south (marsh) and the knoll for 제갈량
@@ -59,7 +59,7 @@ for c, r, t, h in ((16, 29, "knoll", 0.3), (17, 29, "knoll", 0.3), (16, 30, "kno
 for r in range(10, 23):
     lo, hi = edges(r)
     for c in range(lo, hi + 1):
-        if F.T[r][c] == "reed_bank" and (c * 5 + r * 3) % 4 != 0:
+        if F.T[r][c] == "dry_reeds" and (c * 5 + r * 3) % 4 != 0:
             F.add("reeds", c, r)
 F.add("bridge", 12, 25) if False else None
 for c, r in ((9, 31), (11, 32), (14, 33), (19, 32)):
@@ -77,7 +77,7 @@ P = [unit("liubei", "유비", "player", 12, 26, "spear"),
      unit("zhaoyun", "조운", "player", 13, 26, "cavalry"),
      unit("shu_inf", "유비군 보병", "player", 11, 27, "spear"),
      unit("shu_bow", "유비군 궁병", "player", 14, 28, "bow"),
-     unit("guanping", "관평", "player", 8, 21, "spear")]
+     unit("guanping", "관평", "player", 6, 21, "spear")]
 E = []
 
 

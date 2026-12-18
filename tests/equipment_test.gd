@@ -97,6 +97,36 @@ func _init() -> void:
 	check((an.get_meta("items") as Array).is_empty(), "이름 없는 적 부대는 장비 없음")
 	var eg := _u({"general_id": "xiahoudun", "name": "하후돈", "gear": 0}, "cavalry", "enemy")
 	check((eg.get_meta("items") as Array).all(func(i): return Growth.is_named(String(i))), "맵 gear:0 → 범용 장비 없이")
+	# 맵이 정한 기준 등급 (rules.enemy_gear)·그 싸움의 보물 (treasures)
+	Loadout.map_gear = 2
+	Difficulty.override = "normal"
+	var mk := func(d: Dictionary) -> Array: return Loadout.enemy_items(d, String(d.get("general_id", "")), "infantry", [])
+	var grades := func(l: Array) -> Array: return l.map(func(i): return String(TroopRules.items[i].get("grade", "보물")))
+	check(grades.call(mk.call({"general_id": "xuchu"})) == ["양품", "양품", "양품"], "맵 기준 2: 장수는 양품 셋")
+	check(grades.call(mk.call({"general_id": "xuchu", "boss": true})) == ["명품", "명품", "명품"], "두목은 한 등급 위")
+	check(grades.call(mk.call({"name": "병"})) == ["일반", "일반"], "이름 없는 부대는 한 등급 낮은 무기·방어구")
+	check("guding_dao" in mk.call({"general_id": "sunquan", "treasures": ["guding_dao"]}), "맵이 준 보물을 지닌다")
+	Difficulty.override = "easy"
+	check(grades.call(mk.call({"general_id": "xuchu"})) == ["일반", "일반", "일반"] and mk.call({"name": "병"}).is_empty(), "입문은 한 등급 낮다")
+	Difficulty.override = ""
+	Loadout.map_gear = -1
+	# 유비전: 한 보물이 아군과 적에게 함께 있지 않다 (얻은 장 다음부터 적이 들고 나오지 않는다), 한 싸움에 둘이 없다
+	var cp: Dictionary = BattleGrid.read_json("res://data/campaign/liubei.json")
+	var dup: Array = []
+	for i in (cp["chapters"] as Array).size():
+		var held := {}
+		for d in BattleGrid.read_json("res://data/maps/%s.json" % cp["chapters"][i]["battle"])["units"]:
+			if String(d.get("side", "")) != "enemy":
+				continue
+			var gid := TroopRules.general_id(d)
+			for id in Growth.pick_slots((d.get("treasures", []) as Array) + (Growth.owner_items(gid) if gid != "" else []))[0].values():
+				if id == "":
+					continue
+				var src := Treasures.source(cp, id)
+				if held.has(id) or not TroopRules.items.has(id) or (src >= 0 and src < i):
+					dup.append("%d장 %s %s" % [i + 1, d.get("name", ""), InkUI.item_name(id)])
+				held[id] = true
+	check(dup.is_empty(), "보물은 하나뿐: 아군이 얻은 것을 적이 들지 않는다 %s" % [dup])
 	# 시뮬 묶음 (--loadout)
 	for mode in ["none", "generic", "named"]:
 		Loadout.mode = mode

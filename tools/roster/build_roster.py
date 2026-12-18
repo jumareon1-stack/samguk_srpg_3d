@@ -1,4 +1,4 @@
-"""Build data/generals.json (1000 generals: name, id, faction, role, age, fictional) and the NovelAI job
+"""Build data/generals.json (1001 generals: name, id, faction, role, age, fictional) and the NovelAI job
 list tools/nai/jobs_roster.json for the ones without a portrait yet.
 Real figures come from roster_real.txt; the rest are original fictional officers (fictional: true),
 named from common surnames + one-syllable given names, never colliding with a real name.
@@ -7,7 +7,7 @@ import json, random, sys
 from pathlib import Path
 
 ROOT = Path(sys.argv[1])
-TOTAL = 1000
+TOTAL = 1001
 HERE = ROOT / "tools/roster"
 
 # the 52 drawn earlier (ids kept)

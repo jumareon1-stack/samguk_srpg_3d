@@ -80,7 +80,10 @@ func cast(kind: String, c: Vector2i, src: Vector3, by: BattleUnit = null, from_c
 			for d in BattleGrid.DIRS:
 				if battle.grid.in_bounds(c + d) and battle.rng.randf() < battle.land.burn_chance(c + d) * battle.land.wind.mult(d):
 					battle.land.ignite(c + d)
-			battle._set_msg("화계! 불길이 일어난다")
+			if await battle.land.flare([c] + BattleGrid.DIRS.map(func(d): return c + d).filter(func(n): return battle.land.fire.has(n)), int(BattleLand.tinder_num("burst", 2))) > 0:
+				battle._set_msg("화계! 마른 갈대가 삽시간에 타오른다")
+			else:
+				battle._set_msg("화계! 불길이 일어난다")
 		"dragon":
 			battle._set_msg("화룡계! 불의 용을 부른다")
 			await FxSkill.dragon(battle, ag, b, battle._cam)

@@ -156,7 +156,7 @@ func _header() -> void:
 		_assist_rounds = int(sc.get("assist_rounds", 1))
 	_write("header", {"v": VERSION, "game": game_version(), "map": String(b.map_path).get_file().get_basename(), "map_name": g.map_name,
 		"seed": int(args.get("seed", 7)), "difficulty": Difficulty.current(), "glv": int(args.get("glv", 0)), "tier": int(args.get("tier", 0)),
-		"roster": String(args.get("roster", "")), "ai": String(args.get("ai", "planner")), "player_ai": String(args.get("player_ai", "planner")), "args": args.duplicate(), "autoplay": args.has("autoplay"),
+		"plan": ",".join(BattlePlan.current(String(b.map_path).get_file().get_basename())), "roster": String(args.get("roster", "")), "ai": String(args.get("ai", "planner")), "player_ai": String(args.get("player_ai", "planner")), "args": args.duplicate(), "autoplay": args.has("autoplay"),
 		"cols": g.cols, "rows": g.rows, "objective": g.objective, "weather": String(b.get("weather")),
 		"rules": {"win": R.get("win", []), "lose": R.get("lose", []), "turn_limit": int(R.get("turn_limit", 0))},
 		"units": us, "reserve": res, "date": Time.get_datetime_string_from_system()})

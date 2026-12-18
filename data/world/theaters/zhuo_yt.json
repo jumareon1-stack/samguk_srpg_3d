@@ -1,0 +1,32 @@
+{
+ "_doc": "탁현 전역도. 자리는 그림을 1344x768 로 본 좌표. 형식은 docs/월드맵_구조.md",
+ "title": "탁현", "hanja": "涿縣",
+ "image": "res://assets/world/theater/zhuo_yt.png", "size": [1344, 768], "figure": 17,
+ "names": [
+  {"text": "탁현", "hanja": "涿縣", "at": [745, 645], "size": 25, "kind": "battle"},
+  {"text": "대흥산", "hanja": "大興山", "at": [170, 170], "size": 19}
+ ],
+ "camps": {
+  "zhuo": {"at": [660, 600], "icon": "town_1", "w": 112, "stay": true},
+  "ham": {"at": [250, 480], "icon": "hamlet_0", "w": 66, "stay": true},
+  "yt1": {"at": [800, 85], "icon": "battle_0", "w": 104, "faction": "yt"},
+  "yt2": {"at": [560, 120], "icon": "battle_2", "w": 92, "faction": "yt"}
+ },
+ "armies": {
+  "yt0": {"faction": "yt", "label": "정원지 오만", "who": ["정원지"], "troop": "peasant", "size": "l", "path": [[850, -70], [800, 20], [745, 140], [700, 235]], "rows": 24, "form": {"at": [700, 300], "face": [0, 1], "cols": 14}, "dur": 6.5},
+  "yt1": {"faction": "yt", "label": "", "who": [], "troop": "peasant", "size": "l", "path": [[640, -60], [600, 60], [520, 180], [500, 240]], "rows": 22, "bare": true, "form": {"at": [505, 262], "face": [0.15, 1], "cols": 13}, "dur": 6.0},
+  "yt2": {"faction": "yt", "label": "", "who": [], "troop": "peasant", "size": "l", "path": [[1060, -60], [1010, 60], [930, 180], [900, 240]], "rows": 22, "bare": true, "form": {"at": [900, 262], "face": [-0.15, 1], "cols": 13}, "dur": 6.0},
+  "yt3": {"faction": "yt", "label": "", "who": [], "troop": "peasant", "size": "l", "path": [[430, -60], [400, 60], [360, 180], [340, 230]], "rows": 18, "bare": true, "form": {"at": [330, 225], "face": [0.25, 1], "cols": 11}, "dur": 6.8},
+  "liu": {"faction": "liu", "label": "유비 의용군", "who": ["유비"], "troop": "civilian", "size": "s", "path": [[660, 640], [655, 560], [645, 500]], "form": {"at": [645, 476], "face": [0, -1], "cols": 4}, "dur": 3.5}
+ },
+ "beats": [
+  {"look": [690, 200, 1.5], "dur": 0.0},
+  {"army": ["yt0", "yt1", "yt2", "yt3"], "camps": ["yt1", "yt2"]},
+  {"narrate": "누런 두건이 들판을 덮었다. 정원지의 무리 오만."},
+  {"look": [650, 540, 2.0], "dur": 1.8},
+  {"army": "liu"},
+  {"narrate": "탁현에서 나선 의용군은 오백이 전부였다."},
+  {"look": [672, 384, 1.0], "dur": 2.2},
+  {"narrate": "개울 하나를 사이에 두고 첫 싸움이 시작되려 한다."}
+ ]
+}

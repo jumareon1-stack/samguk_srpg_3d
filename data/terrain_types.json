@@ -217,6 +217,16 @@
   "dressing": {},
   "burn": 0.65
  },
+ "dry_reeds": {
+  "name": "마른 갈대밭",
+  "pass": true,
+  "cost": 1,
+  "defense": 0.0,
+  "ground": "grass",
+  "dressing": {},
+  "burn": 1.0,
+  "tinder": true
+ },
  "meadow": {
   "name": "풀밭",
   "pass": true,

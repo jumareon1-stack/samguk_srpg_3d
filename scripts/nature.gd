@@ -16,7 +16,7 @@ const WEATHER_NAME := {"clear": "맑음", "rain": "비", "snow": "눈", "fog": "
 const WEATHER_NEWS := {"clear": "하늘이 갠다", "rain": "비가 내리기 시작한다", "snow": "눈이 내린다",
 	"fog": "짙은 안개가 깔린다", "typhoon": "태풍이 몰아친다!", "sandstorm": "누런 모래바람이 일어난다",
 	"heat": "불볕더위 — 들이 바싹 마른다", "night": "어둠이 내린다"}
-const CROPS := ["field", "paddy", "meadow", "grass", "reed_bank"]
+const CROPS := ["field", "paddy", "meadow", "grass", "reed_bank", "dry_reeds"]
 
 var b: Node3D                  # the battle
 var env: Environment

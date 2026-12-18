@@ -1,0 +1,70 @@
+{
+ "_doc": "허창 전역도. 자리는 그림을 1344x768 로 본 좌표. 형식은 docs/월드맵_구조.md",
+ "title": "허창", "hanja": "許昌",
+ "image": "res://assets/world/theater/xuchang_siege.png", "size": [1344, 768], "figure": 17,
+ "names": [
+  {"text": "허창", "hanja": "許昌", "at": [480, 215], "size": 29, "kind": "battle"},
+  {"text": "영수", "hanja": "潁水", "at": [1195, 130], "size": 21, "kind": "water"},
+  {"text": "완 길", "hanja": "宛", "at": [590, 742], "size": 16}
+ ],
+ "camps": {
+  "xu": {"at": [650, 220], "icon": "capital_1", "w": 220, "stay": true},
+  "zl": {"at": [1060, 320], "icon": "battle_2", "w": 100, "faction": "cao"},
+  "liu1": {"at": [520, 690], "icon": "battle_1", "w": 124, "faction": "liu"},
+  "gn": {"at": [1130, 600], "icon": "battle_0", "w": 88, "faction": "sun"}
+ },
+ "fleets": {
+  "sun": {"faction": "sun", "label": "감녕 수군", "who": ["감녕"], "from": [1290, 840], "via": [1250, 700], "line": [[1234, 560], [1250, 470]], "rows": 1, "gap": 26, "count": 3, "dur": 5.5}
+ },
+ "armies": {
+  "liu": {"faction": "liu", "label": "관우·제갈량", "who": ["관우"], "troop": "halberd", "size": "l", "path": [[665, 840], [655, 740], [645, 650], [642, 600]], "lead": "hero_halberd", "form": {"at": [640, 570], "face": [0, -1], "cols": 9}, "dur": 6.0},
+  "ma": {"faction": "liu", "label": "마초", "who": ["마초"], "troop": "xiliang_cav", "size": "m", "path": [[700, 840], [760, 740], [850, 640], [900, 585]], "form": {"at": [910, 565], "face": [0, -1], "cols": 5}, "dur": 6.0},
+  "zl": {"faction": "cao", "label": "장료", "who": ["장료"], "troop": "tiger_cav", "size": "m", "path": [[800, 240], [930, 275], [1000, 330]], "form": {"at": [985, 385], "face": [-0.6, 1], "cols": 5}, "dur": 4.5}
+ },
+ "beats": [
+  {"look": [640, 600, 1.7], "dur": 0.0},
+  {"army": ["liu", "ma"], "camps": ["liu1"]},
+  {"narrate": "천자가 있는 허창. 관우와 마초의 깃발이 남쪽 들판에 섰다."},
+  {"look": [1150, 480, 1.7], "dur": 1.6},
+  {"fleet": "sun", "camps": ["gn"]},
+  {"narrate": "영수에는 맹약을 지킨 감녕의 배가 거슬러 올라왔다."},
+  {"look": [820, 290, 1.7], "dur": 1.6},
+  {"army": "zl", "camps": ["zl"]},
+  {"narrate": "성은 두 겹. 동쪽 진채에는 장료의 기병이 말고삐를 쥐고 있었다."},
+  {"look": [672, 384, 1.0], "dur": 1.8}
+ ],
+ "plans": [
+  {"id": "wall", "ask": "외성을 어디로 넘을까", "options": [
+   {
+    "id": "gate",
+    "name": "남문을 충차로 부순다",
+    "hanja": "正門",
+    "text": "관우와 장비가 충차를 앞세우고 돌다리를 건넌다.",
+    "good": "안쪽 성문까지 큰길이 곧게 이어진다",
+    "risk": "가장 두꺼운 성문이 버티는 동안 화살을 맞는다",
+    "draw": [{"arrow": [[640, 560], [645, 440], [650, 320]], "col": "liu", "label": "충차대", "w": 1.5, "at": 0.4}],
+    "patch": {}
+   },
+   {
+    "id": "mound",
+    "name": "서남쪽 토산으로 넘는다",
+    "hanja": "土山",
+    "text": "장비가 관평과 함께 흙비탈을 타고 성벽에 오른다.",
+    "good": "성문을 부수지 않고 성벽 위에서 싸움을 시작한다",
+    "risk": "남문의 충차대가 관우 하나만 믿고 싸운다",
+    "draw": [{"arrow": [[600, 560], [480, 480], [440, 390], [500, 300]], "col": "liu", "label": "장비·관평", "w": 1.3, "at": 0.4}, {"arrow": [[645, 560], [648, 400]], "col": "liu", "label": "충차대", "dash": true, "at": 0.5}],
+    "patch": {"units": {"zhangfei": {"tile": [12, 29]}, "jinglan": {"tile": [15, 29]}}}
+   },
+   {
+    "id": "ladder",
+    "name": "동남쪽에 사다리를 건다",
+    "hanja": "雲梯",
+    "text": "조운과 마초가 동남쪽 사다리로 오른다.",
+    "good": "감녕과 손이 닿는 거리에서 싸운다",
+    "risk": "사다리 곁은 장료의 기병이 달려드는 길목이다",
+    "draw": [{"arrow": [[820, 580], [830, 440], [780, 310]], "col": "liu", "label": "조운·마초", "w": 1.3, "at": 0.4}],
+    "patch": {"units": {"zhaoyun": {"tile": [31, 28]}, "machao": {"tile": [33, 27]}}}
+   }
+  ]}
+ ]
+}

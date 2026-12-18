@@ -255,6 +255,6 @@ m.write("luocheng", {
               "win": [{"type": "defeat", "ids": ["zhangren"], "text": "승리! 장임이 사로잡히고 낙성이 함락되었다"}],
               "lose": [{"type": "dead", "ids": ["liubei"], "text": "패배 — 유비가 쓰러졌다"},
                        {"type": "dead", "ids": ["pangtong"], "text": "패배 — 방통이 낙봉파에서 쓰러졌다…"}]},
-    "events": [{"trigger": [4, 9, 11, 26], "spawn": amb, "look": [8, 16], "zoom": 22,
+    "events": [{"id": "ambush", "trigger": [4, 9, 11, 26], "spawn": amb, "look": [8, 16], "zoom": 22,
                 "message": "낙봉파 — 숲 언덕에서 장임의 복병이 일어난다! 방통을 지켜라"}],
     "camera": {"focus": [20, 22], "zoom": 30}})

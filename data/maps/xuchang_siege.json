@@ -11,7 +11,7 @@
  ],
  "backdrop": "grand_plains_mountains",
  "objective": "내성의 조인 격파 / 제갈량 퇴각 또는 22턴 초과 시 패배 — 토산·사다리로 성벽을 넘고, 충차로 성문을 부숴라",
- "rules": {
+ "rules": { "enemy_gear": 2,
   "ai": {
    "army": {
     "stance": "attack"
@@ -2252,7 +2252,7 @@
   },
   {
    "id": "caoren",
-   "name": "조인",
+   "name": "조인", "treasures": ["fangtian_huaji"],
    "side": "enemy",
    "glb": "",
    "tile": [
@@ -2270,7 +2270,7 @@
   },
   {
    "id": "manchong",
-   "name": "만총",
+   "name": "만총", "treasures": ["yinyang_shan"],
    "side": "enemy",
    "glb": "",
    "tile": [
@@ -2506,7 +2506,7 @@
   },
   {
    "id": "lidian",
-   "name": "이전",
+   "name": "이전", "treasures": ["wuzi_bingfa"],
    "side": "enemy",
    "glb": "",
    "tile": [

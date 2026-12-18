@@ -1027,8 +1027,8 @@ func extra_keys(parent: Control, path: Array, known: Array) -> void:
 
 ## Portrait texture for a roster id (assets/portraits/<id>.png), null if none.
 func portrait(id: String) -> Texture2D:
-	var p := "res://assets/portraits/%s.png" % id
-	return load(p) as Texture2D if id != "" and ResourceLoader.exists(p) else null
+	var p := Portraits.path_of(id)
+	return load(p) as Texture2D if p != "" else null
 
 
 func art_strip() -> HBoxContainer:

@@ -1,0 +1,36 @@
+{
+ "_doc": "장판파 전역도. 자리는 그림을 1344x768 로 본 좌표. 형식은 docs/월드맵_구조.md",
+ "title": "장판파", "hanja": "長坂坡",
+ "image": "res://assets/world/theater/changban.png", "size": [1344, 768], "figure": 17,
+ "names": [
+  {"text": "장판파", "hanja": "長坂坡", "at": [560, 300], "size": 27, "kind": "battle"},
+  {"text": "장판교", "hanja": "長坂橋", "at": [1085, 480], "size": 20},
+  {"text": "저수", "hanja": "沮水", "at": [1010, 650], "size": 21, "kind": "water"},
+  {"text": "경산", "hanja": "景山", "at": [640, 120], "size": 19},
+  {"text": "양양 길", "hanja": "襄陽", "at": [70, 45], "size": 16},
+  {"text": "하구 길", "hanja": "夏口", "at": [1270, 470], "size": 16}
+ ],
+ "camps": {
+  "ham": {"at": [330, 430], "icon": "hamlet_1", "w": 62, "stay": true},
+  "cc": {"at": [705, 60], "icon": "battle_1", "w": 96, "faction": "cao"}
+ },
+ "armies": {
+  "p1": {"faction": "liu", "label": "유비와 백성", "who": ["유비"], "troop": "civilian", "size": "l", "path": [[60, 85], [140, 130], [330, 270], [540, 345], [760, 385], [1005, 430], [1180, 420], [1255, 400]], "carts": 2, "dur": 12.0},
+  "p2": {"faction": "liu", "label": "", "who": [], "troop": "civilian", "size": "l", "path": [[-20, 60], [140, 130], [330, 270], [540, 345], [760, 385], [930, 420]], "carts": 2, "bare": true, "dur": 11.0},
+  "p3": {"faction": "liu", "label": "", "who": [], "troop": "civilian", "size": "l", "path": [[-160, 20], [-20, 60], [140, 130], [330, 270], [540, 345], [690, 375]], "carts": 1, "bare": true, "dur": 11.0},
+  "zf": {"faction": "liu", "label": "장비", "who": ["장비"], "troop": "cavalry", "size": "s", "path": [[1120, 425], [1060, 428]], "form": {"at": [1052, 432], "face": [-1, 0], "cols": 2}, "dur": 2.0},
+  "tg": {"faction": "cao", "label": "호표기", "who": ["조인"], "troop": "tiger_cav", "size": "l", "path": [[-100, 30], [-20, 60], [140, 130], [330, 270], [470, 325]], "dur": 4.0},
+  "tg2": {"faction": "cao", "label": "", "who": [], "troop": "tiger_cav", "size": "l", "path": [[180, -60], [330, 90], [430, 210], [540, 262]], "bare": true, "dur": 4.0}
+ },
+ "beats": [
+  {"look": [560, 300, 1.5], "dur": 0.0},
+  {"army": ["p1", "p2", "p3"]},
+  {"narrate": "십만 백성이 유비를 따라 걸었다. 하루에 십 리도 가지 못했다."},
+  {"look": [330, 220, 1.7], "dur": 1.4},
+  {"army": ["tg", "tg2"], "camps": ["cc"]},
+  {"narrate": "조조의 호표기는 하루 낮밤에 삼백 리를 달려왔다."},
+  {"look": [1010, 420, 1.9], "dur": 1.6},
+  {"army": "zf"},
+  {"look": [672, 384, 1.0], "dur": 1.8}
+ ]
+}

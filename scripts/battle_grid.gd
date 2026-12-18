@@ -56,6 +56,11 @@ static func load_map(path: String) -> BattleGrid:
 	if typeof(data) != TYPE_DICTIONARY:
 		push_error("map json invalid: %s" % path)
 		return null
+	return from_data(data)
+
+
+## 이미 읽은 맵 자료로 만든다 (계책이 덧씌운 자료: scripts/battle_plan.gd)
+static func from_data(data: Dictionary) -> BattleGrid:
 	var g := BattleGrid.new()
 	g.terrain_types = read_json(TERRAIN_PATH)
 	g.structure_kinds = read_json(KINDS_PATH)

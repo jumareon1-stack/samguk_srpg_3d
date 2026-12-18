@@ -161,13 +161,15 @@ static func bonus_text(item_id: String) -> String:
 	var parts: Array[String] = []
 	const STAT := {"lead": "통솔", "war": "무력", "int": "지력", "pol": "정치", "cha": "매력",
 		"def": "방어", "move": "이동", "range": "사거리"}
+	const PCT := {"hp": "HP", "atk": "공격", "crit": "필살", "def": "방어", "pierce": "관통", "evade": "회피", "status_resist": "상태 저항",
+		"skill_power": "스킬 위력", "fire_taken": "받는 불 피해", "arrow_taken": "받는 화살 피해"}
 	var b: Dictionary = e.get("bonus", {})
-	for k in ["lead", "war", "int", "pol", "cha", "hp", "atk", "def", "move", "range", "crit"]:
+	for k in ["lead", "war", "int", "pol", "cha", "hp", "atk", "def", "move", "range", "crit", "pierce", "evade", "status_resist", "skill_power", "fire_taken", "arrow_taken"]:
 		if not b.has(k):
 			continue
 		var v := float(b[k])
-		if k in ["hp", "atk", "crit"]:
-			parts.append("%s %+d%%" % [{"hp": "HP", "atk": "공격", "crit": "필살"}[k], int(round(v * 100))])
+		if PCT.has(k):
+			parts.append("%s %+d%%" % [PCT[k], int(round(v * 100))])
 		else:
 			parts.append("%s %s" % [STAT[k], ("%+d" % int(v)) if v == floor(v) else ("%+.1f" % v)])
 	for t in e.get("traits", []):

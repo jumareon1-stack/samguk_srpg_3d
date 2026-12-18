@@ -11,7 +11,7 @@
  "name": "도원결의 — 탁현 의용군",
  "backdrop": "grand_plains_mountains",
  "objective": "황건 두목 정원지를 격파하라 / 유비 퇴각·12턴 초과 시 패배",
- "rules": {
+ "rules": { "enemy_gear": 1,
   "turn_limit": 12,
   "weather": "clear",
   "win": [

@@ -395,6 +395,7 @@
     "terrains": [
      "grass",
      "meadow",
+     "dry_reeds",
      "snow",
      "snow_plateau",
      "plateau",
@@ -1340,6 +1341,7 @@
       "terrains": [
        "grass",
        "meadow",
+       "dry_reeds",
        "snow",
        "snow_plateau",
        "plateau",
@@ -2599,6 +2601,7 @@
     "terrains": [
      "grass",
      "meadow",
+     "dry_reeds",
      "snow",
      "snow_plateau",
      "plateau",
@@ -2916,6 +2919,7 @@
     "terrains": [
      "grass",
      "meadow",
+     "dry_reeds",
      "snow",
      "snow_plateau",
      "plateau",

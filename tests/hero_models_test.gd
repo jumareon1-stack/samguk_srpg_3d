@@ -15,6 +15,12 @@ func _init() -> void:
 	var D := HeroModels.data()
 	var models: Array = D.get("models", [])
 	checks.append(["hero_models.json has 12 models", models.size() == 12])
+	# 이름에 병·대·군이 들어도 명단의 이름이면 장수, "위군 정병"·"보병 장수"는 장수 정병·장수(張繡)가 아니다
+	for nm in ["정병", "마대", "진군", "여통"]:
+		checks.append(["%s 는 장수이고 얼굴이 있다" % nm, TroopBlock.is_general({"name": nm}) and Portraits.face_for(nm) != null and Portraits.for_name(nm) != null])
+	for nm in ["위군 정병", "동탁군 정병"]:
+		checks.append(["%s 는 일반 부대이고 얼굴이 없다" % nm, not TroopBlock.is_general({"name": nm}) and Portraits.face_for(nm) == null])
+	checks.append(["보병 장수 는 장수(張繡)의 얼굴을 쓰지 않는다", Portraits.face_for("보병 장수") == null and Portraits.face_for("장수") != null])
 	for m in models:
 		var path := "res://assets/units/heroes/%s.glb" % m
 		var ps: PackedScene = load(path) if ResourceLoader.exists(path) else null

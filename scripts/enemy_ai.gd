@@ -1970,6 +1970,12 @@ func tactic_best(u) -> Array:
 						v += foe_at.call(c + d) * (0.9 if d == Vector2i.ZERO else clampf(0.4 * b.land.wind.mult(d), 0.05, 0.8))
 					for d in BattleGrid.DIRS:                # 바람을 타고 다음 차례에 번질 곳
 						v += foe_at.call(c + d * 2) * 0.2 * clampf(b.land.wind.mult(d) - 1.0, 0.0, 1.0)
+					if b.land.is_tinder(c):                  # 마른 갈대밭: 한 번에 두 칸 둘레가 탄다
+						for dy in range(-3, 4):
+							for dx in range(-3, 4):
+								var q := absi(dx) + absi(dy)
+								if q >= 1 and q <= 3 and b.land.is_tinder(c + Vector2i(dx, dy)):
+									v += foe_at.call(c + Vector2i(dx, dy)) * (0.8 if q <= 2 else 0.4)
 				"dragon_line":
 					var step := Vector2i(signi(c.x - u.cell.x), signi(c.y - u.cell.y))
 					var n: Vector2i = u.cell + step

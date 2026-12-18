@@ -1,0 +1,65 @@
+{
+ "_doc": "장사 전역도. 자리는 그림을 1344x768 로 본 좌표. 형식은 docs/월드맵_구조.md",
+ "title": "장사", "hanja": "長沙",
+ "image": "res://assets/world/theater/changsha.png", "size": [1344, 768], "figure": 17,
+ "names": [
+  {"text": "장사", "hanja": "長沙", "at": [520, 235], "size": 28, "kind": "battle"},
+  {"text": "상강", "hanja": "湘江", "at": [225, 545], "size": 22, "kind": "water"},
+  {"text": "무릉 길", "hanja": "武陵", "at": [610, 742], "size": 16}
+ ],
+ "camps": {
+  "city": {"at": [655, 195], "icon": "capital_0", "w": 180, "stay": true},
+  "ham": {"at": [1000, 620], "icon": "hamlet_1", "w": 60, "stay": true},
+  "g": {"at": [560, 665], "icon": "battle_1", "w": 108, "faction": "liu"},
+  "yl": {"at": [790, 370], "icon": "battle_2", "w": 84, "faction": "han"}
+ },
+ "armies": {
+  "guan": {"faction": "liu", "label": "관우군", "who": ["관우"], "troop": "halberd", "size": "l", "path": [[735, 830], [712, 735], [690, 640], [675, 590]], "lead": "hero_halberd", "form": {"at": [672, 570], "face": [0, -1], "cols": 8}, "dur": 6.0},
+  "yl": {"faction": "han", "label": "양령 선봉", "who": ["양령"], "troop": "spear", "size": "m", "path": [[650, 285], [653, 340], [656, 395]], "form": {"at": [660, 405], "face": [0, 1], "cols": 6}, "dur": 3.5},
+  "hz": {"faction": "han", "label": "황충", "who": ["황충"], "troop": "bow", "size": "s", "path": [[600, 262], [560, 290]], "form": {"at": [552, 300], "face": [0, 1], "cols": 4}, "dur": 2.5}
+ },
+ "beats": [
+  {"look": [690, 560, 1.7], "dur": 0.0},
+  {"army": "guan", "camps": ["g"]},
+  {"narrate": "관우는 무릉에서 곧장 장사로 올라왔다. 남은 성은 이제 하나였다."},
+  {"look": [650, 300, 1.8], "dur": 1.6},
+  {"army": ["yl", "hz"], "camps": ["yl"]},
+  {"narrate": "태수 한현은 양령을 들판으로 내보내고, 황충의 활을 성벽에 세웠다."},
+  {"look": [672, 384, 1.0], "dur": 1.8},
+  {"narrate": "성 안의 위연은 말없이 남문의 빗장을 보고 있었다."}
+ ],
+ "plans": [
+  {"id": "gate", "ask": "장사성을 어떻게 열까", "options": [
+   {
+    "id": "ram",
+    "name": "충차로 남문을 부순다",
+    "hanja": "攻門",
+    "text": "충차대를 앞세워 큰길로 곧장 올라간다.",
+    "good": "관우·장비·조운이 한 몸으로 움직인다",
+    "risk": "성벽 위 황충의 화살을 정면에서 받는다",
+    "draw": [{"arrow": [[675, 560], [662, 440], [652, 300]], "col": "liu", "label": "충차대", "w": 1.4, "at": 0.35}],
+    "patch": {}
+   },
+   {
+    "id": "east",
+    "name": "장비가 무너진 동쪽 성벽을 넘는다",
+    "hanja": "越城",
+    "text": "장비와 주창이 동쪽 숲을 돌아 무너진 성벽으로 다가간다.",
+    "good": "두 방향을 막느라 성의 수비가 갈라진다",
+    "risk": "남쪽 들판의 양령을 관우와 조운이 맡아야 한다",
+    "draw": [{"arrow": [[675, 560], [652, 310]], "col": "liu", "label": "관우", "at": 0.4}, {"arrow": [[720, 600], [900, 480], [880, 330], [770, 245]], "col": "liu", "label": "장비", "at": 0.45}],
+    "patch": {"units": {"zhangfei": {"tile": [27, 18]}, "zhoucang": {"tile": [28, 19]}}}
+   },
+   {
+    "id": "weiyan",
+    "name": "위연이 안에서 문을 연다",
+    "hanja": "內應",
+    "text": "5턴에 위연이 남문의 빗장을 벗긴다.",
+    "good": "성문을 부수지 않고 들어간다. 위연은 싸우지 않는다",
+    "risk": "의심 많은 한현이 친위대를 성문 안쪽에 세워 두었다",
+    "draw": [{"arrow": [[620, 190], [645, 235], [652, 292]], "col": "liu", "label": "위연", "at": 0.3}],
+    "patch": {"units": {"e3": {"tile": [15, 13]}, "e4": {"tile": [18, 13]}}, "groups": {"weiyan": {"order": "hold"}}, "add_events": [{"id": "weiyan_gate", "turn": 5, "message": "위연이 남문의 빗장을 벗겼다! 성문이 열린다", "look": [16, 14], "open_gate": [16, 15]}]}
+   }
+  ]}
+ ]
+}

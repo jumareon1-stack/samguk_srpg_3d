@@ -31,7 +31,7 @@ func _init() -> void:
 	checks.append(["번성 gate closed", g.gates.size() >= 2])
 	checks.append(["방덕 on high ground", g.range_bonus(tiles["pangde"]) >= 1])
 	var R: Dictionary = g.rules
-	checks.append(["rain, 14 turns", String(R.get("weather", "")) == "rain" and int(R.get("turn_limit", 0)) == 14])
+	checks.append(["rain, 18 turns", String(R.get("weather", "")) == "rain" and int(R.get("turn_limit", 0)) == 18])
 	var w: Array = R.get("win", [])
 	checks.append(["win: defeat 우금+방덕", w.size() == 1 and String(w[0]["type"]) == "defeat" and Array(w[0]["ids"]) == ["yujin", "pangde"]])
 	var l: Array = R.get("lose", [])

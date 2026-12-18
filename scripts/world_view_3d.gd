@@ -394,7 +394,7 @@ func _banner(faction: String, label: String) -> Node3D:
 	return a
 
 
-func march(faction: String, label: String, pts: PackedVector2Array, dur: float, stay: bool, _shown: bool) -> void:
+func march(faction: String, label: String, pts: PackedVector2Array, dur: float, stay: bool, _shown: bool, m := {}, wet := PackedByteArray()) -> void:
 	if pts.is_empty():
 		return
 	var a := _banner(faction, label)

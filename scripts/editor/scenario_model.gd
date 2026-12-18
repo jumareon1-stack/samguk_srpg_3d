@@ -7,9 +7,12 @@ extends RefCounted
 const PARTS := ["intro", "win", "lose"]
 const PART_NAMES := {"intro": "도입", "win": "승리", "lose": "패배"}
 ## Order = which key decides the step's type when one step carries several.
-const STEP_TYPES := ["narrate", "say", "focus", "march", "control", "mark", "year", "wait", "scene", "comic", "join"]
+const STEP_TYPES := ["narrate", "say", "focus", "march", "control", "mark", "year", "wait", "scene", "comic", "theater", "join"]
+## 행군에 나오는 병사 그림 (assets/world/2d/march)
+const MARCH_TROOPS := {"spear": "창병", "halberd": "극병", "heavy": "중보병", "bow": "궁병", "cavalry": "기병", "tiger_cav": "호표기",
+	"xiliang_cav": "서량 철기", "baima": "백마의종", "peasant": "황건·민병", "civilian": "백성"}
 const STEP_NAMES := {"narrate": "해설", "say": "대사", "focus": "카메라", "march": "행군", "control": "판도",
-	"mark": "표식", "year": "연표", "wait": "대기", "scene": "삽화", "comic": "만화", "join": "합류"}
+	"mark": "표식", "year": "연표", "wait": "대기", "scene": "삽화", "comic": "만화", "theater": "전역도", "join": "합류"}
 const SEASONS := ["", "spring", "summer", "autumn", "winter"]
 const SEASON_NAMES := {"": "(없음)", "spring": "봄", "summer": "여름", "autumn": "가을", "winter": "겨울"}
 const MARK_ICONS := ["battle", "fire", "flag"]
@@ -192,6 +195,12 @@ static func step_type(st: Dictionary) -> String:
 	return ""
 
 
+## 전역도가 있는 전투 id
+static func theaters() -> Array:
+	var d := DirAccess.open(TheaterView.DIR)
+	return Array(d.get_files()).filter(func(f): return f.ends_with(".json")).map(func(f): return f.get_basename()) if d else []
+
+
 func default_step(t: String, ci := -1) -> Dictionary:
 	var first_place := String(place_ids[0]) if not place_ids.is_empty() else ""
 	var first_fac := String(factions.keys()[0]) if not factions.is_empty() else ""
@@ -209,6 +218,9 @@ func default_step(t: String, ci := -1) -> Dictionary:
 		"comic":
 			var all := EdAssets.comics()
 			return {"comic": all[0] if not all.is_empty() else "res://assets/story/폴더"}
+		"theater":
+			var b := String(c.get("battle", ""))
+			return {"theater": b if TheaterView.exists(b) else (theaters()[0] if not theaters().is_empty() else "")}
 		"join": return {"join": [], "items": []}
 	return {}
 
@@ -280,6 +292,7 @@ func summary(st: Dictionary) -> String:
 		"comic":
 			var pg: Array = st.get("pages", [])
 			return head + String(st["comic"]).get_file() + (" %d–%d쪽" % [int(pg[0]), int(pg[1])] if pg.size() == 2 else "")
+		"theater": return head + String(maps.get(st["theater"], st["theater"]))
 		"join": return head + ", ".join(st["join"])
 	return "[?] " + JSON.stringify(st)
 
@@ -390,6 +403,9 @@ func validate_step(st: Variant) -> Array[String]:
 	match t:
 		"":
 			e.append("모르는 단계")
+		"theater":
+			if not TheaterView.exists(String(st["theater"])):
+				e.append("전역도가 없음: %s" % st["theater"])
 		"narrate":
 			if String(st["narrate"]).strip_edges() == "":
 				e.append("해설이 비었음")
@@ -412,6 +428,8 @@ func validate_step(st: Variant) -> Array[String]:
 			else:
 				if not factions.has(String(m.get("faction", ""))):
 					e.append("없는 세력 %s" % m.get("faction", ""))
+				if not MARCH_TROOPS.has(String(m.get("troop", "spear"))):
+					e.append("없는 행군 병사 %s" % m.get("troop"))
 				var pth: Array = m.get("path", [])
 				if pth.size() < 2:
 					e.append("행군 경로는 지명 2곳 이상")

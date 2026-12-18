@@ -1,0 +1,98 @@
+{
+ "_doc": "하비성 전역도. 자리는 그림을 1344x768 로 본 좌표. 형식은 docs/월드맵_구조.md",
+ "title": "하비성", "hanja": "下邳",
+ "image": "res://assets/world/theater/xiapi_defense.png", "size": [1344, 768], "figure": 17,
+ "names": [
+  {"text": "하비", "hanja": "下邳", "at": [575, 425], "size": 28, "kind": "battle"},
+  {"text": "사수", "hanja": "泗水", "at": [245, 560], "size": 22, "kind": "water"},
+  {"text": "소패 길", "hanja": "小沛", "at": [75, 305], "size": 16},
+  {"text": "허창 길", "hanja": "許昌", "at": [635, 735], "size": 16}
+ ],
+ "camps": {
+  "xiapi": {"at": [690, 320], "icon": "capital_0", "w": 190, "stay": true},
+  "cao1": {"at": [800, 615], "icon": "battle_1", "w": 124, "faction": "cao"},
+  "gao": {"at": [130, 400], "icon": "battle_0", "w": 88, "faction": "lu"},
+  "lu1": {"at": [1215, 245], "icon": "battle_2", "w": 100, "faction": "lu"}
+ },
+ "armies": {
+  "cao": {"faction": "cao", "label": "조조군", "who": ["조조"], "troop": "spear", "size": "l", "path": [[725, 830], [705, 720], [692, 640], [700, 580]], "form": {"at": [700, 560], "face": [0, -1], "cols": 9}, "dur": 6.0},
+  "gao": {"faction": "lu", "label": "고순 함진영", "who": ["고순"], "troop": "heavy", "size": "m", "path": [[-70, 315], [60, 335], [170, 345]], "form": {"at": [185, 345], "face": [1, 0], "cols": 4}, "dur": 4.5},
+  "lu": {"faction": "lu", "label": "여포 기병", "who": ["여포"], "troop": "xiliang_cav", "size": "m", "path": [[1420, 300], [1230, 300], [1090, 292]], "form": {"at": [1065, 300], "face": [-1, 0], "cols": 4}, "dur": 4.5},
+  "liu": {"faction": "liu", "label": "유비군", "who": ["유비"], "troop": "spear", "size": "s", "path": [[690, 370], [697, 425]], "form": {"at": [697, 440], "face": [0, 1], "cols": 5}, "dur": 2.5}
+ },
+ "beats": [
+  {"look": [700, 470, 1.5], "dur": 0.0},
+  {"army": ["cao", "liu"], "camps": ["cao1"]},
+  {"narrate": "조조의 대군이 남쪽 들판을 메우고 공성 병기를 끌고 왔다."},
+  {"look": [672, 384, 1.0], "dur": 1.8},
+  {"army": ["gao", "lu"], "camps": ["gao", "lu1"]},
+  {"narrate": "서쪽 다리 건너에는 고순의 함진영, 동쪽 언덕에는 여포의 기병."},
+  {"narrate": "하비성은 세 방향에서 조여 들었다."}
+ ],
+ "plans": [
+  {"id": "sortie", "ask": "성문을 닫을까, 먼저 칠까", "options": [
+   {
+    "id": "hold",
+    "name": "성안에서 버틴다",
+    "hanja": "固守",
+    "text": "문을 닫고 일곱 턴을 견딘다.",
+    "good": "성벽과 궁수탑의 도움을 모두 받는다",
+    "risk": "세 방향의 적이 온전한 채로 다가온다",
+    "draw": [{"ring": [690, 325, 112]}],
+    "patch": {}
+   },
+   {
+    "id": "raid",
+    "name": "장비가 밤에 들이친다",
+    "hanja": "夜襲",
+    "text": "장비가 밤에 남문을 나가 조조의 앞줄을 휘젓고 돌아온다.",
+    "good": "조조의 앞줄 보병과 궁병이 지친 채로 싸움을 시작한다",
+    "risk": "장비가 상처를 입은 채 싸움을 시작한다",
+    "draw": [{"arrow": [[695, 400], [640, 460], [690, 545]], "col": "liu", "label": "장비", "w": 1.4, "at": 0.4}],
+    "patch": {"units": {"zhangfei": {"hp": 125}, "e3": {"hp": 60}, "e4": {"hp": 60}, "e5": {"hp": 48}}}
+   },
+   {
+    "id": "split",
+    "name": "진등이 둘을 이간한다",
+    "hanja": "離間",
+    "text": "진등의 편지로 여포가 조조를 의심하게 만든다.",
+    "good": "여포의 기병이 4턴까지 움직이지 않는다",
+    "risk": "조급해진 조조군이 성벽 앞까지 다가와 있다",
+    "draw": [{"arrow": [[760, 310], [900, 262], [1060, 255]], "col": "liu", "label": "진등의 편지", "dash": true}],
+    "patch": {"groups": {"east": {"trigger": [{"turn": 4}, {"player_near": 3}]}}, "units": {"xiahoudun": {"tile": [13, 18]}, "xuchu": {"tile": [15, 19]}}}
+   }
+  ]},
+  {"id": "guard", "ask": "관우와 장비를 어디에 둘까", "options": [
+   {
+    "id": "southeast",
+    "name": "관우는 남문, 장비는 동쪽 성벽",
+    "hanja": "分守",
+    "text": "두 사람이 조조와 여포를 하나씩 맡는다.",
+    "good": "가장 센 두 적을 장수가 막는다",
+    "risk": "서문은 보병 둘이 지킨다",
+    "draw": [{"ambush": [700, 415], "ch": "關"}, {"ambush": [800, 325], "ch": "張"}],
+    "patch": {}
+   },
+   {
+    "id": "west",
+    "name": "관우를 서문으로",
+    "hanja": "西門",
+    "text": "관우가 고순의 함진영을 맡는다.",
+    "good": "서문이 단단해진다",
+    "risk": "조조의 주공을 병사들만으로 막아야 한다",
+    "draw": [{"ambush": [582, 330], "ch": "關"}, {"ambush": [800, 325], "ch": "張"}],
+    "patch": {"units": {"guanyu": {"tile": [10, 9]}}}
+   },
+   {
+    "id": "south",
+    "name": "둘 다 남문에",
+    "hanja": "南門",
+    "text": "조조의 주공을 남문에서 꺾는다.",
+    "good": "조조의 주력을 빨리 무너뜨린다",
+    "risk": "무너진 동쪽 성벽은 진등과 보병 하나가 여포를 막는다",
+    "draw": [{"ambush": [672, 415], "ch": "關"}, {"ambush": [728, 415], "ch": "張"}],
+    "patch": {"units": {"zhangfei": {"tile": [15, 12]}, "xz_inf": {"tile": [21, 10]}, "chendeng": {"tile": [19, 9]}}}
+   }
+  ]}
+ ]
+}

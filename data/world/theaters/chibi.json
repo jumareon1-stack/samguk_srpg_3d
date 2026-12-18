@@ -1,0 +1,142 @@
+{
+ "_doc": "적벽 전역도. 자리는 그림을 1344x768 로 본 좌표. scripts/theater_view.gd",
+ "title": "적벽", "hanja": "赤壁",
+ "image": "res://assets/world/theater/chibi.png", "size": [1344, 768], "figure": 17,
+ "flow": [[-40, 560], [180, 560], [420, 510], [660, 420], [900, 320], [1120, 215], [1290, 100], [1400, 10]],
+ "names": [
+  {"text": "장강", "hanja": "長江", "at": [250, 575], "size": 30, "kind": "water"},
+  {"text": "오림", "hanja": "烏林", "at": [655, 168], "size": 25},
+  {"text": "적벽", "hanja": "赤壁", "at": [800, 530], "size": 27, "kind": "battle"},
+  {"text": "화용도", "hanja": "華容道", "at": [120, 190], "size": 18},
+  {"text": "육구", "hanja": "陸口", "at": [1105, 455], "size": 18},
+  {"text": "남병산", "hanja": "南屛山", "at": [690, 672], "size": 18}
+ ],
+ "camps": {
+  "cao1": {"at": [760, 145], "icon": "battle_1", "w": 128, "faction": "cao"},
+  "cao2": {"at": [545, 205], "icon": "battle_0", "w": 100, "faction": "cao"},
+  "sun1": {"at": [1012, 500], "icon": "battle_2", "w": 112, "faction": "sun"},
+  "liu1": {"at": [1225, 268], "icon": "battle_0", "w": 88, "faction": "liu"}
+ },
+ "armies": {
+  "cao": {"faction": "cao", "label": "조조군", "who": ["조조"], "troop": "spear", "size": "l", "path": [[-60, 152], [120, 158], [260, 168], [360, 195], [430, 238], [500, 268], [620, 262]],
+   "form": {"at": [655, 262], "face": [0.42, 1.0], "cols": 8}, "dur": 6.5},
+  "sun": {"faction": "sun", "label": "손권군", "who": ["황개"], "troop": "halberd", "size": "m", "path": [[1400, 640], [1290, 590], [1200, 560], [1120, 570], [1000, 575], [910, 548]],
+   "form": {"at": [902, 536], "face": [-0.42, -1.0], "cols": 6}, "dur": 5.5},
+  "liu": {"faction": "liu", "label": "유비군", "who": ["유비"], "troop": "spear", "size": "s", "path": [[1420, 190], [1330, 225], [1260, 300], [1170, 330]],
+   "form": {"at": [1140, 332], "face": [-0.42, -1.0], "cols": 4}, "dur": 4.5}
+ },
+ "fleets": {
+  "cao": {"faction": "cao", "label": "조조 연환선", "from": [-90, 520], "via": [330, 520], "line": [[530, 384], [890, 243]], "rows": 2, "gap": 27, "count": 8, "chain": true, "dur": 7.0},
+  "sun": {"faction": "sun", "label": "주유 수군", "who": ["주유"], "from": [1420, 10], "via": [1190, 190], "line": [[898, 366], [1052, 290]], "rows": 2, "gap": 27, "count": 5, "dur": 6.5}
+ },
+ "beats": [
+  {"look": [560, 290, 1.65], "dur": 0.0},
+  {"army": "cao", "fleet": "cao", "camps": ["cao1", "cao2"]},
+  {"narrate": "조조의 대군이 강 북쪽 오림에 진을 쳤다.\n물에 익지 않은 군사들을 위해 배와 배를 쇠사슬로 묶었다."},
+  {"look": [960, 400, 1.65], "dur": 1.6},
+  {"army": "sun", "fleet": "sun", "camps": ["sun1"]},
+  {"narrate": "주유는 강 건너 적벽에 배를 대고 조조와 마주 섰다."},
+  {"look": [1150, 300, 1.9], "dur": 1.2},
+  {"army": "liu", "camps": ["liu1"]},
+  {"look": [672, 384, 1.0], "dur": 2.0},
+  {"narrate": "강 하나를 사이에 두고, 두 군대가 서로의 깃발을 바라보았다."}
+ ],
+ "plans": [
+  {"id": "fire", "ask": "불을 어떻게 놓을까", "options": [
+   {
+    "id": "wait",
+    "name": "동남풍을 기다린다",
+    "hanja": "待風",
+    "text": "화선 일곱 척을 강 가운데 숨겨 두고 바람을 기다린다.",
+    "good": "4턴에 동남풍. 아군이 모두 물러나 있어 안전하다",
+    "risk": "불이 선단 앞줄에서 시작해 뒤까지 번지는 데 시간이 걸린다",
+    "draw": [{"fire": [640, 435]}, {"fire": [740, 398]}, {"fire": [850, 352]}],
+    "patch": {}
+   },
+   {
+    "id": "feint",
+    "name": "황개의 고육계",
+    "hanja": "苦肉計",
+    "text": "황개가 거짓으로 항복해 화선을 적의 코앞까지 몰고 간다.",
+    "good": "4턴, 바람이 불자마자 선단 깊숙한 곳부터 탄다. 적 선봉은 속아서 움직이지 않는다",
+    "risk": "황개가 홀로 적선 앞에 서 있다",
+    "draw": [{"arrow": [[975, 335], [860, 372], [735, 345]], "col": "sun", "label": "황개", "at": 0.85, "below": true}, {"fire": [610, 378]}, {"fire": [705, 341]}, {"fire": [800, 303]}],
+    "patch": {"structures": [{"kind": "fire_ship", "from": [14, 18], "to": [14, 17]}, {"kind": "fire_ship", "from": [17, 18], "to": [17, 17]}, {"kind": "fire_ship", "from": [20, 18], "to": [20, 17]}, {"kind": "fire_ship", "from": [29, 18], "to": [29, 17]}, {"kind": "fire_ship", "from": [32, 18], "to": [32, 17]}, {"kind": "fire_ship", "from": [38, 18], "to": [38, 17]}, {"kind": "fire_ship", "from": [8, 18], "to": [8, 17]}], "units": {"huanggai": {"tile": [26, 22]}}, "groups": {"van": {"trigger": [{"wind": true}, {"turn": 7}]}}, "rules": {"fire_ship_reach": 3}, "events": {"wind": {"message": "항복하러 온 배에서 불길이 솟는다! 동남풍을 타고 황개의 화선이 선단으로 파고든다"}}}
+   },
+   {
+    "id": "chain",
+    "name": "방통의 연환계",
+    "hanja": "連環計",
+    "text": "방통이 조조를 부추겨 배를 더 단단히 묶게 한다.",
+    "good": "불이 사슬을 타고 두 배로 빨리, 바람을 거슬러서도 번진다. 묶인 배의 적은 9턴까지 나오지 못한다",
+    "risk": "배를 묶는 동안 기다려야 한다. 동남풍이 5턴에야 분다",
+    "draw": [{"chain": [[530, 381], [890, 240]]}, {"chain": [[540, 406], [900, 265]]}, {"fire": [640, 435]}, {"fire": [740, 398]}, {"fire": [850, 352]}],
+    "patch": {"rules": {"wind_turn": 5, "chain_fire": 1.0, "chain_step": 4}, "groups": {"van": {"trigger": [{"turn": 9}]}, "west": {"trigger": [{"turn": 9}]}, "center": {"trigger": [{"turn": 9}]}, "east": {"trigger": [{"turn": 9}]}}, "events": {"wind": {"turn": 5}}, "objective": "5턴의 동남풍을 기다리며 강을 건널 채비를 하라 / 주유 퇴각·20턴 초과 시 패배 — 조조를 쓰러뜨리면 언제든 이긴다"}
+   }
+  ]},
+  {"id": "route", "ask": "본대는 어디로 강을 건널까", "options": [
+   {
+    "id": "three",
+    "name": "세 갈래로 나눈다",
+    "hanja": "三路",
+    "text": "감녕은 서쪽, 주유는 가운데, 태사자는 동쪽으로 건넌다.",
+    "good": "적이 힘을 한곳에 모으지 못한다",
+    "risk": "한 갈래마다 장수가 둘셋뿐이다",
+    "draw": [{"arrow": [[930, 372], [760, 455], [590, 425]], "col": "sun", "label": "감녕", "at": 0.75, "below": true}, {"arrow": [[960, 350], [850, 370], [750, 335]], "col": "sun", "label": "주유", "at": 0.5}, {"arrow": [[1040, 318], [965, 312], [900, 285]], "col": "sun", "label": "태사자", "below": true}],
+    "patch": {}
+   },
+   {
+    "id": "west",
+    "name": "서쪽으로 몰아친다",
+    "hanja": "西路",
+    "text": "전군이 서쪽 배다리로 건너 화용도 길목을 먼저 잡는다.",
+    "good": "달아나는 조조를 가장 빨리 붙잡는다",
+    "risk": "동남풍이 불을 이쪽으로 몰고 온다. 문빙이 지킨다",
+    "draw": [{"arrow": [[950, 355], [760, 465], [560, 405]], "col": "sun", "w": 1.8, "label": "전군", "at": 0.75, "below": true}],
+    "patch": {"units": {"zhouyu": {"tile": [12, 31]}, "huanggai": {"tile": [13, 31]}, "lusu": {"tile": [13, 33]}, "taishici": {"tile": [11, 33]}, "zhuge": {"tile": [9, 33]}}}
+   },
+   {
+    "id": "east",
+    "name": "동쪽으로 돌아간다",
+    "hanja": "東路",
+    "text": "전군이 모래톱을 디디고 동쪽 배다리로 건넌다.",
+    "good": "바람을 등진다. 불길이 아군에게 오지 않고, 동쪽은 장수도 여통 하나다",
+    "risk": "화용도에서 가장 멀다. 달아나는 조조를 놓치기 쉽다",
+    "draw": [{"arrow": [[1070, 322], [985, 312], [900, 280]], "col": "sun", "w": 1.8, "label": "전군", "below": true}],
+    "patch": {"units": {"zhouyu": {"tile": [34, 33]}, "huanggai": {"tile": [35, 31]}, "lusu": {"tile": [33, 32]}, "ganning": {"tile": [36, 32]}, "lingtong": {"tile": [35, 32]}, "zhuge": {"tile": [32, 33]}}}
+   }
+  ]},
+  {"id": "zhaoyun", "ask": "조운을 어디에 둘까", "options": [
+   {
+    "id": "ambush",
+    "name": "화용도에 숨긴다",
+    "hanja": "埋伏",
+    "text": "조운이 뒷길로 돌아 화용도 숲에 숨는다.",
+    "good": "조조가 달아날 때(9턴 무렵) 앞을 막는다",
+    "risk": "그때까지 조운은 싸우지 못한다",
+    "draw": [{"arrow": [[1150, 300], [1060, 130], [820, 55], [560, 75], [395, 170]], "col": "liu", "dash": true, "label": "조운"}, {"ambush": [360, 200]}],
+    "patch": {}
+   },
+   {
+    "id": "raid",
+    "name": "오림을 들이친다",
+    "hanja": "急襲",
+    "text": "숲을 나와 조조 본영의 뒤를 바로 친다.",
+    "good": "5턴에 적 뒤에서 나타난다. 장료와 서황이 주유 대신 조운을 쫓는다",
+    "risk": "세 부대가 본영의 장료·서황·허저와 맞선다",
+    "draw": [{"arrow": [[1150, 300], [1060, 130], [820, 55], [560, 75], [400, 130], [520, 118], [690, 122]], "col": "liu", "label": "조운"}],
+    "patch": {"add_events": [{"id": "raid", "turn": 5, "when": {"turn": 5}, "message": "오림 뒤편 숲에서 함성이 오른다 — 조운이 조조의 본영을 들이친다!", "spawn": ["zhaoyun", "zy1", "zy2"], "look": [9, 5], "orders": {"strike": {"order": "pursue", "target": "zhaoyun"}}}], "events": {"flight": {"message": "선단을 잃은 조조가 화용도로 달아난다! 조운이 뒤를 쫓는다", "spawn": []}}}
+   },
+   {
+    "id": "join",
+    "name": "본대와 함께 간다",
+    "hanja": "合兵",
+    "text": "조운이 적벽으로 와서 주유와 나란히 강을 건넌다.",
+    "good": "첫 턴부터 조운이 앞장선다",
+    "risk": "화용도가 빈다. 달아나는 조조를 막을 사람이 없다",
+    "draw": [{"arrow": [[1140, 335], [1085, 390], [1000, 440], [925, 470]], "col": "liu", "label": "조운"}],
+    "patch": {"units": {"zhaoyun": {"tile": [25, 32], "hidden": false}, "zy1": {"tile": [24, 32], "hidden": false}, "zy2": {"tile": [26, 32], "hidden": false}}, "events": {"flight": {"message": "선단을 잃은 조조가 화용도로 달아난다! 길목이 비었다 — 어서 쫓아라", "spawn": []}}}
+   }
+  ]}
+ ]
+}

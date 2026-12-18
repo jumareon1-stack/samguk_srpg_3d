@@ -75,6 +75,8 @@ func _ready() -> void:
 		rng.seed = int(_args["seed"])
 		seed(int(_args["seed"]))
 	ink = _args.get("style", "ink") != "toon"
+	HeroInk.style = String(_args.get("hero_style", ""))     # 시험: ink = 장수 수묵 재질
+	HeroInk.enabled = HeroInk.style == "ink"
 	if ink:
 		COL_MOVE = Color(0.16, 0.30, 0.62, 0.55)
 		COL_ATTACK = Color(0.78, 0.10, 0.06, 0.62)
@@ -86,7 +88,12 @@ func _ready() -> void:
 	var campaign := get_node_or_null("/root/Campaign")
 	if campaign and campaign.active and String(campaign.battle_map) != "":
 		map_path = "res://data/maps/%s.json" % campaign.battle_map
-	grid = BattleGrid.load_map(map_path)
+	var plan := Array(String(_args.get("plan", "")).split(",", false))      # 계책 (전역도에서 고른 것)
+	grid = BattlePlan.load_map(map_path, plan if not plan.is_empty() else null)
+	var bid := String(map_path).get_file().get_basename()
+	if plan.is_empty():
+		plan = BattlePlan.current(bid)
+	set_meta("plan", BattlePlan.summary(bid, plan))
 	if _args.has("region"):
 		grid.region = "" if _args["region"] == "jiangbei" else String(_args["region"])
 	if _args.has("weather"):       # preview: --weather=rain|snow|fog|night|clear
@@ -286,6 +293,7 @@ func _unit_model(d: Dictionary) -> Node3D:
 
 
 func _build_units() -> void:
+	Loadout.map_gear = int(grid.rules.get("enemy_gear", -1))   # 적 장비의 기준 등급
 	Loadout.configure(_args)                       # 시뮬 장비·스킬·제거 실험: 부대를 세우기 전에 (--loadout --skills --ablate)
 	var outline := Toon.outline_material(0.012)
 	_unit_outline = outline
@@ -1094,6 +1102,10 @@ func _run_event(ev: Dictionary) -> void:
 		if grid.gates.has(gc):
 			_break_gate(gc, true)
 	_set_msg(String(ev.get("message", "")))
+	for c in ev.get("ignite", []):                # 계책의 불: 그 칸들에 한꺼번에
+		land.ignite(Vector2i(int(c[0]), int(c[1])), true)
+	if ev.has("ignite"):
+		await land.flare(land.fire.keys(), int(BattleLand.tinder_num("burst", 2)))
 	if ev.has("reveal"):
 		var r: Array = ev["reveal"]
 		grid.active = Rect2i(int(r[0]), int(r[1]), int(r[2]) - int(r[0]) + 1, int(r[3]) - int(r[1]) + 1)

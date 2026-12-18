@@ -1,0 +1,66 @@
+{
+ "_doc": "업성 전역도. 자리는 그림을 1344x768 로 본 좌표. 형식은 docs/월드맵_구조.md",
+ "title": "업성", "hanja": "鄴城",
+ "image": "res://assets/world/theater/ye_final.png", "size": [1344, 768], "figure": 17,
+ "names": [
+  {"text": "업성", "hanja": "鄴城", "at": [470, 165], "size": 30, "kind": "battle"},
+  {"text": "장수", "hanja": "漳水", "at": [300, 505], "size": 22, "kind": "water"},
+  {"text": "허창 길", "hanja": "許昌", "at": [600, 742], "size": 16}
+ ],
+ "camps": {
+  "ye": {"at": [645, 165], "icon": "capital_2", "w": 215, "stay": true},
+  "sm": {"at": [665, 370], "icon": "battle_1", "w": 110, "faction": "cao"},
+  "liu1": {"at": [560, 665], "icon": "battle_2", "w": 124, "faction": "liu"}
+ },
+ "armies": {
+  "liu": {"faction": "liu", "label": "유비 본대", "who": ["유비"], "troop": "spear", "size": "l", "path": [[685, 840], [675, 740], [665, 650], [660, 610]], "form": {"at": [655, 590], "face": [0, -1], "cols": 10}, "dur": 6.0},
+  "jw": {"faction": "liu", "label": "강유·위연", "who": ["강유"], "troop": "cavalry", "size": "m", "path": [[-60, 660], [120, 650], [330, 625], [440, 600]], "form": {"at": [455, 590], "face": [0, -1], "cols": 5}, "dur": 6.0},
+  "mc": {"faction": "liu", "label": "마초·마대", "who": ["마초"], "troop": "xiliang_cav", "size": "m", "path": [[780, 840], [830, 740], [880, 670], [900, 620]], "form": {"at": [905, 600], "face": [0, -1], "cols": 5}, "dur": 6.0},
+  "zh": {"faction": "cao", "label": "장합", "who": ["장합"], "troop": "spear", "size": "l", "path": [[640, 235], [560, 300], [490, 380]], "form": {"at": [480, 400], "face": [0, 1], "cols": 8}, "dur": 4.5},
+  "cz": {"faction": "cao", "label": "조진·조휴", "who": ["조진"], "troop": "tiger_cav", "size": "l", "path": [[660, 235], [790, 290], [870, 375]], "form": {"at": [880, 395], "face": [0, 1], "cols": 7}, "dur": 4.5}
+ },
+ "beats": [
+  {"look": [640, 620, 1.6], "dur": 0.0},
+  {"army": ["liu", "jw", "mc"], "camps": ["liu1"]},
+  {"narrate": "서쪽에서는 강유가, 남쪽에서는 유비가 올라와 장수 앞에서 만났다."},
+  {"look": [670, 310, 1.6], "dur": 1.8},
+  {"army": ["zh", "cz"], "camps": ["sm"]},
+  {"narrate": "사마의는 강 건너에 군을 세우고, 다리를 끊지 않았다."},
+  {"look": [672, 384, 1.0], "dur": 1.8},
+  {"narrate": "열어 둔 다리. 그 양쪽의 숲은 지나치게 고요했다."}
+ ],
+ "plans": [
+  {"id": "river", "ask": "장수를 어디로 건널까", "options": [
+   {
+    "id": "bridge",
+    "name": "돌다리로 나아간다",
+    "hanja": "中路",
+    "text": "관흥과 장포를 앞세워 돌다리를 건넌다.",
+    "good": "군이 갈라지지 않고 한길로 나아간다",
+    "risk": "위군의 정예가 다리 앞에 모여 있다",
+    "draw": [{"arrow": [[655, 580], [656, 490], [660, 400]], "col": "liu", "label": "본대", "w": 1.6, "at": 0.3}],
+    "patch": {}
+   },
+   {
+    "id": "west",
+    "name": "강유가 서쪽 여울을 건넌다",
+    "hanja": "西渡",
+    "text": "강유와 위연, 황충이 서쪽 여울로 먼저 나선다.",
+    "good": "무너진 서쪽 성벽까지 가는 길이 짧다",
+    "risk": "서쪽 숲의 복병과 가장 먼저 부딪친다",
+    "draw": [{"arrow": [[455, 580], [300, 495], [260, 390], [420, 230]], "col": "liu", "label": "강유", "w": 1.3, "at": 0.4}, {"arrow": [[655, 580], [657, 470]], "col": "liu", "label": "본대", "dash": true}],
+    "patch": {"units": {"jiangwei": {"tile": [9, 34]}, "weiyan": {"tile": [11, 34]}, "huangzhong": {"tile": [10, 36]}}}
+   },
+   {
+    "id": "east",
+    "name": "마초가 동쪽 여울을 달린다",
+    "hanja": "東渡",
+    "text": "마초와 마대, 조운의 기병이 동쪽 여울로 돈다.",
+    "good": "기병이 성 앞 들판을 넓게 쓴다",
+    "risk": "보병과 멀어진 기병이 홀로 싸운다",
+    "draw": [{"arrow": [[905, 590], [1060, 500], [1050, 390], [850, 250]], "col": "liu", "label": "마초·조운", "w": 1.3, "at": 0.4}],
+    "patch": {"units": {"machao": {"tile": [34, 34]}, "madai": {"tile": [36, 34]}, "zhaoyun": {"tile": [35, 36]}}}
+   }
+  ]}
+ ]
+}

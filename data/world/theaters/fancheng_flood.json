@@ -1,0 +1,70 @@
+{
+ "_doc": "번성 전역도. 자리는 그림을 1344x768 로 본 좌표. 형식은 docs/월드맵_구조.md",
+ "title": "번성", "hanja": "樊城",
+ "image": "res://assets/world/theater/fancheng_flood.png", "size": [1344, 768], "figure": 17,
+ "image_after": "res://assets/world/theater/fancheng_flood_after.png",
+ "names": [
+  {"text": "번성", "hanja": "樊城", "at": [480, 85], "size": 27, "kind": "battle"},
+  {"text": "한수", "hanja": "漢水", "at": [1010, 615], "size": 24, "kind": "water"},
+  {"text": "양양 길", "hanja": "襄陽", "at": [560, 690], "size": 16}
+ ],
+ "camps": {
+  "fan": {"at": [600, 95], "icon": "capital_0", "w": 165, "stay": true},
+  "yj": {"at": [600, 375], "icon": "battle_1", "w": 122, "faction": "cao"},
+  "pd": {"at": [240, 430], "icon": "battle_0", "w": 92, "faction": "cao"},
+  "gy": {"at": [1110, 415], "icon": "battle_2", "w": 112, "faction": "liu"}
+ },
+ "fleets": {
+  "liu": {"faction": "liu", "label": "관우 수군", "who": ["관우"], "from": [1420, 625], "via": [1120, 600], "line": [[810, 560], [1010, 400]], "rows": 2, "gap": 30, "count": 4, "dur": 6.0}
+ },
+ "armies": {
+  "yj": {"faction": "cao", "label": "우금 칠군", "who": ["우금"], "troop": "spear", "size": "l", "path": [[960, -70], [880, 90], [790, 200], [705, 325]], "carts": true, "form": {"at": [610, 425], "face": [0.2, 1], "cols": 9}, "dur": 6.0},
+  "pd": {"faction": "cao", "label": "방덕", "who": ["방덕"], "troop": "cavalry", "size": "m", "path": [[900, -60], [800, 190], [660, 415], [450, 420], [340, 405]], "form": {"at": [300, 455], "face": [1, 0.2], "cols": 4}, "dur": 6.5}
+ },
+ "beats": [
+  {"look": [640, 290, 1.5], "dur": 0.0},
+  {"army": ["yj", "pd"], "camps": ["yj", "pd"]},
+  {"narrate": "조조가 보낸 칠군이 번성 밖 낮은 들판에 진을 쳤다."},
+  {"narrate": "비는 열흘이 넘도록 그치지 않았다. 관우는 조용히 배를 모았다."},
+  {"look": [672, 384, 1.0], "dur": 1.4},
+  {"after": 4.0},
+  {"narrate": "한밤중, 한수가 둑을 넘었다. 칠군의 진영이 섬이 되었다."},
+  {"look": [900, 460, 1.5], "dur": 1.6},
+  {"fleet": "liu", "camps": ["gy"]},
+  {"look": [672, 384, 1.0], "dur": 1.8}
+ ],
+ "plans": [
+  {"id": "boats", "ask": "관우의 배는 어디로 갈까", "options": [
+   {
+    "id": "both",
+    "name": "끊어진 둑을 따라간다",
+    "hanja": "沿堤",
+    "text": "주창과 요화가 둑을 따라 우금을 치고, 수군이 남쪽에서 돕는다.",
+    "good": "모든 부대가 서로 도울 수 있는 거리에 있다",
+    "risk": "방덕이 우금을 도우러 올 시간이 있다",
+    "draw": [{"arrow": [[1060, 350], [880, 360], [740, 372]], "col": "liu", "label": "주창·요화", "at": 0.45}, {"arrow": [[810, 560], [720, 490], [650, 430]], "col": "liu", "label": "수군", "at": 0.4}],
+    "patch": {}
+   },
+   {
+    "id": "yujin",
+    "name": "수군이 먼저 우금을 에운다",
+    "hanja": "圍營",
+    "text": "수군의 배를 우금의 진영 코앞까지 밀어 넣는다.",
+    "good": "우금의 본진을 첫 턴부터 공격한다",
+    "risk": "수군이 칠군의 한가운데서 버텨야 한다",
+    "draw": [{"arrow": [[900, 500], [740, 480], [640, 430]], "col": "liu", "label": "수군", "w": 1.4, "at": 0.4, "below": true}, {"ring": [600, 385, 125]}],
+    "patch": {"units": {"jing_navy1": {"tile": [23, 18]}, "jing_navy2": {"tile": [24, 12]}}}
+   },
+   {
+    "id": "pangde",
+    "name": "관우가 몸소 방덕을 맞는다",
+    "hanja": "水將",
+    "text": "관우와 관평이 배를 타고 남쪽 물길로 나선다.",
+    "good": "방덕이 우금과 합치기 전에 막는다",
+    "risk": "관우가 본대에서 떨어진다. 관우가 쓰러지면 진다",
+    "draw": [{"arrow": [[1060, 560], [800, 590], [500, 575], [300, 470]], "col": "liu", "label": "관우", "w": 1.4, "at": 0.5, "below": true}],
+    "patch": {"units": {"guanyu": {"tile": [23, 25]}, "guanping": {"tile": [23, 26]}, "jing_navy1": {"tile": [15, 22]}}}
+   }
+  ]}
+ ]
+}

@@ -11,7 +11,7 @@
  ],
  "backdrop": "grand_plains_mountains",
  "objective": "관 앞을 막은 화웅을 베어라 / 유비 퇴각·제한 턴 초과 시 패배",
- "rules": {
+ "rules": { "enemy_gear": 1,
   "turn_limit": 18,
   "gate_bonus": 2,
   "win": [
@@ -968,7 +968,7 @@
   },
   {
    "id": "lijue",
-   "name": "이각",
+   "name": "이각", "treasures": ["qibao_dao"],
    "side": "enemy",
    "glb": "unit_caocao.glb",
    "tile": [

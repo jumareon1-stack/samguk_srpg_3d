@@ -200,6 +200,90 @@ func rich(c: Vector2i) -> bool:
 	return t.has("flammable") or float(battle.grid.terrain_types[t["type"]].get("burn", 0.0)) >= RulesData.num("battlefield", "fire.big_burn", 0.5)
 
 
+## 마른 갈대밭처럼 평소에는 보통 땅이지만 불이 닿으면 확 타오르는 칸 (terrain_types.json tinder).
+func is_tinder(c: Vector2i) -> bool:
+	return battle.grid.in_bounds(c) and bool(battle.grid.terrain_types[battle.grid.tile(c)["type"]].get("tinder", false))
+
+
+static func tinder_num(k: String, d: float) -> float:
+	return RulesData.num("battlefield", "fire.tinder." + k, d)
+
+
+## 비나 태풍에 젖으면 갈대도 화약처럼 타지는 않는다.
+func _tinder_dry() -> bool:
+	return battle._nature == null or battle._nature.burn_mult() >= 1.0
+
+
+func _can_flare(c: Vector2i) -> bool:
+	return is_tinder(c) and not fire.has(c) and not burnt.has(c) and not flood.has(c) and not mud.has(c)
+
+
+## from 의 갈대 불이 한 걸음에 닿는 갈대 칸: 이웃 칸과, 좁은 길(gap 칸까지) 너머.
+func _tinder_next(from: Vector2i) -> Array:
+	var out := []
+	for d in BattleGrid.DIRS:
+		for k in range(1, int(tinder_num("gap", 2)) + 2):
+			var n: Vector2i = from + d * k
+			if not battle.grid.in_bounds(n):
+				break
+			if is_tinder(n):
+				if _can_flare(n):
+					out.append(n)
+				break
+			if not battle.grid.tile(n)["pass"] or is_water(n):
+				break
+	return out
+
+
+## 양쪽 갈대가 다 타는 좁은 길에도 불똥이 쏟아진다. 작은 불이라 지날 수는 있지만 그 안의 부대는 데인다.
+func _light_lanes() -> void:
+	var gap := int(tinder_num("gap", 2))
+	for c in fire.keys():
+		if not is_tinder(c) or not is_big(c):
+			continue
+		for d in [Vector2i(1, 0), Vector2i(0, 1)]:
+			var between := []
+			for k in range(1, gap + 2):
+				var n: Vector2i = c + d * k
+				if not battle.grid.in_bounds(n) or not battle.grid.tile(n)["pass"] or is_water(n):
+					break
+				if is_tinder(n):
+					if is_big(n):
+						for r in between:
+							if not fire.has(r):
+								ignite(r, true, 99)
+					break
+				between.append(n)
+
+
+## 갈대밭이 확 타오른다: cells 에서 steps 걸음 안의 갈대가 한꺼번에 붙고, 그 안의 부대는 그 자리에서 데인다.
+func flare(cells: Array, steps: int) -> int:
+	if not _tinder_dry():
+		return 0
+	var front := cells.filter(func(c): return is_tinder(c) and is_big(c))
+	var caught := front.filter(func(c): return int(fire[c]) == 0)
+	var lit := 0
+	for k in steps:
+		var next := []
+		for c in front:
+			for n in _tinder_next(c):
+				if not fire.has(n):
+					ignite(n, false, int(gen.get(c, 0)) + 1)
+					next.append(n)
+		if next.is_empty():
+			break
+		lit += next.size()
+		caught += next
+		front = next
+		if battle.is_inside_tree():
+			await battle.get_tree().create_timer(0.12).timeout
+	_light_lanes()
+	if caught.size() > 0:
+		_engulf(caught)
+		update_map()
+	return lit
+
+
 ## 새로 붙은 불의 나이: 일반 지형은 큰불 단계를 건너뛴다.
 func first_age(c: Vector2i) -> int:
 	if rich(c):
@@ -214,7 +298,7 @@ func catch_chance(c: Vector2i, d: Vector2i) -> float:
 	if left <= 0:
 		return 0.0                                     # 불길이 다했다: 여기서 더 번지지 않는다
 	if battle.grid.tile(n).has("flammable") and battle.grid.tile(c).has("flammable"):
-		return 1.0 if wind.strength() == 0 or wind.to().x * d.x + wind.to().y * d.y >= 0 else Wind.num("ship_up", 0.5)
+		return 1.0 if wind.strength() == 0 or wind.to().x * d.x + wind.to().y * d.y >= 0 else float(battle.grid.rules.get("chain_fire", Wind.num("ship_up", 0.5)))
 	return minf(0.95, burn_chance(n) * Wind.num("spread", 0.35) * wind.mult(d))
 
 
@@ -229,6 +313,11 @@ func spread_limit(c: Vector2i) -> int:
 func fire_risk(c: Vector2i) -> float:
 	if fire.is_empty() or fire.has(c) or burnt.has(c) or flood.has(c) or mud.has(c):
 		return 0.0
+	if is_tinder(c) and _tinder_dry():                # 불붙은 갈대밭: 몇 칸 떨어져 있어도 다음 차례면 삼킨다
+		var far := int(tinder_num("steps", 3)) + 1
+		for f in fire:
+			if is_tinder(f) and is_big(f) and BattleGrid.manhattan(f, c) <= far:
+				return 1.0
 	var safe := 1.0
 	for d in BattleGrid.DIRS:
 		if is_big(c - d):
@@ -274,7 +363,7 @@ func ignite(c: Vector2i, force := false, steps := 0) -> void:
 		return
 	fire[c] = first_age(c)
 	gen[c] = steps
-	var fn := FxSkill.cell_fire(2 if is_big(c) else 1)
+	var fn := FxSkill.cell_fire(3 if is_big(c) and is_tinder(c) else 2 if is_big(c) else 1)
 	Sfx.play("ignite")
 	fn.position = battle.grid.world_pos(c) + (Vector3(0, float(battle.grid.tile(c)["h"]), 0) if ship else Vector3.ZERO)
 	battle.add_child(fn)
@@ -311,10 +400,11 @@ func fire_phase() -> void:
 				continue
 			var fc := Vector2i(int(s["cell"][0]), int(s["cell"][1]))
 			_ship_fire(battle.grid.world_pos(fc) + Vector3(0, 0.1, 0))
-			for dy in range(-2, 3):
-				for dx in range(-2, 3):
+			var rr := int(battle.grid.rules.get("fire_ship_reach", 2))      # 고육계: 더 깊이 파고든다
+			for dy in range(-rr, rr + 1):
+				for dx in range(-rr, rr + 1):
 					var c := fc + Vector2i(dx, dy)
-					if absi(dx) + absi(dy) <= 2 and battle.grid.in_bounds(c):
+					if absi(dx) + absi(dy) <= rr and battle.grid.in_bounds(c):
 						ignite(c)
 		_engulf(fire.keys())
 		battle._refresh_ui()
@@ -330,6 +420,7 @@ func fire_phase() -> void:
 			smoulder.erase(c)
 	if fire.is_empty():
 		return
+	var reeds := fire.keys().filter(func(c): return is_tinder(c) and is_big(c))
 	# burn units standing in the fire: caught in a blaze hurts badly, lingering in the embers wears you down
 	var hurt := false
 	battle.dmg_src = {"kind": "fire"}
@@ -375,7 +466,7 @@ func fire_phase() -> void:
 			battle.add_child(smoulder[c][0])
 	if wind_on:                                  # 동남풍: 묶인 배에서는 한 턴에 여러 척을 건너 번진다
 		var front: Array = spread.keys()
-		for k in int(Wind.num("ship_steps", 2)) - 1:
+		for k in int(battle.grid.rules.get("chain_step", Wind.num("ship_steps", 2))) - 1:      # 연환계: 더 여러 척
 			var next := []
 			for c in front:
 				for d in BattleGrid.DIRS:
@@ -383,7 +474,7 @@ func fire_phase() -> void:
 					if not battle.grid.in_bounds(n) or not battle.grid.tile(n).has("flammable") or not battle.grid.tile(c).has("flammable") \
 							or fire.has(n) or burnt.has(n) or spread.has(n) or int(spread[c]) >= spread_limit(c):
 						continue
-					if wind.to().x * d.x + wind.to().y * d.y >= 0:
+					if wind.to().x * d.x + wind.to().y * d.y >= 0 or float(battle.grid.rules.get("chain_fire", 0.0)) >= 1.0:
 						spread[n] = int(spread[c]) + 1
 						next.append(n)
 			front = next
@@ -391,22 +482,23 @@ func fire_phase() -> void:
 		ignite(n, false, int(spread[n]))
 	if wind_on:
 		_engulf(spread.keys())
+	var swept := await flare(reeds + spread.keys(), int(tinder_num("steps", 3)))
 	update_map()
 	var big := 0
 	for c in fire:
 		if is_big(c):
 			big += 1
-	battle._set_msg(("불길이 연환선을 타고 번진다" if wind_on else "불길이 번진다") + " (큰불 %d · 잦아드는 불 %d)" % [big, fire.size() - big])
-	await battle.get_tree().create_timer(0.9 if hurt or not spread.is_empty() else 0.1).timeout
+	battle._set_msg(("불길이 연환선을 타고 번진다" if wind_on else "마른 갈대밭이 맹렬히 타오른다!" if swept > 0 else "불길이 번진다") + " (큰불 %d · 잦아드는 불 %d)" % [big, fire.size() - big])
+	await battle.get_tree().create_timer(0.9 if hurt or swept > 0 or not spread.is_empty() else 0.1).timeout
 
 
-## 연환선: 불길이 새로 덮친 배에 탄 부대는 그 자리에서 데인다 (사슬에 묶여 피할 틈이 없다).
+## 연환선과 마른 갈대밭: 불길이 새로 덮친 칸의 부대는 그 자리에서 데인다 (사슬에 묶여 피할 틈이 없다).
 ## 이것이 없으면 다음 화재 판정 전에 모두 걸어 나가 아무도 타지 않는다.
 func _engulf(cells: Array) -> void:
 	battle.dmg_src = {"kind": "fire"}
 	for u in battle.units.duplicate():
-		if u.hp > 0 and cells.has(u.cell) and fire.has(u.cell) and battle.grid.tile(u.cell).has("flammable"):
-			u.take_damage(int(maxf(12.0, u.max_hp * Wind.num("ship_catch", 0.25)) * TroopRules.fire_mult(u)))
+		if u.hp > 0 and cells.has(u.cell) and fire.has(u.cell) and (battle.grid.tile(u.cell).has("flammable") or is_tinder(u.cell)):
+			u.take_damage(int(maxf(12.0, u.max_hp * (tinder_num("catch", 0.25) if is_tinder(u.cell) else Wind.num("ship_catch", 0.25))) * TroopRules.fire_mult(u)))
 	battle.dmg_src = {}
 
 

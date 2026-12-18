@@ -60,6 +60,8 @@ func setup(data: Dictionary, model: Node3D, outline: Material) -> void:
 	_model = model
 	troop = TroopBlock.troop_for(data)
 	general = TroopBlock.is_general(data)
+	if general and HeroInk.enabled:
+		HeroInk.apply(model)              # 시험: 장수 수묵 재질 (--hero_style=ink)
 	tactics = data.get("tactics", TacticDB.ids() if troop == "strategist" else [])
 	if not bool(data.get("no_troops", false)):
 		block = TroopBlock.new()

@@ -22,6 +22,10 @@
   "wind.ai_risk": "적 AI: 번져 올 불 곁에 서는 벌점 (불 속에 서는 벌점의 배수)",
   "fire.big_burn": "지형의 burn 값이 이 이상이면 큰불이 붙는다 (숲 0.7 · 갈대 0.65 · 밭 0.55 · 진영 0.5, 배는 언제나). 풀밭 0.4 등은 작은 불",
   "fire.plain_life": "일반 지형의 작은 불이 타는 턴 수 (큰불은 4턴)",
+  "fire.tinder.burst": "마른 갈대밭에 화계를 놓을 때 한꺼번에 타는 걸음 수",
+  "fire.tinder.steps": "마른 갈대밭의 불이 한 턴에 번지는 칸 수",
+  "fire.tinder.gap": "갈대 불이 건너뛰는 길의 폭 (칸)",
+  "fire.tinder.catch": "갈대 불길이 덮친 부대가 바로 잃는 최대 HP 비율",
   "push.fall_min": "이보다 적게 떨어지면 추락 피해가 없다 (높이; 언덕 0.3, 높은 언덕 0.6, 성벽 0.95)",
   "push.fall_base": "추락 피해의 기본 (최대 HP 비율)",
   "push.fall_per": "떨어진 높이 1마다 더하는 추락 피해 (최대 HP 비율)",
@@ -45,7 +49,13 @@
  },
  "fire": {
   "big_burn": 0.5,
-  "plain_life": 1
+  "plain_life": 1,
+  "tinder": {
+   "burst": 2,
+   "steps": 3,
+   "gap": 2,
+   "catch": 0.25
+  }
  },
  "push": {
   "fall_min": 0.2,

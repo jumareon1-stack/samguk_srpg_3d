@@ -44,7 +44,7 @@ func _init() -> void:
 	_ok(gy.atk > gy0.atk, "청룡언월도 무력 +5 → 공격 %d > %d" % [gy.atk, gy0.atk])
 	_ok(float(gy.get_meta("item_crit", 0.0)) > 0.0, "필살 가산")
 	var zy := _unit("조운", "cavalry")
-	_ok(TroopRules.has_ability(zy, "pierce"), "조운 청강검 → 관통 능력")
+	_ok(TroopRules.has_ability(zy, "pierce"), "조운 청공검 → 관통 능력")
 	var zy2 := _unit("조운", "cavalry", {"items": [], "level": 2})
 	_ok(not TroopRules.has_ability(zy2, "pierce"), "보물 없으면 관통 없음")
 	var lb := _unit("여포", "cavalry")

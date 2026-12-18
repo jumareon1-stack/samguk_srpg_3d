@@ -109,7 +109,7 @@
      "comic": "res://assets/story/liubei/ch01_intro",
      "pages": [
       1,
-      4
+      8
      ]
     },
     {
@@ -120,7 +120,14 @@
        "zhongshan",
        "yijing",
        "zhuo"
-      ]
+      ],
+      "who": [
+       "정원지",
+       "등무"
+      ],
+      "troop": "peasant",
+      "size": "l",
+      "lead": "hero_foot"
      }
     },
     {
@@ -133,10 +140,13 @@
      "narrate": "거록에서 온 정원지의 황건군 오만이 탁현 들판에 닿았다."
     },
     {
+     "theater": "zhuo_yt"
+    },
+    {
      "comic": "res://assets/story/liubei/ch01_intro",
      "pages": [
-      5,
-      6
+      9,
+      10
      ]
     }
    ],
@@ -239,7 +249,13 @@
        "chenliu",
        "guandu"
       ],
-      "dur": 4.0
+      "dur": 4.0,
+      "who": [
+       "공손찬",
+       "유비"
+      ],
+      "troop": "baima",
+      "size": "m"
      }
     },
     {
@@ -258,6 +274,9 @@
       "place": "hulao",
       "icon": "battle"
      }
+    },
+    {
+     "theater": "hulao_liubei"
     },
     {
      "scene": "res://assets/story/liubei/ch02_intro/scene.png",
@@ -382,7 +401,13 @@
        "xiaopei",
        "pengcheng",
        "xiapi"
-      ]
+      ],
+      "who": [
+       "여포"
+      ],
+      "troop": "cavalry",
+      "size": "m",
+      "lead": "hero_halberd"
      }
     },
     {
@@ -394,7 +419,12 @@
        "chen",
        "qiao",
        "pengcheng"
-      ]
+      ],
+      "who": [
+       "조조"
+      ],
+      "troop": "spear",
+      "size": "l"
      }
     },
     {
@@ -402,6 +432,9 @@
       "place": "xiapi",
       "icon": "battle"
      }
+    },
+    {
+     "theater": "xiapi_defense"
     },
     {
      "comic": "res://assets/story/liubei/ch03_intro",
@@ -482,7 +515,12 @@
        "qiao",
        "pengcheng",
        "xiaopei"
-      ]
+      ],
+      "who": [
+       "조조"
+      ],
+      "troop": "spear",
+      "size": "l"
      }
     },
     {
@@ -512,15 +550,30 @@
        "puyang",
        "ye"
       ],
-      "dur": 3.0
+      "dur": 3.0,
+      "who": [
+       "유비"
+      ],
+      "troop": "spear",
+      "size": "s"
      }
     },
     {
-     "narrate": "북쪽 업에서 유비는 공손찬을 잃고 떠돌던 조운을 다시 만났다. 두 사람은 한 군막에서 밤을 새워 이야기했다."
+     "narrate": "북쪽 업에서 유비는 공손찬을 잃고 떠돌던 조운을 다시 만났다. 두 사람은 한 군막에서 밤을 새워 이야기했다. 조조에게 몸을 의탁했던 관우도 적토마를 달려 돌아왔다."
     },
     {
      "join": [
       "zhaoyun"
+     ],
+     "items": [
+      {
+       "id": "chitu",
+       "to": "guanyu"
+      },
+      {
+       "id": "hanshou_tinghou_yin",
+       "to": ""
+      }
      ]
     },
     {
@@ -562,7 +615,12 @@
        "wancheng",
        "xinye"
       ],
-      "dur": 3.0
+      "dur": 3.0,
+      "who": [
+       "유비"
+      ],
+      "troop": "spear",
+      "size": "s"
      }
     },
     {
@@ -621,7 +679,12 @@
       "path": [
        "xuchang",
        "bowang"
-      ]
+      ],
+      "who": [
+       "하후돈"
+      ],
+      "troop": "cavalry",
+      "size": "l"
      }
     },
     {
@@ -633,6 +696,9 @@
     {
      "say": "박망 언덕 갈대가 바싹 말랐습니다. 자룡이 적을 골짜기로 끌어들이고, 불길이 오르거든 두 분 장군이 좌우에서 치십시오.",
      "who": "제갈량"
+    },
+    {
+     "theater": "bowang_fire"
     },
     {
      "comic": "res://assets/story/liubei/ch04_intro",
@@ -733,7 +799,13 @@
        "xiangyang",
        "changban"
       ],
-      "dur": 4.0
+      "dur": 4.0,
+      "who": [
+       "유비"
+      ],
+      "troop": "civilian",
+      "size": "l",
+      "carts": true
      }
     },
     {
@@ -755,7 +827,12 @@
        "xiangyang",
        "changban"
       ],
-      "dur": 1.8
+      "dur": 1.8,
+      "who": [
+       "조순"
+      ],
+      "troop": "tiger_cav",
+      "size": "l"
      }
     },
     {
@@ -763,6 +840,9 @@
       "place": "changban",
       "icon": "battle"
      }
+    },
+    {
+     "theater": "changban"
     },
     {
      "comic": "res://assets/story/liubei/ch05_intro",
@@ -792,7 +872,12 @@
        "xiangyang",
        "xiakou"
       ],
-      "dur": 2.4
+      "dur": 2.4,
+      "who": [
+       "유비"
+      ],
+      "troop": "spear",
+      "size": "s"
      }
     },
     {
@@ -860,7 +945,12 @@
        "jiangling",
        "baqiu",
        "wulin"
-      ]
+      ],
+      "who": [
+       "조조"
+      ],
+      "troop": "spear",
+      "size": "l"
      }
     },
     {
@@ -882,7 +972,14 @@
        "xiakou",
        "jiangxia",
        "chaisang"
-      ]
+      ],
+      "who": [
+       "제갈량"
+      ],
+      "troop": "spear",
+      "size": "s",
+      "lead": "hero_fan",
+      "ship": "boat"
      }
     },
     {
@@ -916,7 +1013,12 @@
        "xiakou",
        "lukou",
        "chibi"
-      ]
+      ],
+      "who": [
+       "주유"
+      ],
+      "troop": "spear",
+      "size": "l"
      }
     },
     {
@@ -928,6 +1030,9 @@
       "place": "chibi",
       "icon": "battle"
      }
+    },
+    {
+     "theater": "chibi"
     },
     {
      "scene": "res://assets/story/liubei/ch06_intro/scene.png",
@@ -1016,7 +1121,13 @@
        "wuling",
        "yiyang",
        "changsha"
-      ]
+      ],
+      "who": [
+       "관우"
+      ],
+      "troop": "halberd",
+      "size": "m",
+      "lead": "hero_halberd"
      }
     },
     {
@@ -1031,6 +1142,9 @@
     },
     {
      "narrate": "남은 것은 장사. 태수 한현은 성질이 급하고 의심이 많았으나, 그 아래에 예순 넘은 명궁 황충이 있었다."
+    },
+    {
+     "theater": "changsha"
     },
     {
      "scene": "res://assets/story/liubei/ch07_intro/scene.png",
@@ -1173,7 +1287,13 @@
        "langzhong",
        "jiameng"
       ],
-      "dur": 4.0
+      "dur": 4.0,
+      "who": [
+       "유비"
+      ],
+      "troop": "spear",
+      "size": "l",
+      "carts": true
      }
     },
     {
@@ -1224,7 +1344,12 @@
       "path": [
        "fu",
        "luofeng"
-      ]
+      ],
+      "who": [
+       "황충"
+      ],
+      "troop": "bow",
+      "size": "s"
      }
     },
     {
@@ -1232,6 +1357,9 @@
       "place": "luofeng",
       "icon": "flag"
      }
+    },
+    {
+     "theater": "luocheng"
     },
     {
      "comic": "res://assets/story/liubei/ch08_intro",
@@ -1256,7 +1384,13 @@
       "path": [
        "luofeng",
        "luo"
-      ]
+      ],
+      "who": [
+       "유비"
+      ],
+      "troop": "spear",
+      "size": "l",
+      "carts": true
      }
     },
     {
@@ -1332,7 +1466,12 @@
     "join": [
      "r137"
     ],
-    "items": [],
+    "items": [
+     {
+      "id": "heiguang_kai",
+      "to": ""
+     }
+    ],
     "gold": 1500
    },
    "intro": [
@@ -1377,7 +1516,13 @@
        "yangping",
        "dingjunshan"
       ],
-      "dur": 3.5
+      "dur": 3.5,
+      "who": [
+       "유비"
+      ],
+      "troop": "spear",
+      "size": "l",
+      "carts": true
      }
     },
     {
@@ -1387,7 +1532,12 @@
       "path": [
        "hanzhong",
        "dingjunshan"
-      ]
+      ],
+      "who": [
+       "하후연"
+      ],
+      "troop": "cavalry",
+      "size": "m"
      }
     },
     {
@@ -1395,6 +1545,9 @@
       "place": "dingjunshan",
       "icon": "battle"
      }
+    },
+    {
+     "theater": "dingjun_mountain"
     },
     {
      "scene": "res://assets/story/liubei/ch09_intro/scene.png",
@@ -1452,7 +1605,12 @@
    "battle": "fancheng_flood",
    "rewards": {
     "join": [],
-    "items": [],
+    "items": [
+     {
+      "id": "qingnang_shu",
+      "to": ""
+     }
+    ],
     "gold": 1500
    },
    "intro": [
@@ -1468,7 +1626,13 @@
        "jiangling",
        "changban",
        "xiangyang"
-      ]
+      ],
+      "who": [
+       "관우"
+      ],
+      "troop": "halberd",
+      "size": "m",
+      "lead": "hero_halberd"
      }
     },
     {
@@ -1510,7 +1674,12 @@
        "ruxu",
        "hefei"
       ],
-      "dur": 2.5
+      "dur": 2.5,
+      "who": [
+       "손권"
+      ],
+      "troop": "spear",
+      "size": "l"
      }
     },
     {
@@ -1526,7 +1695,14 @@
        "wancheng",
        "xinye",
        "fancheng"
-      ]
+      ],
+      "who": [
+       "우금",
+       "방덕"
+      ],
+      "troop": "spear",
+      "size": "l",
+      "carts": true
      }
     },
     {
@@ -1537,6 +1713,9 @@
     },
     {
      "narrate": "가을 장마가 한수를 불렸다. 우금의 칠군은 낮은 들판에 진을 쳤다."
+    },
+    {
+     "theater": "fancheng_flood"
     },
     {
      "scene": "res://assets/story/liubei/ch10_intro/scene.png",
@@ -1597,6 +1776,14 @@
      {
       "id": "jueying",
       "to": ""
+     },
+     {
+      "id": "fangtian_huaji",
+      "to": ""
+     },
+     {
+      "id": "kaishan_fu",
+      "to": ""
      }
     ],
     "gold": 2000
@@ -1651,7 +1838,14 @@
        "bowang",
        "xuchang"
       ],
-      "dur": 3.5
+      "dur": 3.5,
+      "who": [
+       "관우",
+       "제갈량"
+      ],
+      "troop": "halberd",
+      "size": "l",
+      "lead": "hero_halberd"
      }
     },
     {
@@ -1665,7 +1859,12 @@
        "chen",
        "xuchang"
       ],
-      "dur": 3.0
+      "dur": 3.0,
+      "who": [
+       "감녕"
+      ],
+      "troop": "halberd",
+      "size": "m"
      }
     },
     {
@@ -1687,6 +1886,9 @@
       "place": "xuchang",
       "icon": "battle"
      }
+    },
+    {
+     "theater": "xuchang_siege"
     },
     {
      "scene": "res://assets/story/liubei/ch11_intro/scene.png",
@@ -1750,6 +1952,10 @@
      },
      {
       "id": "zhuahuang_feidian",
+      "to": ""
+     },
+     {
+      "id": "tongque_fu",
       "to": ""
      }
     ],
@@ -1844,7 +2050,13 @@
        "liyang",
        "ye"
       ],
-      "dur": 3.5
+      "dur": 3.5,
+      "who": [
+       "유비"
+      ],
+      "troop": "spear",
+      "size": "l",
+      "carts": true
      }
     },
     {
@@ -1858,7 +2070,12 @@
        "henei",
        "ye"
       ],
-      "dur": 3.5
+      "dur": 3.5,
+      "who": [
+       "강유"
+      ],
+      "troop": "cavalry",
+      "size": "m"
      }
     },
     {
@@ -1866,6 +2083,9 @@
       "place": "ye",
       "icon": "battle"
      }
+    },
+    {
+     "theater": "ye_final"
     },
     {
      "scene": "res://assets/story/liubei/ch12_intro/scene.png",
@@ -2012,7 +2232,13 @@
        "hefei",
        "ruxu"
       ],
-      "dur": 4.0
+      "dur": 4.0,
+      "who": [
+       "유비"
+      ],
+      "troop": "spear",
+      "size": "l",
+      "carts": true
      }
     },
     {
@@ -2029,7 +2255,13 @@
        "chaisang",
        "ruxu"
       ],
-      "dur": 4.0
+      "dur": 4.0,
+      "who": [
+       "관우"
+      ],
+      "troop": "halberd",
+      "size": "l",
+      "lead": "hero_halberd"
      }
     },
     {
@@ -2040,7 +2272,12 @@
        "jianye",
        "niuzhu",
        "ruxu"
-      ]
+      ],
+      "who": [
+       "육손"
+      ],
+      "troop": "spear",
+      "size": "m"
      }
     },
     {
@@ -2052,6 +2289,9 @@
       "place": "ruxu",
       "icon": "battle"
      }
+    },
+    {
+     "theater": "jianye_final"
     },
     {
      "scene": "res://assets/story/liubei/ch13_intro/scene.png",
@@ -2119,7 +2359,21 @@
     {
      "narrate": "장강의 물결이 거셌다… 다시 배를 띄운다."
     }
-   ]
+   ],
+   "rewards": {
+    "join": [],
+    "items": [
+     {
+      "id": "guding_dao",
+      "to": ""
+     },
+     {
+      "id": "tiebian",
+      "to": ""
+     }
+    ],
+    "gold": 0
+   }
   }
  ]
 }

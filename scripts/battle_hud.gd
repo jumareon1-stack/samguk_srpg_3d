@@ -459,6 +459,9 @@ func opening() -> void:
 		InkBand.behind(lose, Vector2(-430, 9), Color(0.1, 0.08, 0.06, 0.72)).ragged = 120.0
 	if gs[2] != "":
 		_big(o, gs[2], 19, 0.695, Color(0.9, 0.84, 0.7), 600)
+	var plan := String(b.get_meta("plan", ""))          # 전역도에서 고른 계책
+	if plan != "":
+		InkBand.behind(_big(o, "계책 — " + plan, 22, 0.76, Color(0.98, 0.85, 0.5), 700), Vector2(-420, 10), Color(0.1, 0.08, 0.06, 0.72)).ragged = 120.0
 	t.modulate.a = 0.0
 	g.modulate.a = 0.0
 	_frame_army()

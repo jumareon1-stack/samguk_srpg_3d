@@ -554,7 +554,8 @@ func _build_item(id: String) -> void:
 	dict_rows(ab, "능력", ["abilities"], aopts)
 	var db := section_box("설명")
 	f_area(db, "설명", ["description"], 60)
-	extra_keys(form, [], ["id", "name", "hanja", "kind", "slot", "rarity", "grade", "fits", "price", "family", "owner", "basis", "bonus", "traits", "abilities", "description"])
+	f_area(db, "도감 단서", ["hint"], 40)
+	extra_keys(form, [], ["id", "name", "hanja", "kind", "slot", "rarity", "grade", "fits", "price", "family", "owner", "basis", "bonus", "traits", "abilities", "description", "hint"])
 
 
 # --- 스킬

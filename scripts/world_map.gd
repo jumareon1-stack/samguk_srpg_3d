@@ -5,6 +5,8 @@ extends Node
 
 const ERAS := [[184, "중평(中平)"], [190, "초평(初平)"], [194, "흥평(興平)"], [196, "건안(建安)"], [220, "황초(黃初)"],
 	[227, "태화(太和)"], [233, "청룡(靑龍)"]]
+const LEVEL_ZOOM := [1.0, 2.8, 8.0]
+const MARCH_ZOOM := [9.0, 6.0]     # 행군을 따라가는 배율: 짧은 길 · 먼 길
 const SEASON := {"spring": "봄", "summer": "여름", "autumn": "가을", "winter": "겨울"}
 
 var geo: Dictionary
@@ -36,6 +38,10 @@ var _go: Button
 var _form_btn: Button
 var _formation: FormationPanel
 var _notice_n := 0
+var _levels: HBoxContainer
+var _plan_btn: Button
+var planning := false                # 계책을 고르는 중
+var theater: TheaterView             # 열려 있는 전역도
 var _view_btn: Button
 var _advance := false
 var _busy := false
@@ -56,7 +62,10 @@ func _ready() -> void:
 		Campaign.chapter = int(_args["chapter"])
 		_replay_control_until(Campaign.chapter)
 		for i in mini(Campaign.chapter, (Campaign.data.get("chapters", []) as Array).size()):   # 앞 장 보상(합류·보물)
+			Campaign.chapter = i
 			Campaign.apply_rewards(Campaign.data["chapters"][i])
+		Campaign.chapter = int(_args["chapter"])
+		Campaign.take_fresh()
 		if _args.has("fakegrowth"):                   # preview: 그럴듯한 레벨·단계
 			FormationPanel.debug_growth(Campaign.roster, int(_args["fakegrowth"]))
 	Campaign.set_meta("booted", true)
@@ -170,6 +179,22 @@ func march_pts(path: Array) -> PackedVector2Array:
 	return out
 
 
+## march_pts 와 짝: 구간마다 물길(강·바다)인가
+func march_wet(path: Array) -> PackedByteArray:
+	var out := PackedByteArray()
+	for i in path.size() - 1:
+		var hop := path_ids(String(path[i]), String(path[i + 1]))
+		for k in hop.size() - 1:
+			var kind := "road"
+			for e in adj.get(hop[k], []):
+				if e[0] == hop[k + 1]:
+					kind = String(routes[e[1]].get("kind", "road"))
+					break
+			for n in route_pts(hop[k], hop[k + 1]).size() - 1:
+				out.append(1 if kind in ["river", "sea"] else 0)
+	return out
+
+
 func faction_color(f: String) -> Color:
 	var c: Array = factions.get(f, {}).get("color", [0.4, 0.4, 0.4])
 	return Color(float(c[0]), float(c[1]), float(c[2])) if float(c[0]) <= 1.0 and float(c[1]) <= 1.0 and float(c[2]) <= 1.0 \
@@ -223,6 +248,10 @@ func _run() -> void:
 		steps = steps.slice(0, int(_args["steps"]))
 	await run_steps(steps)
 	if String(ch.get("battle", "")) != "":
+		var has_plan := not BattlePlan.steps(String(ch["battle"])).is_empty()
+		if has_plan and (not _auto or _args.has("planview")):      # 전역도가 있는 싸움: 계책부터 고른다
+			await choose_plan()
+		_plan_btn.visible = has_plan
 		_go.text = "출진 — %s" % String(ch.get("battle_title", ch.get("title", "")))
 		_go.visible = true
 		_form_btn.visible = true
@@ -340,6 +369,7 @@ func _step_now(st: Dictionary) -> void:
 	var m := {}
 	if st.has("join"):
 		Campaign.grant(st)
+		Campaign.take_fresh()                     # 건너뛴 이야기: 연출 없이 도감에만
 	for k in ["control", "mark"]:
 		if st.has(k):
 			m[k] = st[k]
@@ -375,10 +405,29 @@ func _step(st: Dictionary) -> void:
 		var pts := march_pts(m["path"])
 		if not _skip_story:
 			Sfx.play("march")
-		var dur := float(m.get("dur", clampf(pts.size() * 0.35, 1.5, 5.0)))
+		var far := 0.0
+		for i in pts.size() - 1:
+			far += pts[i].distance_to(pts[i + 1])
+		var dur := maxf(float(m.get("dur", 0.0)), clampf(far / 24.0, 3.0, 9.0)) if not _skip_story else 0.05
+		var near: bool = view == view2d and not _skip_story and not pts.is_empty() and bool(m.get("cam", true))
+		var back: Array = view.get_focus()
+		if near:                # 떠나는 군대에게 다가간다
+			await view2d.focus(pts[0], lerpf(MARCH_ZOOM[0], MARCH_ZOOM[1], clampf((far - 40.0) / 260.0, 0.0, 1.0)), 1.0)
+		var wet := march_wet(m["path"])
 		for v in _views():      # both views march (fire and forget) so switching views mid-way stays in step
-			v.march.call(String(m.get("faction", "")), String(m.get("label", "")), pts, dur, bool(m.get("stay", true)), v == view)
-		await _pause(dur + (0.0 if _skip_story else 0.3))
+			v.march.call(String(m.get("faction", "")), String(m.get("label", "")), pts, dur, bool(m.get("stay", true)), v == view, m, wet)
+		if near:
+			view2d.follow(true)
+		await _pause(dur + (0.0 if _skip_story else 0.7))
+		if _skip_story:
+			view2d.finish_marches()
+		if near:                # 물러나며 다음 이야기로 (기다리지 않는다)
+			view2d.focus(back[0], back[1], 1.2 if not _skip_story else 0.0)
+	if st.has("theater") and TheaterView.exists(String(st["theater"])):       # 전역도: 싸움터 둘레에 군대가 모인다
+		if not _skip_story:
+			await open_theater(String(st["theater"])).play()
+	elif theater and (st.has("focus") or st.has("march") or st.has("year")):      # 이야기가 다른 곳으로 가면 닫는다
+		close_theater()
 	if st.has("scene") and not _skip_story:                     # 삽화 나레이션 (scripts/story_scene.gd)
 		var lines: Array = st.get("lines", [])
 		if lines.is_empty() and st.has("lines_from"):
@@ -419,6 +468,8 @@ func _refresh_views() -> void:
 func _set_view(which: String) -> void:
 	if which == "3d" and view3d == null:
 		which = "2d"
+	if theater and not theater.playing:      # 이야기가 도는 동안에는 전역도가 위에 남는다
+		close_theater()
 	var cam_state: Variant = view.get_focus() if view else null
 	view = view3d if which == "3d" else view2d
 	for v in _views():
@@ -433,7 +484,9 @@ func _set_view(which: String) -> void:
 
 func _unhandled_input(e: InputEvent) -> void:
 	if e is InputEventKey and e.pressed and not e.echo:
-		if e.keycode == KEY_TAB:
+		if e.keycode == KEY_TAB and planning:
+			pass
+		elif e.keycode == KEY_TAB:
 			_set_view("2d" if view == view3d else "3d")
 		elif e.keycode == KEY_S:
 			skip_story()
@@ -443,6 +496,100 @@ func _unhandled_input(e: InputEvent) -> void:
 			_advance = true
 	elif e is InputEventMouseButton and e.pressed and e.button_index == MOUSE_BUTTON_LEFT and _busy:
 		_advance = true
+	elif not _busy and view == view2d:          # 이야기가 멈춘 동안에는 지도를 끌고 확대한다
+		if e is InputEventMouseButton and e.pressed and e.button_index in [MOUSE_BUTTON_WHEEL_UP, MOUSE_BUTTON_WHEEL_DOWN]:
+			(theater if theater else view2d).zoom_at(e.position, 1.15 if e.button_index == MOUSE_BUTTON_WHEEL_UP else 1.0 / 1.15)
+		elif e is InputEventMouseMotion and e.button_mask & (MOUSE_BUTTON_MASK_LEFT | MOUSE_BUTTON_MASK_MIDDLE | MOUSE_BUTTON_MASK_RIGHT):
+			(theater if theater else view2d).pan(e.relative)
+
+
+func _process(_dt: float) -> void:
+	if _levels == null:
+		return
+	_levels.visible = not _busy and not planning and view == view2d
+	if _levels.visible:
+		var l: int = 2 if theater else view2d.level()
+		for i in 3:
+			(_levels.get_child(i) as Button).set_pressed_no_signal(i == l)
+
+
+## 전역도 (scripts/theater_view.gd)
+func open_theater(battle: String, whole := false) -> TheaterView:
+	if theater and theater.id != battle:
+		close_theater()
+	_talk.visible = false
+	_talk_face.visible = false
+	if theater == null:
+		theater = TheaterView.open(self, battle)
+	if whole:
+		theater.show_all()
+		if Campaign.plans.has(battle):          # 골라 둔 계책도 보인다
+			var d := []
+			for o in BattlePlan.options(battle, Campaign.plans[battle]):
+				d.append_array(o.get("draw", []))
+			theater.show_plan(d, [])
+	for c in theater.get_children():          # 서서히 펼친다
+		if c is CanvasItem:
+			c.modulate.a = 0.0
+			create_tween().tween_property(c, "modulate:a", 1.0, 0.5)
+	return theater
+
+
+## 계책 고르기 (scripts/plan_panel.gd). 고른 것은 Campaign.plans 에 남아 전투의 시작을 바꾼다.
+func choose_plan() -> void:
+	var id := _battle_id()
+	if planning or BattlePlan.steps(id).is_empty():
+		return
+	planning = true
+	var shown := [_go, _form_btn, _plan_btn, _view_btn].filter(func(b): return b.visible)
+	for b in shown:
+		b.visible = false
+	if view != view2d:
+		_set_view("2d")
+	if theater == null:
+		open_theater(id, true)
+	else:
+		theater.show_all()
+	var p := PlanPanel.new()
+	p.setup(theater, BattlePlan.steps(id), Campaign.plans.get(id, []))
+	_ui.add_child(p)
+	Sfx.play("ui_open")
+	Campaign.plans[id] = await p.done
+	if not _auto:
+		Campaign.save()
+	print("[PLAN] %s: %s" % [id, BattlePlan.summary(id, Campaign.plans[id])])
+	for b in shown:
+		b.visible = true
+	planning = false
+
+
+func close_theater() -> void:
+	if theater:
+		theater.close()
+		theater = null
+
+
+func _battle_id() -> String:
+	var chs: Array = Campaign.data.get("chapters", [])
+	return String(chs[Campaign.chapter].get("battle", "")) if Campaign.chapter >= 0 and Campaign.chapter < chs.size() else ""
+
+
+## 지도 3단계: 전국도(0) · 지방도(1) · 군대(2, 마지막으로 행군한 군대나 싸움터)
+func set_level(i: int) -> void:
+	if i == 2 and TheaterView.exists(_battle_id()):      # 싸움터의 전역도가 있는 장
+		if theater == null:
+			open_theater(_battle_id(), true)
+		return
+	close_theater()
+	var p: Vector2 = view2d.get_focus()[0]
+	var spot: Variant = view2d.army_pos()
+	if spot == null and view2d.target() != "":
+		spot = place_pos(view2d.target())
+	if i == 2 and spot != null:
+		p = spot
+	elif i == 1 and view2d.level() == 0 and spot != null:
+		p = spot
+	view2d.focus(p if i > 0 else map_size() * 0.5, LEVEL_ZOOM[i], 0.7)
 
 
 # ------------------------------------------------------------------ UI
@@ -551,6 +698,15 @@ func _build_ui() -> void:
 	_form_btn.visible = false
 	_form_btn.pressed.connect(func(): open_formation(false))
 	_ui.add_child(_form_btn)
+	_plan_btn = Button.new()
+	_plan_btn.text = "계책"
+	_plan_btn.add_theme_font_size_override("font_size", 24)
+	_plan_btn.set_anchors_preset(Control.PRESET_BOTTOM_RIGHT)
+	_plan_btn.position = Vector2(-740, -96)
+	_plan_btn.size = Vector2(140, 64)
+	_plan_btn.visible = false
+	_plan_btn.pressed.connect(choose_plan)
+	_ui.add_child(_plan_btn)
 	_view_btn = Button.new()
 	_view_btn.add_theme_font_size_override("font_size", 18)
 	_view_btn.set_anchors_preset(Control.PRESET_TOP_RIGHT)
@@ -566,13 +722,28 @@ func _build_ui() -> void:
 	_menu_btn.size = Vector2(120, 40)
 	_menu_btn.pressed.connect(open_menu)
 	_ui.add_child(_menu_btn)
+	_levels = HBoxContainer.new()                   # 전국 · 지방 · 군대
+	_levels.add_theme_constant_override("separation", 4)
+	_levels.set_anchors_preset(Control.PRESET_TOP_RIGHT)
+	_levels.position = Vector2(-230, 64)
+	for i in 3:
+		var b := Button.new()
+		b.text = ["전국", "지방", "군대"][i]
+		b.toggle_mode = true
+		b.custom_minimum_size = Vector2(67, 34)
+		b.focus_mode = Control.FOCUS_NONE
+		b.add_theme_font_size_override("font_size", 17)
+		b.tooltip_text = ["나라 전체를 본다", "한 지방을 가까이 본다", "행군한 군대를 가까이 본다"][i]
+		b.pressed.connect(set_level.bind(i))
+		_levels.add_child(b)
+	_ui.add_child(_levels)
 	_ink_buttons()
 
 
 ## 먹·종이 단추 (InkUI); 출진은 주홍 인주 단추
 func _ink_buttons() -> void:
 	var th := InkUI.theme()
-	for b in [_go, _form_btn, _view_btn, _menu_btn]:
+	for b in [_go, _form_btn, _plan_btn, _view_btn, _menu_btn]:
 		b.theme = th
 		b.add_theme_stylebox_override("normal", InkUI.box(Color(0.93, 0.89, 0.8, 0.94), InkUI.INK, 2, 3, 8))
 		b.add_theme_stylebox_override("hover", InkUI.box(Color(0.97, 0.93, 0.84, 0.98), InkUI.RED, 2, 3, 8))
@@ -582,6 +753,13 @@ func _ink_buttons() -> void:
 	_view_btn.add_theme_color_override("font_color", InkUI.INK_SOFT)
 	_menu_btn.add_theme_stylebox_override("normal", InkUI.box(Color(0.93, 0.89, 0.8, 0.82), InkUI.INK_SOFT, 1, 3, 6))
 	_menu_btn.add_theme_color_override("font_color", InkUI.INK_SOFT)
+	for b in _levels.get_children():
+		b.theme = th
+		b.add_theme_stylebox_override("normal", InkUI.box(Color(0.93, 0.89, 0.8, 0.82), InkUI.INK_SOFT, 1, 3, 4))
+		b.add_theme_stylebox_override("hover", InkUI.box(Color(0.97, 0.93, 0.84, 0.98), InkUI.RED, 1, 3, 4))
+		b.add_theme_stylebox_override("pressed", InkUI.box(InkUI.RED, Color(0.36, 0.08, 0.05), 1, 3, 4))
+		b.add_theme_color_override("font_color", InkUI.INK_SOFT)
+		b.add_theme_color_override("font_pressed_color", Color(0.99, 0.95, 0.87))
 	InkUI.seal(_go)
 
 
@@ -771,6 +949,18 @@ func _chip(text: String, col: Color) -> Label:
 
 
 func _show_rewards(lines: Array, gold_gain: int) -> void:
+	var fresh := Campaign.take_fresh()
+	if not fresh.is_empty():                              # 이름난 보물은 두루마리로 따로
+		var was := _busy
+		_busy = true
+		if StorySkip.active():
+			StorySkip.current.visible = false
+		await TreasureReveal.play(_ui, fresh, Campaign.roster, _auto)
+		if StorySkip.active():
+			StorySkip.current.visible = not _skip_story
+		_busy = was
+		var shown := fresh.map(func(i): return InkUI.item_name(String(i)) + " → ")
+		lines = lines.filter(func(l): return not shown.any(func(s): return String(l).begins_with(s)))
 	var rows: Array = []
 	var joined := HFlowContainer.new()                    # 새 장수는 초상으로 크게
 	joined.alignment = FlowContainer.ALIGNMENT_CENTER
@@ -881,6 +1071,7 @@ func _notice(title: String, rows: Array) -> void:
 	for i in rows.size():                          # 한 줄씩 나타난다
 		rows[i].modulate.a = 0.0
 		create_tween().tween_property(rows[i], "modulate:a", 1.0, 0.3).set_delay(0.2 + 0.1 * mini(i, 10))
+	var was := _busy                              # 이야기 도중이면 끝난 뒤에도 이야기 중이다
 	_busy = true
 	_advance = false
 	var t := 0.0
@@ -892,7 +1083,7 @@ func _notice(title: String, rows: Array) -> void:
 			_notice_n += 1
 			_shoot("_notice%d" % _notice_n)
 	_advance = false
-	_busy = false
+	_busy = was
 	var tw2 := create_tween()
 	tw2.tween_property(o, "modulate:a", 0.0, 0.25)
 	await tw2.finished

@@ -11,7 +11,7 @@
  ],
  "backdrop": "grand_plains_mountains",
  "objective": "업성의 조비 격파 / 유비 퇴각 또는 24턴 초과 시 패배 — 강을 건너면 사마의의 복병을 조심하라",
- "rules": {
+ "rules": { "enemy_gear": 2,
   "ai": {
    "army": {
     "stance": "attack"
@@ -162,7 +162,7 @@
  },
  "events": [
   {
-   "trigger": [
+   "id": "ambush", "trigger": [
     4,
     20,
     41,
@@ -2050,7 +2050,7 @@
   },
   {
    "id": "caopi",
-   "name": "조비",
+   "name": "조비", "treasures": ["chuanguo_yuxi"],
    "side": "enemy",
    "glb": "",
    "tile": [
@@ -2068,7 +2068,7 @@
   },
   {
    "id": "xuchu",
-   "name": "허저",
+   "name": "허저", "treasures": ["lianhuan_jia"],
    "side": "enemy",
    "glb": "",
    "tile": [
@@ -2085,7 +2085,7 @@
   },
   {
    "id": "chenqun",
-   "name": "진군",
+   "name": "진군", "treasures": ["tongque_fu"],
    "side": "enemy",
    "glb": "",
    "tile": [
@@ -2289,7 +2289,7 @@
   },
   {
    "id": "simayi",
-   "name": "사마의",
+   "name": "사마의", "treasures": ["mengde_xinshu"],
    "side": "enemy",
    "glb": "",
    "tile": [
@@ -2338,7 +2338,7 @@
   },
   {
    "id": "caoxiu",
-   "name": "조휴",
+   "name": "조휴", "treasures": ["zhuahuang_feidian"],
    "side": "enemy",
    "glb": "",
    "tile": [

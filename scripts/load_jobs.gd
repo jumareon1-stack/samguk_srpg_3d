@@ -57,7 +57,7 @@ func _battle(map_id: String) -> void:
 	var path := "res://data/maps/%s.json" % map_id
 	if map_id == "" or not FileAccess.file_exists(path):
 		return
-	var g := BattleGrid.load_map(path)
+	var g := BattlePlan.load_map(path)
 	for s in g.structures:
 		var k: Dictionary = g.structure_kinds.get(s["kind"], {})
 		if k.has("glb"):

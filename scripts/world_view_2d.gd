@@ -35,6 +35,8 @@ const FAMOUS := [
 	["tower", 0, 114.3, 30.55, "황학루"], ["tower", 0, 113.1, 29.37, "악양루"],
 	["temple", 2, 112.85, 34.6, "백마사"], ["temple", 0, 113.03, 34.5, "소림사"],
 ]
+const STOP := 9.0                   # 행군이 목적지 성 앞 이만큼(지도 단위)에서 멈춘다
+const ZOOM_MAX := 10.0
 const GROW := 0.85                  # icons/labels grow as zoom^GROW on screen
 
 var w: Node                         # world_map
@@ -45,6 +47,8 @@ var _terr: Sprite2D                 # 판도 번짐 (a small texture, rebuilt on
 var _layer_terr: Node2D             # fallback (no baked layers)
 var _layer_top: Node2D              # 길·성·지명
 var _armies: Node2D
+var _layer_label: Node2D            # 지명·군대 이름: 병사 위에 그린다
+var _labels: Array = []             # _label() 이 모은 글
 var _marks: Dictionary = {}         # place -> Node2D
 var _zoom := 1.0
 var _fit := 1.0
@@ -60,6 +64,9 @@ var _last_taken: Array[Rect2] = []
 var _scenic_labels: Array = []      # [name, sprite rect] for this frame  # label/icon rects of the previous frame (decorations keep clear of them)
 var _story := 0.0                  # 0 모든 곳 … 1 이야기에 나오는 곳만
 var _story_set := {}               # 마지막으로 받은 이야기의 장소 (사라질 때도 쓴다)
+var _cam_tw: Tween
+var _follow: MarchColumn            # 카메라가 따라가는 군대
+var _last_army: MarchColumn
 var _dbg_zoom := 0.0
 var _dbg_at := ""
 
@@ -123,6 +130,9 @@ func setup(world: Node) -> void:
 	add_child(_layer_top)
 	_armies = Node2D.new()
 	add_child(_armies)
+	_layer_label = Node2D.new()
+	_layer_label.draw.connect(_draw_labels)
+	add_child(_layer_label)
 	cam = Camera2D.new()
 	add_child(cam)
 	var vp := get_viewport().get_visible_rect().size
@@ -206,6 +216,9 @@ func focus(p: Vector2, zoom: float, dur: float) -> void:
 		if _dbg_at != "" and w.places.has(_dbg_at):
 			p = w.place_pos(_dbg_at)
 	_zoom = zoom
+	_follow = null
+	if _cam_tw and _cam_tw.is_valid():
+		_cam_tw.kill()
 	var z := Vector2.ONE * _fit * zoom
 	var target := _clamp_view(p * PX, z)
 	if dur <= 0.0 or not visible:
@@ -213,6 +226,7 @@ func focus(p: Vector2, zoom: float, dur: float) -> void:
 		cam.zoom = z
 		return
 	var tw := create_tween().set_parallel(true).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
+	_cam_tw = tw
 	tw.tween_property(cam, "position", target, dur)
 	tw.tween_property(cam, "zoom", z, dur)
 	await tw.finished
@@ -230,6 +244,35 @@ func _clamp_view(c: Vector2, z: Vector2) -> Vector2:
 
 func get_focus() -> Array:
 	return [cam.position / PX, _zoom]
+
+
+## 휠: 화면의 점 at 을 붙잡고 확대·축소한다
+func zoom_at(at: Vector2, f: float) -> void:
+	_stop_cam()
+	var z := clampf(_zf() * f, 1.0, ZOOM_MAX)
+	var rel := at - get_viewport().get_visible_rect().size * 0.5
+	var p := cam.position + rel / cam.zoom.x
+	_zoom = z
+	cam.zoom = Vector2.ONE * _fit * z
+	cam.position = _clamp_view(p - rel / cam.zoom.x, cam.zoom)
+
+
+## 끌기: 화면에서 rel 픽셀만큼 지도를 끈다
+func pan(rel: Vector2) -> void:
+	_stop_cam()
+	cam.position = _clamp_view(cam.position - rel / cam.zoom.x, cam.zoom)
+
+
+func _stop_cam() -> void:
+	_follow = null
+	if _cam_tw and _cam_tw.is_valid():
+		_cam_tw.kill()
+
+
+## 지금 배율이 전국(0)·지방(1)·군대(2) 가운데 어디인가
+func level() -> int:
+	var z := _zf()
+	return 0 if z < 1.6 else (1 if z < 5.0 else 2)
 
 
 func refresh_control() -> void:
@@ -265,9 +308,11 @@ func _process(delta: float) -> void:
 	if not w.story_places.is_empty():
 		_story_set = w.story_places
 	var s := _u() * pow(_zf(), GROW * 0.6)
+	if is_instance_valid(_follow):
+		cam.position = cam.position.lerp(_clamp_view(_follow.head_pos(), cam.zoom), 1.0 - exp(-delta * 4.0))
 	for a in _armies.get_children():
-		if a.has_meta("ui"):
-			(a as Node2D).scale = Vector2.ONE * s * float(a.get_meta("ui"))
+		if a is MarchColumn:
+			(a as MarchColumn).refresh(_u(), _zf(), delta)
 	for place in _marks:
 		var m: Node2D = _marks[place]
 		if is_instance_valid(m):
@@ -434,6 +479,8 @@ func _draw_top() -> void:
 	var u := _u()
 	var z := _zf()
 	var n := _layer_top
+	_labels.clear()
+	_layer_label.queue_redraw()
 	var view := Rect2(cam.position - get_viewport().get_visible_rect().size * 0.5 * u, get_viewport().get_visible_rect().size * u).grow(80 * u)
 	# roads: faint brush dots; this chapter's marches in vermilion
 	for r in w.routes:
@@ -510,9 +557,8 @@ func _draw_top() -> void:
 			var ms := (m as Node2D).scale.x
 			taken.append(Rect2((m as Node2D).position + Vector2(-40, -20) * ms, Vector2(38, 39) * ms))
 	for a in _armies.get_children():
-		if a.has_meta("ui"):
-			var s := (a as Node2D).scale.x
-			taken.append(Rect2((a as Node2D).position + Vector2(-4, -72) * s, Vector2(58, 74) * s))
+		if a is MarchColumn:
+			taken.append((a as MarchColumn).flag_rect())
 	labels.sort_custom(func(x, y): return x[0] < y[0])
 	for L in labels:
 		_place_label(L[1], L[2], int(L[0]), float(L[3]), z, u, taken)
@@ -521,11 +567,10 @@ func _draw_top() -> void:
 	# army labels (유비군 …): above their banner, also kept clear of everything else
 	for a in _armies.get_children():
 		if a.has_meta("label") and String(a.get_meta("label")) != "":
-			var s := (a as Node2D).scale.x
 			var tsz := 15.0 * pow(z, 0.25)
 			var txt := String(a.get_meta("label"))
 			var tw := _font_bold.get_string_size(txt, HORIZONTAL_ALIGNMENT_LEFT, -1, int(tsz)).x * u
-			var flag := Rect2((a as Node2D).position + Vector2(-4, -72) * s, Vector2(58, 74) * s)
+			var flag := (a as MarchColumn).flag_rect()
 			for cand in [Vector2(flag.position.x + flag.size.x * 0.5, flag.position.y - 4 * u), Vector2(flag.end.x + tw * 0.5 + 4 * u, flag.position.y + tsz * u),
 					Vector2(flag.position.x - tw * 0.5 - 4 * u, flag.position.y + tsz * u)]:
 				var rr := Rect2(cand - Vector2(tw * 0.5, tsz * u), Vector2(tw, tsz * u * 1.15))
@@ -764,9 +809,16 @@ func _place_label(id: String, r: Rect2, pri: int, al: float, z: float, u: float,
 
 
 ## brush-ink text with a soft paper halo; at = baseline centre (node units), size in screen px
-func _label(n: Node2D, s: String, at: Vector2, size: int, col: Color, u: float, strong := false, font: Font = null) -> void:
-	if font == null:
-		font = _font_bold if strong else _font
+func _label(_n: Node2D, s: String, at: Vector2, size: int, col: Color, u: float, strong := false, font: Font = null) -> void:
+	_labels.append([s, at, size, col, u, font if font else (_font_bold if strong else _font)])
+
+
+func _draw_labels() -> void:
+	for L in _labels:
+		_draw_label(_layer_label, L[0], L[1], L[2], L[3], L[4], L[5])
+
+
+func _draw_label(n: Node2D, s: String, at: Vector2, size: int, col: Color, u: float, font: Font) -> void:
 	n.draw_set_transform(at, 0.0, Vector2(u, u))
 	var tw := font.get_string_size(s, HORIZONTAL_ALIGNMENT_LEFT, -1, size).x
 	var p := Vector2(-tw * 0.5, 0)
@@ -804,57 +856,83 @@ func _text(n: Node2D, s: String, at: Vector2, size: int, col: Color, outline := 
 
 # ------------------------------------------------------------------ armies and marks
 
-## An army banner marching along pts (map units). Returns when it arrives. Drawn in local units of a
-## ~70 px tall banner; _process scales it to a steady screen size. Its name is drawn by _draw_top.
-func march(faction: String, label: String, pts: PackedVector2Array, dur: float, stay: bool, _shown: bool) -> void:
-	var a := Node2D.new()
+## 군대가 길 pts(지도 단위)를 따라 행군한다 (scripts/march_column.gd). m 은 이야기 단계의 march, wet 은 구간별 물길 여부.
+## 같은 이름의 군대가 이미 서 있으면 그 자리에서 다시 떠나는 것으로 본다.
+func march(faction: String, label: String, path: PackedVector2Array, dur: float, stay: bool, _shown: bool, m := {}, wet := PackedByteArray()) -> void:
+	if path.is_empty():
+		return
+	for o in _armies.get_children():
+		if o is MarchColumn and label != "" and String(o.get_meta("label")) == label:
+			_armies.remove_child(o)
+			o.queue_free()
+	var pts := PackedVector2Array()
+	for p in path:
+		pts.append(p * PX)
+	var a := MarchColumn.new()
 	var col: Color = w.faction_color(faction)
-	var hz := String(w.factions.get(faction, {}).get("hanja", "軍"))
-	a.set_meta("ui", 0.62)
 	a.set_meta("label", label)
 	a.set_meta("col", col)
-	a.draw.connect(func():
-		var cloth := PackedVector2Array([Vector2(3, -70), Vector2(50, -66), Vector2(44, -53), Vector2(50, -40), Vector2(3, -38)])
-		a.draw_colored_polygon(PackedVector2Array([Vector2(-10, 2), Vector2(10, 2), Vector2(8, 6), Vector2(-8, 6)]), Color(0, 0, 0, 0.25))
-		a.draw_line(Vector2(0, 2), Vector2(0, -74), Color(0.3, 0.2, 0.12), 4.0, true)
-		a.draw_circle(Vector2(0, -75), 3.5, Color(0.75, 0.6, 0.3))
-		a.draw_colored_polygon(cloth, col)
-		var edge := cloth.duplicate()
-		edge.append(cloth[0])
-		a.draw_polyline(edge, col.darkened(0.45), 2.0, true)
-		a.draw_rect(Rect2(Vector2(3, -70), Vector2(5, 32)), col.darkened(0.3))
-		_text(a, hz, Vector2(25, -54), 24, Color(0.98, 0.95, 0.86)))
-	_armies.add_child(a)
-	if pts.is_empty():
-		return
-	a.position = pts[0] * PX
-	var total := 0.0
-	for i in pts.size() - 1:
-		total += pts[i].distance_to(pts[i + 1])
-	var tw := create_tween()
-	for i in range(1, pts.size()):
-		var seg := pts[i - 1].distance_to(pts[i])
-		tw.tween_property(a, "position", pts[i] * PX, dur * seg / maxf(total, 0.001))
-	# a brushed trail behind it
+	a.set_meta("hanja", String(w.factions.get(faction, {}).get("hanja", "軍")))
+	a.set_meta("font", _font_bold)
+	a.setup(m, pts, wet, col)
+	# 성 그림 앞에서 멈춘다. 먼저 온 군대가 있으면 그 뒤에 선다
+	var stop := maxf(0.0, a.length - minf(a.length * 0.3, STOP * PX))
+	for o in _armies.get_children():
+		if o is MarchColumn and stop > 0.0 and (o as MarchColumn).head_pos().distance_to(a.at(stop)[0]) < 12.0 * PX:
+			stop = maxf(a.length * 0.35, stop - 24.0 * PX)
+	# 지나온 길에 남는 붓자국
 	var trail := Line2D.new()
-	trail.width = 9.0
-	trail.default_color = Color(col, 0.5)
+	trail.width = 7.0
+	trail.default_color = Color(col, 0.42)
 	trail.joint_mode = Line2D.LINE_JOINT_ROUND
 	trail.begin_cap_mode = Line2D.LINE_CAP_ROUND
 	trail.end_cap_mode = Line2D.LINE_CAP_ROUND
 	trail.antialiased = true
 	_armies.add_child(trail)
 	_armies.move_child(trail, 0)
-	var steps := 40
-	for k in steps + 1:
-		var tk := float(k) / steps
-		tw.parallel().tween_callback(func(): trail.add_point(a.position)).set_delay(dur * tk)
+	_armies.add_child(a)
+	a.refresh(_u(), _zf(), 0.0)
+	a.moving = true
+	_last_army = a
+	var tw := create_tween()
+	a.set_meta("tween", tw)
+	a.set_meta("stop", stop)
+	tw.tween_method(func(q: float):
+		a.head = stop * q
+		var n := int(q * 60.0)
+		while trail.get_point_count() <= n:
+			trail.add_point(a.at(stop * trail.get_point_count() / 60.0)[0]), 0.0, 1.0, maxf(dur, 0.01)).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
 	await tw.finished
+	a.moving = false
 	if not stay:
 		a.queue_free()
 	var tw2 := create_tween()
 	tw2.tween_property(trail, "modulate:a", 0.0, 2.0).set_delay(1.0)
 	tw2.tween_callback(trail.queue_free)
+
+
+## 행군을 따라가는 카메라: 마지막으로 떠난 군대를 화면 가운데에 둔다
+func follow(on: bool) -> void:
+	_follow = _last_army if on else null
+
+
+## 건너뛰기: 걷고 있는 군대를 바로 도착시킨다
+func finish_marches() -> void:
+	_follow = null
+	for a in _armies.get_children():
+		if a is MarchColumn and a.moving:
+			var tw: Tween = a.get_meta("tween")
+			if tw and tw.is_valid():
+				tw.custom_step(60.0)
+
+
+func target() -> String:
+	return _target
+
+
+## 지금 지도에 서 있는 마지막 군대의 자리(지도 단위). 없으면 null
+func army_pos() -> Variant:
+	return _last_army.head_pos() / PX if is_instance_valid(_last_army) else null
 
 
 ## 戰·火·旗: a small seal stamped beside the castle (left of it, clear of the name and the banners)

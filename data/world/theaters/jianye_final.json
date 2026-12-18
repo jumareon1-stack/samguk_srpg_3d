@@ -1,0 +1,69 @@
+{
+ "_doc": "건업 전역도. 자리는 그림을 1344x768 로 본 좌표. 형식은 docs/월드맵_구조.md",
+ "title": "건업", "hanja": "建業",
+ "image": "res://assets/world/theater/jianye_final.png", "size": [1344, 768], "figure": 17,
+ "names": [
+  {"text": "건업", "hanja": "建業", "at": [1075, 395], "size": 29, "kind": "battle"},
+  {"text": "장강", "hanja": "長江", "at": [200, 575], "size": 28, "kind": "water"},
+  {"text": "유수구", "hanja": "濡須口", "at": [285, 400], "size": 20},
+  {"text": "우저", "hanja": "牛渚", "at": [745, 505], "size": 16}
+ ],
+ "camps": {
+  "jy": {"at": [930, 430], "icon": "capital_2", "w": 180, "stay": true},
+  "lx": {"at": [640, 555], "icon": "battle_2", "w": 92, "faction": "sun"},
+  "liu1": {"at": [290, 235], "icon": "battle_1", "w": 120, "faction": "liu"},
+  "ru": {"at": [480, 330], "icon": "battle_0", "w": 84, "faction": "liu"}
+ },
+ "fleets": {
+  "sun": {"faction": "sun", "label": "육손 수군", "who": ["육손"], "from": [1400, 40], "via": [1180, 160], "line": [[560, 445], [900, 290]], "rows": 2, "gap": 28, "count": 7, "chain": true, "dur": 6.5},
+  "liu": {"faction": "liu", "label": "관우 수군", "who": ["관우"], "from": [-80, 620], "via": [110, 580], "line": [[230, 520], [440, 440]], "rows": 1, "gap": 26, "count": 5, "dur": 6.5}
+ },
+ "armies": {
+  "liu": {"faction": "liu", "label": "유비 본대", "who": ["유비"], "troop": "spear", "size": "l", "path": [[-60, 165], [130, 250], [270, 330], [335, 370]], "form": {"at": [345, 372], "face": [1, 0.6], "cols": 8}, "dur": 6.0},
+  "ma": {"faction": "liu", "label": "마초", "who": ["마초"], "troop": "xiliang_cav", "size": "m", "path": [[530, -60], [520, 120], [505, 240]], "form": {"at": [500, 262], "face": [0.3, 1], "cols": 5}, "dur": 5.5},
+  "sq": {"faction": "sun", "label": "손권 친위", "who": ["손권"], "troop": "halberd", "size": "m", "path": [[935, 480], [900, 470], [850, 455]], "form": {"at": [835, 452], "face": [-1, -0.3], "cols": 5}, "dur": 3.0}
+ },
+ "beats": [
+  {"look": [300, 330, 1.6], "dur": 0.0},
+  {"army": ["liu", "ma"], "fleet": "liu", "camps": ["liu1", "ru"]},
+  {"narrate": "유수구에 유비의 군이 모였다. 강릉에서 내려온 관우의 배도 닻을 내렸다."},
+  {"look": [780, 370, 1.6], "dur": 2.0},
+  {"army": "sq", "fleet": "sun", "camps": ["lx"]},
+  {"narrate": "육손은 큰 배를 쇠사슬로 이어 장강을 막았다. 적벽에서 조조가 그랬던 것처럼."},
+  {"look": [672, 384, 1.0], "dur": 2.0}
+ ],
+ "plans": [
+  {"id": "cross", "ask": "장강을 어떻게 건널까", "options": [
+   {
+    "id": "center",
+    "name": "배다리로 한가운데를 뚫는다",
+    "hanja": "中流",
+    "text": "관우가 육손의 선단을 정면으로 친다.",
+    "good": "건업의 수문까지 가장 가까운 길이다",
+    "risk": "쇠사슬로 이은 선단을 모두 상대해야 한다",
+    "draw": [{"arrow": [[430, 400], [580, 440], [760, 420], [880, 430]], "col": "liu", "label": "관우", "w": 1.6, "at": 0.25}],
+    "patch": {}
+   },
+   {
+    "id": "west",
+    "name": "모래톱으로 돌아간다",
+    "hanja": "上流",
+    "text": "장비와 위연, 왕평이 상류의 모래톱을 걸어서 건넌다.",
+    "good": "선단을 비켜서 강남에 닿는다",
+    "risk": "강남 서쪽 숲에 반장이 숨어 있다",
+    "draw": [{"arrow": [[300, 400], [280, 520], [430, 620], [690, 590], [850, 490]], "col": "liu", "label": "장비·위연", "w": 1.4, "at": 0.45, "below": true}],
+    "patch": {"units": {"zhangfei": {"tile": [8, 31]}, "huangzhong": {"tile": [10, 32]}}}
+   },
+   {
+    "id": "east",
+    "name": "마초가 동쪽 여울로 건넌다",
+    "hanja": "下流",
+    "text": "마초와 마대, 조운이 하류의 여울로 달린다.",
+    "good": "유수 보루를 빨리 무너뜨리고 동문으로 간다",
+    "risk": "보루의 서성과 주연을 기병만으로 넘어야 한다",
+    "draw": [{"arrow": [[505, 270], [720, 200], [960, 170], [1080, 300], [1010, 410]], "col": "liu", "label": "마초·조운", "w": 1.4, "at": 0.4}],
+    "patch": {"units": {"zhaoyun": {"tile": [44, 31]}}}
+   }
+  ]}
+ ]
+}

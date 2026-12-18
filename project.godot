@@ -5,7 +5,7 @@ config_version=5
 
 config/name="삼국지 수묵전"
 config/description="수묵화풍 삼국지 턴제 전략 게임"
-config/version="0.2.4"
+config/version="0.2.5"
 config/use_custom_user_dir=true
 config/custom_user_dir_name="Godot/app_userdata/삼국 SRPG 3D (시제품)"
 config/icon="res://assets/ui/icon.png"

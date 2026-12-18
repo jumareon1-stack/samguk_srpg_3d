@@ -22,7 +22,8 @@
   },
   "traits": "장착하면 얻는 특성 id (data/traits.json)",
   "abilities": "장착하면 얻는 병종 능력 id → 파라미터 (data/troop_types.json _abilities)",
-  "description": "설명"
+  "description": "설명",
+  "hint": "보물도감의 단서 — 아직 얻지 못했을 때 이름 대신 보인다 (명품만)"
  },
  "items": [
   {
@@ -49,7 +50,8 @@
     "cavalry",
     "infantry"
    ],
-   "price": 3000
+   "price": 3000,
+   "hint": "초승달 같은 칼날에 푸른 용이 감긴, 여든두 근짜리 대도."
   },
   {
    "id": "zhangba_shemao",
@@ -74,7 +76,8 @@
     "cavalry",
     "infantry"
    ],
-   "price": 3000
+   "price": 3000,
+   "hint": "한 장 여덟 자, 뱀처럼 굽은 창날. 주인의 고함이 더 무섭다고 한다."
   },
   {
    "id": "fangtian_huaji",
@@ -99,12 +102,13 @@
     "cavalry",
     "heavy"
    ],
-   "price": 3000
+   "price": 3000,
+   "hint": "초승달 날을 단 화극. 진영 문 앞에 세워 놓고 화살로 맞힌 적이 있다."
   },
   {
    "id": "shuanggu_jian",
-   "name": "쌍고검",
-   "hanja": "雙股劍",
+   "name": "자웅일대검",
+   "hanja": "雌雄一對劍",
    "kind": "weapon",
    "rarity": "rare",
    "owner": "liubei",
@@ -115,7 +119,7 @@
    },
    "traits": [],
    "abilities": {},
-   "description": "유비의 한 쌍의 검(연의).",
+   "description": "유비가 찬 암수 한 쌍의 검. 쌍고검(雙股劍)이라고도 한다(연의).",
    "slot": "weapon",
    "fits": [
     "infantry",
@@ -123,7 +127,8 @@
     "heavy",
     "militia"
    ],
-   "price": 700
+   "price": 700,
+   "hint": "돗자리를 짜던 이가 허리에 찬, 암수 한 쌍의 검."
   },
   {
    "id": "yitian_jian",
@@ -142,7 +147,7 @@
     "it_yicheon"
    ],
    "abilities": {},
-   "description": "조조가 차던 보검. 청강검과 한 쌍(연의).",
+   "description": "조조가 차던 보검. 청공검과 한 쌍(연의).",
    "slot": "weapon",
    "fits": [
     "infantry",
@@ -150,11 +155,12 @@
     "heavy",
     "strategist"
    ],
-   "price": 1500
+   "price": 1500,
+   "hint": "하늘에 기댄다는 이름의 검. 위의 주인이 몸소 찼다."
   },
   {
    "id": "qinggang_jian",
-   "name": "청강검",
+   "name": "청공검",
    "hanja": "靑釭劍",
    "kind": "weapon",
    "rarity": "epic",
@@ -172,14 +178,15 @@
      "ignore_def": 0.2
     }
    },
-   "description": "쇠를 진흙처럼 벤다. 장판에서 조운이 하후은에게서 빼앗았다(연의).",
+   "description": "쇠를 진흙처럼 벤다. 장판에서 조운이 하후은에게서 빼앗았다. 청강검이라고도 읽는다(연의).",
    "slot": "weapon",
    "fits": [
     "infantry",
     "cavalry",
     "heavy"
    ],
-   "price": 1500
+   "price": 1500,
+   "hint": "쇠를 진흙처럼 벤다. 장판의 난군 속에서 주인이 바뀌었다."
   },
   {
    "id": "guding_dao",
@@ -201,7 +208,8 @@
     "cavalry",
     "naval"
    ],
-   "price": 700
+   "price": 700,
+   "hint": "강동의 호랑이가 휘두르던 옛 칼. 손씨 집안에 전한다."
   },
   {
    "id": "qixing_baodao",
@@ -224,7 +232,8 @@
     "strategist",
     "cavalry"
    ],
-   "price": 700
+   "price": 700,
+   "hint": "일곱 별이 박힌 칼. 폭군의 침상 곁까지 갔다가 선물이 되었다."
   },
   {
    "id": "zhuge_liannu",
@@ -251,7 +260,8 @@
     "strategist",
     "archer"
    ],
-   "price": 1500
+   "price": 1500,
+   "hint": "한 번에 열 발. 부채를 든 군사가 고쳐 만들었다."
   },
   {
    "id": "tieji_shemao",
@@ -273,7 +283,8 @@
     "cavalry",
     "infantry"
    ],
-   "price": 700
+   "price": 700,
+   "hint": "쇠로 등줄기를 댄 뱀 창. 강동의 늙은 장수가 들었다."
   },
   {
    "id": "chitu",
@@ -293,7 +304,8 @@
    "abilities": {},
    "description": "사람 가운데 여포, 말 가운데 적토. 뒤에 관우가 탔다(연의).",
    "slot": "accessory",
-   "price": 3000
+   "price": 3000,
+   "hint": "숯불처럼 붉고 하루 천 리를 간다. 사람 가운데 여포가 있다면 말 가운데는 이것."
   },
   {
    "id": "dilu",
@@ -312,7 +324,8 @@
    "abilities": {},
    "description": "단계(檀溪)를 뛰어넘어 유비를 살린 말.",
    "slot": "accessory",
-   "price": 1500
+   "price": 1500,
+   "hint": "주인을 해칠 상이라 했으나, 세 길 시내를 뛰어넘어 주인을 살렸다."
   },
   {
    "id": "jueying",
@@ -329,7 +342,8 @@
    "abilities": {},
    "description": "완성에서 화살을 맞고도 조조를 태워 달아난 말.",
    "slot": "accessory",
-   "price": 1500
+   "price": 1500,
+   "hint": "그림자도 따르지 못한다는 말. 완성의 밤에 화살을 맞고도 달렸다."
   },
   {
    "id": "zhuahuang_feidian",
@@ -347,7 +361,8 @@
    "abilities": {},
    "description": "조조의 흰 명마. 허전 사냥에 탔다(연의).",
    "slot": "accessory",
-   "price": 700
+   "price": 700,
+   "hint": "발굽은 누렇고 몸은 번개처럼 희다. 허전의 사냥터를 걸었다."
   },
   {
    "id": "sunzi_bingfa",
@@ -365,7 +380,8 @@
    "abilities": {},
    "description": "손무의 병법 13편. 조조가 주석을 달았다(위무주손자).",
    "slot": "accessory",
-   "price": 1500
+   "price": 1500,
+   "hint": "싸우지 않고 이기는 것이 으뜸이라 적힌 열세 편."
   },
   {
    "id": "mengde_xinshu",
@@ -383,7 +399,8 @@
    "abilities": {},
    "description": "조조가 지은 병서. 장송이 한 번 보고 외웠다 하여 불태웠다(연의).",
    "slot": "accessory",
-   "price": 1500
+   "price": 1500,
+   "hint": "지은이가 제 손으로 태웠다는 병서. 누군가 한 번 보고 외워 버렸기 때문에."
   },
   {
    "id": "taiping_yaoshu",
@@ -402,7 +419,8 @@
    "abilities": {},
    "description": "남화노선이 장각에게 준 천서. 바람과 비를 부른다(연의).",
    "slot": "accessory",
-   "price": 3000
+   "price": 3000,
+   "hint": "남화의 늙은 신선이 약초꾼에게 건넨 세 권. 누런 두건의 난이 여기서 나왔다."
   },
   {
    "id": "dunjia_tianshu",
@@ -419,7 +437,8 @@
    "abilities": {},
    "description": "좌자가 얻은 둔갑술의 책(연의).",
    "slot": "accessory",
-   "price": 1500
+   "price": 1500,
+   "hint": "벼락에 갈라진 바위 속에서 나왔다는 책. 외눈의 도사가 읽었다."
   },
   {
    "id": "qingnang_shu",
@@ -440,7 +459,8 @@
    "abilities": {},
    "description": "화타의 의서. 옥중에서 불태워졌다(연의).",
    "slot": "accessory",
-   "price": 1500
+   "price": 1500,
+   "hint": "푸른 주머니에 담긴 의서. 옥에 갇힌 명의가 남겼다."
   },
   {
    "id": "chuanguo_yuxi",
@@ -460,7 +480,8 @@
    "abilities": {},
    "description": "진시황 이래 천자의 도장. 손견이 낙양 우물에서 얻고 원술이 빼앗았다.",
    "slot": "accessory",
-   "price": 3000
+   "price": 3000,
+   "hint": "천명을 받았으니 길이 창성하리라. 한 귀퉁이를 금으로 때운 도장."
   },
   {
    "id": "hanshou_tinghou_yin",
@@ -477,7 +498,8 @@
    "abilities": {},
    "description": "조조가 관우에게 내린 한수정후의 인수.",
    "slot": "accessory",
-   "price": 700
+   "price": 700,
+   "hint": "조조가 내린 인수. 받은 이는 들보에 걸어 두고 떠났다."
   },
   {
    "id": "mingguang_kai",
@@ -497,7 +519,8 @@
    "abilities": {},
    "description": "가슴의 둥근 경판이 빛나는 갑옷(조식 '선제사신개표').",
    "slot": "armor",
-   "price": 1500
+   "price": 1500,
+   "hint": "가슴의 둥근 거울이 햇빛을 되쏘는 갑옷."
   },
   {
    "id": "tengjia",
@@ -517,7 +540,8 @@
    "abilities": {},
    "description": "기름 먹인 등나무 갑옷. 화살과 물에 강하나 불에 약하다(연의 올돌골).",
    "slot": "armor",
-   "price": 700
+   "price": 700,
+   "hint": "물에 뜨고 화살을 튕기지만, 불 앞에서는 장작이 된다."
   },
   {
    "id": "baiyu_shan",
@@ -535,7 +559,8 @@
    "abilities": {},
    "description": "제갈량의 흰 깃털 부채.",
    "slot": "accessory",
-   "price": 1500
+   "price": 1500,
+   "hint": "한겨울에도 손에서 놓지 않는 흰 깃털 부채."
   },
   {
    "id": "shuangtie_ji",
@@ -560,7 +585,8 @@
    "description": "전위가 쓰던 80근 쌍극.",
    "abilities": {},
    "slot": "weapon",
-   "price": 1500
+   "price": 1500,
+   "hint": "한 쌍이 여든 근. 장막 앞을 지키던 장사의 무기."
   },
   {
    "id": "baodiao_gong",
@@ -584,7 +610,8 @@
    "description": "황충의 강궁. 2석 활을 당겼다(연의).",
    "abilities": {},
    "slot": "weapon",
-   "price": 1500
+   "price": 1500,
+   "hint": "두 섬의 힘으로 당긴다. 늙은 장수의 화살은 투구 끈만 맞혔다."
   },
   {
    "id": "kaishan_fu",
@@ -609,7 +636,8 @@
    "description": "서황의 큰 도끼(연의).",
    "abilities": {},
    "slot": "weapon",
-   "price": 700
+   "price": 700,
+   "hint": "산을 가른다는 이름의 큰 도끼. 위의 오호 가운데 하나가 휘둘렀다."
   },
   {
    "id": "liuxing_chui",
@@ -633,7 +661,8 @@
    "description": "쇠사슬 끝의 철퇴. 왕쌍이 던졌다(연의).",
    "abilities": {},
    "slot": "weapon",
-   "price": 700
+   "price": 700,
+   "hint": "소매 속에서 날아와 말 위의 장수를 떨어뜨리는 쇠공."
   },
   {
    "id": "bawang_qiang",
@@ -658,7 +687,8 @@
    "description": "소패왕의 창.",
    "abilities": {},
    "slot": "weapon",
-   "price": 1500
+   "price": 1500,
+   "hint": "강동을 휩쓴 젊은 패왕의 창."
   },
   {
    "id": "duan_ji",
@@ -681,7 +711,8 @@
    "description": "태사자가 허리에 찬 짧은 극 둘.",
    "abilities": {},
    "slot": "weapon",
-   "price": 700
+   "price": 700,
+   "hint": "등에 멘 짧은 극 두 자루. 신정 고개의 맞겨룸에서 하나를 빼앗겼다."
   },
   {
    "id": "tiebian",
@@ -704,7 +735,8 @@
    "description": "황개의 쇠 채찍(연의).",
    "abilities": {},
    "slot": "weapon",
-   "price": 700
+   "price": 700,
+   "hint": "매 맞은 살갗으로 불배에 오른 늙은 장수의 쇠 채찍."
   },
   {
    "id": "lianhuan_jia",
@@ -725,7 +757,8 @@
    "description": "쇠고리를 엮은 무거운 갑옷. 밀리지 않는다.",
    "abilities": {},
    "slot": "armor",
-   "price": 1500
+   "price": 1500,
+   "hint": "쇠고리 수천 개를 엮었다. 무겁지만 밀리지 않는다."
   },
   {
    "id": "baiyin_kai",
@@ -745,7 +778,8 @@
    "description": "조운의 흰 은빛 갑옷.",
    "abilities": {},
    "slot": "armor",
-   "price": 1500
+   "price": 1500,
+   "hint": "흰 말 위에서 눈처럼 빛나는 갑옷."
   },
   {
    "id": "heiguang_kai",
@@ -765,7 +799,8 @@
    "description": "검게 옻칠한 판갑(조식 표).",
    "abilities": {},
    "slot": "armor",
-   "price": 1500
+   "price": 1500,
+   "hint": "옻칠이 밤빛 같은 판갑. 위의 정예가 입었다."
   },
   {
    "id": "suanni_kai",
@@ -783,7 +818,8 @@
    "description": "사자 머리 장식의 갑옷. 여포가 입었다(연의).",
    "abilities": {},
    "slot": "armor",
-   "price": 700
+   "price": 700,
+   "hint": "사자가 허리띠를 문 화려한 갑옷. 호뢰관 앞에서 빛났다."
   },
   {
    "id": "zhaoye_shizi",
@@ -801,7 +837,8 @@
    "description": "밤을 비추는 흰 사자마(연의 조운).",
    "abilities": {},
    "slot": "accessory",
-   "price": 1500
+   "price": 1500,
+   "hint": "밤에도 환하다는 흰 사자마."
   },
   {
    "id": "huangbiao_ma",
@@ -818,7 +855,8 @@
    "description": "누런 바탕에 흰 점의 준마.",
    "abilities": {},
    "slot": "accessory",
-   "price": 700
+   "price": 700,
+   "hint": "누런 바탕에 눈송이 같은 점이 뿌려진 말."
   },
   {
    "id": "liutao",
@@ -838,7 +876,8 @@
    "description": "태공망·황석공의 병법서.",
    "abilities": {},
    "slot": "accessory",
-   "price": 1500
+   "price": 1500,
+   "hint": "강가의 낚시꾼과 다리 위의 노인이 남긴 병서."
   },
   {
    "id": "wuzi_bingfa",
@@ -856,7 +895,8 @@
    "description": "오기의 병법서.",
    "abilities": {},
    "slot": "accessory",
-   "price": 700
+   "price": 700,
+   "hint": "병사의 종기를 입으로 빨았다는 장수의 병법."
   },
   {
    "id": "yulong_pei",
@@ -875,7 +915,8 @@
    "description": "용을 새긴 옥 노리개.",
    "abilities": {},
    "slot": "accessory",
-   "price": 700
+   "price": 700,
+   "hint": "흰 옥에 새긴 용. 허리에서 맑은 소리가 난다."
   },
   {
    "id": "tongque_fu",
@@ -893,7 +934,8 @@
    "description": "조식이 동작대에서 지은 부.",
    "abilities": {},
    "slot": "accessory",
-   "price": 700
+   "price": 700,
+   "hint": "장하 가의 누대에 올라 단숨에 지은 글."
   },
   {
    "id": "qibao_dao",
@@ -916,7 +958,8 @@
    "description": "일곱 보석을 박은 검.",
    "abilities": {},
    "slot": "weapon",
-   "price": 700
+   "price": 700,
+   "hint": "일곱 보석이 박힌 검. 베기보다 바치기에 알맞다."
   },
   {
    "id": "xiangya_jia",
@@ -935,7 +978,8 @@
    "description": "남만의 상아 비늘 갑옷. 불에 조금 약하다.",
    "abilities": {},
    "slot": "armor",
-   "price": 700
+   "price": 700,
+   "hint": "남쪽 밀림의 코끼리 엄니를 깎아 만든 비늘 갑옷."
   },
   {
    "id": "yinyang_shan",
@@ -956,7 +1000,8 @@
    "description": "음양을 그린 군사의 부채.",
    "abilities": {},
    "slot": "weapon",
-   "price": 700
+   "price": 700,
+   "hint": "앞은 희고 뒤는 검은 부채. 뒤집을 때마다 바람이 바뀐다."
   },
   {
    "id": "w_sword_1",

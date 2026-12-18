@@ -472,3 +472,4 @@ hermit|우길|T|O|taoist immortal
 hermit|남화노선|T|O|ancient immortal with heavenly book
 hermit|허소|P|O|famous critic of men
 hermit|길평|T|O|court physician
+wei|여통|N|M|

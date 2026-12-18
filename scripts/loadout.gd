@@ -3,11 +3,15 @@ extends RefCounted
 ## 부대 편성 자동화 (docs/성장_특성_스킬_장비.md): 스킬 3종·범용 장비를 고른다.
 ##   적: 장수 성향·병종에 맞게 스킬 자동 장착(난이도별 편성 레벨 growth.json enemy_level), 범용 장비 등급(enemy_gear,
 ##       두목 +1). 맵 부대 "skills"·"items"·"equip"·"gear"(0~3) 로 덮어쓴다.
+##       맵 rules.enemy_gear 가 있으면 그것이 기준 등급(입문 −1, 명장 +1)이고, 이름 없는 부대도 한 등급 낮은 무기·방어구를 든다.
+##       맵 부대 "treasures": 그 싸움에서 지니고 나오는 이름난 보물 (제 보물에 앞선다).
 ##   시뮬: --loadout=none|generic|named|auto, --skills=preset|random|off, --ablate=<스킬·특성·장비 id[,…]>.
 
 static var mode := ""            # 시뮬 아군 장비 (""= 평소: 명부·고유 보물)
 static var skills_mode := "preset"
 static var seed_n := 1
+static var map_gear := -1         # 맵 rules.enemy_gear: 이 전투 적 장비의 기준 등급 (-1 = 안 정함, growth.json enemy_gear)
+static var gear_arg := ""         # 시뮬 --enemy_gear=N: 맵의 기준 등급과 맵이 준 보물(treasures)을 무시하고 N 으로
 const FAMILY_FOR := {"infantry": "sword", "heavy": "halberd", "polearm": "halberd", "militia": "spear", "cavalry": "lance", "beast": "flail",
 	"archer": "bow", "horse_archer": "bow", "crossbow": "xbow", "strategist": "fan", "naval": "dao"}
 
@@ -15,6 +19,7 @@ const FAMILY_FOR := {"infantry": "sword", "heavy": "halberd", "polearm": "halber
 ## Read the sim args (battle._args) once per battle.
 static func configure(args: Dictionary) -> void:
 	mode = String(args.get("loadout", ""))
+	gear_arg = String(args.get("enemy_gear", ""))
 	skills_mode = String(args.get("skills", "preset"))
 	seed_n = int(args.get("seed", "1"))
 	SkillDB.ablated = {}
@@ -97,10 +102,10 @@ static func generic_for(cls: String, slot: String, grade: int) -> String:
 
 
 ## Fill empty slots of `have` with generic gear of `grade`.
-static func fill(have: Array, cls: String, grade: int) -> Array:
+static func fill(have: Array, cls: String, grade: int, slots: Array = Growth.SLOTS) -> Array:
 	var ps := Growth.pick_slots(have)
 	var eq: Dictionary = ps[0]
-	for s in Growth.SLOTS:
+	for s in slots:
 		if String(eq[s]) == "":
 			var g := generic_for(cls, s, grade)
 			if TroopRules.items.has(g):
@@ -110,6 +115,16 @@ static func fill(have: Array, cls: String, grade: int) -> Array:
 
 ## Enemy equipment: own treasures + generic gear by difficulty (두목 +1, map "gear" overrides).
 static func enemy_items(d: Dictionary, gid: String, cls: String, have: Array) -> Array:
+	if gear_arg == "" and d.has("treasures"):
+		have = Growth.items_of({"equip": Growth.pick_slots((d["treasures"] as Array).filter(func(i): return TroopRules.items.has(String(i))) + have)[0]})
+	var base := int(gear_arg) if gear_arg != "" else map_gear
+	if base >= 0 and not d.has("gear"):
+		var g := base + int({"easy": -1, "hard": 1}.get(_difficulty(), 0))
+		if bool(d.get("boss", false)):
+			return fill(have, cls, clampi(g + 1, 0, 3))
+		if gid != "":
+			return fill(have, cls, clampi(g, 0, 3))
+		return fill(have, cls, clampi(g - 1, 0, 3), ["weapon", "armor"])
 	var grade := int(d.get("gear", int(RulesData.val("growth", "enemy_gear." + _difficulty(), 1)) + (1 if bool(d.get("boss", false)) else 0)))
 	if gid == "" and not bool(d.get("boss", false)) and not d.has("gear"):
 		return have                               # 이름 없는 부대는 장비 없음 (난이도는 Difficulty 배율로만)

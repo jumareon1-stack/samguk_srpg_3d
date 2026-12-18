@@ -865,7 +865,7 @@
 "int": 30,
 "pol": 24,
 "cha": 40,
-"note": "청강검을 지닌 조조의 배검장",
+"note": "청공검을 지닌 조조의 배검장",
 "basis": "history"
 },
 {
@@ -10998,5 +10998,16 @@
 "cha": 50,
 "note": "",
 "basis": "generated"
+},
+{
+"id": "r473",
+"name": "여통",
+"lead": 70,
+"war": 73,
+"int": 52,
+"pol": 40,
+"cha": 56,
+"note": "연환 선단의 우군을 맡은 수군 장수",
+"basis": "history"
 }
 ]

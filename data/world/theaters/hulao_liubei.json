@@ -1,0 +1,37 @@
+{
+ "_doc": "호뢰관 전역도. 자리는 그림을 1344x768 로 본 좌표. 형식은 docs/월드맵_구조.md",
+ "title": "호뢰관", "hanja": "虎牢關",
+ "image": "res://assets/world/theater/hulao_liubei.png", "size": [1344, 768], "figure": 17,
+ "names": [
+  {"text": "황하", "hanja": "黃河", "at": [760, 50], "size": 26, "kind": "water"},
+  {"text": "호뢰관", "hanja": "虎牢關", "at": [520, 375], "size": 27, "kind": "battle"},
+  {"text": "낙양 길", "hanja": "洛陽", "at": [70, 375], "size": 17},
+  {"text": "사수", "hanja": "汜水", "at": [765, 395], "size": 17}
+ ],
+ "camps": {
+  "pass_": {"at": [520, 285], "icon": "pass_0", "w": 150, "stay": true},
+  "d1": {"at": [300, 235], "icon": "battle_1", "w": 100, "faction": "dong"},
+  "d2": {"at": [180, 300], "icon": "battle_0", "w": 84, "faction": "dong"},
+  "ys": {"at": [1110, 215], "icon": "battle_1", "w": 108, "faction": "yuanshao"},
+  "yu": {"at": [1245, 300], "icon": "battle_0", "w": 88, "faction": "yuanshu"},
+  "cc": {"at": [960, 205], "icon": "battle_2", "w": 92, "faction": "cao"},
+  "sj": {"at": [1230, 180], "icon": "battle_2", "w": 80, "faction": "sun"},
+  "gs": {"at": [1015, 510], "icon": "battle_0", "w": 92, "faction": "gongsun"}
+ },
+ "armies": {
+  "lv": {"faction": "dong", "label": "여포", "who": ["여포"], "troop": "xiliang_cav", "size": "m", "path": [[-60, 320], [150, 330], [330, 300], [400, 300]], "form": {"at": [410, 312], "face": [1, 0.1], "cols": 4}, "dur": 5.0},
+  "hua": {"faction": "dong", "label": "화웅 선봉", "who": ["화웅"], "troop": "halberd", "size": "m", "path": [[470, 296], [600, 298], [690, 310]], "form": {"at": [690, 322], "face": [1, 0.15], "cols": 4}, "dur": 4.0},
+  "ys": {"faction": "yuanshao", "label": "원소군", "who": ["원소"], "troop": "spear", "size": "l", "path": [[1420, 300], [1250, 360], [1120, 320], [1060, 300]], "form": {"at": [1045, 300], "face": [-1, 0], "cols": 6}, "dur": 5.5},
+  "cc": {"faction": "cao", "label": "조조군", "who": ["조조"], "troop": "cavalry", "size": "m", "path": [[1420, 360], [1200, 390], [1000, 330], [920, 290]], "form": {"at": [905, 285], "face": [-1, 0.1], "cols": 4}, "dur": 5.5},
+  "gs": {"faction": "gongsun", "label": "공손찬·유관장", "who": ["유비"], "troop": "baima", "size": "m", "path": [[1420, 470], [1250, 450], [1080, 420], [960, 400]], "form": {"at": [930, 400], "face": [-1, -0.1], "cols": 4}, "dur": 6.0}
+ },
+ "beats": [
+  {"look": [1030, 330, 1.6], "dur": 0.0},
+  {"army": ["ys", "cc", "gs"], "camps": ["ys", "cc", "yu", "sj", "gs"]},
+  {"narrate": "열여덟 제후의 깃발이 호뢰관 앞 들판을 메웠다."},
+  {"look": [480, 300, 1.8], "dur": 1.8},
+  {"army": ["hua", "lv"], "camps": ["d1", "d2"]},
+  {"narrate": "관 앞에는 화웅, 관 안에는 여포. 산과 황하 사이에 길은 하나뿐이었다."},
+  {"look": [672, 384, 1.0], "dur": 2.0}
+ ]
+}

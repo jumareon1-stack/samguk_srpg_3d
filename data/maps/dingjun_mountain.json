@@ -11,7 +11,7 @@
  ],
  "backdrop": "grand_plains_mountains",
  "objective": "하후연 격파 / 제한 턴 초과·유비 퇴각 시 패배",
- "rules": {
+ "rules": { "enemy_gear": 2,
   "time": {
    "start": "day",
    "cycle": true,
@@ -887,7 +887,7 @@
   },
   {
    "id": "xiahouyuan",
-   "name": "하후연",
+   "name": "하후연", "treasures": ["heiguang_kai"],
    "side": "enemy",
    "glb": "unit_guanyu.glb",
    "tile": [

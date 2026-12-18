@@ -12,7 +12,7 @@
  "backdrop": "yangtze_river",
  "region": "jiangdong",
  "objective": "건업궁의 손권 격파(항복) / 유비 퇴각 또는 23턴 초과 시 패배 — 장강을 건너라: 모래톱·배다리·여울, 수군은 헤엄친다",
- "rules": {
+ "rules": { "enemy_gear": 2,
   "ai": {
    "army": {
     "stance": "attack"
@@ -159,7 +159,7 @@
  },
  "events": [
   {
-   "trigger": [
+   "id": "ambush", "trigger": [
     0,
     2,
     49,
@@ -2041,7 +2041,7 @@
   },
   {
    "id": "sunquan",
-   "name": "손권",
+   "name": "손권", "treasures": ["guding_dao", "yulong_pei"],
    "side": "enemy",
    "glb": "",
    "tile": [
@@ -2261,7 +2261,7 @@
   },
   {
    "id": "luxun",
-   "name": "육손",
+   "name": "육손", "treasures": ["liutao"],
    "side": "enemy",
    "glb": "",
    "tile": [
@@ -2310,7 +2310,7 @@
   },
   {
    "id": "handang",
-   "name": "한당",
+   "name": "한당", "treasures": ["tiebian"],
    "side": "enemy",
    "glb": "",
    "tile": [
@@ -2326,7 +2326,7 @@
   },
   {
    "id": "lingtong",
-   "name": "능통",
+   "name": "능통", "treasures": ["duan_ji"],
    "side": "enemy",
    "glb": "",
    "tile": [
@@ -2456,7 +2456,7 @@
   },
   {
    "id": "xusheng",
-   "name": "서성",
+   "name": "서성", "treasures": ["tieji_shemao"],
    "side": "enemy",
    "glb": "",
    "tile": [
@@ -2590,7 +2590,7 @@
   },
   {
    "id": "sunhuan",
-   "name": "손환",
+   "name": "손환", "treasures": ["bawang_qiang"],
    "side": "enemy",
    "glb": "",
    "tile": [

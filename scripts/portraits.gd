@@ -11,6 +11,9 @@ const FACTION_NAME := {
 	"gongsun": "공손찬군", "liaodong": "요동", "lords": "군웅", "nanman": "남만", "yellow": "황건적", "jin": "진", "hermit": "재야",
 }
 
+## Generals whose name is also a common noun: "위군 정병"(elite troops), "보병 장수"(an officer) are not them.
+const NOUN_NAMES := ["정병", "장수"]
+
 static var _by_name := {}
 static var _cache := {}
 static var _face_cache := {}
@@ -26,7 +29,8 @@ static func _load() -> void:
 		_by_name[String(g["name"])] = g
 
 
-## Roster entry for a unit name: "황개(화공)" → 황개, "황건 두목 장보" → 장보. {} for nameless troops.
+## Roster entry for a unit name: "황개(화공)" → 황개, "황건 두목 장보" → 장보. {} for nameless troops
+## ("위군 정병" is not the general 정병, see NOUN_NAMES).
 static func info(display_name: String) -> Dictionary:
 	_load()
 	var key := display_name.strip_edges()
@@ -36,7 +40,7 @@ static func info(display_name: String) -> Dictionary:
 	if _by_name.has(key):
 		return _by_name[key]
 	var last := key.get_slice(" ", key.get_slice_count(" ") - 1)
-	if last != key and _by_name.has(last):
+	if last != key and _by_name.has(last) and not (last in NOUN_NAMES):
 		return _by_name[last]
 	return {}
 
@@ -49,12 +53,23 @@ static func faction_name(display_name: String) -> String:
 	return String(FACTION_NAME.get(String(info(display_name).get("faction", "")), ""))
 
 
+## File of a portrait ("" = none): a .png (hand-picked, or saved by the editor / a mod) wins over the
+## compressed .webp made by tools/fx/make_roster_portraits.py.  dir = "" or "face/".
+static func path_of(id: String, dir := "") -> String:
+	if id != "":
+		for ext in ["png", "webp"]:
+			var p := "res://assets/portraits/%s%s.%s" % [dir, id, ext]
+			if ResourceLoader.exists(p):
+				return p
+	return ""
+
+
 static func _tex(cache: Dictionary, dir: String, id: String) -> Texture2D:
 	if id == "":
 		return null
 	if not cache.has(id):
-		var p := "res://assets/portraits/%s%s.png" % [dir, id]
-		cache[id] = load(p) if ResourceLoader.exists(p) else null
+		var p := path_of(id, dir)
+		cache[id] = load(p) if p != "" else null
 	return cache[id]
 
 

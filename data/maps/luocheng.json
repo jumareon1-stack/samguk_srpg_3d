@@ -12,7 +12,7 @@
  "backdrop": "grand_plains_mountains",
  "region": "shu",
  "objective": "낙성의 장임 격파 / 유비·방통 퇴각 또는 28턴 초과 시 패배 — 낙봉파의 복병을 조심하라",
- "rules": {
+ "rules": { "enemy_gear": 2,
   "ai": {
    "army": {
     "stance": "attack"
@@ -120,7 +120,7 @@
  },
  "events": [
   {
-   "trigger": [
+   "id": "ambush", "trigger": [
     4,
     9,
     11,
@@ -1346,7 +1346,7 @@
   },
   {
    "id": "zhangren",
-   "name": "장임",
+   "name": "장임", "treasures": ["mingguang_kai"],
    "side": "enemy",
    "glb": "",
    "tile": [

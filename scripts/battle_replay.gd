@@ -33,7 +33,7 @@ static func prepare(battle: Node) -> void:
 	if not evs.is_empty() and String(evs[0].get("ev", "")) == "header":
 		var h: Dictionary = evs[0]
 		battle.map_path = "res://data/maps/%s.json" % String(h["map"])
-		for k in ["difficulty", "seed"]:
+		for k in ["difficulty", "seed", "plan"]:
 			if h.has(k):
 				battle._args[k] = str(h[k])
 		if int(h.get("glv", 0)) > 0:

@@ -314,6 +314,6 @@ m.write("ye_final", {
               "timeout_text": "시간 초과 — 조비가 업성을 버리고 북으로 달아났다",
               "win": [{"type": "defeat", "ids": ["caopi"], "text": "승리! 조비가 항복하고 업성이 함락되었다 — 위가 무너졌다"}],
               "lose": [{"type": "dead", "ids": ["liubei"], "text": "패배 — 유비가 쓰러졌다"}]},
-    "events": [{"trigger": [4, 20, 41, 29], "spawn": amb, "look": [22, 25], "zoom": 34,
+    "events": [{"id": "ambush", "trigger": [4, 20, 41, 29], "spawn": amb, "look": [22, 25], "zoom": 34,
                 "message": "사마의의 복병이다! — 양 날개 숲에서 곽회·하후패가 쏟아져 나온다"}],
     "camera": {"focus": [22, 33], "zoom": 34}})

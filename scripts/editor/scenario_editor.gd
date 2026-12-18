@@ -840,6 +840,9 @@ func _build_step_form() -> void:
 			StoryForms.comic(self, _step_form, g, st)
 		"scene":
 			StoryForms.scene(self, _step_form, g, st)
+		"theater":
+			EdCommon.row(g, "전역도", EdStyle.option(ScenarioModel.theaters(), ScenarioModel.theaters().map(func(k): return String(model.maps.get(k, k))),
+				String(st["theater"]), func(k: String): _set_key(["theater"], k)), "싸움터 둘레 지도에 양쪽 군대가 모이는 장면")
 		"join":
 			StoryForms.gift(self, _step_form, st, func(d: Dictionary): set_step(d), true)
 		_:
@@ -948,8 +951,20 @@ func _march_form(g: GridContainer, st: Dictionary) -> void:
 	EdCommon.row(g, "세력", _faction_picker(String(m.get("faction", "")), func(k: String): _set_key(["march", "faction"], k)))
 	EdCommon.row(g, "부대 이름", EdStyle.line(String(m.get("label", "")), func(x: String): _set_key(["march", "label"], x.strip_edges()), "예: 조조군"))
 	EdCommon.row(g, "시간(초)", _fspin(float(m.get("dur", 0.0)), 0, 20, 0.1, _set_opt_num.bind(["march", "dur"])), "0 = 길이에 맞춰 자동")
+	var who: Variant = m.get("who", [])
+	EdCommon.row(g, "이끄는 장수", EdStyle.line(", ".join(PackedStringArray(who if who is Array else [who])), func(x: String):
+		var l := Array(x.split(",", false)).map(func(s): return String(s).strip_edges()).filter(func(s): return s != "")
+		_set_key(["march", "who"], l if not l.is_empty() else null), "예: 조조, 하후돈"), "군기 옆에 얼굴이 나온다 (쉼표로 둘까지)")
+	EdCommon.row(g, "병사", EdStyle.option(ScenarioModel.MARCH_TROOPS.keys(), ScenarioModel.MARCH_TROOPS.values(), String(m.get("troop", "spear")),
+		func(k: String): _set_key(["march", "troop"], k)), "물길에서는 배로 바뀐다")
+	EdCommon.row(g, "규모", EdStyle.option(["s", "m", "l"], ["작은 부대", "보통", "큰 군대"], String(m.get("size", "m")), func(k: String): _set_key(["march", "size"], k)))
+	var carts := CheckBox.new()
+	carts.text = "수레가 따른다"
+	carts.button_pressed = bool(m.get("carts", false))
+	carts.toggled.connect(func(on: bool): _set_key(["march", "carts"], true if on else null))
+	EdCommon.row(g, "", carts)
 	var stay := CheckBox.new()
-	stay.text = "도착 뒤 군기 남김"
+	stay.text = "도착 뒤 군대 남김"
 	stay.button_pressed = bool(m.get("stay", true))
 	stay.toggled.connect(_set_stay)
 	EdCommon.row(g, "", stay)

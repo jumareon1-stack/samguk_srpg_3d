@@ -11,7 +11,7 @@
  ],
  "backdrop": "grand_plains_mountains",
  "objective": "조운이 아두를 품고 장판교를 건너 동쪽 강변에 닿으면 승리 / 조운 전사·14턴 초과 시 패배",
- "rules": {
+ "rules": { "enemy_gear": 2,
   "time": {
    "start": "dusk",
    "cycle": true,
@@ -816,7 +816,7 @@
   },
   {
    "id": "xuchu",
-   "name": "허저",
+   "name": "허저", "treasures": ["lianhuan_jia"],
    "side": "enemy",
    "glb": "unit_xiahoudun.glb",
    "tile": [
@@ -847,7 +847,7 @@
   },
   {
    "id": "xiahouen",
-   "name": "하후은",
+   "name": "하후은", "treasures": ["qinggang_jian"],
    "side": "enemy",
    "glb": "unit_caocao.glb",
    "tile": [

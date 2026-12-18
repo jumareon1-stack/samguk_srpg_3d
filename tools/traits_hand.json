@@ -686,7 +686,7 @@
    },
    "troop": "cavalry",
    "basis": "novel",
-   "note": "하후은: 연의 청강검을 지닌 조조 친위, 장판에서 조운에게 죽음"
+   "note": "하후은: 연의 청공검을 지닌 조조 친위, 장판에서 조운에게 죽음"
   },
   {
    "id": "r025",
@@ -2796,6 +2796,26 @@
    "troop": "spear",
    "basis": "history",
    "note": "포신: 반동탁 연합, 황건과 싸우다 전사"
+  },
+  {
+   "id": "r473",
+   "traits": [
+    "suseong",
+    "susen"
+   ],
+   "aptitude": {
+    "infantry": "B",
+    "polearm": "B",
+    "archer": "B",
+    "crossbow": "C",
+    "cavalry": "C",
+    "horse_archer": "D",
+    "naval": "A",
+    "strategist": "D"
+   },
+   "troop": "naval",
+   "basis": "fiction",
+   "note": "여통: 연의 적벽의 수군 우군"
   }
  ],
  "extra": [

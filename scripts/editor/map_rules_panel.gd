@@ -4,7 +4,7 @@ extends VBoxContainer
 ## 값 바꾸기는 편집기(ed)의 edit(fn)을 거쳐 실행취소에 들어간다. 조건의 영역(rect)은 캔버스에서 그리거나 끌어 바꾼다.
 
 const TIME_NAME := {"dawn": "새벽", "day": "낮", "dusk": "황혼", "night": "밤"}
-const KNOWN := ["win", "lose", "turn_limit", "weather", "time", "timeout_text", "win_text", "commander"]
+const KNOWN := ["win", "lose", "turn_limit", "weather", "time", "timeout_text", "win_text", "commander", "enemy_gear"]
 
 var ed: Node
 var _extra: TextEdit
@@ -42,6 +42,16 @@ func rebuild() -> void:
 			return
 		R["turn_limit"] = int(v)))
 	EdCommon.row(g, "제한 턴", tl, "0 = 제한 없음")
+	var eg := OptionButton.new()
+	for t in ["(난이도대로)", "0 장비 없음", "1 일반", "2 양품", "3 명품"]:
+		eg.add_item(t)
+	eg.select(clampi(int(R.get("enemy_gear", -1)) + 1, 0, 4))
+	eg.item_selected.connect(func(i: int): ed.edit(func():
+		if i == 0:
+			R.erase("enemy_gear")
+		else:
+			R["enemy_gear"] = i - 1))
+	EdCommon.row(g, "적 장비", eg, "적 장수가 드는 범용 장비 등급. 두목은 하나 위, 이름 없는 부대는 하나 아래(무기·방어구만). 입문 −1, 명장 +1")
 	var to := LineEdit.new()
 	to.text = String(R.get("timeout_text", ""))
 	to.placeholder_text = "(기본: 시간 초과 — 적 원군이 도착해 작전 실패)"

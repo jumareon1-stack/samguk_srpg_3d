@@ -12,7 +12,7 @@
  "backdrop": "grand_plains_mountains",
  "region": "jingzhou",
  "objective": "장사성의 태수 한현을 격파하라 (황충은 항복한다) / 관우 퇴각·제한 턴 초과 시 패배",
- "rules": {
+ "rules": { "enemy_gear": 2,
   "turn_limit": 19,
   "gate_bonus": 2,
   "weather": "clear",

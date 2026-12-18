@@ -237,6 +237,12 @@ func legacy_tactic(u: BattleUnit) -> bool:
 				"fire":
 					for d in [Vector2i.ZERO, Vector2i(1, 0), Vector2i(-1, 0), Vector2i(0, 1), Vector2i(0, -1)]:
 						v += foe_at.call(c + d) * (0.9 if d == Vector2i.ZERO else 0.4)
+					if battle.land.is_tinder(c):             # 마른 갈대밭: 한 번에 두 칸 둘레가 탄다
+						for dy in range(-3, 4):
+							for dx in range(-3, 4):
+								var q := absi(dx) + absi(dy)
+								if q >= 1 and q <= 3 and battle.land.is_tinder(c + Vector2i(dx, dy)):
+									v += foe_at.call(c + Vector2i(dx, dy)) * (0.8 if q <= 2 else 0.4)
 				"dragon_line":
 					var step := Vector2i(signi(c.x - u.cell.x), signi(c.y - u.cell.y))
 					var n := u.cell + step

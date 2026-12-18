@@ -12,7 +12,7 @@ const TERRAIN_COL := {
 	"dune": Color(0.85, 0.72, 0.48), "snow": Color(0.92, 0.94, 0.96), "snow_forest": Color(0.66, 0.74, 0.72),
 	"plaza": Color(0.74, 0.72, 0.68), "marsh": Color(0.45, 0.55, 0.42), "moat": Color(0.28, 0.45, 0.62),
 	"sea": Color(0.22, 0.38, 0.6), "tidal_flat": Color(0.55, 0.5, 0.42), "shingle": Color(0.7, 0.68, 0.62),
-	"rocky_shore": Color(0.5, 0.5, 0.5), "paddy": Color(0.55, 0.7, 0.55), "reed_bank": Color(0.6, 0.66, 0.42),
+	"rocky_shore": Color(0.5, 0.5, 0.5), "paddy": Color(0.55, 0.7, 0.55), "reed_bank": Color(0.6, 0.66, 0.42), "dry_reeds": Color(0.82, 0.68, 0.36),
 	"scree": Color(0.6, 0.58, 0.54), "thicket": Color(0.2, 0.36, 0.2), "knoll": Color(0.55, 0.68, 0.4),
 	"knoll_top": Color(0.5, 0.64, 0.36), "plateau": Color(0.6, 0.66, 0.4), "ramp": Color(0.72, 0.62, 0.45),
 	"ash": Color(0.45, 0.43, 0.42), "snow_road": Color(0.84, 0.84, 0.82), "snow_plateau": Color(0.86, 0.9, 0.92),
